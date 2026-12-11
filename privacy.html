@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacy | Site Seen Studio</title>
+<meta name="description" content="How Site Seen Studio handles the information you send through its website: what is collected, why, and how to ask for deletion.">
+<meta name="theme-color" content="#efe6d6">
+<link rel="canonical" href="https://siteseenstudio.com/privacy.html">
+<link rel="icon" href="favicon.ico" sizes="48x48">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<link rel="manifest" href="site.webmanifest">
+<style>
+/* Bricolage Grotesque, self-hosted (latin): one variable woff2, declared at 400, 500 and 600 like the Google CSS it replaces, so rendering is unchanged */
+@font-face{font-family:"Anton";font-style:normal;font-weight:400;font-display:swap;src:url("assets/fonts/anton-latin.woff2") format("woff2")}
+@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:400;font-stretch:100%;font-display:swap;src:url("assets/fonts/bricolage-grotesque-latin.woff2") format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:500;font-stretch:100%;font-display:swap;src:url("assets/fonts/bricolage-grotesque-latin.woff2") format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+@font-face{font-family:"Bricolage Grotesque";font-style:normal;font-weight:600;font-stretch:100%;font-display:swap;src:url("assets/fonts/bricolage-grotesque-latin.woff2") format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
+*,*::before,*::after{box-sizing:border-box}
+*{margin:0;padding:0}
+:root{--cream:#f4eee2;--ink:#4a3426;--deep:#3a281d;--soft:#6b5445;--blue:#a9cdea;--blue-hover:#b9d7ef;--bar:#e3d7c3;--bar-dot:#bfae96;--line:rgba(74,52,38,.16);--line-ul:rgba(74,52,38,.4);--pad:48px;--arrive:cubic-bezier(.2,.7,.2,1);--leave:cubic-bezier(.5,0,.8,.3)}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--cream);color:var(--ink);font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",sans-serif;font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
+:focus-visible{outline:2px solid var(--ink);outline-offset:3px;border-radius:6px}
+.skip{position:absolute;left:16px;top:-80px;background:var(--ink);color:var(--cream);padding:12px 18px;border-radius:8px;z-index:50;text-decoration:none}
+.skip:focus{top:12px}
+.wrap{max-width:1296px;margin:0 auto;padding:0 var(--pad);width:100%}
+header{height:84px;padding:0 var(--pad);display:flex;align-items:center;justify-content:space-between}
+.logo{display:flex;align-items:center;gap:12px;min-height:44px;font-weight:600;font-size:17px;letter-spacing:-.01em;text-decoration:none;white-space:nowrap}
+.logo svg{border-radius:7px;display:block;flex:none}
+.hnav{display:flex;align-items:center;gap:4px}
+.hnav a{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;font-size:17px;color:var(--ink);text-decoration:none;border-radius:8px}
+.hnav a.q{font-weight:500;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:5px;text-decoration-color:var(--line-ul)}
+.hnav .sh{display:none}
+.hnav a.q:hover{text-decoration-color:currentColor}
+.hnav a{white-space:nowrap}
+@media (max-width:480px){.hnav{gap:0}.hnav .lg{display:none}.hnav .sh{display:inline}.hnav a{padding:0 7px;font-size:15px}.hnav a.q{padding-right:0}}
+@media (max-width:385px){.hnav .w{display:none}}
+main{flex:1}
+.doc{max-width:720px;padding-top:56px;padding-bottom:96px}
+h1{font-size:clamp(40px,6vw,64px);line-height:1.06;letter-spacing:-.015em;font-weight:400;text-wrap:balance}
+.date{margin-top:16px;color:var(--soft);font-size:15px}
+.lead{margin-top:32px;font-size:20px}
+h2{margin-top:48px;font-size:24px;line-height:1.25;letter-spacing:-.02em;font-weight:500}
+p,ul{margin-top:16px}
+ul{padding-left:1.2em}
+li+li{margin-top:8px}
+.doc a{display:inline-flex;align-items:center;min-height:44px;margin-block:-12px}
+.doc li a,.doc p a{display:inline;min-height:0;margin:0;padding-block:12px}
+.note{margin-top:48px;padding-top:24px;border-top:1px solid var(--line);font-size:15px;color:var(--soft)}
+footer{border-top:1px solid var(--line)}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:4px 32px;flex-wrap:wrap;padding-top:24px;padding-bottom:24px;font-size:15px;color:var(--soft)}
+footer nav{display:flex;flex-wrap:wrap;gap:0 24px}
+footer a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px}
+footer .wrap>p{margin:0}
+@media (hover:hover) and (pointer:fine){a:hover{text-decoration-thickness:2px}.logo:hover{text-decoration:none}}
+@media (max-width:899px){:root{--pad:32px}}
+@media (max-width:640px){
+  :root{--pad:24px}
+  header{height:68px}
+  .logo{font-size:17px;gap:10px}
+  .doc{padding-top:32px;padding-bottom:72px}
+  .lead{font-size:17px}
+  h2{font-size:20px;margin-top:48px}
+  footer .wrap{flex-direction:column;align-items:flex-start}
+}
+@media (max-width:350px){.logo{font-size:15px;gap:8px}.hnav a{font-size:15px}}
+.logo:active,.hnav a:active,.back:active,footer a:active,.doc a:active,.wink-cap a:active{opacity:.7}
+.logo .mark path:nth-of-type(-n+4){transition:transform .2s var(--leave)}
+@media (hover:hover) and (pointer:fine){
+  .logo:hover .mark path:nth-of-type(1){transform:translate(-14px,-14px)}
+  .logo:hover .mark path:nth-of-type(2){transform:translate(14px,-14px)}
+  .logo:hover .mark path:nth-of-type(3){transform:translate(-14px,14px)}
+  .logo:hover .mark path:nth-of-type(4){transform:translate(14px,14px)}
+  .logo:hover .mark path{transition-timing-function:var(--arrive)}
+}
+/* underline draw on header and footer links (mouse screens 700px and up, where they never wrap) */
+@media (hover:hover) and (pointer:fine) and (min-width:700px){
+  .u{text-decoration:none!important}
+  .u .t{position:relative}
+  .u .t::before,.u .t::after{content:"";position:absolute;left:0;right:0;top:calc(100% + 1px);height:1.5px;background:currentColor;pointer-events:none}
+  .u .t::before{opacity:var(--ul,.4)}
+  .u .t::after{transform:scaleX(0);transform-origin:100% 50%;transition:transform .2s var(--leave)}
+  .u:hover .t::after,.u:focus-visible .t::after{transform:scaleX(1);transform-origin:0 50%;transition:transform .34s var(--arrive)}
+}
+@media (prefers-reduced-motion:reduce){.logo .mark path,.u .t::after{transition:none!important}}
+</style>
+<style>
+/* Exhibit look (Dec 2026): Anton display, cream wall, dark pill buttons, dark footer. Overrides the older rules above. */
+:root{--cream:#efe6d6;--paper:#f8f3ea;--ink:#2a1d15;--deep:#2a1d15;--brown:#4a3426;--soft:#5b4637;--line:rgba(42,29,21,.16);--line-ul:rgba(42,29,21,.4);--arrive:cubic-bezier(.16,1,.3,1)}
+body{background:var(--cream);color:var(--ink)}
+header{height:84px}
+.logo svg{width:34px;height:34px;border-radius:8px}
+h1{font-family:"Anton","Impact","Arial Narrow",sans-serif;text-transform:uppercase;font-size:clamp(56px,9vw,128px);line-height:.94;letter-spacing:.002em;color:var(--brown)}
+h2{font-weight:600}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:52px;padding:0 24px;border-radius:999px;border:0;font-size:16px;font-weight:600;line-height:1;text-decoration:none;white-space:nowrap;transition:transform .2s var(--leave),background-color .2s var(--leave)}
+.pill:active{transform:scale(.97)}
+.pill.dark{background:var(--deep);color:var(--cream)}
+.pill.go{padding-right:8px}
+.pill i{flex:none;width:36px;height:36px;border-radius:50%;background:var(--blue);display:grid;place-items:center;transition:transform .2s var(--leave)}
+.pill i svg{width:14px;height:14px;display:block}
+.pill.line{box-shadow:inset 0 0 0 1.5px rgba(42,29,21,.34);color:var(--deep)}
+.pill.sm{min-height:44px;padding:0 18px;font-size:15px}
+.hnav{gap:8px}
+.hnav a.w{font-size:15px;padding:0 12px}
+.hnav a.pill{color:var(--cream);padding:0 18px;font-size:15px;text-decoration:none;border-radius:999px}
+footer{background:var(--deep);color:#cdbda8;border-top:0;border-radius:44px 44px 0 0;padding:20px 0}
+footer .wrap{font-size:15px;color:#cdbda8}
+footer a{color:var(--cream);text-decoration-color:rgba(239,230,214,.4)}
+footer :focus-visible{outline-color:var(--cream)}
+@media (hover:hover) and (pointer:fine){.pill.dark:hover{background:#150d09}.pill.dark:hover i{transform:translateX(3px);transition:transform .3s var(--arrive)}.pill.line:hover{box-shadow:inset 0 0 0 1.5px var(--deep);background:rgba(42,29,21,.05)}}
+@media (max-width:899px){footer{border-radius:32px 32px 0 0}}
+@media (max-width:640px){header{height:68px}}
+@media (max-width:480px){.hnav a.pill{padding:0 16px}.hnav a.w{display:none}}
+@media (prefers-reduced-motion:reduce){.pill,.pill i{transition:none}.pill:active{transform:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header>
+<a class="logo" href="./" aria-label="Site Seen Studio, home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="34" height="34" class="mark" aria-hidden="true"><rect width="512" height="512" fill="#4a3426"/><path d="M164.0,108.0 L108.0,108.0 L108.0,164.0" fill="none" stroke="#a9cdea" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/><path d="M348.0,108.0 L404.0,108.0 L404.0,164.0" fill="none" stroke="#a9cdea" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/><path d="M164.0,404.0 L108.0,404.0 L108.0,348.0" fill="none" stroke="#a9cdea" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/><path d="M348.0,404.0 L404.0,404.0 L404.0,348.0" fill="none" stroke="#a9cdea" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/><path d="M256.6 338.8Q240.4 338.8 227.9 334.8Q215.4 330.8 207.3 323.0Q199.1 315.2 195.7 303.8Q192.3 292.3 194.3 277.6L231.7 274.2Q231.4 284.7 234.1 292.5Q236.7 300.3 242.5 304.4Q248.4 308.6 257.5 308.6Q266.3 308.6 271.8 304.9Q277.4 301.2 277.4 293.4Q277.4 286.9 274.0 282.7Q270.7 278.5 263.8 275.3Q257.0 272.1 246.4 268.7Q235.4 265.2 225.8 261.4Q216.2 257.7 208.9 252.4Q201.7 247.1 197.7 239.5Q193.7 231.8 193.7 220.7Q193.7 205.8 201.1 195.2Q208.5 184.6 222.1 178.9Q235.6 173.1 254.1 173.1Q271.4 173.1 285.4 178.9Q299.4 184.7 307.0 197.4Q314.6 210.0 312.4 230.7L275.8 234.9Q276.8 225.6 274.2 218.6Q271.6 211.7 266.2 207.9Q260.7 204.1 252.7 204.1Q243.8 204.1 238.9 208.2Q233.9 212.3 233.9 218.7Q233.9 224.4 237.5 228.3Q241.1 232.2 247.9 234.9Q254.8 237.7 264.4 240.7Q273.4 243.5 282.9 247.3Q292.4 251.1 300.4 256.9Q308.5 262.6 313.4 271.3Q318.3 280.0 318.3 292.6Q318.3 306.3 311.4 316.7Q304.4 327.2 290.8 333.0Q277.1 338.8 256.6 338.8Z" fill="#efe6d6"/></svg><span>Site Seen Studio</span></a>
+<nav class="hnav" aria-label="Main"><a class="w u" href="index.html" style="--ul:0"><span class="t">Home</span></a><a class="w u" href="./#work" style="--ul:0"><span class="t"><span class="lg">Example sites</span><span class="sh">Examples</span></span></a><a class="pill dark sm" href="quote.html">Get a quote</a></nav>
+</header>
+<main id="main"><div class="wrap doc">
+<h1>Privacy</h1>
+<p class="date">Last updated December 10, 2026</p>
+<p class="lead">Site Seen Studio designs and builds websites for small businesses. This page explains what this website collects, why, and what happens to it. The short version: we only get what you choose to send us, we use it to reply to you, and we never sell it.</p>
+
+<h2>What we collect</h2>
+<p>When you fill in the quote form or email us, we receive what you send:</p>
+<ul>
+<li>your name and email address</li>
+<li>details about your business, such as its name, what it does, its current website or social links, what you need and your timeline</li>
+<li>anything else you choose to write</li>
+</ul>
+<p>The site has no accounts, no sign-ups and no newsletter.</p>
+
+<h2>Why we use it</h2>
+<p>To reply to you, put together a quote, and, if we work together, plan and build your site. We do not add you to a mailing list or use your details for advertising.</p>
+
+<h2>How it is sent and stored</h2>
+<ul>
+<li><strong>Quote form.</strong> When you press send, your answers go to us by email through <a href="https://web3forms.com/privacy">Web3Forms</a>, a form delivery service. It passes the message on to our inbox and is not used for anything else. This website does not save your answers anywhere.</li>
+<li><strong>Email.</strong> Our email is hosted by Zoho Mail. Messages you send us, and our replies, are stored in our Zoho Mail account.</li>
+<li><strong>Web hosting.</strong> Like most websites, our web host may keep standard server logs, such as IP address, browser type and the pages requested, to keep the site secure and running. We do not use them to identify you.</li>
+</ul>
+
+<h2>Fonts</h2>
+<p>The studio's own pages serve their typeface from this site, so opening them sends no request to Google or any other font service. Four of the example sites (Ropeworks Boxing, Morning Tide Coffee, Saltline Charters and Cobble Barber Co.) load their typefaces from Google Fonts. When one of those pages opens, your browser asks Google's servers for the font files, which shares your IP address and basic browser details with Google. Google's own privacy policy applies to that request.</p>
+
+<h2>Cookies and analytics</h2>
+<p>This site does not use cookies, advertising tags or tracking pixels. It uses Cloudflare Web Analytics to count visits. That records which pages are viewed, the referring site, the browser and device type, the country, and how fast pages load. It does not use cookies or local storage, and it does not track visitors over time or across other websites. <a href="https://www.cloudflare.com/privacypolicy/" rel="noopener">Cloudflare&rsquo;s privacy policy</a> applies to that data.</p>
+
+<h2>Example sites and your browser</h2>
+<p>Two of the example sites, Charwell and Morning Tide Coffee, have demo forms that remember what you entered, such as a table request or a coffee order, so it is still there if you come back to the page. That is kept in your own browser&rsquo;s storage. It stays on your device and is not sent to us or to anyone else. The demo forms do not place a real booking or order. Clearing your browser&rsquo;s site data removes it.</p>
+
+<h2>Do Not Track</h2>
+<p>Some browsers can send a "Do Not Track" signal. This site does not track visitors over time or across other websites, and it does not let other companies do so through it, so it works the same whether or not the signal is on.</p>
+
+<h2>Sharing</h2>
+<p>We do not sell, rent or trade your information. It is shared only with the services named above that carry it for us, or when the law requires it.</p>
+
+<h2>How long we keep it</h2>
+<p>We keep emails and quote requests for as long as we need them to reply, to do any work you hire us for, and for ordinary business records. You can ask us to delete them sooner.</p>
+
+<h2>Your choices</h2>
+<p>To see, correct or delete the information you have sent us, email <a href="mailto:alex@siteseenstudio.com">alex@siteseenstudio.com</a>. We will reply within 30 days. These choices are open to everyone, wherever you live, including California residents.</p>
+
+<h2>Children</h2>
+<p>This site is for business owners. It is not meant for children under 13, and we do not knowingly collect information from them. If you think a child has sent us information, email us and we will delete it.</p>
+
+<h2>Changes</h2>
+<p>If this policy changes, we will post the new version here and update the date at the top.</p>
+
+<h2>Contact</h2>
+<p>Site Seen Studio, Charleston, South Carolina. Email <a href="mailto:alex@siteseenstudio.com">alex@siteseenstudio.com</a>.</p>
+<p class="note">This page is a plain-language summary, not legal advice.</p>
+</div></main>
+<footer><div class="wrap"><p>Based in Charleston, SC. Working with businesses anywhere.</p><nav aria-label="Footer"><a class="u" href="./"><span class="t">Home</span></a><a class="u" href="privacy.html"><span class="t">Privacy</span></a><a class="u" href="terms.html"><span class="t">Terms</span></a><a class="u" href="mailto:alex@siteseenstudio.com"><span class="t">alex@siteseenstudio.com</span></a></nav><p>&copy; 2026 Site Seen Studio</p></div></footer>
+</body>
+</html>

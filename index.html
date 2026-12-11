@@ -1365,6 +1365,29 @@ var WEB3FORMS_KEY = "e842d193-0e8c-4f1a-9d2d-fc0c11f3e5be";
       var a2=f>.7?k:-1;
       if(a2!==cur){if(cur>-1)cl[cur].classList.remove('on');if(a2>-1){cl[a2].classList.add('on');ct.textContent=two(a2+1)+' / '+two(n)}cur=a2}
     });
+    /* fx-swipe: on touch screens one swipe moves one step (start, each number, end) instead of a long free scroll */
+    if(matchMedia('(pointer:coarse)').matches){
+      var anim=0,busy=false,y0=0,ty=0,on=false,lastY=scrollY;
+      function jump(y){scrollTo({top:y,left:0,behavior:'instant'})}
+      function stops(){var top=wrap.getBoundingClientRect().top+scrollY,tot=wrap.offsetHeight-innerHeight,L=INTRO+n-.2,a=[top];
+        for(var i=0;i<n;i++)a.push(top+tot*Math.min(1,(INTRO+i+.6)/L));a.push(top+tot);return a}
+      function near(a,y){var b=0;for(var i=1;i<a.length;i++)if(Math.abs(a[i]-y)<Math.abs(a[b]-y))b=i;return b}
+      function inside(){var r=wrap.getBoundingClientRect();return r.top<=2&&r.bottom>=innerHeight-2}
+      function go(y){cancelAnimationFrame(anim);var from=scrollY,dist=y-from,dur=Math.min(720,Math.max(420,Math.abs(dist)*.9)),st=null;busy=true;
+        if(Math.abs(dist)<2){jump(y);busy=false;return}
+        (function step(t){if(st==null)st=t;var k=Math.min(1,(t-st)/dur),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;jump(from+dist*e);
+          if(k<1)anim=requestAnimationFrame(step);else{busy=false;lastY=scrollY}})(performance.now())}
+      addEventListener('touchstart',function(e){on=inside();y0=ty=e.touches[0].clientY},{passive:true});
+      addEventListener('touchmove',function(e){ty=e.touches[0].clientY;if(on||busy)e.preventDefault()},{passive:false});
+      addEventListener('touchend',function(e){if(!on)return;on=false;var dy=y0-(e.changedTouches[0]?e.changedTouches[0].clientY:y0);
+        if(Math.abs(dy)<24)return;var a=stops(),m=a.length-1,i=near(a,scrollY),vh=innerHeight;
+        if(dy>0)go(i>=m-1?a[m]+(i===m?vh*.7:2):a[i+1]);else go(i===0?a[0]-vh*.7:a[i-1])},{passive:true});
+      /* a fling from outside stops at the edge of the section, so the numbers are never skipped */
+      addEventListener('scroll',function(){if(busy)return;var y=scrollY,a=stops();
+        if(lastY<a[0]-1&&y>a[0]+4&&y<a[a.length-1]){jump(a[0]);on=true;y0=ty}
+        else if(lastY>a[a.length-1]+1&&y<a[a.length-1]-4&&y>a[0]){jump(a[a.length-1]);on=true;y0=ty}
+        lastY=scrollY},{passive:true});
+    }
   })();
 })();
 

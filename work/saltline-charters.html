@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<script data-vu>(function(){var d=document.documentElement,c=matchMedia("(pointer:coarse)").matches,w=-1,h=0;function s(){if(!c||innerWidth!==w||!h){w=innerWidth;h=innerHeight;d.style.setProperty("--vu",(h/100)+"px")}}s();addEventListener("resize",s);addEventListener("orientationchange",function(){setTimeout(function(){w=-1;s()},350)});try{Object.defineProperty(window,"VH",{configurable:true,get:function(){s();return h}})}catch(e){window.VH=h}})()</script>
 <script>document.documentElement.classList.add('js');setTimeout(function(){document.documentElement.classList.add('shown')},2500);</script>
 <style>
 :root{
@@ -113,7 +114,7 @@ button,input,select{font:inherit;color:inherit}
 @keyframes mIn{from{opacity:0;transform:translateY(18px)}}
 
 /* ---------- hero ---------- */
-.hero{position:relative;margin-top:-72px;min-height:calc(100svh - 40px);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:var(--deep)}
+.hero{position:relative;margin-top:-72px;min-height:calc(calc(var(--vu,1vh)*100) - 40px);display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden;background:var(--deep)}
 .hero .ph{position:absolute;inset:0}
 .hero .ph img{object-position:50% 58%;transform:scale(1.04);transition:transform 2.4s var(--arrive)}
 .ready .hero .ph img{transform:scale(1)}
@@ -360,7 +361,7 @@ button,input,select{font:inherit;color:inherit}
 @media (min-width:900px){.bite-note{grid-template-columns:1fr 1fr;gap:56px;align-items:center}}
 
 /* ---------- boat + captain ---------- */
-.boat{position:relative;min-height:min(86svh,900px);display:flex;align-items:flex-end;overflow:hidden}
+.boat{position:relative;min-height:min(calc(var(--vu,1vh)*86),900px);display:flex;align-items:flex-end;overflow:hidden}
 .boat>.ph{position:absolute;inset:0}
 .boat>.ph img{object-position:50% 40%}
 .boat>.ph::before{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,rgba(7,22,25,0) 30%,rgba(7,22,25,.85) 100%)}
@@ -408,7 +409,7 @@ details p{padding:0 0 22px;max-width:60ch;color:var(--mute-l)}
 @media (hover:hover) and (pointer:fine){summary:hover{color:var(--buoy-d)}}
 
 /* ---------- close + footer ---------- */
-.close{position:relative;min-height:80svh;display:flex;align-items:center;overflow:hidden}
+.close{position:relative;min-height:calc(var(--vu,1vh)*80);display:flex;align-items:center;overflow:hidden}
 .close>.ph{position:absolute;inset:0}
 .close>.ph img{object-position:50% 62%}
 .close>.ph::before{content:"";position:absolute;inset:0;z-index:2;background:linear-gradient(90deg,rgba(7,22,25,.82),rgba(7,22,25,.35) 70%,rgba(7,22,25,.2))}
@@ -912,7 +913,7 @@ function onScroll(){
   tick=0;var y=scrollY;
   hdr.classList.toggle('solid',y>40||!menu.hidden);
   if(!reduce.matches){var h=hero.offsetHeight,p=Math.max(0,Math.min(1,y/(h*.7)));mast.style.setProperty('--wl',(58-p*44).toFixed(2)+'%')}
-  var past=hero.getBoundingClientRect().bottom<80,trips=$('#trips').getBoundingClientRect(),inTrips=trips.top<innerHeight*.6&&trips.bottom>innerHeight*.4,foot=$('footer').getBoundingClientRect().top<innerHeight;
+  var past=hero.getBoundingClientRect().bottom<80,trips=$('#trips').getBoundingClientRect(),inTrips=trips.top<VH*.6&&trips.bottom>VH*.4,foot=$('footer').getBoundingClientRect().top<VH;
   dockbar.classList.toggle('on',past&&!inTrips&&!foot);
 }
 addEventListener('scroll',function(){if(!tick)tick=requestAnimationFrame(onScroll)},{passive:true});
@@ -1113,9 +1114,9 @@ month(M);
 /* back goes to the Work page entry when that is where the visitor came from */
 try{var rf=new URL(document.referrer),id=b.getAttribute('data-id');if(id&&rf.origin===location.origin&&rf.pathname.split('/').pop()==='work.html'){[].forEach.call(document.querySelectorAll('a[href="../work.html#saltline"]'),function(x){x.setAttribute('href','../work.html#'+id)})}}catch(e){}
 var CTL='a,button,input,select,textarea,label,summary,[role=button]';
-function topOn(){if(!tl)return false;var r=tl.getBoundingClientRect();return r.width>0&&r.bottom>4&&r.top<window.innerHeight}
+function topOn(){if(!tl)return false;var r=tl.getBoundingClientRect();return r.width>0&&r.bottom>4&&r.top<VH}
 function paint(){b.classList.toggle('ssb-off',over||topOn())}
-function m(){q=0;var h=window.innerHeight,l=0,els=document.querySelectorAll('[data-dock],.dock,.rbar,.orderbar,.tally');
+function m(){q=0;var h=VH,l=0,els=document.querySelectorAll('[data-dock],.dock,.rbar,.orderbar,.tally');
 for(var i=0;i<els.length;i++){var e=els[i],cs=getComputedStyle(e);if(cs.position!=='fixed'||cs.display==='none'||cs.visibility==='hidden')continue;var r=e.getBoundingClientRect();if(r.height>0&&r.top<h-2&&r.bottom>=h-40&&r.top>h*.5)l=Math.max(l,h-r.top)}
 b.style.setProperty('--ssb-lift',Math.round(l)+'px');if(l>L+1){var fs=document.querySelectorAll('footer'),f=fs[fs.length-1];if(f&&f.getBoundingClientRect().top<h){L=Math.round(l);footLater()}}paint();clearTimeout(t);t=setTimeout(rest,170)}
 function rest(){var r=b.getBoundingClientRect(),cx=(r.left+r.right)/2,cy=(r.top+r.bottom)/2,P=[[r.left+10,cy],[cx,cy],[r.right-10,cy],[cx,r.top+5],[cx,r.bottom-5]],hit=false;

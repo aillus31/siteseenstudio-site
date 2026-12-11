@@ -13,6 +13,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='24' fill='%23a65f4b'/%3E%3Ctext x='24' y='33' text-anchor='middle' font-family='Georgia' font-style='italic' font-size='26' fill='%23f5efe8'%3EM%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="img/salon/instrument-serif-italic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="img/salon/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+<script data-vu>(function(){var d=document.documentElement,c=matchMedia("(pointer:coarse)").matches,w=-1,h=0;function s(){if(!c||innerWidth!==w||!h){w=innerWidth;h=innerHeight;d.style.setProperty("--vu",(h/100)+"px")}}s();addEventListener("resize",s);addEventListener("orientationchange",function(){setTimeout(function(){w=-1;s()},350)});try{Object.defineProperty(window,"VH",{configurable:true,get:function(){s();return h}})}catch(e){window.VH=h}})()</script>
 <script>document.documentElement.className+=' js';</script>
 <style>
 @font-face{font-family:"Instrument Serif";src:url(img/salon/instrument-serif.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
@@ -531,7 +532,7 @@ var d=document,rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 requestAnimationFrame(function(){requestAnimationFrame(function(){d.querySelector('.hero').classList.add('in')})});
 // header + dock
 var h=d.getElementById('hdr'),dock=d.querySelector('.dock');
-function sc(){var y=scrollY;h.classList.toggle('solid',y>20);dock.classList.toggle('on',y>innerHeight*.7)}
+function sc(){var y=scrollY;h.classList.toggle('solid',y>20);dock.classList.toggle('on',y>VH*.7)}
 addEventListener('scroll',sc,{passive:true});sc();
 // reveals
 var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -10% 0px'}):null;
@@ -580,9 +581,9 @@ slip.addEventListener('click',function(e){if(e.target===slip)slip.close()});
 /* back goes to the Work page entry when that is where the visitor came from */
 try{var rf=new URL(document.referrer),id=b.getAttribute('data-id');if(id&&rf.origin===location.origin&&rf.pathname.split('/').pop()==='work.html'){[].forEach.call(document.querySelectorAll('a[href="../index.html#work"]'),function(x){x.setAttribute('href','../work.html#'+id)})}}catch(e){}
 var CTL='a,button,input,select,textarea,label,summary,[role=button]';
-function topOn(){if(!tl)return false;var r=tl.getBoundingClientRect();return r.width>0&&r.bottom>4&&r.top<window.innerHeight}
+function topOn(){if(!tl)return false;var r=tl.getBoundingClientRect();return r.width>0&&r.bottom>4&&r.top<VH}
 function paint(){b.classList.toggle('ssb-off',over||topOn())}
-function m(){q=0;var h=window.innerHeight,l=0,els=document.querySelectorAll('[data-dock],.dock,.rbar,.orderbar,.tally');
+function m(){q=0;var h=VH,l=0,els=document.querySelectorAll('[data-dock],.dock,.rbar,.orderbar,.tally');
 for(var i=0;i<els.length;i++){var e=els[i],cs=getComputedStyle(e);if(cs.position!=='fixed'||cs.display==='none'||cs.visibility==='hidden')continue;var r=e.getBoundingClientRect();if(r.height>0&&r.top<h-2&&r.bottom>=h-40&&r.top>h*.5)l=Math.max(l,h-r.top)}
 b.style.setProperty('--ssb-lift',Math.round(l)+'px');if(l>L+1){var fs=document.querySelectorAll('footer'),f=fs[fs.length-1];if(f&&f.getBoundingClientRect().top<h){L=Math.round(l);footLater()}}paint();clearTimeout(t);t=setTimeout(rest,170)}
 function rest(){var r=b.getBoundingClientRect(),cx=(r.left+r.right)/2,cy=(r.top+r.bottom)/2,P=[[r.left+10,cy],[cx,cy],[r.right-10,cy],[cx,r.top+5],[cx,r.bottom-5]],hit=false;

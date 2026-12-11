@@ -14,6 +14,7 @@
 <link rel="preload" href="img/fennick/italiana-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="img/fennick/familjen-grotesk-400.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="img/fennick/rail-teal-1500.webp" imagesrcset="img/fennick/rail-teal-900.webp 900w, img/fennick/rail-teal-1500.webp 1500w, img/fennick/rail-teal-2400.webp 2400w" imagesizes="100vw">
+<script data-vu>(function(){var d=document.documentElement,c=matchMedia("(pointer:coarse)").matches,w=-1,h=0;function s(){if(!c||innerWidth!==w||!h){w=innerWidth;h=innerHeight;d.style.setProperty("--vu",(h/100)+"px")}}s();addEventListener("resize",s);addEventListener("orientationchange",function(){setTimeout(function(){w=-1;s()},350)});try{Object.defineProperty(window,"VH",{configurable:true,get:function(){s();return h}})}catch(e){window.VH=h}})()</script>
 <script>document.documentElement.className+=' js';setTimeout(function(){document.documentElement.classList.add('in','late')},2500);</script>
 <style>
 @font-face{font-family:"Italiana";src:url(img/fennick/italiana-400.woff2) format("woff2");font-weight:400;font-display:swap}
@@ -101,13 +102,13 @@ h2 em{font-style:normal;color:var(--sun-ink)}
 .navd-foot .btn{color:var(--ink)}
 
 /* hero */
-.hero{position:relative;height:calc(100svh - 40px);min-height:600px;max-height:1100px;overflow:hidden;background:var(--teal);color:var(--paper)}
+.hero{position:relative;height:calc(calc(var(--vu,1vh)*100) - 40px);min-height:600px;max-height:1100px;overflow:hidden;background:var(--teal);color:var(--paper)}
 .hero-ph{position:absolute;inset:0;transform:translate3d(0,var(--py,0px),0)}
 .hero-ph img{width:100%;height:100%;object-fit:cover;object-position:62% 58%}
 .js .hero-ph img{transform:scale(1.08);transition:transform 2.4s var(--arrive)}
 .in .hero-ph img{transform:scale(1)}
 .hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(12,20,19,.66) 0,rgba(12,20,19,.25) 14%,rgba(12,20,19,0) 26%,rgba(12,20,19,0) 42%,rgba(12,20,19,.62) 78%,rgba(12,20,19,.78) 100%),linear-gradient(90deg,rgba(12,20,19,.42),rgba(12,20,19,0) 55%)}
-.hero-c{position:absolute;z-index:2;left:0;right:0;bottom:0;padding-bottom:clamp(28px,5vh,56px)}
+.hero-c{position:absolute;z-index:2;left:0;right:0;bottom:0;padding-bottom:clamp(28px,calc(var(--vu,1vh)*5),56px)}
 .hero-c .wrap{display:grid;grid-template-columns:minmax(0,1fr) 340px;align-items:end;gap:48px}
 .hero-meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-bottom:22px;font-size:12px;font-weight:500;letter-spacing:.18em;text-transform:uppercase;color:#e6ddd0}
 .hero-meta .open::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:#7fd0a1;margin-right:10px;vertical-align:1px}
@@ -334,7 +335,7 @@ legend,.l{display:block;font-size:12px;font-weight:600;letter-spacing:.16em;text
   .nav,.hdr-r a.nl,.hdr-r a.btn{display:none}
   .logo{font-size:23px;justify-self:start}
   .menu-b{display:inline-flex}
-  .hero{height:calc(100svh - 40px);min-height:560px;max-height:860px}
+  .hero{height:calc(calc(var(--vu,1vh)*100) - 40px);min-height:560px;max-height:860px}
   .hero-ph img{object-position:68% 60%}
   .hero::after{background:linear-gradient(180deg,rgba(12,20,19,.55) 0,rgba(12,20,19,0) 20%,rgba(12,20,19,.15) 38%,rgba(12,20,19,.8) 62%,rgba(12,20,19,.92) 100%)}
   .hero h1{font-size:clamp(46px,13.6vw,64px);line-height:1}
@@ -710,7 +711,7 @@ function money(n){return '$'+n}
 var hdr=D.querySelector('[data-hdr]'),navA=D.querySelectorAll('.nav a'),secs=[].map.call(navA,function(a){return D.querySelector(a.getAttribute('href'))});
 function onS(){
   hdr.classList.toggle('solid',scrollY>30);
-  var cur=-1;for(var i=0;i<secs.length;i++){if(secs[i]&&secs[i].getBoundingClientRect().top<innerHeight*.4)cur=i}
+  var cur=-1;for(var i=0;i<secs.length;i++){if(secs[i]&&secs[i].getBoundingClientRect().top<VH*.4)cur=i}
   navA.forEach(function(a,i){if(i===cur)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
 }
 
@@ -927,7 +928,7 @@ D.querySelector('[data-fitform]').addEventListener('submit',function(e){
 
 /* phone dock */
 var dock=D.querySelector('.dock'),heroEl=D.querySelector('.hero'),fitEl=D.getElementById('fitting'),styEl=D.getElementById('styling'),ftEl2=D.querySelector('.ft');
-function inV(el){var r=el.getBoundingClientRect();return r.top<innerHeight&&r.bottom>0}
+function inV(el){var r=el.getBoundingClientRect();return r.top<VH&&r.bottom>0}
 function dockUp(){
   if(!ph.matches){dock.classList.remove('on');return}
   dock.classList.toggle('on',heroEl.getBoundingClientRect().bottom<60&&!inV(fitEl)&&!inV(styEl)&&!inV(ftEl2));
@@ -946,9 +947,9 @@ addEventListener('resize',tick);tick();
 /* back goes to the Work page entry when that is where the visitor came from */
 try{var rf=new URL(document.referrer),id=b.getAttribute('data-id');if(id&&rf.origin===location.origin&&rf.pathname.split('/').pop()==='work.html'){[].forEach.call(document.querySelectorAll('a[href="../work.html#fennick"]'),function(x){x.setAttribute('href','../work.html#'+id)})}}catch(e){}
 var CTL='a,button,input,select,textarea,label,summary,[role=button]';
-function topOn(){if(!tl)return false;var r=tl.getBoundingClientRect();return r.width>0&&r.bottom>4&&r.top<window.innerHeight}
+function topOn(){if(!tl)return false;var r=tl.getBoundingClientRect();return r.width>0&&r.bottom>4&&r.top<VH}
 function paint(){b.classList.toggle('ssb-off',over||topOn())}
-function m(){q=0;var h=window.innerHeight,l=0,els=document.querySelectorAll('[data-dock],.dock,.rbar,.orderbar,.tally');
+function m(){q=0;var h=VH,l=0,els=document.querySelectorAll('[data-dock],.dock,.rbar,.orderbar,.tally');
 for(var i=0;i<els.length;i++){var e=els[i],cs=getComputedStyle(e);if(cs.position!=='fixed'||cs.display==='none'||cs.visibility==='hidden')continue;var r=e.getBoundingClientRect();if(r.height>0&&r.top<h-2&&r.bottom>=h-40&&r.top>h*.5)l=Math.max(l,h-r.top)}
 b.style.setProperty('--ssb-lift',Math.round(l)+'px');if(l>L+1){var fs=document.querySelectorAll('footer'),f=fs[fs.length-1];if(f&&f.getBoundingClientRect().top<h){L=Math.round(l);footLater()}}paint();clearTimeout(t);t=setTimeout(rest,170)}
 function rest(){var r=b.getBoundingClientRect(),cx=(r.left+r.right)/2,cy=(r.top+r.bottom)/2,P=[[r.left+10,cy],[cx,cy],[r.right-10,cy],[cx,r.top+5],[cx,r.bottom-5]],hit=false;

@@ -791,37 +791,39 @@ body:not(.sub) .includes .specs b{font-size:17px}
 }
 @media (prefers-reduced-motion:reduce){.svr-w,.svr-a{transition:none}}
 
-/* ---- round 6c: the numbers come into focus through the viewer ---- */
+/* ---- round 7: the numbers, seen through the lookout viewer ---- */
 .fx-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-html.fx .why{padding:0;overflow:clip}
+html.fx .why{padding:0;overflow:clip;background:#150d09}
+html.fx .why::before{display:none}
 html.fx .why .stats{display:none}
-html.fx .why .wrap{height:325vh;height:calc(100svh + var(--fxn,4)*70svh)}
-html.fx .fx-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;--bh:min(50vh,36vw);--sep:.34}
-html.fx .fx-pin .head{position:absolute;left:0;top:max(100px,13vh);display:flex;align-items:baseline;justify-content:space-between;width:100%;margin:0}
-html.fx .why h2{font-size:clamp(30px,3.5vw,54px);line-height:1}
+html.fx .why .wrap{max-width:none;padding:0;height:420vh;height:calc(100svh + (var(--fxn,4) + 1.3)*70svh)}
+html.fx .fx-pin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden;--bh:min(50vh,40vw);--sep:.34;--edge:max(calc(var(--pad) - 12px),calc((100% - 1336px)/2 + var(--pad) - 12px))}
+.fx-ph{position:absolute;left:0;top:0;max-width:none;height:auto;pointer-events:none;will-change:transform,opacity}
+.fx-sh{position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,rgba(21,13,9,.62) 0%,rgba(21,13,9,.2) 46%,rgba(21,13,9,0) 70%)}
+html.fx .fx-pin .head{position:absolute;left:var(--edge);width:calc(100% - 2*var(--edge));top:max(100px,13vh);display:flex;align-items:baseline;justify-content:space-between;margin:0;z-index:2}
+html.fx .why h2{font-size:clamp(30px,3.5vw,54px);line-height:1;transform-origin:0 0;will-change:transform}
 .fx-ct{white-space:nowrap;font-size:13px;letter-spacing:.08em;font-variant-numeric:tabular-nums;color:var(--night-soft)}
-.fx-stage{position:absolute;left:calc(12px - var(--pad));right:calc(12px - var(--pad));top:52%;height:var(--bh);margin-top:calc(var(--bh)*-.5)}
-html.fx .fx-pin::before{content:"";position:absolute;left:0;right:0;top:4%;bottom:0;background:radial-gradient(ellipse closest-side,rgba(8,5,3,.78) 0 44%,rgba(8,5,3,.4) 70%,transparent 100%);pointer-events:none}
-.fx-view{position:absolute;left:50%;top:0;width:calc(var(--bh)*2.3);height:var(--bh);margin-left:calc(var(--bh)*-1.15);overflow:hidden;
-  background:radial-gradient(circle calc(var(--bh)*.2) at calc(50% - var(--bh)*var(--sep) - var(--bh)*.17) 24%,rgba(255,255,255,.5),transparent 100%),radial-gradient(circle calc(var(--bh)*.2) at calc(50% + var(--bh)*var(--sep) - var(--bh)*.17) 24%,rgba(255,255,255,.42),transparent 100%),linear-gradient(180deg,#f3eee3 0%,#ece5d8 50%,#d3ccbd 57%,#dbd4c6 74%,#e7e0d2 100%);
-  -webkit-mask:radial-gradient(circle calc(var(--bh)/2) at calc(50% - var(--bh)*var(--sep)) 50%,#000 84%,transparent 100%),radial-gradient(circle calc(var(--bh)/2) at calc(50% + var(--bh)*var(--sep)) 50%,#000 84%,transparent 100%);
-  mask:radial-gradient(circle calc(var(--bh)/2) at calc(50% - var(--bh)*var(--sep)) 50%,#000 84%,transparent 100%),radial-gradient(circle calc(var(--bh)/2) at calc(50% + var(--bh)*var(--sep)) 50%,#000 84%,transparent 100%)}
-/* range marks, like the scale inside a viewer */
-.fx-view::before{content:"";position:absolute;left:28%;right:28%;top:81%;height:calc(var(--bh)*.05);background:repeating-linear-gradient(90deg,rgba(42,29,21,.5) 0 1.5px,transparent 1.5px calc(var(--bh)*.2)) 0 0/100% 100% no-repeat,repeating-linear-gradient(90deg,rgba(42,29,21,.42) 0 1px,transparent 1px calc(var(--bh)*.04)) 0 100%/100% 45% no-repeat;pointer-events:none}
-.fx-view::after{content:"";position:absolute;left:50%;top:0;bottom:0;width:1px;background:linear-gradient(180deg,rgba(42,29,21,.4) 0 7%,transparent 7% 93%,rgba(42,29,21,.4) 93%);pointer-events:none}
+.fx-stage{position:absolute;left:0;right:0;top:max(calc(max(100px,13vh) + clamp(30px,3.5vw,54px) + 26px),calc(50% - (var(--bh) + 112px)/2 + 18px));height:var(--bh)}
+.fx-view{position:absolute;left:50%;top:0;width:calc(var(--bh)*2.6);height:var(--bh);margin-left:calc(var(--bh)*-1.3);overflow:hidden;opacity:0;will-change:opacity,transform;
+  background:radial-gradient(ellipse 46% 62% at 50% 50%,rgba(8,5,3,0) 58%,rgba(8,5,3,.5) 100%),linear-gradient(rgba(60,24,20,.1),rgba(60,24,20,.1)),#5a3b3c url("assets/why/viewer-view.webp") 50% 50%/cover no-repeat;
+  -webkit-mask:radial-gradient(circle calc(var(--bh)/2) at calc(50% - var(--bh)*var(--sep)) 50%,#000 97.4%,transparent 100%),radial-gradient(circle calc(var(--bh)/2) at calc(50% + var(--bh)*var(--sep)) 50%,#000 97.4%,transparent 100%);
+  mask:radial-gradient(circle calc(var(--bh)/2) at calc(50% - var(--bh)*var(--sep)) 50%,#000 97.4%,transparent 100%),radial-gradient(circle calc(var(--bh)/2) at calc(50% + var(--bh)*var(--sep)) 50%,#000 97.4%,transparent 100%)}
 .fx-n{position:absolute;left:0;right:0;top:50%;height:0;visibility:hidden;will-change:transform}
-.fx-n b{position:absolute;left:0;right:0;top:0;transform:translateY(-56%);display:block;text-align:center;font-family:var(--display);font-weight:400;font-size:calc(var(--bh)*.6);line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--deep);will-change:opacity}
-.fx-n b .u2{font-size:.4em;margin-left:.08em;color:#6b5444}
-.fx-n b.bl,.fx-n b.bl .u2{color:transparent;text-shadow:0 0 .13em rgba(42,29,21,.5)}
-.fx-caps{list-style:none;position:absolute;left:50%;top:calc(var(--bh) + 30px);width:min(86vw,30em);margin:0 0 0 calc(min(86vw,30em)/-2);padding:0;text-align:center}
+.fx-n b{position:absolute;left:0;right:0;top:0;transform:translateY(-56%);display:block;text-align:center;font-family:var(--display);font-weight:400;font-size:calc(var(--bh)*.58);line-height:1;white-space:nowrap;font-variant-numeric:tabular-nums;color:var(--cream);will-change:opacity}
+.fx-n b .u2{font-size:.45em;margin-left:.06em}
+.fx-n b.bl,.fx-n b.bl .u2{color:transparent;text-shadow:0 0 .13em rgba(239,230,214,.6)}
+.fx-caps{list-style:none;position:absolute;left:50%;top:calc(var(--bh) + 26px);width:min(86vw,34em);margin:0 0 0 calc(min(86vw,34em)/-2);padding:0;text-align:center;color:var(--cream)}
 .fx-caps li{position:absolute;left:0;right:0;top:0;opacity:0;transform:translateY(8px);transition:opacity .3s var(--leave),transform .3s var(--leave)}
 .fx-caps li.on{opacity:1;transform:none;transition:opacity .45s var(--arrive) .05s,transform .45s var(--arrive) .05s}
-.fx-caps .st{font-size:clamp(17px,1.45vw,21px);line-height:1.4;text-wrap:balance}
-.fx-caps .src{display:block;margin-top:10px;font-size:13px;color:var(--night-soft)}
+.fx-caps .st{font-size:clamp(20px,2vw,30px);line-height:1.28;font-weight:500;letter-spacing:-.012em;text-wrap:balance}
+.fx-caps .src{display:block;margin-top:10px;font-size:13px;letter-spacing:.1em;text-transform:uppercase;color:var(--night-soft)}
 @media (max-width:760px){
   html.fx .fx-pin{--bh:min(36svh,56vw)}
   html.fx .fx-pin .head{top:92px}
-  .fx-stage{left:-12px;right:-12px;top:50%}
+  .fx-stage{top:calc(50% - var(--bh)/2 - 20px)}
+  .fx-n b{font-size:calc(var(--bh)*.6)}
+  .fx-caps{top:calc(var(--bh) + 24px);width:min(88vw,30em);margin-left:calc(min(88vw,30em)/-2)}
+  .fx-caps .st{font-size:20px;line-height:1.34}
 }
 
 /* ---- round 6: headings fill in once as they arrive ---- */
@@ -867,7 +869,7 @@ html.fw .fword.in .ch{transform:none}
 .ph{padding:clamp(56px,7vw,104px) 0}
 .ph .wrap{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:40px clamp(40px,6vw,96px);align-items:center}
 .ph-b{margin:0 12px;border-radius:44px;padding:clamp(64px,7.4vw,112px) 0;background:var(--deep);color:var(--cream)}
-.ph-b .wrap{grid-template-columns:minmax(0,6fr) minmax(0,6fr);padding:0 calc(var(--pad) - 12px)}
+.ph-b .wrap{max-width:1336px;grid-template-columns:minmax(0,6fr) minmax(0,6fr);padding:0 calc(var(--pad) - 12px)}
 .ph-b .hvis{order:-1}
 .ph-k{display:flex;align-items:baseline;gap:16px;margin-bottom:clamp(8px,1.4vw,20px)}
 .ph-k b{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(44px,5.6vw,92px);line-height:.94;color:var(--brown)}
@@ -906,22 +908,24 @@ html.fw .fword.in .ch{transform:none}
 .hvis-build .hfone img{border-radius:15px}
 .hvis-build .cap{text-align:left}
 .after{margin:0 12px;border-radius:44px;background:var(--paper);box-shadow:inset 0 0 0 1px rgba(42,29,21,.07);padding:calc(var(--sec) - 16px) 0;position:relative;overflow:hidden}
-.after .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px 72px;align-items:start;padding:0 calc(var(--pad) - 12px)}
+.after .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px 72px;align-items:start;max-width:1336px;padding:0 calc(var(--pad) - 12px)}
 .after .big{font-size:clamp(22px,2.25vw,33px);line-height:1.36;letter-spacing:-.015em;font-weight:500;max-width:25em;text-wrap:pretty}
 .after .big+p{margin-top:28px;font-size:18px;line-height:1.5;color:var(--soft);max-width:30em}
 .ready{padding:var(--sec) 0}
 .ready .head{margin-bottom:clamp(36px,4.4vw,64px)}
 .ready .specs{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ready .specs li{flex-direction:row;align-items:center;gap:14px;padding:22px 0}
+.ready .specs b{font-size:18px}
 @media (hover:hover) and (pointer:fine){.rail a:hover b{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}}
 @media (max-width:1100px){.ready .specs{grid-template-columns:1fr 1fr}.rail{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:899px){
   .ph .wrap,.ph-b .wrap{grid-template-columns:1fr;gap:36px}
   .ph-b{margin:0 8px;border-radius:32px}
-  .ph-b .wrap{padding:0 12px}
+  .ph-b .wrap{padding:0 calc(var(--pad) - 8px)}
   .ph-b .hvis{order:0}
   .hvis-build{max-width:none}
   .after{margin:0 8px;border-radius:32px;padding:72px 0}
-  .after .wrap{grid-template-columns:1fr;gap:24px;padding:0 12px}
+  .after .wrap{grid-template-columns:1fr;gap:24px;padding:0 calc(var(--pad) - 8px)}
 }
 @media (max-width:640px){
   .ready .specs{grid-template-columns:1fr}
@@ -957,53 +961,52 @@ html.fw .fword.in .ch{transform:none}
 <main id="main" tabindex="-1">
 <div class="phead"><div class="wrap">
 <h1>How it works.</h1>
-<div class="prow"><p class="lede">Six steps from the first message to launch day. Most sites are ready within a week of getting your details.</p><p class="pnote">A site with booking, ordering or many pages can take a little longer, and the quote names the date before any work starts.</p></div>
-<ol class="rail" aria-label="The six steps"><li><a href="#s1"><i aria-hidden="true">1</i><b>Ask for a quote</b></a></li><li><a href="#s2"><i aria-hidden="true">2</i><b>Get a quote and a date</b></a></li><li><a href="#s3"><i aria-hidden="true">3</i><b>Send what you have</b></a></li><li><a href="#s4"><i aria-hidden="true">4</i><b>The site is designed and built</b></a></li><li><a href="#s5"><i aria-hidden="true">5</i><b>Look it over in private</b></a></li><li><a href="#s6"><i aria-hidden="true">6</i><b>Launch and handover</b></a></li></ol>
+<div class="prow"><p class="lede">Six steps from the first message to launch day. Most sites are ready within a week.</p></div>
 </div></div>
 <div id="how">
 <section class="ph ph-a" aria-label="Start: steps 1 and 2"><div class="wrap">
 <div class="ph-t"><p class="ph-k"><b>Start</b><span>Steps 1 and 2</span></p>
 <ol class="stp" start="1">
-<li class="st" id="s1"><span class="st-n" aria-hidden="true">1</span><div class="st-b"><h2><span class="vh">Step 1: </span>Ask for a quote</h2><p>A few lines about your business and what the site should do.</p><dl class="who"><div><dt>You</dt><dd>Send the form, or an email.</dd></div><div><dt>The studio</dt><dd>Replies, usually within a day.</dd></div></dl></div></li>
-<li class="st" id="s2"><span class="st-n" aria-hidden="true">2</span><div class="st-b"><h2><span class="vh">Step 2: </span>Get a quote and a date</h2><p>One price, the launch date and the terms, in writing before any work starts.</p><dl class="who"><div><dt>You</dt><dd>Answer any questions and decide.</dd></div><div><dt>The studio</dt><dd>Puts it all in writing.</dd></div></dl></div></li>
+<li class="st" id="s1"><span class="st-n" aria-hidden="true">1</span><div class="st-b"><h2><span class="vh">Step 1: </span>Ask for a quote</h2><p>A few lines about your business and what the site should do.</p></div></li>
+<li class="st" id="s2"><span class="st-n" aria-hidden="true">2</span><div class="st-b"><h2><span class="vh">Step 2: </span>Get a quote and a date</h2><p>One price, the launch date and the terms, in writing before any work starts.</p></div></li>
 </ol></div>
-<div class="hvis hvis-form"><div class="hfone"><img src="assets/how/form-390.webp" srcset="assets/how/form-390.webp 390w, assets/how/form-780.webp 780w" sizes="(min-width:900px) 300px, 62vw" width="390" height="844" alt="The quote form on a phone: business name, your name, email and what you need." decoding="async"></div><p class="cap">The quote form, as it looks on a phone.</p></div>
+<div class="hvis hvis-form"><div class="hfone"><img src="assets/how/form-390.webp" srcset="assets/how/form-390.webp 390w, assets/how/form-780.webp 780w" sizes="(min-width:900px) 300px, 62vw" width="390" height="844" alt="The quote form on a phone: business name, your name, email and what you need." decoding="async"></div></div>
 </div></section>
 <section class="ph ph-b dark" aria-label="Build: steps 3 and 4"><div class="wrap">
 <div class="ph-t"><p class="ph-k"><b>Build</b><span>Steps 3 and 4</span></p>
 <ol class="stp" start="3">
-<li class="st" id="s3"><span class="st-n" aria-hidden="true">3</span><div class="st-b"><h2><span class="vh">Step 3: </span>Send what you have</h2><p>Services, prices, hours, and any photos or a logo. None of it has to be polished.</p><dl class="who"><div><dt>You</dt><dd>Send it in whatever form you have.</dd></div><div><dt>The studio</dt><dd>Fills the gaps, with licensed photos where yours are missing.</dd></div></dl></div></li>
-<li class="st" id="s4"><span class="st-n" aria-hidden="true">4</span><div class="st-b"><h2><span class="vh">Step 4: </span>The site is designed and built</h2><p>Made from scratch for your business, phone first, with no theme and no page builder.</p><dl class="who"><div><dt>You</dt><dd>Approve the wording.</dd></div><div><dt>The studio</dt><dd>Designs, writes and builds.</dd></div></dl></div></li>
+<li class="st" id="s3"><span class="st-n" aria-hidden="true">3</span><div class="st-b"><h2><span class="vh">Step 3: </span>Send what you have</h2><p>Services, prices, hours, and any photos or a logo. None of it has to be polished.</p></div></li>
+<li class="st" id="s4"><span class="st-n" aria-hidden="true">4</span><div class="st-b"><h2><span class="vh">Step 4: </span>The site is designed and built</h2><p>Made from scratch for your business, phone first.</p></div></li>
 </ol></div>
-<div class="hvis hvis-build"><div class="hlap"><img src="assets/shots/charwell-desktop-hd-960.webp" srcset="assets/shots/charwell-desktop-hd-960.webp 960w, assets/shots/charwell-desktop-hd-1920.webp 1920w" sizes="(min-width:900px) 560px, 84vw" width="1440" height="900" alt="An example site on a laptop." loading="lazy" decoding="async"></div><div class="hfone"><img src="assets/shots/charwell-phone-hd-390.webp" srcset="assets/shots/charwell-phone-hd-390.webp 390w, assets/shots/charwell-phone-hd-780.webp 780w" sizes="150px" width="390" height="844" alt="The same site on a phone." loading="lazy" decoding="async"></div><p class="cap">Charwell, an example site. Designed on the phone first, then the laptop.</p></div>
+<div class="hvis hvis-build"><div class="hlap"><img src="assets/shots/charwell-desktop-hd-960.webp" srcset="assets/shots/charwell-desktop-hd-960.webp 960w, assets/shots/charwell-desktop-hd-1920.webp 1920w" sizes="(min-width:900px) 560px, 84vw" width="1440" height="900" alt="An example site on a laptop." loading="lazy" decoding="async"></div><div class="hfone"><img src="assets/shots/charwell-phone-hd-390.webp" srcset="assets/shots/charwell-phone-hd-390.webp 390w, assets/shots/charwell-phone-hd-780.webp 780w" sizes="150px" width="390" height="844" alt="The same site on a phone." loading="lazy" decoding="async"></div></div>
 </div></section>
 <section class="ph ph-c" aria-label="Launch: steps 5 and 6"><div class="wrap">
 <div class="ph-t"><p class="ph-k"><b>Launch</b><span>Steps 5 and 6</span></p>
 <ol class="stp" start="5">
-<li class="st" id="s5"><span class="st-n" aria-hidden="true">5</span><div class="st-b"><h2><span class="vh">Step 5: </span>Look it over in private</h2><p>A private preview link to open on your own phone. Nothing goes live until you say so.</p><dl class="who"><div><dt>You</dt><dd>Say when it is right.</dd></div><div><dt>The studio</dt><dd>Keeps it private until then.</dd></div></dl></div></li>
-<li class="st" id="s6"><span class="st-n" aria-hidden="true">6</span><div class="st-b"><h2><span class="vh">Step 6: </span>Launch and handover</h2><p>Checked on phones, tablets and laptops, then live on your own domain, with the logins and files handed over.</p><dl class="who"><div><dt>You</dt><dd>Say go.</dd></div><div><dt>The studio</dt><dd>Tests, launches and hands over the keys.</dd></div></dl></div></li>
+<li class="st" id="s5"><span class="st-n" aria-hidden="true">5</span><div class="st-b"><h2><span class="vh">Step 5: </span>Look it over in private</h2><p>A private preview link to open on your own phone. Nothing goes live until you say so.</p></div></li>
+<li class="st" id="s6"><span class="st-n" aria-hidden="true">6</span><div class="st-b"><h2><span class="vh">Step 6: </span>Launch and handover</h2><p>Live on your own domain, with the logins and files handed over.</p></div></li>
 </ol></div>
-<div class="hvis hvis-prev"><div class="hfone"><img src="assets/shots/scrollwork-walks-phone-hd-390.webp" srcset="assets/shots/scrollwork-walks-phone-hd-390.webp 390w, assets/shots/scrollwork-walks-phone-hd-780.webp 780w" sizes="(min-width:900px) 300px, 62vw" width="390" height="844" alt="An example site open on a phone." loading="lazy" decoding="async"></div><p class="cap">The preview opens on your own phone. Shown: Scrollwork Walks, an example site.</p></div>
+<div class="hvis hvis-prev"><div class="hfone"><img src="assets/shots/scrollwork-walks-phone-hd-390.webp" srcset="assets/shots/scrollwork-walks-phone-hd-390.webp 390w, assets/shots/scrollwork-walks-phone-hd-780.webp 780w" sizes="(min-width:900px) 300px, 62vw" width="390" height="844" alt="An example site open on a phone." loading="lazy" decoding="async"></div></div>
 </div></section>
 </div>
 <section class="after" aria-labelledby="after-h"><div class="wrap">
 <h2 id="after-h">After launch.</h2>
-<div><p class="big">The site is yours. Once it is paid in full it belongs to you, on a domain and hosting in your own name.</p><p>Hours, menus and prices change, so the site is built to make updates simple. Edits on request and checks that everything still works keep it current, and how that works is set out in the quote.</p></div>
+<div><p class="big">The site is yours. Once it is paid in full it belongs to you, on a domain and hosting in your own name.</p></div>
 </div></section>
 <section class="ready" aria-labelledby="ready-h"><div class="wrap">
-<div class="head"><h2 id="ready-h">What to have ready.</h2><p class="lede">None of it needs to be polished. The quote form asks for the first three and a timeline. Only your name, business and email are required.</p></div>
+<div class="head"><h2 id="ready-h">What to have ready.</h2><p class="lede">None of it needs to be polished.</p></div>
 <ol class="specs">
-<li><span class="tk"><svg class="ck" aria-hidden="true"><use href="#i-check"/></svg></span><div><b>A few lines about your business</b><span class="d">What you do, who your customers are and what makes the place yours.</span></div></li>
-<li><span class="tk"><svg class="ck" aria-hidden="true"><use href="#i-check"/></svg></span><div><b>Your current site or Instagram</b><span class="d">If you have one. It shows what already exists and what is worth keeping.</span></div></li>
-<li><span class="tk"><svg class="ck" aria-hidden="true"><use href="#i-check"/></svg></span><div><b>What the site should do</b><span class="d">Take bookings, show a menu, get calls, or simply look right when someone searches your name.</span></div></li>
-<li><span class="tk"><svg class="ck" aria-hidden="true"><use href="#i-check"/></svg></span><div><b>Photos and a logo, if you have them</b><span class="d">Not required. Licensed photos can stand in until you have your own.</span></div></li>
-<li><span class="tk"><svg class="ck" aria-hidden="true"><use href="#i-check"/></svg></span><div><b>The booking or ordering tool you use</b><span class="d">If you have one, the site can link to it or show it on the page.</span></div></li>
-<li><span class="tk"><svg class="ck" aria-hidden="true"><use href="#i-check"/></svg></span><div><b>A rough timeline</b><span class="d">As soon as possible, within a month, or no set date yet.</span></div></li>
+<li><span class="tk"><svg class="ck" aria-hidden="true"><use href="#i-check"/></svg></span><div><b>A few lines about your business</b></div></li>
+<li><span class="tk"><svg class="ck" aria-hidden="true"><use href="#i-check"/></svg></span><div><b>Your current site or Instagram</b></div></li>
+<li><span class="tk"><svg class="ck" aria-hidden="true"><use href="#i-check"/></svg></span><div><b>What the site should do</b></div></li>
+<li><span class="tk"><svg class="ck" aria-hidden="true"><use href="#i-check"/></svg></span><div><b>Photos and a logo, if you have them</b></div></li>
+<li><span class="tk"><svg class="ck" aria-hidden="true"><use href="#i-check"/></svg></span><div><b>The booking or ordering tool you use</b></div></li>
+<li><span class="tk"><svg class="ck" aria-hidden="true"><use href="#i-check"/></svg></span><div><b>A rough timeline</b></div></li>
 </ol>
 </div></section>
 <section class="cta" aria-labelledby="cta-h"><div class="wrap">
 <h2 id="cta-h">Get a quote.</h2>
-<div><p>Step one takes a few lines about your business. Every request gets a reply, usually within a day.</p><div class="acts"><a class="pill dark go" href="quote.html">Get a quote <i><svg viewBox="0 0 14 14" fill="none" stroke="#2a1d15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></i></a><a class="pill line" href="work.html">See the work</a></div></div>
+<div><p>Step one takes a few lines about your business.</p><div class="acts"><a class="pill dark go" href="quote.html">Get a quote <i><svg viewBox="0 0 14 14" fill="none" stroke="#2a1d15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></i></a><a class="pill line" href="work.html">See the work</a></div></div>
 </div></section>
 </main>
 <footer class="dark"><div class="wrap">

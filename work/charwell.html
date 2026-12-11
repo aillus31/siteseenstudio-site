@@ -129,6 +129,7 @@ a.tel{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-
 .course-h h4{margin:0;font-family:var(--display);font-weight:400;font-size:24px;text-transform:uppercase;letter-spacing:.05em}
 .course-h figure{margin-top:20px;max-width:300px;aspect-ratio:4/3;overflow:hidden;background:var(--paper-2)}
 .course-h img{width:100%;height:100%;object-fit:cover;transition:transform .7s var(--arrive)}
+.course-h .pic{max-width:300px;margin-top:6px;font-size:14px;letter-spacing:.02em;color:var(--soft)}
 .dish{display:grid;grid-template-columns:1fr auto;gap:2px 24px;padding:18px 0;border-bottom:1px solid var(--line)}
 .dish:first-child{padding-top:6px}
 .dish:last-child{border-bottom:0}
@@ -140,7 +141,6 @@ a.tel{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-
 /* hearth */
 .dark{background:var(--soot);color:var(--bone)}
 .hearth{position:relative;min-height:min(100vh,900px);display:flex;align-items:center;padding:var(--sec) 0;overflow:hidden}
-.hearth>img{position:absolute;inset:0 0 0 auto;width:80%;height:100%;object-fit:cover;object-position:50% 50%}
 .hearth::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--soot) 0,var(--soot) 20%,rgba(15,13,11,.86) 44%,rgba(15,13,11,0) 70%),linear-gradient(0deg,rgba(15,13,11,.8) 0,rgba(15,13,11,0) 30%)}
 .hearth .wrap{position:relative;z-index:2;width:100%}
 .hearth-t{max-width:680px}
@@ -152,6 +152,39 @@ a.tel{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-
 .hearth .facts li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:14px 0}
 .hearth .facts li:last-child{border-bottom:1px solid var(--line-d)}
 .hearth .facts b{margin:0;font-size:20px}
+/* the fire, hour by hour */
+.hearth-ph{position:absolute;inset:0 0 0 auto;width:80%}
+.hearth-ph>img,.hearth-ph>canvas{position:absolute;inset:0;width:100%;height:100%}
+.hearth-ph>img{object-fit:cover;object-position:50% 50%}
+.hearth-ph>canvas{pointer-events:none}
+.hearth-ph>img.coal{opacity:var(--coal,0);filter:brightness(var(--coal-b,1));transition:opacity .5s linear,filter .5s linear}
+.hearth-ph>img.flame{filter:brightness(var(--flame-b,1));transition:filter .5s linear}
+.fc{max-width:560px;margin-top:clamp(40px,5vw,64px)}
+.fc-h{font-size:13px;letter-spacing:.16em;text-transform:uppercase;color:var(--ash)}
+.fc-list{list-style:none;margin:16px 0 0;padding:0}
+.fc-list li{padding:10px 0;border-top:1px solid var(--line-d);font-size:16px;color:var(--ash)}
+.fc-list b{display:inline-block;min-width:5.6em;font-weight:600;color:var(--bone)}
+.fc.on .fc-list{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.fc-read{display:flex;align-items:baseline;gap:16px;margin-top:14px}
+.fc-t{font-family:var(--display);font-size:clamp(40px,4.4vw,60px);line-height:1;color:var(--bone);font-variant-numeric:tabular-nums;min-width:5.2em}
+.fc-s{font-size:14px;letter-spacing:.14em;text-transform:uppercase;color:var(--ember)}
+.fc-d{margin-top:14px;min-height:3.1em;font-size:18px;line-height:1.5;color:var(--bone)}
+.fc-o{margin-top:6px;min-height:1.6em;font-size:15px;color:var(--ash)}
+.fc-o b{font-weight:600;color:var(--bone)}
+.fc-r{position:relative;margin-top:18px}
+.fc-r input{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;margin:0;background:transparent;cursor:pointer;touch-action:pan-y}
+.fc-r input::-webkit-slider-runnable-track{height:4px;border-radius:2px;background:linear-gradient(90deg,#f0b45a 0,#e2703a 26%,#c4372a 58%,#7a2420 84%,#3b1b17 100%)}
+.fc-r input::-moz-range-track{height:4px;border-radius:2px;background:linear-gradient(90deg,#f0b45a 0,#e2703a 26%,#c4372a 58%,#7a2420 84%,#3b1b17 100%)}
+.fc-r input::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:26px;height:26px;margin-top:-11px;border-radius:50%;border:2px solid var(--bone);background:var(--ember);box-shadow:0 0 0 6px rgba(217,138,78,.22),0 0 22px rgba(240,150,70,.7);transition:transform .2s var(--arrive)}
+.fc-r input::-moz-range-thumb{width:22px;height:22px;border-radius:50%;border:2px solid var(--bone);background:var(--ember);box-shadow:0 0 0 6px rgba(217,138,78,.22),0 0 22px rgba(240,150,70,.7)}
+.fc-r input:active::-webkit-slider-thumb{transform:scale(1.12)}
+.fc-r input:focus-visible{outline:2px solid var(--bone);outline-offset:4px;border-radius:8px}
+.fc-k{display:flex;justify-content:space-between;margin-top:2px;font-size:13px;letter-spacing:.04em;color:var(--ash)}
+.fc-k span:nth-child(2){position:absolute;left:35.3%;transform:translateX(-50%)}
+.fc-p{margin-top:22px;min-height:44px;padding:0 18px;border:1px solid var(--line-d);border-radius:999px;background:transparent;color:var(--bone);font:inherit;font-size:14px;cursor:pointer;transition:background-color .2s,border-color .2s}
+.fc-p[hidden]{display:none}
+@media (hover:hover) and (pointer:fine){.fc-p:hover{background:rgba(239,232,218,.08);border-color:rgba(239,232,218,.4)}.fc-r input:hover::-webkit-slider-thumb{transform:scale(1.08)}}
+@media (prefers-reduced-motion:reduce){.hearth-ph>img{transition:none!important}}
 
 /* reserve */
 .reserve{padding:var(--sec) 0}
@@ -312,11 +345,17 @@ dialog::backdrop{background:rgba(10,8,6,.72)}
   .course{grid-template-columns:1fr;gap:18px}
   .course-h{position:static;grid-template-columns:auto 1fr;align-items:end;gap:16px}
   .num{font-size:72px}
-  .course-h figure{display:none}
+  .course-h figure{grid-column:1/-1;max-width:none;margin-top:4px;aspect-ratio:16/9}
+  .course-h .pic{grid-column:1/-1;max-width:none;margin-top:-8px}
   .dish b{font-size:21px}
-  .hearth{min-height:0;align-items:flex-end;padding-top:62vw}
-  .hearth>img{width:100%;height:auto;aspect-ratio:3/2;inset:0 0 auto 0;object-position:60% 50%}
-  .hearth::before{background:linear-gradient(180deg,rgba(15,13,11,0) 0,rgba(15,13,11,0) 30vw,var(--soot) 64vw)}
+  .hearth{min-height:0;display:block;padding-top:0;overflow:clip}
+  .hearth-ph{position:sticky;top:0;inset:auto;top:0;width:100%;aspect-ratio:3/2;z-index:3}
+  .hearth-ph::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(15,13,11,0) 52%,var(--soot) 100%)}
+  .hearth-ph>img{object-position:60% 50%}
+  .hearth .wrap{padding-top:8px}
+  .fc-t{font-size:44px}
+  .fc-d{font-size:17px;min-height:4.6em}
+  .hearth::before{display:none}
   .two{grid-template-columns:1fr}
   .visit-g{grid-template-columns:1fr}
   .dock{position:fixed;z-index:60;left:0;right:0;bottom:0;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px calc(10px + env(safe-area-inset-bottom)) 18px;background:rgba(15,13,11,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:var(--bone);transform:translateY(110%);transition:transform .4s var(--arrive)}
@@ -451,7 +490,10 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
     <div class="panel" id="p-supper" role="tabpanel" aria-labelledby="t-supper">
       <h3>Supper</h3>
       <div class="course">
-        <div class="course-h"><span class="num" aria-hidden="true">1</span><h4>To start</h4></div>
+        <div class="course-h"><span class="num" aria-hidden="true">1</span><h4>To start</h4>
+          <figure><img src="img/supper/bread-800.webp" srcset="img/supper/bread-800.webp 800w, img/supper/bread-1400.webp 1400w" sizes="(max-width:820px) 92vw, 300px" alt="A dark, crusty round loaf on a black surface" width="800" height="600" loading="lazy"></figure>
+          <p class="pic">Pictured: Hearth bread</p>
+        </div>
         <ul>
           <li class="dish"><b>Hearth bread</b><i class="tn">7</i><span>Cultured butter, sea salt</span></li>
           <li class="dish"><b>Ember-roasted oysters</b><i class="tn">18</i><span>Chili butter, lemon</span></li>
@@ -461,7 +503,8 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
       </div>
       <div class="course">
         <div class="course-h"><span class="num" aria-hidden="true">2</span><h4>From the fire</h4>
-          <figure><img src="img/supper/lamb-800.webp" srcset="img/supper/lamb-800.webp 800w, img/supper/lamb-1400.webp 1400w" sizes="300px" alt="Lamb shank in a dark bowl with roasted peppers" width="800" height="532" loading="lazy"></figure>
+          <figure><img src="img/supper/lamb-800.webp" srcset="img/supper/lamb-800.webp 800w, img/supper/lamb-1400.webp 1400w" sizes="(max-width:820px) 92vw, 300px" alt="Lamb shank in a dark bowl with roasted peppers" width="800" height="532" loading="lazy"></figure>
+          <p class="pic">Pictured: Lamb shank, slow over oak</p>
         </div>
         <ul>
           <li class="dish"><b>Whole grilled flounder</b><i class="tn">36</i><span>Brown butter, capers</span></li>
@@ -472,7 +515,10 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
         </ul>
       </div>
       <div class="course">
-        <div class="course-h"><span class="num" aria-hidden="true">3</span><h4>On the side</h4></div>
+        <div class="course-h"><span class="num" aria-hidden="true">3</span><h4>On the side</h4>
+          <figure><img src="img/supper/sweet-potato-800.webp" srcset="img/supper/sweet-potato-800.webp 800w, img/supper/sweet-potato-1400.webp 1400w" sizes="(max-width:820px) 92vw, 300px" alt="Whole sweet potatoes on a dark wooden table" width="800" height="600" loading="lazy"></figure>
+          <p class="pic">Pictured: Sweet potatoes, before the embers</p>
+        </div>
         <ul>
           <li class="dish"><b>Skillet cornbread</b><i class="tn">8</i><span>Sorghum butter</span></li>
           <li class="dish"><b>Ember-baked sweet potato</b><i class="tn">9</i><span>Pecans, sea salt</span></li>
@@ -481,7 +527,8 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
       </div>
       <div class="course">
         <div class="course-h"><span class="num" aria-hidden="true">4</span><h4>To finish</h4>
-          <figure><img src="img/supper/figs-800.webp" srcset="img/supper/figs-800.webp 800w, img/supper/figs-1400.webp 1400w" sizes="300px" alt="Figs on a white plate beside a lit candle" width="800" height="533" loading="lazy"></figure>
+          <figure><img src="img/supper/figs-800.webp" srcset="img/supper/figs-800.webp 800w, img/supper/figs-1400.webp 1400w" sizes="(max-width:820px) 92vw, 300px" alt="Figs on a white plate beside a lit candle" width="800" height="533" loading="lazy"></figure>
+          <p class="pic">Pictured: Roasted figs</p>
         </div>
         <ul>
           <li class="dish"><b>Roasted figs</b><i class="tn">11</i><span>Burnt honey, cream</span></li>
@@ -494,7 +541,10 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
     <div class="panel" id="p-raw" role="tabpanel" aria-labelledby="t-raw">
       <h3>Raw bar</h3>
       <div class="course">
-        <div class="course-h"><span class="num" aria-hidden="true">1</span><h4>On ice</h4></div>
+        <div class="course-h"><span class="num" aria-hidden="true">1</span><h4>On ice</h4>
+          <figure><img src="img/supper/oysters-800.webp" srcset="img/supper/oysters-800.webp 800w, img/supper/oysters-1400.webp 1400w" sizes="(max-width:820px) 92vw, 300px" alt="Oysters on crushed ice with lemon in a metal tray" width="800" height="600" loading="lazy"></figure>
+          <p class="pic">Pictured: Oysters on the half shell</p>
+        </div>
         <ul>
           <li class="dish"><b>Oysters on the half shell</b><i class="tn">19 / 36</i><span>Six or twelve, mignonette, lemon</span></li>
           <li class="dish"><b>Chilled shrimp</b><i class="tn">17</i><span>Cocktail sauce, lemon</span></li>
@@ -502,7 +552,10 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
         </ul>
       </div>
       <div class="course">
-        <div class="course-h"><span class="num" aria-hidden="true">2</span><h4>To share</h4></div>
+        <div class="course-h"><span class="num" aria-hidden="true">2</span><h4>To share</h4>
+          <figure><img src="img/supper/platter-800.webp" srcset="img/supper/platter-800.webp 800w, img/supper/platter-1400.webp 1400w" sizes="(max-width:820px) 92vw, 300px" alt="A large tray of oysters, shrimp and other shellfish" width="800" height="600" loading="lazy"></figure>
+          <p class="pic">Pictured: The tower</p>
+        </div>
         <ul>
           <li class="dish"><b>Smoked fish dip</b><i class="tn">13</i><span>Saltines, pickles</span></li>
           <li class="dish"><b>The tower</b><i class="tn">68</i><span>Twelve oysters, shrimp, crudo and dip</span></li>
@@ -513,7 +566,10 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
     <div class="panel" id="p-drinks" role="tabpanel" aria-labelledby="t-drinks">
       <h3>Drinks</h3>
       <div class="course">
-        <div class="course-h"><span class="num" aria-hidden="true">1</span><h4>Cocktails</h4></div>
+        <div class="course-h"><span class="num" aria-hidden="true">1</span><h4>Cocktails</h4>
+          <figure><img src="img/supper/old-fashioned-800.webp" srcset="img/supper/old-fashioned-800.webp 800w, img/supper/old-fashioned-1400.webp 1400w" sizes="(max-width:820px) 92vw, 300px" alt="An old fashioned with an orange twist on a dark bar" width="800" height="600" loading="lazy"></figure>
+          <p class="pic">Pictured: Old fashioned</p>
+        </div>
         <ul>
           <li class="dish"><b>House martini</b><i class="tn">15</i><span>Gin or vodka, very cold</span></li>
           <li class="dish"><b>Old fashioned</b><i class="tn">15</i><span>Bourbon, pecan bitters</span></li>
@@ -521,7 +577,10 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
         </ul>
       </div>
       <div class="course">
-        <div class="course-h"><span class="num" aria-hidden="true">2</span><h4>Wine and beer</h4></div>
+        <div class="course-h"><span class="num" aria-hidden="true">2</span><h4>Wine and beer</h4>
+          <figure><img src="img/supper/wine-800.webp" srcset="img/supper/wine-800.webp 800w, img/supper/wine-1400.webp 1400w" sizes="(max-width:820px) 92vw, 300px" alt="A glass of red wine in a warm, dim dining room" width="800" height="600" loading="lazy"></figure>
+          <p class="pic">Pictured: Wine by the glass</p>
+        </div>
         <ul>
           <li class="dish"><b>Wine by the glass</b><i class="tn">from 12</i><span>Six pours, changed with the menu</span></li>
           <li class="dish"><b>Local beer</b><i class="tn">8</i><span>Two taps and a few cans</span></li>
@@ -533,12 +592,29 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
 </section>
 
 <section class="hearth dark" id="hearth">
-  <img src="img/supper/hearth-1300.webp" srcset="img/supper/hearth-1300.webp 1300w, img/supper/hearth-2400.webp 2400w" sizes="100vw" alt="Split logs burning in a dark hearth" width="2400" height="1600" loading="lazy">
+  <div class="hearth-ph">
+  <img class="flame" src="img/supper/hearth-1300.webp" srcset="img/supper/hearth-1300.webp 1300w, img/supper/hearth-2400.webp 2400w" sizes="100vw" alt="Split logs burning in a dark hearth" width="2400" height="1600" loading="lazy">
+  <img class="coal" src="img/supper/coals-1200.webp" srcset="img/supper/coals-1200.webp 1200w, img/supper/coals-2400.webp 2400w" sizes="100vw" alt="" width="2400" height="1600" loading="lazy" aria-hidden="true">
+  <canvas data-sparks aria-hidden="true"></canvas>
+  </div>
   <div class="wrap">
     <div class="hearth-t">
       <p class="lab">The hearth</p>
       <h2 class="h2">Lit at two.<br>Coals by five.</h2>
       <p class="lit" data-lit>By the time the doors open the oak has burned down to a bed of coals, and that is what we cook on. No gas and no dials. Just a grate you can raise and lower, and someone watching it all night.</p>
+    </div>
+    <div class="fc" data-fc>
+      <p class="fc-h">The fire, hour by hour</p>
+      <ol class="fc-list">
+        <li data-at="0" data-s="Lit" data-on="Nothing yet"><b>2:00 PM</b> Split oak goes on. Nothing cooks yet.</li>
+        <li data-at="4" data-s="Flame" data-on="Lamb shank"><b>3:00 PM</b> Lamb shanks go on, high above the flame, for the long cook.</li>
+        <li data-at="8" data-s="Burning down" data-on="Hearth bread, lamb shank"><b>4:00 PM</b> Bread bakes in the heat coming off the bricks.</li>
+        <li data-at="12" data-s="Coals" data-on="Oysters, okra, cabbage"><b>5:00 PM</b> Doors open. The oak is a bed of coals and the grate comes down.</li>
+        <li data-at="20" data-s="Hottest coals" data-on="Whole flounder, ribeye, half chicken"><b>7:00 PM</b> The busiest hour. Flounder and ribeye go over the hottest part.</li>
+        <li data-at="28" data-s="Pecan smoke" data-on="Half chicken, smoked mushrooms"><b>9:00 PM</b> A log of pecan goes on for smoke.</li>
+        <li data-at="32" data-s="Embers" data-on="Roasted figs, sweet potato"><b>10:00 PM</b> Figs and sweet potatoes roast in what is left.</li>
+        <li data-at="34" data-s="Last table" data-on="Nothing more tonight"><b>10:30 PM</b> The kitchen closes and the embers are banked for tomorrow.</li>
+      </ol>
     </div>
     <ul class="facts">
       <li><b>The wood</b>Oak for heat, pecan for smoke.</li>
@@ -635,8 +711,8 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
       </div>
       <div>
         <h3>Find us</h3>
-        <address>12 Coalyard Lane<br>Charleston, SC 29401</address>
-        <p class="p">Street parking on Coalyard Lane. Ours is the door with the lantern.</p>
+        <address>On the peninsula<br>Charleston, SC</address>
+        <p class="p">Street parking out front. Ours is the door with the lantern.</p>
       </div>
       <div>
         <h3>Reach us</h3>
@@ -658,7 +734,7 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
       </div>
       <div>
         <h3>Visit</h3>
-        <p>12 Coalyard Lane<br>Charleston, SC 29401<br><a class="tn tel" href="tel:+18435550127">(843) 555-0127</a></p>
+        <p>On the peninsula<br>Charleston, SC<br><a class="tn tel" href="tel:+18435550127">(843) 555-0127</a></p>
       </div>
       <div>
         <h3>This page</h3>
@@ -699,7 +775,7 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
   </nav>
   <div class="navd-b">
     <a class="btn bone" href="#reserve">Reserve a table <svg aria-hidden="true"><use href="#arr"/></svg></a>
-    <p>12 Coalyard Lane, Charleston. Dinner Wednesday to Sunday.</p>
+    <p>On the peninsula, Charleston. Dinner Wednesday to Sunday.</p>
   </div>
 </dialog>
 
@@ -941,6 +1017,56 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
   }else if(opener){opener.addEventListener('click',function(){location.hash='#menu'})}
 
   onScroll();lit();
+})();
+/* the fire, hour by hour */
+(function(){
+  var fc=document.querySelector('[data-fc]');if(!fc||!fc.querySelector)return;
+  var sec=fc.closest('.hearth'),rows=[].slice.call(fc.querySelectorAll('.fc-list li')).map(function(li){var b=li.querySelector('b');return{at:+li.getAttribute('data-at'),s:li.getAttribute('data-s'),on:li.getAttribute('data-on'),d:li.textContent.replace(b.textContent,'').trim()}});
+  if(!sec||!rows.length)return;
+  var still=matchMedia('(prefers-reduced-motion: reduce)').matches,MAX=34;
+  function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
+  var read=el('div','fc-read'),tm=el('span','fc-t'),st=el('span','fc-s'),d=el('p','fc-d'),o=el('p','fc-o'),r=el('div','fc-r'),inp=el('input'),k=el('div','fc-k'),pb=el('button','fc-p','Pause the sparks');
+  d.setAttribute('aria-live','polite');inp.type='range';inp.min=0;inp.max=MAX;inp.step=1;inp.value=0;inp.setAttribute('aria-label','Time of the evening, from 2 PM to 10:30 PM');
+  ['2 PM','Doors, 5 PM','10:30'].forEach(function(x){k.appendChild(el('span','',x))});
+  pb.type='button';pb.setAttribute('aria-pressed','false');pb.hidden=still;
+  read.appendChild(tm);read.appendChild(st);r.appendChild(inp);r.appendChild(k);
+  [read,d,o,r,pb].forEach(function(e){fc.appendChild(e)});fc.classList.add('on');
+  function lerp(pts,v){for(var i=1;i<pts.length;i++){if(v<=pts[i][0]){var a=pts[i-1],b=pts[i];return a[1]+(b[1]-a[1])*(v-a[0])/(b[0]-a[0])}}return pts[pts.length-1][1]}
+  var COAL=[[0,0],[6,0],[12,1],[27,1],[28,.5],[31,1],[34,1]],COALB=[[0,1],[30,1],[34,.5]],FLB=[[0,.5],[3,1],[34,1]],RATE=[[0,.3],[3,1],[8,.7],[12,.35],[20,.5],[27,.4],[28,.9],[30,.4],[32,.15],[34,.04]];
+  var rate=0,cur=-1;
+  function clock(v){var m=14*60+v*15,h=Math.floor(m/60),mm=m%60;return (h>12?h-12:h)+':'+(mm<10?'0':'')+mm+' PM'}
+  function set(v,quiet){
+    v=Math.max(0,Math.min(MAX,v));var vi=Math.round(v);
+    sec.style.setProperty('--coal',lerp(COAL,v).toFixed(3));sec.style.setProperty('--coal-b',lerp(COALB,v).toFixed(3));sec.style.setProperty('--flame-b',lerp(FLB,v).toFixed(3));rate=lerp(RATE,v);
+    tm.textContent=clock(vi);inp.setAttribute('aria-valuetext',clock(vi));
+    var i=0;rows.forEach(function(x,n){if(x.at<=vi)i=n});
+    if(i!==cur){cur=i;st.textContent=rows[i].s;if(!quiet){d.textContent=rows[i].d;o.textContent='';o.appendChild(el('span','','On the fire: '));o.appendChild(el('b','',rows[i].on))}}
+  }
+  function show(){var x=rows[cur];d.textContent=x.d;o.textContent='';o.appendChild(el('span','','On the fire: '));o.appendChild(el('b','',x.on))}
+  var run=0;
+  inp.addEventListener('input',function(){cancelAnimationFrame(run);run=0;set(+inp.value)});
+  function arrive(to){
+    if(still){inp.value=to;set(to);return}
+    var t0=0;function step(t){if(!t0)t0=t;var p=Math.min(1,(t-t0)/1900),e=1-Math.pow(1-p,3),v=to*e;inp.value=Math.round(v);set(v,p<1);if(p<1)run=requestAnimationFrame(step);else{run=0;show()}}
+    run=requestAnimationFrame(step)
+  }
+  set(12);show();inp.value=12;
+  /* sparks */
+  var cv=sec.querySelector('[data-sparks]'),cx=cv&&cv.getContext?cv.getContext('2d'):null,P=[],paused=false,vis=false,raf=0,last=0,W=0,H=0;
+  function size(){if(!cv)return;var b=cv.getBoundingClientRect(),q=Math.min(2,window.devicePixelRatio||1);W=b.width;H=b.height;cv.width=Math.round(W*q);cv.height=Math.round(H*q);if(cx)cx.setTransform(q,0,0,q,0,0)}
+  function tick(t){
+    raf=0;if(!cx||paused||!vis||still)return;var dt=Math.min(.05,(t-(last||t))/1000);last=t;
+    var want=rate*46*dt,nar=W<700;
+    while(want>0&&P.length<70){if(want<1&&Math.random()>want)break;want--;P.push({x:W*((nar?.5:.4)+Math.random()*.2),y:H*(.6+Math.random()*.08),vx:(Math.random()-.5)*26,vy:-(40+Math.random()*90),l:0,m:1.1+Math.random()*1.6,r:.8+Math.random()*1.5})}
+    cx.clearRect(0,0,W,H);cx.globalCompositeOperation='lighter';
+    for(var i=P.length-1;i>=0;i--){var q=P[i];q.l+=dt;if(q.l>q.m){P.splice(i,1);continue}q.vx+=(Math.random()-.5)*60*dt;q.x+=q.vx*dt;q.y+=q.vy*dt;var a=1-q.l/q.m;cx.fillStyle='rgba(255,'+Math.round(120+90*a)+','+Math.round(40*a)+','+(a*.9).toFixed(3)+')';cx.beginPath();cx.arc(q.x,q.y,q.r*(.6+.4*a),0,6.3);cx.fill()}
+    raf=requestAnimationFrame(tick)
+  }
+  function go(){if(!raf&&cx&&!paused&&vis&&!still){last=0;raf=requestAnimationFrame(tick)}}
+  pb.addEventListener('click',function(){paused=!paused;pb.setAttribute('aria-pressed',paused?'true':'false');pb.textContent=paused?'Play the sparks':'Pause the sparks';if(paused&&cx){cx.clearRect(0,0,W,H);P.length=0}else go()});
+  window.addEventListener('resize',size);
+  var seen=false;
+  if('IntersectionObserver' in window){new IntersectionObserver(function(es){es.forEach(function(e){vis=e.isIntersecting;if(vis){size();go();if(!seen&&e.intersectionRatio>=.3){seen=true;inp.value=0;set(0);arrive(12)}}})},{threshold:[0,.3]}).observe(sec)}else{vis=true;size();go()}
 })();
 </script>
 <a class="ss-back" data-id="charwell" href="../index.html#work"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M16 9H3M8 4L3 9l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ssb-l">Back to Site Seen Studio</span><span class="ssb-s">Back to studio</span></a>

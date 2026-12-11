@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Morning Tide Coffee | Coffee shop and roaster on Bay Street, Beaufort SC</title>
-<meta name="description" content="Morning Tide Coffee is a neighborhood coffee shop and small-batch roaster on Bay Street in Beaufort, SC, across from Waterfront Park. See if we're open, order ahead, and check the busy times. An example site by Site Seen Studio.">
+<title>Morning Tide Coffee | Coffee shop and roaster in downtown Beaufort, SC</title>
+<meta name="description" content="Morning Tide Coffee is a neighborhood coffee shop and small-batch roaster in downtown Beaufort, SC, across from Waterfront Park. See if we're open, order ahead, and check the busy times. An example site by Site Seen Studio.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#efe9df">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='8' fill='%232a1d16'/%3E%3Cg fill='none' stroke='%23efe9df' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M13 25a11 11 0 0 1 22 0'/%3E%3Cpath d='M8 25h32M13 31.500h22M19 38h10'/%3E%3C/g%3E%3C/svg%3E">
@@ -468,6 +468,45 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
 @media (max-width:600px){.ss-back{left:12px;bottom:calc(12px + max(var(--ssb-lift,0px),env(safe-area-inset-bottom,0px)));min-height:44px;padding:0 15px 0 12px;font-size:13.5px}.ss-back .ssb-l{display:none}.ss-back .ssb-s{display:inline}}
 @media (prefers-reduced-motion:reduce){.ss-back,.ss-back svg{transition:none}}
 @media print{.ss-back{display:none}}
+/* what's in the cup */
+.cup{background:var(--paper);border-top:1px solid var(--line)}
+.cup-grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(32px,6vw,96px);align-items:center}
+.cup h2{margin-top:14px}
+.cup-list{margin-top:36px;display:grid;grid-template-columns:1fr 1fr;gap:36px 40px}
+.cup-p h3{font-family:var(--serif);font-weight:300;font-size:30px;letter-spacing:-.015em;line-height:1.1}
+.cup-n{margin-top:10px;color:var(--ink2);max-width:30em}
+.cup-parts{list-style:none;margin-top:18px;border-top:1px solid var(--line);max-width:30em}
+.cup-parts li{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:16px}
+.cup-parts i{flex:none;width:14px;height:14px;border-radius:50%;background:var(--c);box-shadow:0 0 0 1px var(--line2) inset}
+.cup-parts b{margin-left:auto;font-weight:500;white-space:nowrap}
+.cup-buy{display:flex;align-items:center;gap:20px;margin-top:22px}
+.cup-buy>span{font-size:19px;font-weight:500}
+.cup-r{display:none}
+.cup.on .cup-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
+.cup.on .cup-list{display:block;margin-top:28px}
+.cup.on .cup-p{display:none}
+.cup.on .cup-p.cur{display:block}
+.cup.on .cup-r{display:block}
+.cup-tabs{display:flex;flex-wrap:wrap;gap:8px;margin-top:30px}
+.cup-tabs button{min-height:44px;padding:0 16px;border:1px solid var(--line2);border-radius:2px;background:transparent;font:inherit;font-size:15px;font-weight:500;color:var(--ink);cursor:pointer;transition:background-color .2s,color .2s,border-color .2s}
+.cup-tabs button[aria-selected="true"]{background:var(--ink);border-color:var(--ink);color:var(--oat)}
+.cup.on .cup-parts li{opacity:.32;transition:opacity .4s}
+.cup.on .cup-parts li.in{opacity:1}
+.cup-g{display:block;width:min(100%,420px);height:auto;margin:0 auto;overflow:visible}
+.cup-gl{transform-box:view-box;transform-origin:150px 346px;transform:scale(var(--s,1));transition:transform .6s cubic-bezier(.16,1,.3,1)}
+.cup-ice{opacity:0;transition:opacity .5s}
+.cup-ice.in{opacity:1}
+.cup-sz{margin-top:4px;text-align:center;font-size:13px;font-weight:500;letter-spacing:.09em;text-transform:uppercase;color:var(--ink2)}
+@media (hover:hover) and (pointer:fine){.cup-tabs button:hover{border-color:var(--ink)}}
+@media (max-width:859.98px){
+  .cup-grid,.cup.on .cup-grid{grid-template-columns:1fr;gap:28px}
+  .cup-list{grid-template-columns:1fr}
+  .cup-g{width:min(64vw,250px)}
+  .cup.on .cup-r{order:-1}
+  .cup.on .cup-l{display:contents}
+  .cup.on .cup-head{order:-2}
+}
+@media (prefers-reduced-motion:reduce){.cup-gl,.cup-ice,.cup.on .cup-parts li{transition:none}}
 </style>
 </head>
 <body>
@@ -504,7 +543,7 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
     <a class="pl" href="#shop">The shop<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     <a class="pl" href="#busy">Busy times<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
     <a class="pl" href="#find">Find us<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-    <div class="pm-foot"><span id="pmStatus">Mon to Fri 6:30 to 3. Sat and Sun 7:30 to 2.</span><span>214 Bay Street, Beaufort</span></div>
+    <div class="pm-foot"><span id="pmStatus">Mon to Fri 6:30 to 3. Sat and Sun 7:30 to 2.</span><span>Downtown Beaufort, SC</span></div>
   </nav>
 </div>
 
@@ -519,13 +558,13 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
     </div>
     <div class="hero-mid">
       <h1 class="rise" style="--d:1">The coffee's <br>on by <span id="heroOpen">6:30</span>.</h1>
-      <p class="lead rise" style="--d:2">A coffee shop and small roaster on Bay Street in Beaufort. We roast in the back room and bake before sunup. There's a seat by the window.</p>
+      <p class="lead rise" style="--d:2">A coffee shop and small roaster in downtown Beaufort. We roast in the back room and bake before sunup. There's a seat by the window.</p>
       <div class="cta rise" style="--d:3"><a class="btn" href="#order">Order ahead</a><a class="tlink" href="#find">Find the shop<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
     </div>
     <dl class="facts rise" style="--d:4">
       <div><dt>On drip today</dt><dd class="num">Low Tide, 3.25</dd></div>
       <div><dt>Roast days</dt><dd>Tuesday and Friday</dd></div>
-      <div><dt>Address</dt><dd>214 Bay Street, Beaufort, SC</dd></div>
+      <div><dt>Where</dt><dd>Downtown Beaufort, SC</dd></div>
     </dl>
   </div>
   <figure class="hero-photo"><picture><source type="image/webp" srcset="img/coffee/coffee-02-640.webp 640w, img/coffee/coffee-02-1100.webp 1100w, img/coffee/coffee-02-1600.webp 1600w" sizes="(min-width:1000px) 43vw, 100vw"><img src="img/coffee/coffee-02-1100.webp" width="2000" height="3000" alt="A barista pouring steamed milk into a latte and finishing a tulip in the foam" fetchpriority="high"></picture></figure>
@@ -549,7 +588,7 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
           <button class="sheet-close" id="sheetClose" type="button" aria-label="Close order"><svg viewBox="0 0 20 20" aria-hidden="true"><use href="#i-x"/></svg></button>
           <div class="rc-head">
             <h3 id="rcTitle">Your order</h3>
-            <p>Pickup at 214 Bay Street. <span id="rcDate" class="num">Pickup only</span></p>
+            <p>Pickup at the counter. <span id="rcDate" class="num">Pickup only</span></p>
           </div>
           <div class="rc-scroll">
             <div class="rc-empty" id="rcEmpty">
@@ -581,6 +620,70 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
   <div class="sr-only" id="live" role="status" aria-live="polite" aria-atomic="true"></div>
 </section>
 
+<section class="cup sec" id="cup" aria-labelledby="cupH">
+  <div class="wrap cup-grid">
+    <div class="cup-l">
+      <div class="cup-head">
+        <p class="label">Not sure what to order?</p>
+        <h2 id="cupH">What's in the cup</h2>
+        <div class="cup-tabs" role="tablist" aria-label="Drinks" hidden></div>
+      </div>
+      <div class="cup-list">
+        <article class="cup-p" data-cup="latte" data-oz="12" data-s="1" data-parts="esp:2,milk:9,foam:1">
+          <h3>Latte</h3>
+          <p class="cup-n">Mostly milk, with a double shot under it. Whole milk unless you say otherwise.</p>
+          <ul class="cup-parts"><li data-k="foam" style="--c:#f3e9d8"><i aria-hidden="true"></i>Foam <b class="num">a thin cap</b></li><li data-k="milk" style="--c:#c9a07a"><i aria-hidden="true"></i>Steamed milk <b class="num">9 oz</b></li><li data-k="esp" style="--c:#2f1b12"><i aria-hidden="true"></i>Espresso, double shot <b class="num">2 oz</b></li></ul>
+          <div class="cup-buy"><span class="num">$5.25</span><button class="btn btn-sm" type="button" data-add="latte">Add to order<span class="q num"></span></button></div>
+        </article>
+        <article class="cup-p" data-cup="cortado" data-oz="4" data-s="0.64" data-parts="esp:2,milk:2">
+          <h3>Cortado</h3>
+          <p class="cup-n">Small and strong. Order this if a latte is too much milk.</p>
+          <ul class="cup-parts"><li data-k="milk" style="--c:#c9a07a"><i aria-hidden="true"></i>Steamed milk <b class="num">2 oz</b></li><li data-k="esp" style="--c:#2f1b12"><i aria-hidden="true"></i>Espresso, double shot <b class="num">2 oz</b></li></ul>
+          <div class="cup-buy"><span class="num">$4.50</span><button class="btn btn-sm" type="button" data-add="cortado">Add to order<span class="q num"></span></button></div>
+        </article>
+        <article class="cup-p" data-cup="honey-oat" data-oz="12" data-s="1" data-parts="honey:0.7,esp:2,oat:8.3,foam:1">
+          <h3>Honey oat latte</h3>
+          <p class="cup-n">Sweet, with a pinch of sea salt so it is not too sweet.</p>
+          <ul class="cup-parts"><li data-k="foam" style="--c:#f3e9d8"><i aria-hidden="true"></i>Foam and sea salt <b class="num">a thin cap</b></li><li data-k="oat" style="--c:#d2b490"><i aria-hidden="true"></i>Steamed oat milk <b class="num">8 oz</b></li><li data-k="esp" style="--c:#2f1b12"><i aria-hidden="true"></i>Espresso, double shot <b class="num">2 oz</b></li><li data-k="honey" style="--c:#d49a2f"><i aria-hidden="true"></i>Wildflower honey <b class="num">a spoonful</b></li></ul>
+          <div class="cup-buy"><span class="num">$6.00</span><button class="btn btn-sm" type="button" data-add="honey-oat">Add to order<span class="q num"></span></button></div>
+        </article>
+        <article class="cup-p" data-cup="drip" data-oz="12" data-s="1" data-parts="coffee:12">
+          <h3>Drip</h3>
+          <p class="cup-n">Plain coffee, made fresh every half hour. Refills are a dollar.</p>
+          <ul class="cup-parts"><li data-k="coffee" style="--c:#4b2c1c"><i aria-hidden="true"></i>Low Tide blend <b class="num">12 oz</b></li></ul>
+          <div class="cup-buy"><span class="num">$3.25</span><button class="btn btn-sm" type="button" data-add="drip">Add to order<span class="q num"></span></button></div>
+        </article>
+        <article class="cup-p" data-cup="pour-over" data-oz="10" data-s="0.92" data-parts="pour:10">
+          <h3>Pour-over</h3>
+          <p class="cup-n">Made by hand, one cup at a time. Lighter and tea-like. About four minutes.</p>
+          <ul class="cup-parts"><li data-k="pour" style="--c:#8a4f2a"><i aria-hidden="true"></i>Today's single origin <b class="num">10 oz</b></li></ul>
+          <div class="cup-buy"><span class="num">$5.50</span><button class="btn btn-sm" type="button" data-add="pour-over">Add to order<span class="q num"></span></button></div>
+        </article>
+        <article class="cup-p" data-cup="cold-brew" data-oz="16" data-s="1.1" data-parts="brew:16" data-ice="1">
+          <h3>Cold brew</h3>
+          <p class="cup-n">Steeped 18 hours and served over ice. Smooth and strong.</p>
+          <ul class="cup-parts"><li data-k="brew" style="--c:#3a2216"><i aria-hidden="true"></i>Cold brew over ice <b class="num">16 oz</b></li></ul>
+          <div class="cup-buy"><span class="num">$5.00</span><button class="btn btn-sm" type="button" data-add="cold-brew">Add to order<span class="q num"></span></button></div>
+        </article>
+      </div>
+    </div>
+    <div class="cup-r" aria-hidden="true">
+      <svg class="cup-g" viewBox="0 0 300 380" width="300" height="380" focusable="false">
+        <defs><clipPath id="cupClip"><path d="M61 44 L80 324 Q81 335 92 335 L208 335 Q219 335 220 324 L239 44 Z"/></clipPath></defs>
+        <ellipse cx="150" cy="352" rx="96" ry="9" fill="rgba(42,29,22,.1)"/>
+        <g class="cup-gl">
+          <g clip-path="url(#cupClip)"><g data-liq></g>
+            <g class="cup-ice" data-ice><rect x="96" y="96" width="50" height="50" rx="9" transform="rotate(-14 121 121)" fill="rgba(255,255,255,.3)" stroke="rgba(255,255,255,.62)" stroke-width="1.5"/><rect x="152" y="128" width="46" height="46" rx="9" transform="rotate(18 175 151)" fill="rgba(255,255,255,.26)" stroke="rgba(255,255,255,.58)" stroke-width="1.5"/><rect x="104" y="170" width="44" height="44" rx="9" transform="rotate(9 126 192)" fill="rgba(255,255,255,.22)" stroke="rgba(255,255,255,.54)" stroke-width="1.5"/></g>
+          </g>
+          <path d="M55 40 L75 326 Q76 341 91 341 L209 341 Q224 341 225 326 L245 40" fill="none" stroke="rgba(42,29,22,.5)" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+          <path d="M74 70 L88 300" fill="none" stroke="rgba(255,255,255,.5)" stroke-width="4" stroke-linecap="round"/>
+        </g>
+      </svg>
+      <p class="cup-sz num" data-sz></p>
+    </div>
+  </div>
+</section>
+
 <section class="dark sec" id="roast" aria-labelledby="roastH">
   <div class="wrap">
     <div class="roast-top">
@@ -591,7 +694,7 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
       </div>
     </div>
     <div class="beans">
-<article class="bean" data-id="beans-lowtide" data-name="Low Tide beans, 12 oz" data-price="1800"><span class="label">House blend</span><h3>Low Tide</h3><p>The one in your latte. Easygoing and good with milk.</p><p class="tn">Guatemala and Brazil, washed<br>Milk chocolate, toasted almond, brown sugar</p><div class="rl"><span class="sr-only">Roast level: Medium</span><div class="rl-track" style="--l:50" aria-hidden="true"><i></i></div><div class="rl-lbl" aria-hidden="true"><span>Light</span><span>Medium</span><span>Dark</span></div></div><div class="bean-buy"><span class="bp num">$18.00 / 12 oz</span><button class="btn btn-sm btn-line" type="button" data-add="beans-lowtide">Add a bag<span class="q num"></span></button></div></article><article class="bean" data-id="beans-sunrise" data-name="Bay Street Sunrise beans, 12 oz" data-price="2100"><span class="label">Single origin</span><h3>Bay Street Sunrise</h3><p>Bright and tea-like. Lovely as a pour-over.</p><p class="tn">Ethiopia Guji, washed<br>Peach, jasmine tea, lemon peel</p><div class="rl"><span class="sr-only">Roast level: Light</span><div class="rl-track" style="--l:18" aria-hidden="true"><i></i></div><div class="rl-lbl" aria-hidden="true"><span>Light</span><span>Medium</span><span>Dark</span></div></div><div class="bean-buy"><span class="bp num">$21.00 / 12 oz</span><button class="btn btn-sm btn-line" type="button" data-add="beans-sunrise">Add a bag<span class="q num"></span></button></div></article><article class="bean" data-id="beans-pluff" data-name="Pluff Mud beans, 12 oz" data-price="1800"><span class="label">Dark roast</span><h3>Pluff Mud</h3><p>Deep and heavy. Named for the marsh at low tide.</p><p class="tn">Sumatra Aceh, wet-hulled<br>Dark cocoa, cedar, molasses</p><div class="rl"><span class="sr-only">Roast level: Dark</span><div class="rl-track" style="--l:84" aria-hidden="true"><i></i></div><div class="rl-lbl" aria-hidden="true"><span>Light</span><span>Medium</span><span>Dark</span></div></div><div class="bean-buy"><span class="bp num">$18.00 / 12 oz</span><button class="btn btn-sm btn-line" type="button" data-add="beans-pluff">Add a bag<span class="q num"></span></button></div></article>
+<article class="bean" data-id="beans-lowtide" data-name="Low Tide beans, 12 oz" data-price="1800"><span class="label">House blend</span><h3>Low Tide</h3><p>The one in your latte. Easygoing and good with milk.</p><p class="tn">Guatemala and Brazil, washed<br>Milk chocolate, toasted almond, brown sugar</p><div class="rl"><span class="sr-only">Roast level: Medium</span><div class="rl-track" style="--l:50" aria-hidden="true"><i></i></div><div class="rl-lbl" aria-hidden="true"><span>Light</span><span>Medium</span><span>Dark</span></div></div><div class="bean-buy"><span class="bp num">$18.00 / 12 oz</span><button class="btn btn-sm btn-line" type="button" data-add="beans-lowtide">Add a bag<span class="q num"></span></button></div></article><article class="bean" data-id="beans-sunrise" data-name="Waterfront Sunrise beans, 12 oz" data-price="2100"><span class="label">Single origin</span><h3>Waterfront Sunrise</h3><p>Bright and tea-like. Lovely as a pour-over.</p><p class="tn">Ethiopia Guji, washed<br>Peach, jasmine tea, lemon peel</p><div class="rl"><span class="sr-only">Roast level: Light</span><div class="rl-track" style="--l:18" aria-hidden="true"><i></i></div><div class="rl-lbl" aria-hidden="true"><span>Light</span><span>Medium</span><span>Dark</span></div></div><div class="bean-buy"><span class="bp num">$21.00 / 12 oz</span><button class="btn btn-sm btn-line" type="button" data-add="beans-sunrise">Add a bag<span class="q num"></span></button></div></article><article class="bean" data-id="beans-pluff" data-name="Pluff Mud beans, 12 oz" data-price="1800"><span class="label">Dark roast</span><h3>Pluff Mud</h3><p>Deep and heavy. Named for the marsh at low tide.</p><p class="tn">Sumatra Aceh, wet-hulled<br>Dark cocoa, cedar, molasses</p><div class="rl"><span class="sr-only">Roast level: Dark</span><div class="rl-track" style="--l:84" aria-hidden="true"><i></i></div><div class="rl-lbl" aria-hidden="true"><span>Light</span><span>Medium</span><span>Dark</span></div></div><div class="bean-buy"><span class="bp num">$18.00 / 12 oz</span><button class="btn btn-sm btn-line" type="button" data-add="beans-pluff">Add a bag<span class="q num"></span></button></div></article>
     </div>
     <div class="mail" id="mail" role="group" aria-labelledby="mailH">
       <div>
@@ -638,7 +741,7 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
       <h2 id="shopH">The shop</h2>
       <p class="big">Renee props the door open at 6:30. The lights have been on since a quarter to five. Somebody has to bake the croissants.</p>
       <div class="shop-cols">
-        <p>Renee ran a coffee bar for years. Marcus fixed espresso machines, then started roasting in his garage. They opened Morning Tide on Bay Street so there'd be a careful cup near the water, early.</p>
+        <p>Renee ran a coffee bar for years. Marcus fixed espresso machines, then started roasting in his garage. They opened Morning Tide downtown so there'd be a careful cup near the water, early.</p>
         <ul class="plain">
           <li>Eleven seats inside, a bench under the front window and six tables on the porch.</li>
           <li>Dogs are welcome on the porch. Laptops are fine on weekdays.</li>
@@ -654,18 +757,18 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
     <div class="find-grid">
       <div class="find-info">
         <h2 id="findH">Find us</h2>
-        <address>214 Bay Street<br>Beaufort, SC 29902</address>
-        <p>Across Bay Street from Waterfront Park, two minutes on foot from the swings.</p>
+        <address>Across from Waterfront Park<br>Downtown Beaufort, SC</address>
+        <p>Two minutes on foot from the swings.</p>
         <div class="row">
-          <button class="btn btn-sm" type="button" id="copyAddr" data-copy="214 Bay Street, Beaufort, SC 29902">Copy the address</button>
+          <button class="btn btn-sm" type="button" id="copyAddr" data-copy="Morning Tide Coffee, across from Waterfront Park, downtown Beaufort, SC">Copy the location</button>
           <a class="btn btn-sm btn-line num" href="#find" data-call aria-haspopup="dialog">(843) 555-0188</a>
         </div>
-        <p class="park"><b>Parking.</b> Eight spaces behind the shop, off Port Republic Street. Bay Street meters run two hours.</p>
+        <p class="park"><b>Parking.</b> Eight spaces behind the shop. The meters out front run two hours.</p>
       </div>
       <div class="map">
       <svg viewBox="0 12 720 468" role="img" aria-labelledby="mapT mapD">
-        <title id="mapT">Map of the shop on Bay Street in Beaufort</title>
-        <desc id="mapD">Morning Tide Coffee is on the north side of Bay Street between West Street and Scott Street. Waterfront Park and the Beaufort River are across the street to the south. Parking is behind the shop off Port Republic Street. The Woods Bridge to Lady's Island is two blocks east on Carteret Street.</desc>
+        <title id="mapT">Map of the shop in downtown Beaufort</title>
+        <desc id="mapD">Morning Tide Coffee is on the north side of the street that runs along Waterfront Park. The park and the Beaufort River are across the street to the south. Parking is behind the shop. The bridge to Lady's Island is two blocks east.</desc>
         <rect width="720" height="560" fill="#e6ded1"/>
         <path d="M0 304 720 270V420H0Z" fill="#ddd3c3"/>
         <path d="M0 430C120 412 240 440 380 426S600 404 720 414V560H0Z" fill="#cdbda8"/>
@@ -676,12 +779,6 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
           <path d="M-10 288 730 254" stroke-width="20"/>
         </g>
         <path class="xs-hide" d="M412 262 430 404" fill="none" stroke="#2a1d16" stroke-width="1.500" stroke-dasharray="2 7" stroke-linecap="round"/>
-        <text transform="translate(498 304) rotate(-2.600)">BAY STREET</text>
-        <text class="xs-hide" transform="translate(272 120) rotate(-2.600)" dy="-12">PORT REPUBLIC ST</text>
-        <text class="xs-hide" transform="translate(88 118) rotate(-88)">CHARLES</text>
-        <text transform="translate(242 104) rotate(-88)">WEST</text>
-        <text transform="translate(462 98) rotate(-88)">SCOTT</text>
-        <text class="ph-hide" transform="translate(620 104) rotate(-88)">CARTERET</text>
         <text x="208" y="372">WATERFRONT PARK</text>
         <text class="xs-hide sw" x="452" y="356" style="letter-spacing:.02em;font-weight:400">2 min to the swings</text>
         <text x="208" y="458">BEAUFORT RIVER</text>
@@ -747,7 +844,7 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
     <p class="bye">See you around <span id="byeOpen">6:30</span>.</p>
     <div class="end">
       <a class="logo" href="#top"><svg aria-hidden="true"><use href="#mark"/></svg><span>Morning Tide Coffee</span></a>
-      <p class="end-info num">214 Bay Street, Beaufort, SC 29902<br>(843) 555-0188<br>Mon to Fri 6:30 AM to 3 PM<br>Sat and Sun 7:30 AM to 2 PM</p>
+      <p class="end-info num">Downtown Beaufort, SC<br>(843) 555-0188<br>Mon to Fri 6:30 AM to 3 PM<br>Sat and Sun 7:30 AM to 2 PM</p>
       <nav class="end-nav" aria-label="Footer"><a href="#order">Order ahead</a><a href="#roast">Roast</a><a href="#case">Pastry case</a><a href="#shop">The shop</a><a href="#find">Find us</a></nav>
     </div>
     <p class="end-legal">Morning Tide Coffee is an example site, designed and built by <a href="../index.html">Site Seen Studio</a>. Photos: Unsplash.</p>
@@ -922,7 +1019,7 @@ demo.addEventListener('close',function(){if(lastDemo&&lastDemo.offsetParent!==nu
 $$('input[name=freq]').forEach(function(r){r.addEventListener('change',function(){$('#mailSum').textContent='$18 a bag plus $5 postage. About '+(r.value==='2'?'two bags':'one bag')+' a month.'})});
 
 /* copy address */
-var ca=$('#copyAddr');ca.addEventListener('click',function(){var t=ca.getAttribute('data-copy'),done=function(ok){ca.textContent=ok?'Copied':t;say(ok?'Address copied.':t);setTimeout(function(){ca.textContent='Copy the address'},2600)};
+var ca=$('#copyAddr');ca.addEventListener('click',function(){var t=ca.getAttribute('data-copy'),done=function(ok){ca.textContent=ok?'Copied':t;say(ok?'Location copied.':t);setTimeout(function(){ca.textContent='Copy the location'},2600)};
   if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(function(){done(true)},function(){done(false)});else done(false)});
 
 /* ---------- chart tabs ---------- */
@@ -956,6 +1053,43 @@ if('IntersectionObserver' in window&&!window.matchMedia('(prefers-reduced-motion
   var phIO=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');phIO.unobserve(e.target)}})},{rootMargin:'0px 0px -12% 0px'});
   $$('main .ph').forEach(function(f){if(f.getBoundingClientRect().top>innerHeight){f.classList.add('rv');phIO.observe(f)}});
 }
+})();
+/* what's in the cup */
+(function(){
+  var sec=document.getElementById('cup');if(!sec||!sec.querySelector)return;
+  var ps=[].slice.call(sec.querySelectorAll('.cup-p')),tabs=sec.querySelector('.cup-tabs'),liq=sec.querySelector('[data-liq]'),gl=sec.querySelector('.cup-gl'),ice=sec.querySelector('.cup-ice'),sz=sec.querySelector('[data-sz]'),list=sec.querySelector('.cup-list');
+  if(!ps.length||!liq||!tabs)return;
+  var still=window.matchMedia('(prefers-reduced-motion: reduce)').matches,NS='http://www.w3.org/2000/svg',TOP=44,BOT=335,FULL=.9,raf=0,cur=-1,seen=false;
+  var btns=ps.map(function(p,i){var b=document.createElement('button');b.type='button';b.setAttribute('role','tab');b.id='cup-t-'+i;b.textContent=p.querySelector('h3').textContent;p.id='cup-p-'+i;p.setAttribute('role','tabpanel');p.setAttribute('aria-labelledby',b.id);b.setAttribute('aria-controls',p.id);tabs.appendChild(b);
+    b.addEventListener('click',function(){pick(i,true)});
+    b.addEventListener('keydown',function(e){var k=e.key,n=k==='ArrowRight'?i+1:k==='ArrowLeft'?i-1:k==='Home'?0:k==='End'?ps.length-1:-9;if(n===-9)return;e.preventDefault();n=(n+ps.length)%ps.length;pick(n,true);btns[n].focus()});return b});
+  tabs.hidden=false;sec.classList.add('on');
+  function fit(){list.style.minHeight='';var h=0;ps.forEach(function(p){p.style.display='block';h=Math.max(h,p.offsetHeight);p.style.display=''});list.style.minHeight=h+'px'}
+  function wave(yt,amp,ph){var d='M40 '+(BOT+8)+' L40 '+yt.toFixed(1);for(var x=40;x<=260;x+=11){d+=' L'+x+' '+(yt+amp*Math.sin(x*.055+ph)).toFixed(1)}return d+' L260 '+(BOT+8)+' Z'}
+  function pour(p,now){
+    cancelAnimationFrame(raf);while(liq.firstChild)liq.removeChild(liq.firstChild);
+    var parts=p.getAttribute('data-parts').split(',').map(function(x){x=x.split(':');return{k:x[0],n:+x[1]}}),tot=0;parts.forEach(function(x){tot+=x.n});
+    var H=(BOT-TOP)*FULL,y=BOT,lis=[].slice.call(p.querySelectorAll('.cup-parts li'));lis.forEach(function(l){l.classList.remove('in')});
+    parts.forEach(function(x){x.h=H*x.n/tot;x.y0=y;y-=x.h;x.el=document.createElementNS(NS,'path');x.li=lis.filter(function(l){return l.getAttribute('data-k')===x.k})[0];x.el.setAttribute('fill',getComputedStyle(x.li).getPropertyValue('--c').trim()||'#4b2c1c');liq.insertBefore(x.el,liq.firstChild)});
+    ice.classList.remove('in');
+    function done(){parts.forEach(function(x){x.el.setAttribute('d',wave(x.y0-x.h,0,0));x.li.classList.add('in')});if(p.hasAttribute('data-ice'))ice.classList.add('in')}
+    if(now||still){done();return}
+    var per=560,gap=420,t0=0;
+    function step(t){if(!t0)t0=t;var e=t-t0,all=true;
+      parts.forEach(function(x,i){var q=(e-i*gap)/per,f=q<=0?0:q>=1?1:1-Math.pow(1-q,3),set=Math.max(0,Math.min(1,(e-i*gap-per)/500));if(f<1||set<1)all=false;
+        x.el.setAttribute('d',f<=0?'':wave(x.y0-x.h*f,5*(1-set)*(f>0?1:0),e*.012+i));if(f>=1)x.li.classList.add('in')});
+      if(all){done();raf=0}else raf=requestAnimationFrame(step)}
+    raf=requestAnimationFrame(step)
+  }
+  function pick(i,user){
+    if(i===cur&&user)return;cur=i;var p=ps[i];
+    ps.forEach(function(x,n){x.classList.toggle('cur',n===i);btns[n].setAttribute('aria-selected',n===i?'true':'false');btns[n].tabIndex=n===i?0:-1});
+    gl.style.setProperty('--s',p.getAttribute('data-s'));sz.textContent=p.getAttribute('data-oz')+' oz cup';
+    pour(p,!user&&!seen)
+  }
+  pick(0,false);fit();window.addEventListener('resize',fit);
+  if('IntersectionObserver' in window&&!still){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!seen){seen=true;io.disconnect();pour(ps[cur],false)}})},{threshold:.35});
+    while(liq.firstChild)liq.removeChild(liq.firstChild);ps[0].querySelectorAll('.cup-parts li').forEach(function(l){l.classList.remove('in')});io.observe(sec)}else seen=true;
 })();
 </script>
 <script>/* shown inside the studio page's demo frame: links that leave this page open in the main window */

@@ -243,6 +243,35 @@ dialog.slip::backdrop{background:rgba(31,23,20,.55);-webkit-backdrop-filter:blur
   .js .arch-img{clip-path:none}.js .arch::before{opacity:.45}.js .tag{opacity:1}
   html{scroll-behavior:auto}
 }
+/* go: the grow-out (signature feature) */
+.go{padding:var(--sec) 0;background:var(--porcelain)}
+.go-in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,96px);align-items:center}
+.go-pic{position:relative;aspect-ratio:4/5;width:100%;max-width:470px;border-radius:20px 20px 999px 999px;overflow:hidden;background:var(--go-bg,#efe6da);box-shadow:inset 0 0 0 1px var(--line);transition:background-color .9s}
+.go-pic canvas,.go-pic img{position:absolute;inset:0;width:100%;height:100%;display:block}
+.go-pic img{object-fit:cover}
+.go-pic canvas{touch-action:pan-y}
+.go .lab{margin-bottom:18px}
+.go .h2 em{color:var(--clay)}
+.go-wks{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
+.go-wks button{min-height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:var(--cream);color:var(--ink);font-size:14.5px;font-weight:600;transition:background-color .25s,color .25s,border-color .25s}
+.go-wks button[aria-pressed=true]{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+.go-wks button:active{transform:scale(.97)}
+.go-list{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:22px}
+.go-list h3{font-family:var(--serif);font-weight:400;font-size:clamp(28px,2.8vw,38px);line-height:1.05}
+.go-list .go-wk{color:var(--clay)}
+.go-list p{color:var(--soft);margin-top:8px;max-width:30em}
+.go.on .go-list{margin-top:26px;min-height:8.6em;display:block}
+.go.on .go-list li{display:none}
+.go.on .go-list li.cur{display:block}
+.go.on .go-list .go-wk{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.go-dl{display:flex;flex-wrap:wrap;gap:14px 34px;margin-top:20px;font-size:14px}
+.go-dl dt{color:var(--soft);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
+.go-dl dd{font-weight:600;margin:2px 0 0}
+.go-note{margin-top:24px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--soft);max-width:34em}
+.go-note b{color:var(--ink);font-weight:600}
+@media (hover:hover) and (pointer:fine){.go-wks button:hover{border-color:var(--ink)}.go-pic canvas{cursor:ew-resize}}
+@media (max-width:980px){.go-in{display:flex;flex-direction:column;align-items:stretch;gap:0}.go-t{display:contents}.go .lab{order:1}.go .h2{order:2}.go-wks{order:3;margin-top:26px}.go-pic{order:4;max-width:320px;align-self:center;margin-top:22px}.go-list{order:5}.go-dl{order:6}.go-note{order:7}.go.on .go-list{min-height:0}
+.go:not(.on) .go-pic{order:8;margin-top:30px}}
 /* ssb: studio back button, shared by all example sites */
 .ss-back{position:fixed;left:20px;bottom:calc(20px + max(var(--ssb-lift,0px),env(safe-area-inset-bottom,0px)));z-index:58;display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 18px 0 14px;border-radius:999px;background:#a9cdea;color:#2a1d15;border:1px solid rgba(42,29,21,.28);box-shadow:0 10px 30px rgba(0,0,0,.32),0 2px 6px rgba(0,0,0,.18);font-family:inherit;font-size:14px;font-weight:600;line-height:1;font-style:normal;letter-spacing:0;text-transform:none;text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent;transition:bottom .3s cubic-bezier(.16,1,.3,1),background-color .2s,transform .15s,opacity .25s,visibility 0s}
 .ss-back.ssb-off{opacity:0;visibility:hidden;pointer-events:none;transition:bottom .3s cubic-bezier(.16,1,.3,1),opacity .2s,visibility 0s .2s}
@@ -375,6 +404,24 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
         <img src="img/salon/knot-1400.webp" srcset="img/salon/knot-800.webp 800w, img/salon/knot-1400.webp 1400w" sizes="(max-width:980px) 80vw, 470px" alt="Long hair twisted into a loose knot, shown in the selected tone" loading="lazy">
         <figcaption>Tone preview</figcaption>
       </figure>
+    </div>
+  </div>
+</section>
+
+<section class="go" id="grow-out" data-go>
+  <div class="wrap go-in">
+    <figure class="go-pic">
+      <noscript><img src="img/salon/glow-1400.webp" srcset="img/salon/glow-800.webp 800w, img/salon/glow-1400.webp 1400w" sizes="(max-width:980px) 80vw, 470px" alt="Close view of long, glossy hair" loading="lazy"></noscript>
+    </figure>
+    <div class="go-t">
+      <p class="lab">The grow-out</p>
+      <h2 class="h2 rv">The real test is<br><em>week fourteen.</em></h2>
+      <ol class="go-list">
+        <li data-w="1" data-g="0.02" data-r="None yet"><h3><span class="go-wk">Week 1. </span>Fresh from the chair</h3><p>Bright through the ends and soft at the root. This is the easy part.</p></li>
+        <li data-w="8" data-g="0.11" data-r="About 1 inch"><h3><span class="go-wk">Week 8. </span>An inch of your own colour</h3><p>It has come in at the root. The painted pieces start at different heights below it, so there is no hard line.</p></li>
+        <li data-w="14" data-g="0.2" data-r="About 1&frac12; inches"><h3><span class="go-wk">Week 14. </span>Still no line</h3><p>Deeper at the top, bright through the ends. The root has blended in, not grown a stripe.</p></li>
+      </ol>
+      <p class="go-note">Hair grows about half an inch a month. We paint for the months after the visit, not the mirror on the day.</p>
     </div>
   </div>
 </section>
@@ -552,6 +599,93 @@ addEventListener('scroll',s,{passive:true});addEventListener('resize',function()
 if(window.MutationObserver){new MutationObserver(s).observe(document.body,{attributes:true,subtree:true,attributeFilter:['class','hidden','open']})}
 addEventListener('load',function(){foot();later()});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(footLater);
 foot();later()})();
+</script>
+<script>
+/* go: the grow-out. Strands are drawn on a canvas; nothing moves unless a week or tone is picked or a pointer runs through the hair. */
+(function(){
+var d=document,sec=d.querySelector('[data-go]');if(!sec)return;
+var fig=sec.querySelector('.go-pic'),list=sec.querySelector('.go-list'),items=[].slice.call(list.children),note=sec.querySelector('.go-note');
+var cv=d.createElement('canvas');if(!cv.getContext)return;var cx=cv.getContext('2d');
+var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+var PAL={honey:{r:'#38261b',b:'#6f4829',l:'#dcae6a',bg:'#efe6da'},copper:{r:'#3a1f15',b:'#8a3d1c',l:'#d98048',bg:'#efe6da'},mushroom:{r:'#332b26',b:'#6a5e53',l:'#b3a493',bg:'#f1ebe3'},espresso:{r:'#170d09',b:'#3a2418',l:'#6e4831',bg:'#efe6da'},pearl:{r:'#5a4a3a',b:'#b3a085',l:'#f3ecdf',bg:'#8f7e6f'}};
+function rgb(h){return [parseInt(h.substr(1,2),16),parseInt(h.substr(3,2),16),parseInt(h.substr(5,2),16)]}
+function mix(a,b,t){return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t]}
+function css(c,k,al){k=k||1;return 'rgba('+Math.min(255,Math.round(c[0]*k))+','+Math.min(255,Math.round(c[1]*k))+','+Math.min(255,Math.round(c[2]*k))+','+(al==null?1:al)+')'}
+function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
+function out(t){return 1-Math.pow(1-t,3)}
+/* build the controls */
+var wks=d.createElement('div');wks.className='go-wks';wks.setAttribute('role','group');wks.setAttribute('aria-label','Weeks since your colour');
+var btns=items.map(function(li,i){var b=d.createElement('button');b.type='button';b.textContent='Week '+li.getAttribute('data-w');b.setAttribute('aria-pressed',i===0);wks.appendChild(b);b.addEventListener('click',function(){pick(i)});return b});
+list.parentNode.insertBefore(wks,list);list.setAttribute('aria-live','polite');
+var dl=d.createElement('dl');dl.className='go-dl';dl.innerHTML='<div><dt>Regrowth</dt><dd data-go-r></dd></div><div><dt data-go-ut></dt><dd data-go-u></dd></div>';
+list.parentNode.insertBefore(dl,note);
+var hint=d.createElement('span');note.appendChild(d.createTextNode(' '));note.appendChild(hint);
+cv.setAttribute('role','img');fig.appendChild(cv);sec.classList.add('on');
+/* state */
+var tone='honey',toneName='Honey',cur=0,W=0,H=0,dpr=1,S=[],raf=0,last=0,seen=rm,
+    g=+items[0].getAttribute('data-g'),g0=g,g1=g,gt=1,ent=rm?1:0,
+    cR=rgb(PAL.honey.r),cB=rgb(PAL.honey.b),cL=rgb(PAL.honey.l),fR=cR,fB=cB,fL=cL,tR=cR,tB=cB,tL=cL,ct=1;
+function rnd(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function build(){
+  var r=fig.getBoundingClientRect();W=Math.round(r.width);H=Math.round(r.height);if(!W||!H)return;
+  dpr=Math.min(2,window.devicePixelRatio||1);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
+  var R=rnd(7),n=W<340?230:320,back=Math.round(n*.24),cl=[],i,R2=W/2;S=[];
+  for(i=0;i<9;i++)cl.push({x:((i+.5)/9+(R()-.5)*.05)*W,A:(7+R()*8)*W/470,fr:2.7+R()*1.7,ph:R()*6.28});
+  for(i=0;i<n+back;i++){var u=.05+R()*.9,x=u*W,bk=i<back,ci=Math.min(8,Math.max(0,Math.round(u*9-.5+(R()-.5)*.9)));
+    var bot=H-R2+Math.sqrt(Math.max(0,R2*R2-(x-R2)*(x-R2)));
+    S.push({x:x,L:(bot*.9+8)*(1-R()*R()*.13),c:cl[ci],pull:.4+R()*.5,A:(2+R()*5)*W/470,fr:2+R()*3.4,ph:R()*6.28,lean:(u-.5)*W*.05,
+      w:bk?(5+R()*5)*W/470:(1+R()*1.3),al:bk?.5:.72+R()*.28,bk:bk,pt:!bk&&R()<.4,j:R(),sh:bk?.7:.84+R()*.26,d:0,v:0,k:.8+R()*.5,dl:R()})}
+  draw()}
+function sx(s,t,L){return s.x+(s.c.x-s.x)*s.pull*Math.pow(t,1.4)+s.c.A*Math.sin(s.c.ph+t*s.c.fr)*Math.pow(t,1.15)+s.A*Math.sin(s.ph+t*s.fr)*t+s.lean*t+s.d*Math.pow(t,1.5)}
+function draw(){
+  if(!W)return;cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);cx.lineCap='round';cx.lineJoin='round';cx.globalCompositeOperation='source-over';
+  var top=-8,grown=g*H,ls=1+(g-.02)*.36,fade=(g-.02)*.9,Lc=mix(cL,mix(cL,[255,250,240],.5),fade),i,k,N=11;
+  for(i=0;i<S.length;i++){var s=S[i],e=ent>=1?1:out(Math.max(0,Math.min(1,ent*1.5-s.dl*.5)));if(e<=0)continue;
+    var L=s.L*ls*(.12+.88*e);cx.beginPath();var px=sx(s,0,L),py=top;cx.moveTo(px,py);
+    for(k=1;k<=N;k++){var t=k/N,x=sx(s,t,L),y=top+t*L;cx.quadraticCurveTo(px,py,(px+x)/2,(py+y)/2);px=x;py=y}
+    cx.lineTo(px,py);
+    var gr=cx.createLinearGradient(0,top,0,top+L),a=Math.min(.6,(grown+8)/L),end=s.pt?mix(Lc,[255,252,244],.12):mix(cB,Lc,.3);
+    gr.addColorStop(0,css(cR,s.sh,s.al));
+    if(s.pt){var st=Math.min(.7,a+s.j*.2);gr.addColorStop(st,css(mix(cR,cB,.35),s.sh,s.al));gr.addColorStop(Math.min(.86,st+.15),css(Lc,s.sh,s.al))}
+    else{gr.addColorStop(a,css(cR,s.sh,s.al));gr.addColorStop(Math.min(.8,a+.1+s.j*.08),css(cB,s.sh,s.al))}
+    gr.addColorStop(.9,css(end,s.sh,s.al));gr.addColorStop(1,css(end,s.sh,0));
+    cx.strokeStyle=gr;cx.lineWidth=s.w;cx.stroke()}
+  /* one band of shine, only where there is hair */
+  cx.globalCompositeOperation='source-atop';var sg=cx.createLinearGradient(0,H*.3,0,H*.56);sg.addColorStop(0,'rgba(255,248,236,0)');sg.addColorStop(.5,'rgba(255,248,236,.17)');sg.addColorStop(1,'rgba(255,248,236,0)');
+  cx.fillStyle=sg;cx.fillRect(0,H*.3,W,H*.26);cx.globalCompositeOperation='source-over'}
+function step(now){
+  raf=0;var dt=Math.min(.034,(now-last)/1000||.016);last=now;var busy=false,i;
+  if(ent<1){ent=Math.min(1,ent+dt/1.5);busy=true}
+  if(gt<1){gt=Math.min(1,gt+dt/1.15);g=g0+(g1-g0)*ease(gt);busy=true}
+  if(ct<1){ct=Math.min(1,ct+dt/.9);var c=ease(ct);cR=mix(fR,tR,c);cB=mix(fB,tB,c);cL=mix(fL,tL,c);busy=true}
+  for(i=0;i<S.length;i++){var s=S[i];if(s.d||s.v){s.v+=(-52*s.k*s.d-6.2*s.v)*dt;s.d+=s.v*dt;if(s.d>90)s.d=90;if(s.d<-90)s.d=-90;
+    if(Math.abs(s.d)<.06&&Math.abs(s.v)<.6){s.d=0;s.v=0}else busy=true}}
+  draw();if(busy)go()}
+function go(){if(!raf){if(!last||performance.now()-last>200)last=performance.now();raf=requestAnimationFrame(step)}}
+function sway(a){if(rm)return;for(var i=0;i<S.length;i++)S[i].v+=(Math.sin(S[i].x/W*5+a)*.6+.4)*a*26}
+function label(){var li=items[cur];sec.querySelector('[data-go-r]').textContent=li.getAttribute('data-r');
+  var up=d.querySelector('#colour [data-d=up]');sec.querySelector('[data-go-ut]').textContent='Upkeep in '+toneName;sec.querySelector('[data-go-u]').textContent=up?up.textContent:'Ask at the consult';
+  hint.innerHTML='Shown in <b>'+toneName+'</b>. '+(matchMedia('(hover:hover) and (pointer:fine)').matches?'Run your cursor through it.':'Swipe across it.');
+  cv.setAttribute('aria-label','Drawing of long hair in '+toneName+', week '+li.getAttribute('data-w')+' after colour. Regrowth: '+li.getAttribute('data-r').toLowerCase()+'.')}
+function pick(i){cur=i;btns.forEach(function(b,k){b.setAttribute('aria-pressed',k===i)});items.forEach(function(li,k){li.classList.toggle('cur',k===i)});
+  g0=g;g1=+items[i].getAttribute('data-g');label();if(rm||!seen){g=g1;gt=1;draw()}else{gt=0;sway(i%2?1:-1);go()}}
+function setTone(k,name,quick){if(!PAL[k])return;tone=k;toneName=name||toneName;var p=PAL[k];fig.style.setProperty('--go-bg',p.bg);
+  fR=cR;fB=cB;fL=cL;tR=rgb(p.r);tB=rgb(p.b);tL=rgb(p.l);label();if(rm||quick||!seen){cR=tR;cB=tB;cL=tL;ct=1;draw()}else{ct=0;go()}}
+[].forEach.call(d.querySelectorAll('#colour .chip'),function(c){c.addEventListener('click',function(){setTimeout(function(){setTone(c.getAttribute('data-t'),c.textContent.trim())},0)})});
+/* a pointer run through the hair pushes the strands it touches */
+if(!rm){var lx=null,lt=0;
+  cv.addEventListener('pointermove',function(e){var r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,now=e.timeStamp;
+    if(lx!==null&&now-lt<120){var dx=Math.max(-40,Math.min(40,x-lx));if(dx){var ls=1+(g-.02)*.36;
+      for(var i=0;i<S.length;i++){var s=S[i],t=(y+8)/(s.L*ls);if(t<.04||t>1.06)continue;t=Math.min(1,t);var q=Math.abs(sx(s,t)-x);if(q<64){var f=1-q/64;s.v+=dx*f*f*24*(.3+.7*t);if(s.v>900)s.v=900;if(s.v<-900)s.v=-900}}
+      go()}}
+    lx=x;lt=now});
+  cv.addEventListener('pointerleave',function(){lx=null});cv.addEventListener('pointercancel',function(){lx=null})}
+items[0].classList.add('cur');label();build();
+if('ResizeObserver' in window){var rw=0;new ResizeObserver(function(){var w=Math.round(fig.getBoundingClientRect().width);if(w&&w!==rw){rw=w;build()}}).observe(fig)}else addEventListener('resize',build);
+/* the hair falls into place once, when the picture is first on screen */
+if(!rm){if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!seen){seen=true;io.disconnect();sway(1);go()}})},{threshold:.35});io.observe(fig)}else{seen=true;ent=1;draw()}}
+var pre=d.querySelector('#colour .chip[aria-pressed=true]');if(pre&&pre.getAttribute('data-t')!=='honey')setTone(pre.getAttribute('data-t'),pre.textContent.trim(),true);
+})();
 </script>
 </body>
 </html>

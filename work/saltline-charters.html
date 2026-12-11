@@ -74,6 +74,7 @@ button,input,select{font:inherit;color:inherit}
 /* ---------- example strip ---------- */
 .strip{position:relative;z-index:61;background:var(--deep);color:var(--mute-d);font-family:var(--mono);font-size:.75rem;letter-spacing:.05em;text-transform:uppercase}
 .strip .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:40px}
+@media (max-width:440px){.strip .sx{display:none}}
 .strip .co{display:none}
 @media (min-width:900px){.strip .co{display:inline}}
 .strip .bk-s{display:none}
@@ -488,7 +489,7 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
 
 <div class="strip">
   <div class="wrap">
-    <span>Example site by Site Seen Studio</span>
+    <span>Example site<span class="sx"> by Site Seen Studio</span></span>
     <span class="co" aria-hidden="true">32&deg;47&prime;N &nbsp;79&deg;52&prime;W</span>
     <a class="ssb-top" href="../work.html#saltline"><b class="bk-l">Back to Site Seen Studio</b><b class="bk-s">Back to studio</b></a>
   </div>
@@ -906,8 +907,11 @@ if('IntersectionObserver' in window){
 var mast=$('.mast');
 function fit(){ /* the name spans the width */
   var w=$('.w',mast);mast.style.fontSize='';var cs=parseFloat(getComputedStyle(mast).fontSize),need=hero.clientWidth*.985,have=w.scrollWidth;
+  var ready=!document.fonts||document.fonts.check(getComputedStyle(mast).fontWeight+' 40px "Big Shoulders Display"');
+  if(!ready){mast.style.fontSize=Math.min(need*.3318,420)+'px';return}
   if(have>0){mast.style.fontSize=Math.min(cs*need/have,420)+'px'}
 }
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){fit()});
 var tick=0;
 function onScroll(){
   tick=0;var y=scrollY;

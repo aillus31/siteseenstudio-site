@@ -973,6 +973,356 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
 </div>
 
 <script>
+/*!
+ * splotch-draw.js  -  a freehand pencil pad for plain HTML pages.
+ * No dependencies, no build step, no framework.
+ *
+ * WHERE THIS COMES FROM
+ * Splotch itself has no freehand drawing pad (students draw on paper and upload a photo).
+ * What IS taken from Splotch (V77, the latest build) with its numbers unchanged:
+ *   - the graphite line look: Splotch's graphitePath() taper, width and alpha formulas
+ *   - the curve smoothing: Splotch's two rounds of 0.75/0.25 corner cutting + densify step
+ *   - the stroke tuning: OUTLINE_STYLE's final pass (width 1.9, alpha 0.86) and line color
+ *   - high-DPI: Math.min(2, devicePixelRatio)
+ *   - multi-pointer tracking with a Map + setPointerCapture (from Splotch's zoom viewer)
+ * Written new for this file (Splotch has nothing to copy): pressure mapping, palm rejection,
+ * live redraw, undo/redo/clear, SVG and PNG export.
+ *
+ * USAGE
+ *   <canvas id="pad" style="width:100%;height:480px"></canvas>
+ *   <\script src="splotch-draw.js"><\/script>
+ *   <\script>
+ *     const pad = SplotchDraw.create(document.getElementById("pad"));
+ *     undoBtn.onclick = () => pad.undo();
+ *     redoBtn.onclick = () => pad.redo();
+ *     clearBtn.onclick = () => pad.clear();
+ *     saveBtn.onclick = () => { const png = pad.toPNG(); const svg = pad.toSVG(); };
+ *   <\/script>
+ */
+(function (global) {
+  "use strict";
+
+  // ---- Tuning (Splotch numbers, see notes) -----------------------------------------
+  var DEFAULTS = {
+    color: [58, 58, 62],   // Splotch graphitePath stroke rgb
+    width: 1.9,            // Splotch OUTLINE_STYLE[3].width (the firm, final outline pass)
+    alpha: 0.86,           // Splotch OUTLINE_STYLE[3].alpha
+    refWidth: 900,         // Splotch scales line width by (canvas width / 900)
+    minWidth: 0.6,         // Splotch: Math.max(0.6, ...)
+    widthBase: 0.45,       // Splotch: width * (W/900) * (0.45 + 0.75*p)
+    widthGain: 0.75,
+    alphaBase: 0.25,       // Splotch: alpha * (0.25 + 0.75*p)
+    alphaGain: 0.75,
+    taperPower: 0.55,      // Splotch: p = sin(PI*t) ^ 0.55 (thin ends, full middle)
+    smoothRounds: 2,       // Splotch: 2 rounds of corner cutting
+    cutA: 0.75, cutB: 0.25,// Splotch corner-cut weights
+    densifyDiv: 450,       // Splotch: densify step = max(2, W/450)
+    densifyMin: 2,
+    maxDPR: 2,             // Splotch: Math.min(2, devicePixelRatio)
+    // New for the pad (not from Splotch):
+    taperPx: 24,           // length (CSS px) over which each stroke end tapers in/out
+    minPointDist: 0.75,    // ignore pointer moves shorter than this (CSS px)
+    usePressure: true,     // real pressure for pens only (mouse/touch report fake values)
+    palmRejection: true,   // once a pen is seen, ignore finger touches
+    background: null,      // e.g. "#fff" to paint a background (PNG export also uses it)
+    maxHistory: 200,       // undo steps kept
+    onChange: null         // function(pad) called after every stroke/undo/redo/clear
+  };
+
+  function assign(a, b) { for (var k in b) if (Object.prototype.hasOwnProperty.call(b, k)) a[k] = b[k]; return a; }
+
+  // Splotch's corner cutting (Chaikin-style), open curve, endpoints kept.
+  function cornerCut(P, rounds, A, B) {
+    for (var r = 0; r < rounds && P.length > 3; r++) {
+      var o = [P[0]];
+      for (var i = 0; i < P.length - 1; i++) {
+        var p = P[i], q = P[i + 1];
+        o.push({ x: p.x * A + q.x * B, y: p.y * A + q.y * B, p: p.p * A + q.p * B },
+               { x: p.x * B + q.x * A, y: p.y * B + q.y * A, p: p.p * B + q.p * A });
+      }
+      o.push(P[P.length - 1]); P = o;
+    }
+    return P;
+  }
+
+  // Splotch's densify: even spacing so the per-segment taper looks continuous.
+  function densify(P, step) {
+    if (P.length < 2) return P.slice();
+    var out = [P[0]];
+    for (var i = 1; i < P.length; i++) {
+      var a = P[i - 1], b = P[i], n = Math.max(1, Math.ceil(Math.hypot(b.x - a.x, b.y - a.y) / step));
+      for (var k = 1; k <= n; k++) out.push({ x: a.x + (b.x - a.x) * k / n, y: a.y + (b.y - a.y) * k / n, p: a.p + (b.p - a.p) * k / n });
+    }
+    return out;
+  }
+
+  function create(canvas, options) {
+    if (!canvas || !canvas.getContext) throw new Error("SplotchDraw.create needs a <canvas> element");
+    var o = assign(assign({}, DEFAULTS), options || {});
+    var ctx = canvas.getContext("2d");
+    var base = document.createElement("canvas"), bctx = base.getContext("2d"); // committed strokes
+    var cssW = 0, cssH = 0, dpr = 1;
+    var strokes = [], undoStack = [], redoStack = [];  // stroke = {pts:[{x,y,p}] normalized by width, pen:bool, w, a, c}
+    var live = null, livePointer = null, pointers = new Map(), penSeen = false, raf = 0, destroyed = false;
+
+    // Phones: no scroll, no pinch-zoom, no text selection, no long-press menu on the pad.
+    canvas.style.touchAction = "none";
+    canvas.style.userSelect = "none";
+    canvas.style.webkitUserSelect = "none";
+    canvas.style.webkitTouchCallout = "none";
+    canvas.style.msTouchAction = "none";
+
+    // ---- Sizing / high-DPI ------------------------------------------------------------
+    function resize() {
+      var r = canvas.getBoundingClientRect();
+      var w = Math.max(1, Math.round(r.width)), h = Math.max(1, Math.round(r.height));
+      var d = Math.min(o.maxDPR, global.devicePixelRatio || 1);
+      if (w === cssW && h === cssH && d === dpr) return;
+      cssW = w; cssH = h; dpr = d;
+      canvas.width = base.width = Math.round(w * d);
+      canvas.height = base.height = Math.round(h * d);
+      redrawBase(); present();
+    }
+
+    // ---- Rendering ----------------------------------------------------------------------
+    // Turn a stored stroke into screen-space points, smoothed and densified like Splotch.
+    function prepare(s, W) {
+      var P = s.pts.map(function (q) { return { x: q.x * W, y: q.y * W, p: q.p }; });
+      P = cornerCut(P, o.smoothRounds, o.cutA, o.cutB);
+      return densify(P, Math.max(o.densifyMin, W / o.densifyDiv));
+    }
+
+    // Per-point "p" (0..1) = taper envelope x pressure. Splotch uses sin(PI*t)^0.55 over the whole
+    // path; for hand-drawn strokes of any length the same curve is applied to the first and last
+    // taperPx pixels only, so long lines keep a full-weight middle. Unfinished strokes taper in only.
+    function weights(P, finished) {
+      var L = [0];
+      for (var i = 1; i < P.length; i++) L.push(L[i - 1] + Math.hypot(P[i].x - P[i - 1].x, P[i].y - P[i - 1].y));
+      var total = L[L.length - 1], T = Math.min(o.taperPx, total / 2) || 1, out = [];
+      for (var j = 0; j < P.length; j++) {
+        var din = L[j] / T, dout = finished ? (total - L[j]) / T : 1;
+        var t = Math.min(1, din, dout);                         // 0 at the tips, 1 in the body
+        var env = Math.pow(Math.sin(Math.PI / 2 * Math.max(0, t)), o.taperPower);
+        out.push(env * P[j].p);
+      }
+      return out;
+    }
+
+    function drawStroke(c, s, W, finished) {
+      var P = prepare(s, W);
+      var rgb = s.c.join(","), scale = W / o.refWidth;
+      c.save(); c.lineCap = "butt"; c.lineJoin = "round";
+      if (P.length === 1 || (P.length === 2 && P[0].x === P[1].x && P[0].y === P[1].y)) { // a tap = a dot
+        c.fillStyle = "rgba(" + rgb + "," + (s.a * (o.alphaBase + o.alphaGain * P[0].p)).toFixed(3) + ")";
+        c.beginPath(); c.arc(P[0].x, P[0].y, Math.max(o.minWidth, s.w * scale * (o.widthBase + o.widthGain * P[0].p)) / 2, 0, Math.PI * 2); c.fill();
+        c.restore(); return;
+      }
+      var wt = weights(P, finished);
+      for (var i = 0; i < P.length - 1; i++) {
+        var p = (wt[i] + wt[i + 1]) / 2;
+        c.strokeStyle = "rgba(" + rgb + "," + (s.a * (o.alphaBase + o.alphaGain * p)).toFixed(3) + ")";
+        c.lineWidth = Math.max(o.minWidth, s.w * scale * (o.widthBase + o.widthGain * p));
+        c.beginPath(); c.moveTo(P[i].x, P[i].y); c.lineTo(P[i + 1].x, P[i + 1].y); c.stroke();
+      }
+      c.restore();
+    }
+
+    function redrawBase() {
+      bctx.setTransform(1, 0, 0, 1, 0, 0);
+      bctx.clearRect(0, 0, base.width, base.height);
+      if (o.background) { bctx.fillStyle = o.background; bctx.fillRect(0, 0, base.width, base.height); }
+      bctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      for (var i = 0; i < strokes.length; i++) drawStroke(bctx, strokes[i], cssW, true);
+    }
+
+    function present() {
+      raf = 0;
+      ctx.setTransform(1, 0, 0, 1, 0, 0);
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      ctx.drawImage(base, 0, 0);
+      if (live) { ctx.setTransform(dpr, 0, 0, dpr, 0, 0); drawStroke(ctx, live, cssW, false); }
+    }
+    function schedule() { if (!raf) raf = requestAnimationFrame(present); }
+
+    // ---- Input ----------------------------------------------------------------------------
+    function pressureOf(e) {
+      if (!o.usePressure || e.pointerType !== "pen") return 1;   // mouse = 0.5 / touch = 0 or 1: not real
+      return e.pressure > 0 ? Math.min(1, 0.15 + e.pressure * 1.1) : 0.5;
+    }
+    function pointFrom(e) {
+      var r = canvas.getBoundingClientRect();
+      return { x: (e.clientX - r.left) / cssW, y: (e.clientY - r.top) / cssW, p: pressureOf(e) };
+    }
+    function addPoint(e) {
+      var q = pointFrom(e), pts = live.pts, last = pts[pts.length - 1];
+      if (Math.hypot(q.x - last.x, q.y - last.y) * cssW < o.minPointDist) { last.p = Math.max(last.p, q.p); return; }
+      pts.push(q);
+    }
+
+    function onDown(e) {
+      if (e.pointerType === "pen") penSeen = true;
+      if (o.palmRejection && penSeen && e.pointerType === "touch") return;  // palm / resting hand
+      if (e.pointerType === "mouse" && e.button !== 0) return;
+      pointers.set(e.pointerId, true);
+      if (pointers.size > 1) { cancelLive(); return; }   // second finger = not a stroke (pinch/scroll gesture)
+      e.preventDefault();
+      try { canvas.setPointerCapture(e.pointerId); } catch (_) {}
+      resize();
+      livePointer = e.pointerId;
+      live = { pts: [pointFrom(e)], pen: e.pointerType === "pen", w: o.width, a: o.alpha, c: o.color.slice() };
+      schedule();
+    }
+    function onMove(e) {
+      if (!live || e.pointerId !== livePointer) return;
+      e.preventDefault();
+      var list = e.getCoalescedEvents ? e.getCoalescedEvents() : null;   // all samples since last frame
+      if (list && list.length) for (var i = 0; i < list.length; i++) addPoint(list[i]); else addPoint(e);
+      schedule();
+    }
+    function onUp(e) {
+      pointers.delete(e.pointerId);
+      if (!live || e.pointerId !== livePointer) return;
+      if (e.type === "pointercancel") { cancelLive(); return; }   // browser took over (e.g. system gesture)
+      strokes.push(live); record({ add: live });
+      drawStroke(bctx, live, cssW, true);
+      live = null; livePointer = null; schedule(); changed();
+    }
+    function cancelLive() { live = null; livePointer = null; schedule(); }
+    function stopEvent(e) { e.preventDefault(); }
+
+    canvas.addEventListener("pointerdown", onDown);
+    canvas.addEventListener("pointermove", onMove);
+    canvas.addEventListener("pointerup", onUp);
+    canvas.addEventListener("pointercancel", onUp);
+    canvas.addEventListener("lostpointercapture", function (e) { if (e.pointerId === livePointer) onUp(e); });
+    canvas.addEventListener("contextmenu", stopEvent);
+    // Older iOS Safari ignores touch-action on canvas for double-tap zoom; block it here too.
+    canvas.addEventListener("touchstart", stopEvent, { passive: false });
+    canvas.addEventListener("touchmove", stopEvent, { passive: false });
+
+    var ro = global.ResizeObserver ? new ResizeObserver(function () { resize(); }) : null;
+    if (ro) ro.observe(canvas); else global.addEventListener("resize", resize);
+    // DPR changes when the window moves between screens or the page is zoomed.
+    var mq = null;
+    function watchDPR() {
+      if (!global.matchMedia) return;
+      if (mq) mq.removeEventListener("change", onDPR);
+      mq = global.matchMedia("(resolution: " + (global.devicePixelRatio || 1) + "dppx)");
+      mq.addEventListener("change", onDPR);
+    }
+    function onDPR() { resize(); watchDPR(); }
+    watchDPR();
+    resize();
+
+    // ---- History ------------------------------------------------------------------------
+    // Every change is an action on the undo stack: {add: stroke} or {cleared: [strokes]}.
+    function changed() { if (typeof o.onChange === "function") o.onChange(api); }
+    function record(action) {
+      undoStack.push(action); redoStack.length = 0;
+      if (undoStack.length > o.maxHistory) undoStack.shift();   // oldest action can no longer be undone (the strokes stay)
+    }
+    function undo() {
+      var act = undoStack.pop(); if (!act) return false;
+      if (act.add) strokes.pop(); else strokes = act.cleared.slice();
+      redoStack.push(act); redrawBase(); present(); changed(); return true;
+    }
+    function redo() {
+      var act = redoStack.pop(); if (!act) return false;
+      if (act.add) { strokes.push(act.add); drawStroke(bctx, act.add, cssW, true); }
+      else { strokes = []; redrawBase(); }
+      undoStack.push(act); present(); changed(); return true;
+    }
+    function clear() {
+      if (!strokes.length) return false;
+      record({ cleared: strokes.slice() }); strokes = [];   // clear is undoable
+      redrawBase(); present(); changed(); return true;
+    }
+
+    // ---- Export --------------------------------------------------------------------------
+    // PNG at device resolution (or a chosen width). Uses the background option if set.
+    function toPNG(opts) {
+      opts = opts || {};
+      var w = opts.width || Math.round(cssW * dpr), h = Math.round(w * cssH / cssW);
+      var c = document.createElement("canvas"); c.width = w; c.height = h;
+      var x = c.getContext("2d"), bg = opts.background !== undefined ? opts.background : o.background;
+      if (bg) { x.fillStyle = bg; x.fillRect(0, 0, w, h); }
+      for (var i = 0; i < strokes.length; i++) drawStroke(x, strokes[i], w, true);
+      return c.toDataURL("image/png");
+    }
+
+    // SVG: each stroke becomes one filled outline path (left edge, round end cap, right edge,
+    // round start cap) with the same width taper. SVG can't vary opacity along a path, so each
+    // path uses its average opacity: very close to the canvas, slightly flatter in light ends.
+    function outlinePath(s, W) {
+      var P = prepare(s, W), scale = W / o.refWidth, f = function (n) { return +n.toFixed(2); };
+      var wt = P.length > 1 ? weights(P, true) : [P[0].p];
+      var half = wt.map(function (p) { return Math.max(o.minWidth, s.w * scale * (o.widthBase + o.widthGain * p)) / 2; });
+      var aSum = 0; for (var k = 0; k < wt.length; k++) aSum += s.a * (o.alphaBase + o.alphaGain * wt[k]);
+      var opacity = aSum / wt.length;
+      if (P.length < 2 || (P.length === 2 && P[0].x === P[1].x && P[0].y === P[1].y)) {
+        var r = half[0];
+        return { d: "M" + f(P[0].x - r) + " " + f(P[0].y) + "a" + f(r) + " " + f(r) + " 0 1 0 " + f(2 * r) + " 0a" + f(r) + " " + f(r) + " 0 1 0 " + f(-2 * r) + " 0Z", opacity: opacity };
+      }
+      var L = [], R = [];
+      for (var i = 0; i < P.length; i++) {
+        var a = P[Math.max(0, i - 1)], b = P[Math.min(P.length - 1, i + 1)];
+        var dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1, nx = -dy / len, ny = dx / len;
+        L.push([P[i].x + nx * half[i], P[i].y + ny * half[i]]); R.push([P[i].x - nx * half[i], P[i].y - ny * half[i]]);
+      }
+      var d = "M" + f(L[0][0]) + " " + f(L[0][1]);
+      for (var j = 1; j < L.length; j++) d += "L" + f(L[j][0]) + " " + f(L[j][1]);
+      var he = half[half.length - 1], hs = half[0];
+      d += "A" + f(he) + " " + f(he) + " 0 0 1 " + f(R[R.length - 1][0]) + " " + f(R[R.length - 1][1]);
+      for (var m = R.length - 2; m >= 0; m--) d += "L" + f(R[m][0]) + " " + f(R[m][1]);
+      d += "A" + f(hs) + " " + f(hs) + " 0 0 1 " + f(L[0][0]) + " " + f(L[0][1]) + "Z";
+      return { d: d, opacity: opacity };
+    }
+    function toSVGPaths(width) {
+      var W = width || cssW;
+      return strokes.map(function (s) { var r = outlinePath(s, W); r.fill = "rgb(" + s.c.join(",") + ")"; return r; });
+    }
+    function toSVG(opts) {
+      opts = opts || {};
+      var W = opts.width || cssW, H = Math.round(W * cssH / cssW), bg = opts.background !== undefined ? opts.background : o.background;
+      var body = toSVGPaths(W).map(function (p) { return '<path d="' + p.d + '" fill="' + p.fill + '" fill-opacity="' + p.opacity.toFixed(3) + '"/>'; }).join("");
+      return '<svg xmlns="http://www.w3.org/2000/svg" width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + " " + H + '">' +
+        (bg ? '<rect width="100%" height="100%" fill="' + bg + '"/>' : "") + body + "</svg>";
+    }
+
+    // ---- Public API ----------------------------------------------------------------------
+    var api = {
+      undo: function () { return undo(); },
+      redo: function () { return redo(); },
+      clear: function () { return clear(); },
+      canUndo: function () { return undoStack.length > 0; },
+      canRedo: function () { return redoStack.length > 0; },
+      isEmpty: function () { return strokes.length === 0; },
+      toPNG: toPNG,
+      toSVG: toSVG,
+      toSVGPaths: toSVGPaths,
+      // Raw strokes (points normalized to canvas width) for saving; load() puts them back.
+      toJSON: function () { return JSON.parse(JSON.stringify(strokes)); },
+      load: function (data) { strokes = Array.isArray(data) ? JSON.parse(JSON.stringify(data)) : []; undoStack = []; redoStack = []; redrawBase(); present(); changed(); },
+      set: function (key, value) { o[key] = value; if (key === "background" || key === "maxDPR") { cssW = 0; resize(); } },
+      resize: function () { cssW = 0; resize(); },
+      destroy: function () {
+        if (destroyed) return; destroyed = true;
+        canvas.removeEventListener("pointerdown", onDown); canvas.removeEventListener("pointermove", onMove);
+        canvas.removeEventListener("pointerup", onUp); canvas.removeEventListener("pointercancel", onUp);
+        canvas.removeEventListener("contextmenu", stopEvent);
+        canvas.removeEventListener("touchstart", stopEvent); canvas.removeEventListener("touchmove", stopEvent);
+        if (ro) ro.disconnect(); else global.removeEventListener("resize", resize);
+        if (mq) mq.removeEventListener("change", onDPR);
+        if (raf) cancelAnimationFrame(raf);
+      }
+    };
+    return api;
+  }
+
+  global.SplotchDraw = { create: create, defaults: DEFAULTS };
+})(typeof window !== "undefined" ? window : this);
+</script>
+<script>
 (function(){
 var d=document,$=function(s,c){return(c||d).querySelector(s)},$$=function(s,c){return Array.prototype.slice.call((c||d).querySelectorAll(s))};
 var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -1102,39 +1452,19 @@ var pad=$('[data-pad]');if(!pad)return;
 var cv=$('[data-pad-c]'),cx=cv.getContext('2d'),cl=$('[data-clean]'),pen=$('[data-pen]'),hint=$('[data-hint]');
 var sten=$('[data-sten]'),stH=$('[data-sten-h]'),stN=$('[data-sten-n]');
 var touch=matchMedia('(pointer:coarse)').matches;if(touch)pad.classList.add('touch');
-var W=0,H=0,DPR=1,strokes=[],cur=null,isDemo=true,cleaned=null,demoAnim=0;
+var W=0,H=0,isDemo=true,cleaned=null,demoAnim=0,strokes=[];
 function lw(){var r=$('input[name=lw]:checked');return r?r.value:'fine'}
-function size(){var r=cv.getBoundingClientRect();W=r.width;H=r.height;DPR=Math.min(2,window.devicePixelRatio||1);cv.width=Math.round(W*DPR);cv.height=Math.round(H*DPR);cl.setAttribute('viewBox','0 0 '+W+' '+H);redraw();if(cleaned)renderClean(false)}
-/* points are stored as fractions of the sheet width, so a resize keeps the drawing */
-function P(p){return [p[0]*W,p[1]*W]}
-function drawStroke(s,upto){
-  var pts=s.pts,n=upto==null?pts.length:upto;if(n<1)return;
-  cx.strokeStyle='#2b2a28';cx.lineCap='round';cx.lineJoin='round';
-  if(n===1){var a=P(pts[0]);cx.fillStyle='#2b2a28';cx.beginPath();cx.arc(a[0],a[1],1.4,0,7);cx.fill();return}
-  for(var i=1;i<n;i++){
-    var a0=P(pts[Math.max(0,i-2)]),a=P(pts[i-1]),b=P(pts[i]);
-    var m1=[(a0[0]+a[0])/2,(a0[1]+a[1])/2],m2=[(a[0]+b[0])/2,(a[1]+b[1])/2];
-    cx.lineWidth=pts[i][2]||2;cx.beginPath();cx.moveTo(i===1?a[0]:m1[0],i===1?a[1]:m1[1]);cx.quadraticCurveTo(a[0],a[1],m2[0],m2[1]);cx.stroke()}
-}
-function redraw(){cx.setTransform(DPR,0,0,DPR,0,0);cx.clearRect(0,0,W,H);strokes.forEach(function(s){drawStroke(s)});if(cur)drawStroke(cur)}
-function pos(e){var r=cv.getBoundingClientRect();return [(e.clientX-r.left)/W,(e.clientY-r.top)/W]}
-function width(p,q,e){
-  var dx=(p[0]-q[0])*W,dy=(p[1]-q[1])*W,dt=Math.max(1,e.timeStamp-(q[3]||0)),v=Math.sqrt(dx*dx+dy*dy)/dt;
-  var w=e.pointerType==='pen'&&e.pressure>0?1+e.pressure*2.6:Math.max(1.1,Math.min(3,3.1-v*1.1));
-  return (q[2]||2)*.6+w*.4}
-function startDraw(e){
-  if(e.button>0)return;if(touch&&!pad.classList.contains('drawing')&&e.pointerType==='touch')return;
-  e.preventDefault();cv.setPointerCapture(e.pointerId);
-  if(isDemo){cancelAnimationFrame(demoAnim);strokes=[];isDemo=false;pen.classList.remove('on')}
+/* drawing engine: Alex's splotch-draw.js. A stroke stores points as fractions of the sheet width. */
+cv.addEventListener('pointerdown',function(e){
+  if(touch&&!pad.classList.contains('drawing')&&e.pointerType==='touch')return;
+  if(isDemo){cancelAnimationFrame(demoAnim);isDemo=false;pen.classList.remove('on');sp.load([])}
   if(cleaned){cleaned=null;cl.innerHTML='';pad.classList.remove('cleaned')}
-  var p=pos(e);p[2]=2;p[3]=e.timeStamp;cur={pts:[p]};redraw();setHint('Keep going, then press Clean it up.')}
-function moveDraw(e){if(!cur)return;var ev=e.getCoalescedEvents?e.getCoalescedEvents():[e];if(!ev.length)ev=[e];
-  ev.forEach(function(x){var q=cur.pts[cur.pts.length-1],p=pos(x);if(Math.abs(p[0]-q[0])*W+Math.abs(p[1]-q[1])*W<1.2)return;p[2]=width(p,q,x);p[3]=x.timeStamp;cur.pts.push(p)});redraw()}
-function endDraw(){if(!cur)return;strokes.push(cur);cur=null;redraw();tools()}
-cv.addEventListener('pointerdown',startDraw);cv.addEventListener('pointermove',moveDraw);
-cv.addEventListener('pointerup',endDraw);cv.addEventListener('pointercancel',endDraw);
+  setHint('Keep going, then press Clean it up.')});
+var sp=SplotchDraw.create(cv,{width:3.4,refWidth:800,color:[43,42,40],alpha:.92,onChange:function(){strokes=sp.toJSON();tools()}});
+function size(){var r=cv.getBoundingClientRect();W=r.width;H=r.height;sp.set('refWidth',Math.max(320,W));cl.setAttribute('viewBox','0 0 '+W+' '+H);if(cleaned)renderClean(false)}
+function P(p){return [p.x*W,p.y*W]}
 function setHint(t){if(hint)hint.textContent=t}
-function tools(){var e=!strokes.length;$('[data-undo]').disabled=e||isDemo;$('[data-clear]').disabled=e;$('[data-cleanup]').disabled=e}
+function tools(){var e=!strokes.length;$('[data-undo]').disabled=!sp.canUndo()||isDemo;$('[data-clear]').disabled=e;$('[data-cleanup]').disabled=e}
 
 /* clean up: simplify each stroke, then fit smooth curves through what is left */
 function rdp(pts,eps){if(pts.length<3)return pts.slice();var a=pts[0],b=pts[pts.length-1],dx=b[0]-a[0],dy=b[1]-a[1],L=Math.hypot(dx,dy)||1e-9,mx=0,ix=0;
@@ -1150,7 +1480,7 @@ function curve(pts,sx,sy,ox,oy){
   return d}
 function clean(){
   var eps=Math.max(.0022,.0035*(700/Math.max(W,320)));
-  return strokes.map(function(s){return rdp(avg(avg(s.pts.map(function(q){return [q[0],q[1]]}))),eps)})}
+  return strokes.map(function(s){return rdp(avg(avg(s.pts.map(function(q){return [q.x,q.y]}))),eps)})}
 function bbox(cs){var x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;cs.forEach(function(s){s.forEach(function(q){x0=Math.min(x0,q[0]);y0=Math.min(y0,q[1]);x1=Math.max(x1,q[0]);y1=Math.max(y1,q[1])})});return [x0,y0,x1,y1]}
 function stencilSVG(cs,sw){var b=bbox(cs),w=Math.max(b[2]-b[0],.02),h=Math.max(b[3]-b[1],.02),s=360/Math.max(w,h),ox=(400-w*s)/2-b[0]*s,oy=(400-h*s)/2-b[1]*s;
   return cs.map(function(c){return '<path pathLength="1" stroke-width="'+sw+'" d="'+curve(c,s,s,ox,oy)+'"/>'}).join('')}
@@ -1170,10 +1500,9 @@ function describe(){
   stN.textContent=lvl[0]+'. Pieces like this usually start around '+lvl[1]+'. Your artist reads every sketch before quoting.'}
 function doClean(){if(!strokes.length)return;cleaned=clean();pad.classList.add('cleaned');renderClean(true);setHint(isDemo?'That one is ours. Now try your own.':'Cleaned up. Send it, or draw over it.')}
 $('[data-cleanup]').addEventListener('click',doClean);
-$('[data-undo]').addEventListener('click',function(){strokes.pop();if(cleaned){cleaned=null;cl.innerHTML='';pad.classList.remove('cleaned')}redraw();tools()});
-$('[data-clear]').addEventListener('click',function(){cancelAnimationFrame(demoAnim);pen.classList.remove('on');strokes=[];isDemo=false;cleaned=null;cl.innerHTML='';pad.classList.remove('cleaned');redraw();tools();setHint('Draw anywhere on the sheet.')});
+$('[data-undo]').addEventListener('click',function(){if(cleaned){cleaned=null;cl.innerHTML='';pad.classList.remove('cleaned')}sp.undo();strokes=sp.toJSON();tools()});
+$('[data-clear]').addEventListener('click',function(){cancelAnimationFrame(demoAnim);pen.classList.remove('on');if(isDemo)sp.load([]);else sp.clear();isDemo=false;strokes=sp.toJSON();cleaned=null;cl.innerHTML='';pad.classList.remove('cleaned');tools();setHint('Draw anywhere on the sheet.')});
 $$('input[name=lw]').forEach(function(r){r.addEventListener('change',function(){if(cleaned)renderClean(false)})});
-cv.addEventListener('keydown',function(e){if((e.metaKey||e.ctrlKey)&&e.key==='z'){e.preventDefault();$('[data-undo]').click()}});
 /* phone: drawing is a mode, so the sheet never traps page scrolling */
 $('[data-pad-start]').addEventListener('click',function(){pad.classList.add('drawing');setHint('Draw with your finger.')});
 $('[data-pad-done]').addEventListener('click',function(){pad.classList.remove('drawing');if(strokes.length&&!cleaned)doClean()});
@@ -1196,19 +1525,18 @@ function demoStrokes(){
   if(!mob&&W<820){ox=W-W*.05-sz}
   function rnd(){seed=(seed*16807)%2147483647;return seed/2147483647-.5}
   demoSrc.forEach(function(dd){var p=d.createElementNS(ns,'path');p.setAttribute('d',dd);tmp.appendChild(p);var L=p.getTotalLength(),n=Math.max(8,Math.round(L/5)),pts=[],wob=0;
-    for(var i=0;i<=n;i++){var q=p.getPointAtLength(L*i/n);wob=wob*.86+rnd()*2.8;pts.push([(ox+q.x*sc+wob)/W,(oy+q.y*sc+wob*.7)/W,1.6+Math.abs(Math.sin(i/n*3.1))*1.2])}out.push({pts:pts})});
+    for(var i=0;i<=n;i++){var q=p.getPointAtLength(L*i/n);wob=wob*.86+rnd()*2.8;pts.push({x:(ox+q.x*sc+wob)/W,y:(oy+q.y*sc+wob*.7)/W,p:.75+.25*Math.abs(Math.sin(i/n*3.1))})}out.push({pts:pts})});
   tmp.remove();return out}
+function full(ss){return ss.map(function(x){return {pts:x.pts,pen:false,w:3.4,a:.92,c:[43,42,40]}})}
 function runDemo(){
-  strokes=demoStrokes();tools();
-  if(reduce){redraw();cleaned=clean();renderClean(false);return}
-  var all=strokes,total=all.reduce(function(a,s){return a+s.pts.length},0),t0=null,dur=2600;
-  strokes=[];pen.classList.add('on');
-  (function step(t){if(!isDemo)return;if(t0==null)t0=t;var k=Math.min(1,(t-t0)/dur),n=Math.floor(k*total),acc=0;
-    cx.setTransform(DPR,0,0,DPR,0,0);cx.clearRect(0,0,W,H);var last=null;
-    for(var i=0;i<all.length;i++){var s=all[i],m=Math.min(s.pts.length,n-acc);if(m<=0)break;drawStroke(s,m);last=P(s.pts[m-1]);acc+=s.pts.length}
-    if(last){pen.style.transform='translate('+(last[0]-15)+'px,'+(last[1]-116)+'px) rotate(-24deg)'}
-    if(k<1)demoAnim=requestAnimationFrame(step);else{strokes=all;pen.classList.remove('on');redraw();tools();cleaned=clean();describe();cleaned=null}})(performance.now())}
-size();new ResizeObserver(function(){var w=W;size();if(isDemo&&Math.abs(w-W)>40){cancelAnimationFrame(demoAnim);strokes=demoStrokes();redraw()}}).observe(cv);
+  var all=full(demoStrokes());
+  if(reduce){sp.load(all);strokes=sp.toJSON();tools();cleaned=clean();renderClean(false);return}
+  var total=all.reduce(function(a,s){return a+s.pts.length},0),t0=null,dur=2600,shown=-1;pen.classList.add('on');
+  (function step(t){if(!isDemo)return;if(t0==null)t0=t;var k=Math.min(1,(t-t0)/dur),n=Math.max(1,Math.floor(k*total)),acc=0,part=[],last=null;
+    if(n!==shown){shown=n;for(var i=0;i<all.length;i++){var s=all[i],m=Math.min(s.pts.length,n-acc);if(m<=0)break;part.push({pts:s.pts.slice(0,Math.max(2,m)),pen:false,w:s.w,a:s.a,c:s.c});last=P(s.pts[m-1]);acc+=s.pts.length}
+      sp.load(part);if(last)pen.style.transform='translate('+(last[0]-15)+'px,'+(last[1]-116)+'px) rotate(-24deg)'}
+    if(k<1)demoAnim=requestAnimationFrame(step);else{sp.load(all);strokes=sp.toJSON();pen.classList.remove('on');tools();cleaned=clean();describe();cleaned=null}})(performance.now())}
+size();new ResizeObserver(function(){var w=W;size();if(isDemo&&Math.abs(w-W)>40){cancelAnimationFrame(demoAnim);pen.classList.remove('on');sp.load(full(demoStrokes()));strokes=sp.toJSON();tools()}}).observe(cv);
 tools();setTimeout(runDemo,reduce?0:900);
 })();
 

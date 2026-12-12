@@ -1,0 +1,25 @@
+# Site Seen Studio
+
+> Site Seen Studio designs and builds custom websites for small local businesses, each one made to fit the business it belongs to. Based in Charleston, SC, and working with businesses anywhere. Pricing is quoted per project; ask for a free quote.
+
+Each site is built around one business: what it sells, how it talks and who walks in. The studio handles new websites, redesigns of existing sites, booking and ordering, menus, prices and schedules, Google and local search setup, and care after launch. The example sites on the Work page were designed and built by the studio to show the range; they are not client sites.
+
+## Key pages
+
+- [Home](https://siteseenstudio.com/): what the studio does, with example sites
+- [Work](https://siteseenstudio.com/work.html): example sites by kind of business, including a barbershop, a clothing boutique, a fishing charter, mobile detailing, a pilates studio and a tattoo studio
+- [Services](https://siteseenstudio.com/services.html): new websites, redesigns, booking and ordering, menus and schedules, local search, care after launch, and how pricing works
+- [How it works](https://siteseenstudio.com/how-it-works.html): six steps from the first message to launch day, and what happens after
+- [Questions](https://siteseenstudio.com/questions.html): what is needed to start, how long a site takes, how pricing works, who owns the site
+- [Get a quote](https://siteseenstudio.com/quote.html): a few lines about the business, and a reply by email, usually within a day
+
+## Contact
+
+- Email: alex@siteseenstudio.com
+- Quote form: https://siteseenstudio.com/quote.html
+
+## Optional
+
+- [Story](https://siteseenstudio.com/story.html): where the studio comes from
+- [Privacy](https://siteseenstudio.com/privacy.html)
+- [Terms](https://siteseenstudio.com/terms.html)

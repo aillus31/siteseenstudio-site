@@ -56,4 +56,3 @@
 ## Rules
 - The repo is PUBLIC: never commit passwords, API keys, tokens or client info. The Web3Forms access key and the Cloudflare analytics token are public by design; nothing else secret goes in.
 - Photos only from Unsplash or Pexels, credited.
-- Don't mention that sites are built with AI.

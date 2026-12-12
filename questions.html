@@ -841,6 +841,24 @@ html.wl .about .big .wd.on{opacity:1}
 html.fw .fword .ch{display:inline-block;transform:translateY(108%);transition:transform 1s var(--arrive);transition-delay:calc(var(--i)*55ms)}
 html.fw .fword.in .ch{transform:none}
 
+/* quote form: optional extras behind Add details (Dec 12) */
+.more{grid-column:1/-1;border-top:1.5px solid var(--line-strong);border-bottom:1.5px solid var(--line-strong)}
+.more>summary{list-style:none;display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px;padding:10px 0;cursor:pointer;font-weight:600;font-size:16px;line-height:1.3;-webkit-tap-highlight-color:transparent}
+.more>summary::-webkit-details-marker{display:none}
+.more>summary .opt{font-weight:400;color:var(--soft)}
+.more>summary small{display:block;font-weight:400;font-size:14px;color:var(--soft);margin-top:3px}
+.more>summary i{flex:none;display:grid;place-items:center;width:40px;height:40px;border-radius:50%;background:#fffdf8;box-shadow:inset 0 0 0 1.5px var(--line-strong);color:var(--deep);transition:transform .35s var(--arrive),background-color .2s}
+.more>summary i svg{width:14px;height:14px}
+.more[open]>summary i{transform:rotate(45deg)}
+.more>summary:focus-visible{outline:2px solid var(--deep);outline-offset:4px;border-radius:8px}
+.more[open]>summary small{display:none}
+.more-in{display:grid;grid-template-columns:1fr 1fr;gap:24px;padding:8px 0 28px}
+.js .more[open] .more-in{animation:more-in .4s var(--arrive)}
+@keyframes more-in{from{opacity:0;transform:translateY(-6px)}}
+@media (hover:hover) and (pointer:fine){.more>summary:hover i{background:var(--blue)}}
+@media (max-width:640px){.more-in{grid-template-columns:1fr;gap:20px;padding-bottom:22px}}
+@media (prefers-reduced-motion:reduce){.more>summary i{transition:none}.js .more[open] .more-in{animation:none}}
+
 /* ---------- pages beyond the home page ---------- */
 .phead{padding:clamp(128px,calc(var(--vu,1vh)*19),208px) 0 clamp(44px,6vw,88px)}
 .phead h1{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(76px,16.4vw,264px);line-height:.93;letter-spacing:.002em;color:var(--brown);margin-left:-.015em}
@@ -899,11 +917,10 @@ html.fw .fword.in .ch{transform:none}
 <main id="main" tabindex="-1">
 <div class="phead"><div class="wrap">
 <h1>Questions.</h1>
-<div class="prow"><p class="lede">Twelve plain answers about getting started, the build, cost and ownership.</p><p class="pnote">Something else? Ask it in <a class="lk" href="quote.html">the quote form</a> or by email, and it gets a reply, usually within a day.</p></div>
-<div class="qjump" role="group" aria-label="Jump to a group"><a class="pill line sm" href="#start">Before you start</a><a class="pill line sm" href="#build">While it is built</a><a class="pill line sm" href="#cost">Cost and ownership</a></div>
+<div class="prow"><p class="lede">Twelve plain answers.</p></div>
 </div></div>
 <section class="qg" id="start" aria-labelledby="start-h"><div class="wrap">
-<div class="qg-h"><h2 id="start-h">Before you start</h2><p>4 questions</p></div>
+<div class="qg-h"><h2 id="start-h">Before you start</h2></div>
 <div class="qs">
 <details><summary><span>What is needed to start?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><div><p>A few lines about your business, your current website or Instagram if you have one, and what you want the site to do. <a href="quote.html">The quote form</a> covers it.</p></div></div></details>
 <details><summary><span>Do I need photos or a logo?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><div><p>No. Send what you have. Where photos are missing, the studio chooses licensed photos that fit your services, and they can be swapped for your own later.</p></div></div></details>
@@ -912,7 +929,7 @@ html.fw .fword.in .ch{transform:none}
 </div>
 </div></section>
 <section class="qg" id="build" aria-labelledby="build-h"><div class="wrap">
-<div class="qg-h"><h2 id="build-h">While it is built</h2><p>4 questions</p></div>
+<div class="qg-h"><h2 id="build-h">While it is built</h2></div>
 <div class="qs">
 <details><summary><span>How long does it take?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><div><p>Most sites are ready within a week of getting your details. A site with booking, ordering or many pages can take a little longer, and the quote names the date before any work starts.</p></div></div></details>
 <details><summary><span>Who writes the text?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><div><p>The studio drafts it with you. You share the facts about your business, and the wording comes back for you to approve.</p></div></div></details>
@@ -921,9 +938,9 @@ html.fw .fword.in .ch{transform:none}
 </div>
 </div></section>
 <section class="qg" id="cost" aria-labelledby="cost-h"><div class="wrap">
-<div class="qg-h"><h2 id="cost-h">Cost and ownership</h2><p>4 questions</p></div>
+<div class="qg-h"><h2 id="cost-h">Cost and ownership</h2></div>
 <div class="qs">
-<details><summary><span>How does pricing work?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><div><p>Each project gets one fixed price, agreed in writing before any work starts. It depends on which services you pick, how many pages the site needs and whether it takes bookings or orders. <a href="services.html#pricing">How pricing works</a> has the full picture.</p></div></div></details>
+<details><summary><span>How does pricing work?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><div><p>Each project gets one fixed price, agreed in writing before any work starts. It depends on which services you pick, how many pages the site needs and whether it takes bookings or orders.</p></div></div></details>
 <details><summary><span>Who owns the site?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><div><p>You do. Once it is paid in full, the site belongs to you.</p></div></div></details>
 <details><summary><span>Who pays for hosting and the domain?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><div><p>Hosting and the domain are your own, in your name, and usually cost little. Exact figures are given in the quote.</p></div></div></details>
 <details><summary><span>Can the site change later?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><div><p>Yes. Hours, menus and prices change, and the site is built so updates are simple. How edits after launch work is set out in the quote.</p></div></div></details>
@@ -931,7 +948,7 @@ html.fw .fword.in .ch{transform:none}
 </div></section>
 <section class="cta" aria-labelledby="cta-h"><div class="wrap">
 <h2 id="cta-h">Get a quote.</h2>
-<div><p>The quickest way to an answer about your own site is to ask. Every request gets a reply, usually within a day.</p><div class="acts"><a class="pill dark go" href="quote.html">Get a quote <i><svg viewBox="0 0 14 14" fill="none" stroke="#2a1d15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></i></a><a class="pill line" href="how-it-works.html">How it works</a></div></div>
+<div><p>Something else? Ask in the form.</p><div class="acts"><a class="pill dark go" href="quote.html">Get a quote <i><svg viewBox="0 0 14 14" fill="none" stroke="#2a1d15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></i></a><a class="pill line" href="how-it-works.html">How it works</a></div></div>
 </div></section>
 </main>
 <footer class="dark"><div class="wrap">
@@ -1283,6 +1300,30 @@ var WEB3FORMS_KEY = "e842d193-0e8c-4f1a-9d2d-fc0c11f3e5be";
       var a2=f>.7?k:-1;
       if(a2!==cur){if(cur>-1)cl[cur].classList.remove('on');if(a2>-1){cl[a2].classList.add('on');ct.textContent=two(a2+1)+' / '+two(n)}cur=a2}
     });
+    /* fx-swipe: on touch screens one swipe moves one step (start, each number, end) instead of a long free scroll */
+    if(matchMedia('(pointer:coarse)').matches){
+      var anim=0,busy=false,y0=0,ty=0,on=false,lastY=scrollY;
+      function jump(y){scrollTo({top:y,left:0,behavior:'instant'})}
+      function stops(){var top=wrap.getBoundingClientRect().top+scrollY,tot=wrap.offsetHeight-VH,L=INTRO+n-.2,a=[top];
+        for(var i=0;i<n;i++)a.push(top+tot*Math.min(1,(INTRO+i+.6)/L));a.push(top+tot);return a}
+      function near(a,y){var b=0;for(var i=1;i<a.length;i++)if(Math.abs(a[i]-y)<Math.abs(a[b]-y))b=i;return b}
+      function inside(){var r=wrap.getBoundingClientRect();return r.top<=2&&r.bottom>=VH-2}
+      function go(y){cancelAnimationFrame(anim);var from=scrollY,dist=y-from,dur=Math.min(720,Math.max(420,Math.abs(dist)*.9)),st=null;busy=true;
+        if(Math.abs(dist)<2){jump(y);busy=false;return}
+        (function step(t){if(st==null)st=t;var k=Math.min(1,(t-st)/dur),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;jump(from+dist*e);
+          if(k<1)anim=requestAnimationFrame(step);else{busy=false;lastY=scrollY}})(performance.now())}
+      addEventListener('touchstart',function(e){on=inside();y0=ty=e.touches[0].clientY},{passive:true});
+      addEventListener('touchmove',function(e){ty=e.touches[0].clientY;if(on||busy)e.preventDefault()},{passive:false});
+      addEventListener('touchend',function(e){if(!on)return;on=false;var dy=y0-(e.changedTouches[0]?e.changedTouches[0].clientY:y0);
+        if(Math.abs(dy)<24)return;var a=stops(),m=a.length-1,i=near(a,scrollY),vh=VH;
+        if(dy>0)go(i>=m-1?a[m]+(i===m?vh*.7:2):a[i+1]);else go(i===0?a[0]-vh*.7:a[i-1])},{passive:true});
+      /* a fling from outside stops at the edge of the section, so the numbers are never skipped */
+      var rz=0;addEventListener('resize',function(){rz=Date.now();lastY=scrollY});
+      addEventListener('scroll',function(){if(busy||Date.now()-rz<600){lastY=scrollY;return}var y=scrollY,a=stops();
+        if(lastY<a[0]-1&&y>a[0]+4&&y<a[a.length-1]){jump(a[0]);on=true;y0=ty}
+        else if(lastY>a[a.length-1]+1&&y<a[a.length-1]-4&&y>a[0]){jump(a[a.length-1]);on=true;y0=ty}
+        lastY=scrollY},{passive:true});
+    }
   })();
 })();
 
@@ -1309,6 +1350,12 @@ var WEB3FORMS_KEY = "e842d193-0e8c-4f1a-9d2d-fc0c11f3e5be";
     root.classList.add('fw');
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.disconnect();fw.classList.add('in')}})},{threshold:.35});io.observe(fw);
   })();
+})();
+
+/* quote form: Add details starts open on wide screens, and opens when a field inside already has a value */
+(function(){var m=document.getElementById('q-more');if(!m)return;
+  var filled=[].some.call(m.querySelectorAll('input[type=text],select,textarea'),function(e){return e.value})||m.querySelector('input[name=needs]:checked');
+  if(filled||matchMedia('(min-width:900px)').matches)m.open=true;
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "06e93a301a7948e6877346062781d6a1"}'></script><!-- End Cloudflare Web Analytics -->

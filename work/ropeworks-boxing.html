@@ -514,6 +514,24 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){.ss-back,.ss-back svg{transition:none}}
 @media print{.ss-back{display:none}}
 </style>
+<style id="ssq-css">
+@font-face{font-family:"SSQ Anton";src:url(../assets/fonts/anton-latin.woff2) format("woff2");font-display:swap}
+.ssq{position:relative;z-index:5;background:#2a1d15;color:#efe6d6;padding:clamp(56px,9vw,104px) 0;font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left}
+.ssq *{box-sizing:border-box;margin:0}
+.ssq-in{max-width:1120px;margin:0 auto;padding:0 clamp(20px,5vw,56px);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px 56px;align-items:end}
+.ssq-k{grid-column:1/-1;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.02em;color:#c8b9a3;text-transform:none}
+.ssq-k i{display:block;width:22px;height:22px;flex:none;border-radius:6px;background:#4a3426;box-shadow:inset 0 0 0 1.5px #a9cdea}
+.ssq-h{font-family:"SSQ Anton",Impact,"Arial Narrow Bold",sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(38px,6.2vw,76px);line-height:.98;letter-spacing:.005em;color:#efe6d6;text-wrap:balance}
+.ssq-p{font-size:17px;line-height:1.55;color:#d9cdbb;max-width:30em;text-wrap:pretty}
+.ssq-a{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:22px}
+.ssq-b{display:inline-flex;align-items:center;gap:14px;min-height:52px;padding:0 8px 0 22px;border-radius:999px;background:#efe6d6;color:#2a1d15;font-weight:600;font-size:16px;text-decoration:none;transition:transform .2s cubic-bezier(.16,1,.3,1)}
+.ssq-b span{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#a9cdea;font-size:18px;line-height:1}
+.ssq-b:active{transform:scale(.97)}
+.ssq-l{display:inline-flex;align-items:center;min-height:44px;color:#efe6d6;font-weight:500;font-size:15px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(239,230,214,.45)}
+.ssq a:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
+@media (hover:hover) and (pointer:fine){.ssq-b:hover{transform:translateY(-2px)}.ssq-l:hover{text-decoration-color:#efe6d6}}
+@media (max-width:760px){.ssq-in{grid-template-columns:1fr;gap:18px}.ssq-a{margin-top:6px}}
+</style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to the main content</a>
@@ -891,6 +909,16 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
 
 </main>
 
+<section class="ssq" aria-labelledby="ssq-h">
+<div class="ssq-in">
+<p class="ssq-k"><i aria-hidden="true"></i>Example site by Site Seen Studio</p>
+<h2 class="ssq-h" id="ssq-h">Want a site like this for your business?</h2>
+<div>
+<p class="ssq-p">Each site is built around one business: what it sells, how it talks, who walks in. Free quote, usually within a day.</p>
+<div class="ssq-a"><a class="ssq-b" href="../quote.html">Get a quote <span aria-hidden="true">&rarr;</span></a><a class="ssq-l" href="../work.html">See the other examples</a></div>
+</div>
+</div>
+</section>
 <footer class="ft ink">
   <div class="wrap">
     <div class="ft__g">

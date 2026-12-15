@@ -158,7 +158,7 @@ button,select,input{font:inherit;color:inherit}
 .gal__row::-webkit-scrollbar{display:none}
 .gal__row.is-drag{scroll-snap-type:none;cursor:grabbing;user-select:none}
 @media (hover:hover) and (pointer:fine){.gal__row{cursor:grab}}
-.gal__c{flex:none;width:clamp(232px,22.6vw,360px);scroll-snap-align:start}
+.gal__c{flex:none;width:clamp(232px,21vw,340px);scroll-snap-align:start}
 .gal__im{aspect-ratio:2/3;overflow:hidden;background:var(--panel)}
 .gal__im img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) sepia(.12) contrast(1.08) brightness(.96);-webkit-user-drag:none;user-select:none}
 .gal__c figcaption{display:flex;justify-content:space-between;gap:12px;padding-top:12px}
@@ -247,7 +247,7 @@ button,select,input{font:inherit;color:inherit}
 .kit__h{margin-bottom:14px;font-family:var(--lab);font-weight:400;font-size:12px;letter-spacing:.08em;line-height:1.5;color:var(--grey)}
 .kit__l{border-top:1px solid var(--line)}
 .kit__l li{display:flex;align-items:baseline;justify-content:space-between;gap:20px;padding:clamp(10px,1.2vw,17px) 0 clamp(7px,.9vw,13px);border-bottom:1px solid var(--line)}
-.kit__l span{font-family:var(--disp);font-weight:400;font-size:clamp(38px,5.6vw,82px);line-height:.95;text-transform:uppercase}
+.kit__l span{font-family:var(--disp);font-weight:400;font-size:clamp(38px,5.2vw,76px);line-height:.95;text-transform:uppercase}
 .kit__l b{flex:none;font-family:var(--lab);font-weight:400;font-size:12px;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;color:var(--grey)}
 
 /* YOUR FIRST CLASS: the one light section */
@@ -395,6 +395,8 @@ body.has-rbar .ft{padding-bottom:96px}
   .co__list{grid-template-columns:1fr;gap:28px}
   .coach__ph{aspect-ratio:1/1.08}
 }
+/* wide screens: square portraits so the three coaches fit one screen */
+@media (min-width:1000px){.coach__ph{aspect-ratio:1/1}}
 
 /* HOUSE RULES and FIND THE DOOR */
 .find__g{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,5vw,80px);align-items:start}
@@ -416,10 +418,17 @@ body.has-rbar .ft{padding-bottom:96px}
 .hours{width:100%;border-collapse:collapse;font-size:16px}
 .hours caption{padding-bottom:10px;text-align:left;font-family:var(--lab);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--grey)}
 .hours caption span.open{color:var(--acc-hi)}
-.hours th,.hours td{padding:10px 0;border-top:1px solid var(--line);text-align:left;font-weight:400;vertical-align:baseline}
+.hours th,.hours td{padding:8px 0;border-top:1px solid var(--line);text-align:left;font-weight:400;vertical-align:baseline}
 .hours td{text-align:right;font-family:var(--lab);font-size:13px;letter-spacing:.02em;white-space:nowrap}
 .hours tr.is-today th{color:var(--acc-hi)}
 .hours tr.is-today th::after{content:" (today)"}
+/* wide screens: a shallower map and a little less air, so rules, map and hours fit one screen */
+@media (min-width:1000px){
+  .find{padding-top:clamp(56px,5.8vw,84px);padding-bottom:clamp(56px,5.8vw,84px)}
+  .map{margin-top:28px}
+  .map svg{aspect-ratio:720/372}
+  .find__d{margin-top:20px}
+}
 @media (max-width:860px){.find__g{grid-template-columns:1fr}}
 @media (max-width:560px){.find__d{grid-template-columns:1fr}.map svg{aspect-ratio:1/1}}
 
@@ -863,12 +872,12 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
           <path d="M570-10C540 150 600 330 570 530" fill="none" stroke="#ece6da" stroke-opacity=".34" stroke-width="1.5"/>
           <path d="M570-10C540 150 600 330 570 530" fill="none" stroke="#ece6da" stroke-opacity=".34" stroke-width="9" stroke-dasharray="1.5 9"/>
           <!-- the two cross streets, both bridge the river -->
-          <path d="M0 104h720M0 446h720" fill="none" stroke="#4a443c" stroke-width="11"/>
+          <path d="M0 120h720M0 420h720" fill="none" stroke="#4a443c" stroke-width="11"/>
           <!-- the gym's street -->
           <path d="M386 0v520" fill="none" stroke="#5c554b" stroke-width="13"/>
           <g class="lab">
-            <text x="412" y="84">North bridge</text>
-            <text x="412" y="426">South bridge</text>
+            <text x="412" y="101">North bridge</text>
+            <text x="412" y="400">South bridge</text>
             <text x="244" y="160">River side</text>
             <text transform="translate(120 275) rotate(-90)" text-anchor="middle">French Broad</text>
           </g>

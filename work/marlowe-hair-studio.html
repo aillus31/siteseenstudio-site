@@ -48,6 +48,7 @@ em,.it{font-family:var(--serif);font-style:italic;font-weight:400}
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border-radius:999px;background:transparent;color:var(--ink);border:1px solid var(--line-2);font-size:15px;font-weight:600;text-decoration:none;transition:background-color .25s,color .25s,border-color .25s,transform .2s}
 .btn svg{width:17px;height:10px;transition:transform .3s var(--arrive)}
 .btn.clay{background:var(--clay);border-color:var(--clay);color:var(--cream)}
+.btn.ink{background:var(--ink);border-color:var(--ink);color:var(--cream)}
 .btn:active{transform:scale(.98)}
 @media (hover:hover){.btn:hover{background:var(--ink);border-color:var(--ink);color:var(--cream)}.btn:hover svg{transform:translateX(4px)}.btn.clay:hover{background:var(--clay-d);border-color:var(--clay-d)}}
 .lnk{display:inline-flex;align-items:center;gap:12px;min-height:44px;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;text-decoration:none}
@@ -126,11 +127,10 @@ em,.it{font-family:var(--serif);font-style:italic;font-weight:400}
 
 /* the menu: an editorial price list */
 .menu{padding:0 0 var(--sec)}
-.menu .wrap>.rule{border-top:1px solid var(--line-2);padding-top:clamp(56px,7vw,100px)}
-.menu-top{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:end;margin-bottom:clamp(36px,4.6vw,68px)}
-.menu-top .lab{grid-column:1/-1;color:var(--soft);margin-bottom:clamp(16px,2vw,28px)}
-.menu-top .h2{grid-column:1/9;max-width:11.5em}
-.menu-note{grid-column:10/-1;font-size:14px;line-height:1.55;color:var(--soft);padding-bottom:8px}
+.sec-top{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:end;margin-bottom:clamp(36px,4.6vw,68px)}
+.sec-top .lab{grid-column:1/-1;color:var(--soft);margin-bottom:clamp(16px,2vw,28px)}
+.sec-top .h2{grid-column:1/9;max-width:11.5em}
+.sec-note{grid-column:10/-1;font-size:14px;line-height:1.55;color:var(--soft);padding-bottom:8px}
 .menu-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(34px,4vw,56px) clamp(32px,6vw,96px);align-items:start}
 .grp-h{display:flex;justify-content:space-between;align-items:baseline;padding-bottom:14px;border-bottom:1px solid var(--line-2)}
 .grp-h b{font-weight:500}
@@ -155,94 +155,120 @@ em,.it{font-family:var(--serif);font-style:italic;font-weight:400}
 .js .fu{opacity:0;transform:translateY(20px)}
 .js .fu.in{opacity:1;transform:none;transition:opacity .9s,transform 1.1s var(--arrive)}
 
-/* colour room */
-.tone{position:relative;padding:var(--sec) 0;color:var(--cream);background:var(--deep);overflow:hidden;transition:background-color 1s}
-.tone::before{content:"";position:absolute;inset:-20%;background:radial-gradient(40% 50% at 72% 45%,var(--t1,#b56a3c) 0%,transparent 70%),radial-gradient(35% 40% at 30% 80%,var(--t2,#5a2c1b) 0%,transparent 70%);opacity:.75;transition:background .9s}
-.tone .wrap{position:relative}
-.tone .lab{color:#e5c3a8}
-.tone-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,96px);align-items:center;margin-top:34px}
-.tone .h2 em{color:#f0cfb4}
-.tone-desc{margin-top:26px;min-height:7.5em}
-.tone-desc h3{font-family:var(--serif);font-weight:400;font-size:clamp(30px,3vw,40px)}
-.tone-desc p{color:#d8c8bb;margin-top:8px;max-width:30em}
-.tone-desc dl{display:flex;gap:28px;margin-top:18px;font-size:14px}
-.tone-desc dt{color:#b9a597;font-size:12px;letter-spacing:.12em;text-transform:uppercase}
-.tone-desc dd{font-weight:600}
-.chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}
-.chip{display:inline-flex;align-items:center;gap:10px;min-height:48px;padding:0 18px 0 8px;border-radius:999px;border:1px solid var(--line-d);background:rgba(255,255,255,.04);color:var(--cream);font-size:14px;font-weight:600;transition:background-color .3s,border-color .3s}
-.chip i{width:32px;height:32px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
-.chip[aria-pressed=true]{background:var(--cream);color:var(--ink);border-color:var(--cream)}
-.tone-pic{position:relative;aspect-ratio:4/5;border-radius:999px 999px 20px 20px;overflow:hidden;max-width:470px;justify-self:end;width:100%}
-.tone-pic img{width:100%;height:100%;object-fit:cover;filter:sepia(var(--sep,.2)) hue-rotate(var(--hue,0deg)) saturate(var(--sat,1)) brightness(var(--bri,1));transition:filter .9s}
-.tone-pic figcaption{position:absolute;right:16px;bottom:16px;font-size:12px;color:#f7f1ea;background:rgba(31,23,20,.55);padding:6px 12px;border-radius:999px}
-/* finder */
-.finder{padding:var(--sec) 0;background:var(--shell)}
-.finder-in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,96px)}
-.q{margin-top:34px}
-.q p{font-weight:600;margin-bottom:12px}
-.opts{display:flex;flex-wrap:wrap;gap:10px}
-.opts button{min-height:46px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--cream);font-size:14.5px;font-weight:500;transition:background-color .25s,color .25s,border-color .25s}
-.opts button[aria-pressed=true]{background:var(--ink);color:var(--cream);border-color:var(--ink)}
-.result{align-self:start;position:sticky;top:110px;background:var(--cream);border-radius:24px;padding:clamp(26px,3.4vw,44px);box-shadow:0 30px 60px -30px rgba(42,32,28,.35)}
-.result .lab{margin-bottom:14px}
-.result h3{font-family:var(--serif);font-weight:400;font-size:clamp(34px,3.6vw,50px);line-height:1}
-.result p{color:var(--soft);margin-top:14px}
-.result dl{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:26px 0;padding:20px 0;border-block:1px solid var(--line)}
-.result dt{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--soft)}
-.result dd{font-family:var(--serif);font-size:26px}
-.result.flip{animation:flip .55s var(--arrive)}
-@keyframes flip{from{opacity:.2;transform:translateY(10px)}}
-/* visit steps */
-.steps{padding:var(--sec) 0}
-.steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,2.4vw,32px);margin-top:clamp(34px,5vw,60px)}
-.step figure{aspect-ratio:3/4;border-radius:18px;overflow:hidden;background:var(--sand)}
-.step:nth-child(2){margin-top:clamp(0px,6vw,80px)}
-.step img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--arrive)}
+/* colour room: a spread, photo left, tones right */
+.tone{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));background:var(--shell)}
+.tone-pic{position:relative;min-height:clamp(560px,calc(var(--vu,1vh)*92),860px);background:var(--sand);overflow:hidden}
+.tone-pic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 40%;filter:sepia(var(--sep,.2)) hue-rotate(var(--hue,0deg)) saturate(var(--sat,1)) brightness(var(--bri,1));transition:filter .9s}
+.tone-pic::after{content:"";position:absolute;left:0;right:0;bottom:0;height:120px;background:linear-gradient(180deg,rgba(29,20,14,0),rgba(29,20,14,.55))}
+.tone-pic figcaption{position:absolute;z-index:1;left:var(--pad);right:var(--pad);bottom:22px;display:flex;justify-content:space-between;gap:12px;color:var(--cream)}
+.tone-t{display:flex;flex-direction:column;justify-content:center;padding:var(--sec) var(--pad) var(--sec) clamp(28px,5.4vw,88px)}
+.tone-t>.lab{color:var(--soft)}
+.tone-t .h2{font-size:clamp(36px,4.2vw,64px);margin-top:clamp(16px,2vw,28px);max-width:11em}
+.chips{display:flex;flex-wrap:wrap;gap:14px 18px;margin-top:clamp(30px,3.6vw,52px)}
+.chip{display:inline-flex;flex-direction:column;align-items:center;gap:12px;min-width:60px;padding:6px 0 4px;border:0;background:none;font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);transition:color .3s}
+.chip i{display:block;width:52px;height:52px;border-radius:50%;background:var(--c);box-shadow:inset 0 0 0 1px rgba(29,26,24,.16);outline:1.5px solid transparent;outline-offset:5px;transition:outline-color .3s,transform .3s var(--arrive)}
+.chip[aria-pressed=true]{color:var(--clay-d);font-weight:600}
+.chip[aria-pressed=true] i{outline-color:var(--clay)}
+@media (hover:hover){.chip:hover{color:var(--ink)}.chip:hover i{transform:scale(1.06)}}
+.tone-desc{margin-top:clamp(28px,3.2vw,46px);padding-top:clamp(22px,2.4vw,32px);border-top:1px solid var(--line-2);min-height:13.5em}
+.tone-desc h3{font-family:var(--serif);font-weight:400;font-size:clamp(30px,2.9vw,42px);line-height:1.1}
+.tone-desc p{color:var(--soft);margin-top:10px;max-width:30em}
+.tone-desc dl{display:flex;flex-wrap:wrap;gap:14px 44px;margin-top:22px}
+.tone-desc dt,.result dt{font-size:12px;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
+.tone-desc dd{font-weight:600;margin-top:3px}
+
+/* shared section top: label, heading, a short note on the right */
+.rule{border-top:1px solid var(--line-2);padding-top:clamp(56px,7vw,100px)}
+
+/* go: the grow-out, one head of hair at three dates */
+.go{padding:var(--sec) 0}
+.go-cols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+.go-cap{display:flex;justify-content:space-between;gap:12px;padding-bottom:14px;border-bottom:1px solid var(--line-2)}
+.go-cap b{font-weight:500}
+.go-cap span{color:var(--soft)}
+.go-col figure{display:none;position:relative;margin-top:16px;aspect-ratio:1/.92;background:var(--go-bg,#ebe1d6);transition:background-color .9s}
+.go.on .go-col figure{display:block}
+.go-col canvas{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:pan-y}
+.go-col h3{font-family:var(--serif);font-weight:400;font-size:clamp(23px,2.1vw,30px);line-height:1.15;margin-top:20px}
+.go-col>p:last-child{color:var(--soft);font-size:15.5px;margin-top:8px;max-width:27em}
+.sec-note b{color:var(--ink);font-weight:600}
+@media (hover:hover) and (pointer:fine){.go-col canvas{cursor:ew-resize}}
+
+/* first visit: three numbered columns */
+.steps{padding:0 0 var(--sec)}
+.steps-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px)}
+.step figure{aspect-ratio:5/4;overflow:hidden;background:var(--sand);margin-top:16px}
+.step img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--arrive)}
 @media (hover:hover){.step:hover img{transform:scale(1.04)}}
-.step b{display:block;font-family:var(--serif);font-style:italic;font-weight:400;font-size:22px;color:var(--clay);margin-top:20px}
-.step h3{font-family:var(--serif);font-weight:400;font-size:30px;line-height:1.05;margin-top:2px}
-.step p{color:var(--soft);font-size:15.5px;margin-top:8px}
+.step h3{font-family:var(--serif);font-weight:400;font-size:clamp(23px,2.1vw,30px);line-height:1.15;margin-top:20px}
+.step-b>p:last-child{color:var(--soft);font-size:15.5px;margin-top:8px;max-width:27em}
+
+/* book: the two-question finder in a cream card */
+.book{background:var(--shell);padding:var(--sec) 0}
+.book-card{background:var(--cream);display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);padding:clamp(26px,4.6vw,68px);box-shadow:0 30px 70px -50px rgba(29,26,24,.5)}
+.book-q{padding-right:clamp(26px,4.4vw,68px)}
+.book-q>.lab,.result>.lab{color:var(--soft)}
+.book-q .h2{font-size:clamp(36px,4.6vw,70px);margin-top:clamp(14px,1.8vw,24px)}
+.q{margin-top:clamp(26px,2.8vw,38px)}
+.q>p{font-size:15px;font-weight:600;margin-bottom:12px}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opts button{min-height:46px;padding:0 19px;border-radius:999px;border:1px solid var(--line-2);background:transparent;font-size:14.5px;font-weight:500;transition:background-color .25s,color .25s,border-color .25s}
+.opts button[aria-pressed=true]{background:var(--ink);color:var(--cream);border-color:var(--ink)}
+@media (hover:hover){.opts button:hover{border-color:var(--ink)}}
+.result{border-left:1px solid var(--line);padding-left:clamp(26px,4.4vw,68px);display:flex;flex-direction:column}
+.result h3{font-family:var(--serif);font-weight:400;font-size:clamp(32px,3.5vw,52px);line-height:1.05;margin-top:14px}
+.result h3+p{color:var(--soft);margin-top:14px;min-height:4.8em}
+.result dl{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:22px 0 0;padding:18px 0;border-block:1px solid var(--line)}
+.result dd{font-family:var(--serif);font-size:clamp(22px,2vw,27px);line-height:1.2;margin-top:4px}
+.book-addr{font-size:14.5px;color:var(--soft);margin-top:auto;padding-top:22px}
+.book-act{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.result.flip h3,.result.flip h3+p,.result.flip dl{animation:flip .55s var(--arrive)}
+@keyframes flip{from{opacity:.2;transform:translateY(10px)}}
+
 /* visit */
-.visit{background:var(--deep);color:var(--cream);padding:var(--sec) 0}
-.visit-grid{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:clamp(30px,5vw,70px);margin-top:44px}
-.visit .h2 em{color:#f0cfb4}
-.visit h3{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:#b9a597;font-weight:600;margin-bottom:14px}
-.visit li{display:flex;justify-content:space-between;gap:20px;padding:10px 0;border-bottom:1px solid var(--line-d);font-size:15.5px}
-.visit li span:last-child{color:#d8c8bb}
-.visit .btn{background:var(--cream);color:var(--ink);border-color:var(--cream);margin-top:28px}
-.visit p{color:#d8c8bb;font-size:15.5px}
-.visit a.tel{font-family:var(--serif);font-size:34px;text-decoration:none;display:inline-block;margin-top:6px}
-.ftr{background:var(--deep);color:#b9a597;border-top:1px solid var(--line-d);padding:30px 0 40px;font-size:14px}
-.ftr .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+.visit{padding:var(--sec) 0}
+.visit-in{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:24px;align-items:start}
+.visit-l{grid-column:1/6}
+.visit-l>.lab{color:var(--soft)}
+.visit-l .h2{font-size:clamp(36px,4.3vw,66px);margin-top:clamp(14px,1.8vw,24px)}
+.visit-p{color:var(--soft);margin-top:22px;max-width:26em}
+.tel{display:inline-flex;align-items:center;min-height:48px;font-family:var(--serif);font-size:clamp(26px,2.4vw,34px);text-decoration:none;margin-top:14px}
+.visit-l .lnk{display:flex;width:fit-content;margin-top:6px}
+.visit-r{grid-column:7/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:36px clamp(24px,3.4vw,52px)}
+.visit li{display:flex;justify-content:space-between;gap:20px;padding:15px 0;border-bottom:1px solid var(--line);font-size:15.5px}
+.visit li span:last-child{color:var(--soft);text-align:right}
+.visit-ph{grid-column:1/-1;aspect-ratio:16/6.4;overflow:hidden;background:var(--sand)}
+.visit-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 46%}
+
+.ftr{background:var(--ink);color:#b3a89d;border-top:1px solid var(--line-d);padding:30px 0 40px;font-size:14px}
+.ftr .wrap{display:flex;justify-content:space-between;gap:12px 28px;flex-wrap:wrap}
 .ftr a{color:var(--cream)}
-/* reveal */
-.js .rv{opacity:0;transform:translateY(28px)}
-.rv.in{opacity:1;transform:none;transition:opacity .9s,transform 1.1s var(--arrive)}
+
 /* booking note */
-dialog.slip{border:0;padding:0;border-radius:24px;max-width:min(520px,calc(100vw - 32px));background:var(--cream);color:var(--ink);box-shadow:0 40px 80px rgba(0,0,0,.35)}
-dialog.slip::backdrop{background:rgba(31,23,20,.55);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
-.slip-in{padding:clamp(26px,4vw,40px)}
-.slip h2{font-family:var(--serif);font-weight:400;font-size:40px;line-height:1;margin:10px 0 14px}
+dialog.slip{border:0;padding:0;border-radius:4px;max-width:min(520px,calc(100vw - 32px));background:var(--cream);color:var(--ink);box-shadow:0 40px 80px rgba(0,0,0,.35)}
+dialog.slip::backdrop{background:rgba(29,26,24,.6);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.slip-in{padding:clamp(26px,4vw,44px)}
+.slip .lab{color:var(--soft)}
+.slip h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,5vw,42px);line-height:1.05;margin:12px 0 14px}
 .slip p{color:var(--soft)}
-.slip .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.slip .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
 .slip .btn{min-height:48px;font-size:14px}
 
 /* widths */
+@media (max-width:1080px){
+  .book-card{grid-template-columns:1fr}
+  .book-q{padding-right:0}
+  .result{border-left:0;border-top:1px solid var(--line);padding-left:0;padding-top:clamp(26px,4vw,40px);margin-top:clamp(28px,4vw,44px)}
+  .result h3+p{min-height:0}
+  .visit-l,.visit-r{grid-column:1/-1}
+  .visit-r{margin-top:clamp(36px,5vw,56px)}
+}
 @media (max-width:980px){
   .state .lab,.state-h{grid-column:1/-1}
   .state-copy{grid-column:1/8;grid-row:3}
   .state-ph{grid-column:8/-1;grid-row:3;margin-top:clamp(30px,4.4vw,68px)}
-  .menu-top .h2{grid-column:1/-1}
-  .menu-note{grid-column:1/-1;max-width:34em;margin-top:18px;padding:0}
-  .tone-grid,.finder-in{grid-template-columns:1fr}
-  .tone-pic{justify-self:center;max-width:380px}
-  .result{position:relative;top:0}
-  .steps-grid{grid-template-columns:1fr}
-  .step{display:grid;grid-template-columns:120px 1fr;gap:18px;align-items:center}
-  .step figure{aspect-ratio:1}
-  .step b{margin-top:0}
-  .step:nth-child(2){margin-top:0}
-  .visit-grid{grid-template-columns:1fr}
+  .sec-top .h2{grid-column:1/-1}
+  .sec-note{grid-column:1/-1;max-width:34em;margin-top:18px;padding:0}
 }
 @media (max-width:760px){
   .concept .bk-l{display:none}.concept .bk-s{display:inline}
@@ -273,42 +299,38 @@ dialog.slip::backdrop{background:rgba(31,23,20,.55);-webkit-backdrop-filter:blur
   .svc-x{grid-column:3;grid-row:1}
   .svc-t{grid-column:1;grid-row:2}
   .svc-p{grid-column:2/4;grid-row:2}
+  .tone{grid-template-columns:1fr}
+  .tone-pic{min-height:0;aspect-ratio:1/1.06}
+  .tone-t{padding:clamp(48px,12vw,72px) var(--pad) clamp(36px,9vw,52px)}
+  .tone-desc{min-height:13em}
+  .chips{gap:12px 9px;justify-content:space-between}
+  .chip{min-width:46px;font-size:10.5px;letter-spacing:.1em;gap:10px}
+  .chip i{width:46px;height:46px;outline-offset:4px}
+  .go-cols{grid-template-columns:1fr;gap:28px}
+  .go-col{display:grid;grid-template-columns:116px minmax(0,1fr);column-gap:18px;align-content:start}
+  .go-cap{grid-column:2;align-self:start}
+  .go-col figure{grid-column:1;grid-row:1/4;margin-top:0;aspect-ratio:auto;min-height:190px}
+  .go:not(.on) .go-col{display:block}
+  .go-col h3{grid-column:2;margin-top:14px}
+  .go-col>p:last-child{grid-column:2}
+  .steps-grid{grid-template-columns:1fr;gap:28px}
+  .step{display:grid;grid-template-columns:116px minmax(0,1fr);column-gap:18px;align-content:start}
+  .step .go-cap{grid-column:2;grid-row:1}
+  .step figure{grid-column:1;grid-row:1/3;margin-top:0;aspect-ratio:auto;min-height:150px}
+  .step-b{grid-column:2;grid-row:2}
+  .step h3{margin-top:14px}
+  .visit-r{grid-template-columns:1fr}
+  .visit-ph{aspect-ratio:16/10}
   .result dd{font-size:21px}
+  .book{padding:clamp(20px,5vw,40px) 0}
+  .book .wrap{padding:0 clamp(12px,3vw,20px)}
+  .book-act .btn{flex:1 1 auto}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important}
-  .js .fu,.js .rv{opacity:1;transform:none}
+  .js .fu{opacity:1;transform:none}
   html{scroll-behavior:auto}
 }
-/* go: the grow-out (signature feature) */
-.go{padding:var(--sec) 0;background:var(--porcelain)}
-.go-in{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,96px);align-items:center}
-.go-pic{position:relative;aspect-ratio:4/5;width:100%;max-width:470px;border-radius:20px 20px 999px 999px;overflow:hidden;background:var(--go-bg,#efe6da);box-shadow:inset 0 0 0 1px var(--line);transition:background-color .9s}
-.go-pic canvas,.go-pic img{position:absolute;inset:0;width:100%;height:100%;display:block}
-.go-pic img{object-fit:cover}
-.go-pic canvas{touch-action:pan-y}
-.go .lab{margin-bottom:18px}
-.go .h2 em{color:var(--clay)}
-.go-wks{display:flex;flex-wrap:wrap;gap:10px;margin-top:34px}
-.go-wks button{min-height:46px;padding:0 20px;border-radius:999px;border:1px solid var(--line);background:var(--cream);color:var(--ink);font-size:14.5px;font-weight:600;transition:background-color .25s,color .25s,border-color .25s}
-.go-wks button[aria-pressed=true]{background:var(--ink);color:var(--cream);border-color:var(--ink)}
-.go-wks button:active{transform:scale(.97)}
-.go-list{list-style:none;margin:30px 0 0;padding:0;display:grid;gap:22px}
-.go-list h3{font-family:var(--serif);font-weight:400;font-size:clamp(28px,2.8vw,38px);line-height:1.05}
-.go-list .go-wk{color:var(--clay)}
-.go-list p{color:var(--soft);margin-top:8px;max-width:30em}
-.go.on .go-list{margin-top:26px;min-height:8.6em;display:block}
-.go.on .go-list li{display:none}
-.go.on .go-list li.cur{display:block}
-.go.on .go-list .go-wk{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.go-dl{display:flex;flex-wrap:wrap;gap:14px 34px;margin-top:20px;font-size:14px}
-.go-dl dt{color:var(--soft);font-size:12px;letter-spacing:.12em;text-transform:uppercase}
-.go-dl dd{font-weight:600;margin:2px 0 0}
-.go-note{margin-top:24px;padding-top:18px;border-top:1px solid var(--line);font-size:14px;color:var(--soft);max-width:34em}
-.go-note b{color:var(--ink);font-weight:600}
-@media (hover:hover) and (pointer:fine){.go-wks button:hover{border-color:var(--ink)}.go-pic canvas{cursor:ew-resize}}
-@media (max-width:980px){.go-in{display:flex;flex-direction:column;align-items:stretch;gap:0}.go-t{display:contents}.go .lab{order:1}.go .h2{order:2}.go-wks{order:3;margin-top:26px}.go-pic{order:4;max-width:320px;align-self:center;margin-top:22px}.go-list{order:5}.go-dl{order:6}.go-note{order:7}.go.on .go-list{min-height:0}
-.go:not(.on) .go-pic{order:8;margin-top:30px}}
 /* ssb: studio back button, shared by all example sites */
 .ss-back{position:fixed;left:20px;bottom:calc(20px + max(var(--ssb-lift,0px),env(safe-area-inset-bottom,0px)));z-index:58;display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 18px 0 14px;border-radius:999px;background:#a9cdea;color:#2a1d15;border:1px solid rgba(42,29,21,.28);box-shadow:0 10px 30px rgba(0,0,0,.32),0 2px 6px rgba(0,0,0,.18);font-family:inherit;font-size:14px;font-weight:600;line-height:1;font-style:normal;letter-spacing:0;text-transform:none;text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent;transition:bottom .3s cubic-bezier(.16,1,.3,1),background-color .2s,transform .15s,opacity .25s,visibility 0s}
 .ss-back.ssb-off{opacity:0;visibility:hidden;pointer-events:none;transition:bottom .3s cubic-bezier(.16,1,.3,1),opacity .2s,visibility 0s .2s}
@@ -422,10 +444,10 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
 
 <section class="menu" id="menu">
   <div class="wrap"><div class="rule">
-    <div class="menu-top">
+    <div class="sec-top">
       <p class="lab">The menu</p>
       <h2 class="h2 fu">What we do, and how long it takes.</h2>
-      <p class="menu-note fu">Prices start at the amount shown and depend on length and density. Your stylist confirms the price before anything starts.</p>
+      <p class="sec-note fu">Prices start at the amount shown and depend on length and density. Your stylist confirms the price before anything starts.</p>
     </div>
     <div class="menu-cols">
       <div class="grp fu">
@@ -459,108 +481,137 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
   </div></div>
 </section>
 
-<section class="tone" id="colour" style="--t1:#b8763f;--t2:#5a2c1b">
-  <div class="wrap">
+<section class="tone" id="colour">
+  <figure class="tone-pic">
+    <img src="img/salon/knot-1400.webp" srcset="img/salon/knot-800.webp 800w, img/salon/knot-1400.webp 1400w" sizes="(max-width:760px) 100vw, 50vw" alt="Long hair twisted into a loose knot, shown in the selected tone" loading="lazy">
+    <figcaption class="lab"><span>Tone preview</span><span data-d="cap">Honey</span></figcaption>
+  </figure>
+  <div class="tone-t">
     <p class="lab">The colour room</p>
-    <div class="tone-grid">
-      <div>
-        <h2 class="h2 rv">Pick a tone.<br><em>We'll tell you</em> the truth about it.</h2>
-        <div class="chips" role="group" aria-label="Colour tones">
-          <button class="chip" type="button" aria-pressed="true" data-t="honey" style="--c:linear-gradient(135deg,#d9a964,#9c6a34)"><i></i>Honey</button>
-          <button class="chip" type="button" aria-pressed="false" data-t="copper" style="--c:linear-gradient(135deg,#c86a3a,#7a2f17)"><i></i>Copper</button>
-          <button class="chip" type="button" aria-pressed="false" data-t="mushroom" style="--c:linear-gradient(135deg,#a8998a,#5e5248)"><i></i>Mushroom</button>
-          <button class="chip" type="button" aria-pressed="false" data-t="espresso" style="--c:linear-gradient(135deg,#5b3d2c,#221510)"><i></i>Espresso</button>
-          <button class="chip" type="button" aria-pressed="false" data-t="pearl" style="--c:linear-gradient(135deg,#efe6d6,#b7ab98)"><i></i>Pearl</button>
-        </div>
-        <div class="tone-desc" aria-live="polite">
-          <h3 data-d="name">Honey</h3>
-          <p data-d="text">Warm and golden, the easiest tone to live with. Grows out soft on most brunettes.</p>
-          <dl><div><dt>Upkeep</dt><dd data-d="up">Every 12 to 16 weeks</dd></div><div><dt>Fades to</dt><dd data-d="fade">Soft gold</dd></div></dl>
-        </div>
-      </div>
-      <figure class="tone-pic rv">
-        <img src="img/salon/knot-1400.webp" srcset="img/salon/knot-800.webp 800w, img/salon/knot-1400.webp 1400w" sizes="(max-width:980px) 80vw, 470px" alt="Long hair twisted into a loose knot, shown in the selected tone" loading="lazy">
-        <figcaption>Tone preview</figcaption>
-      </figure>
+    <h2 class="h2 fu">Pick a tone. We'll tell you the truth about it.</h2>
+    <div class="chips" role="group" aria-label="Colour tones">
+      <button class="chip" type="button" aria-pressed="true" data-t="honey" style="--c:linear-gradient(135deg,#d9a964,#9c6a34)"><i></i>Honey</button>
+      <button class="chip" type="button" aria-pressed="false" data-t="copper" style="--c:linear-gradient(135deg,#c86a3a,#7a2f17)"><i></i>Copper</button>
+      <button class="chip" type="button" aria-pressed="false" data-t="mushroom" style="--c:linear-gradient(135deg,#a8998a,#5e5248)"><i></i>Mushroom</button>
+      <button class="chip" type="button" aria-pressed="false" data-t="espresso" style="--c:linear-gradient(135deg,#5b3d2c,#221510)"><i></i>Espresso</button>
+      <button class="chip" type="button" aria-pressed="false" data-t="pearl" style="--c:linear-gradient(135deg,#efe6d6,#b7ab98)"><i></i>Pearl</button>
+    </div>
+    <div class="tone-desc" aria-live="polite">
+      <h3 data-d="name">Honey</h3>
+      <p data-d="text">Warm and golden, the easiest tone to live with. Grows out soft on most brunettes.</p>
+      <dl><div><dt>Upkeep</dt><dd data-d="up">Every 12 to 16 weeks</dd></div><div><dt>Fades to</dt><dd data-d="fade">Soft gold</dd></div></dl>
     </div>
   </div>
 </section>
 
 <section class="go" id="grow-out" data-go>
-  <div class="wrap go-in">
-    <figure class="go-pic">
-      <noscript><img src="img/salon/glow-1400.webp" srcset="img/salon/glow-800.webp 800w, img/salon/glow-1400.webp 1400w" sizes="(max-width:980px) 80vw, 470px" alt="Close view of long, glossy hair" loading="lazy"></noscript>
-    </figure>
-    <div class="go-t">
+  <div class="wrap">
+    <div class="sec-top">
       <p class="lab">The grow-out</p>
-      <h2 class="h2 rv">The real test is<br><em>week fourteen.</em></h2>
-      <ol class="go-list">
-        <li data-w="1" data-g="0.02" data-r="None yet"><h3><span class="go-wk">Week 1. </span>Fresh from the chair</h3><p>Bright through the ends and soft at the root. This is the easy part.</p></li>
-        <li data-w="8" data-g="0.11" data-r="About 1 inch"><h3><span class="go-wk">Week 8. </span>An inch of your own colour</h3><p>It has come in at the root. The painted pieces start at different heights below it, so there is no hard line.</p></li>
-        <li data-w="14" data-g="0.2" data-r="About 1&frac12; inches"><h3><span class="go-wk">Week 14. </span>Still no line</h3><p>Deeper at the top, bright through the ends. The root has blended in, not grown a stripe.</p></li>
-      </ol>
-      <p class="go-note">Hair grows about half an inch a month. We paint for the months after the visit, not the mirror on the day.</p>
+      <h2 class="h2 fu">The real test is week fourteen.</h2>
+      <p class="sec-note fu">Hair grows about half an inch a month. We paint for the months after the visit, not the mirror on the day. <span data-go-hint></span></p>
     </div>
-  </div>
-</section>
-
-<section class="finder" id="book">
-  <div class="wrap finder-in">
-    <div>
-      <p class="lab">Not sure what to book?</p>
-      <h2 class="h2 rv">Two questions.<br><em>One</em> appointment.</h2>
-      <div class="q">
-        <p id="q1">What are you after?</p>
-        <div class="opts" role="group" aria-labelledby="q1" data-q="goal">
-          <button type="button" aria-pressed="true" data-v="fresh">A fresh cut</button>
-          <button type="button" aria-pressed="false" data-v="bright">Brighter colour</button>
-          <button type="button" aria-pressed="false" data-v="change">A big change</button>
-          <button type="button" aria-pressed="false" data-v="event">Something for an event</button>
-        </div>
-      </div>
-      <div class="q">
-        <p id="q2">How long is your hair now?</p>
-        <div class="opts" role="group" aria-labelledby="q2" data-q="len">
-          <button type="button" aria-pressed="false" data-v="s">Above the chin</button>
-          <button type="button" aria-pressed="true" data-v="m">To the shoulders</button>
-          <button type="button" aria-pressed="false" data-v="l">Past the shoulders</button>
-        </div>
-      </div>
-    </div>
-    <div class="result" aria-live="polite">
-      <p class="lab">We'd book you for</p>
-      <h3 data-r="name">Precision cut</h3>
-      <p data-r="why">A clean reshape with a wash and a finish you can copy at home.</p>
-      <dl><div><dt>Time</dt><dd data-r="time">60 min</dd></div><div><dt>From</dt><dd data-r="price">$85</dd></div><div><dt>Chair</dt><dd>Any</dd></div></dl>
-      <button class="btn clay" type="button" data-book>Book this <svg aria-hidden="true"><use href="#arr"/></svg></button>
-    </div>
+    <ol class="go-cols">
+      <li class="go-col fu" data-w="1" data-g="0.02" data-rg="None yet">
+        <p class="lab go-cap"><b>Week 1</b><span>No regrowth</span></p>
+        <figure></figure>
+        <h3>Fresh from the chair</h3>
+        <p>Bright through the ends and soft at the root. This is the easy part.</p>
+      </li>
+      <li class="go-col fu" data-w="8" data-g="0.11" data-rg="About 1 inch">
+        <p class="lab go-cap"><b>Week 8</b><span>About 1 inch</span></p>
+        <figure></figure>
+        <h3>An inch of your own colour</h3>
+        <p>It has come in at the root. The painted pieces start at different heights below it, so there is no hard line.</p>
+      </li>
+      <li class="go-col fu" data-w="14" data-g="0.2" data-rg="About 1&frac12; inches">
+        <p class="lab go-cap"><b>Week 14</b><span>About 1&frac12; inches</span></p>
+        <figure></figure>
+        <h3>Still no line</h3>
+        <p>Deeper at the top, bright through the ends. The root has blended in, not grown a stripe.</p>
+      </li>
+    </ol>
   </div>
 </section>
 
 <section class="steps" id="first-visit">
-  <div class="wrap">
-    <p class="lab">Your first visit</p>
-    <h2 class="h2 rv" style="margin-top:18px">Slow where it <em>matters.</em></h2>
+  <div class="wrap"><div class="rule">
+    <div class="sec-top">
+      <p class="lab">Your first visit</p>
+      <h2 class="h2 fu">Slow where it matters.</h2>
+      <p class="sec-note fu">One stylist from the first question to the last look in the mirror.</p>
+    </div>
     <div class="steps-grid">
-      <article class="step rv"><figure><img src="img/salon/strand-800.webp" alt="Strands of brown hair resting on white linen" loading="lazy"></figure><div><b>01</b><h3>We talk first</h3><p>Ten minutes on how you wear your hair, how often you'll come back, and photos you love or hate.</p></div></article>
-      <article class="step rv"><figure><img src="img/salon/blow-800.webp" alt="A stylist blow-drying hair with a round brush" loading="lazy"></figure><div><b>02</b><h3>Then the work</h3><p>One stylist from start to finish. No handing you off halfway through.</p></div></article>
-      <article class="step rv"><figure><img src="img/salon/updo-800.webp" alt="Long blonde waves with a half-up twist" loading="lazy"></figure><div><b>03</b><h3>You leave with a plan</h3><p>What to use, how to style it, and when it will actually need a visit.</p></div></article>
+      <article class="step fu">
+        <p class="lab go-cap"><b>01</b><span>Ten minutes</span></p>
+        <figure><img src="img/salon/window-1100.webp" srcset="img/salon/window-640.webp 640w, img/salon/window-1100.webp 1100w, img/salon/window-1600.webp 1600w" sizes="(max-width:760px) 116px, 31vw" alt="A woman with shoulder-length sun-lightened hair looking down beside a window" loading="lazy"></figure>
+        <div class="step-b"><h3>We talk first</h3><p>Ten minutes on how you wear your hair, how often you'll come back, and photos you love or hate.</p></div>
+      </article>
+      <article class="step fu">
+        <p class="lab go-cap"><b>02</b><span>One stylist</span></p>
+        <figure><img src="img/salon/curl-1400.webp" srcset="img/salon/curl-800.webp 800w, img/salon/curl-1400.webp 1400w" sizes="(max-width:760px) 116px, 31vw" alt="A stylist curling long brown hair with a curling iron" style="object-position:50% 24%" loading="lazy"></figure>
+        <div class="step-b"><h3>Then the work</h3><p>One stylist from start to finish. No handing you off halfway through.</p></div>
+      </article>
+      <article class="step fu">
+        <p class="lab go-cap"><b>03</b><span>A plan</span></p>
+        <figure><img src="img/salon/hero-1400.webp" srcset="img/salon/hero-800.webp 800w, img/salon/hero-1400.webp 1400w" sizes="(max-width:760px) 116px, 31vw" alt="Long hair with soft honey balayage, seen from behind" style="object-position:50% 34%" loading="lazy"></figure>
+        <div class="step-b"><h3>You leave with a plan</h3><p>What to use, how to style it, and when it will actually need a visit.</p></div>
+      </article>
+    </div>
+  </div></div>
+</section>
+
+<section class="book" id="book">
+  <div class="wrap">
+    <div class="book-card fu">
+      <div class="book-q">
+        <p class="lab">Book</p>
+        <h2 class="h2">Two questions. One appointment.</h2>
+        <div class="q">
+          <p id="q1">What are you after?</p>
+          <div class="opts" role="group" aria-labelledby="q1" data-q="goal">
+            <button type="button" aria-pressed="true" data-v="fresh">A fresh cut</button>
+            <button type="button" aria-pressed="false" data-v="bright">Brighter colour</button>
+            <button type="button" aria-pressed="false" data-v="change">A big change</button>
+            <button type="button" aria-pressed="false" data-v="event">Something for an event</button>
+          </div>
+        </div>
+        <div class="q">
+          <p id="q2">How long is your hair now?</p>
+          <div class="opts" role="group" aria-labelledby="q2" data-q="len">
+            <button type="button" aria-pressed="false" data-v="s">Above the chin</button>
+            <button type="button" aria-pressed="true" data-v="m">To the shoulders</button>
+            <button type="button" aria-pressed="false" data-v="l">Past the shoulders</button>
+          </div>
+        </div>
+      </div>
+      <div class="result" aria-live="polite">
+        <p class="lab">We'd book you for</p>
+        <h3 data-r="name">Precision cut</h3>
+        <p data-r="why">A clean reshape with a wash and a finish you can copy at home.</p>
+        <dl><div><dt>Time</dt><dd data-r="time">60 min</dd></div><div><dt>From</dt><dd data-r="price">$85</dd></div><div><dt>Chair</dt><dd>Any</dd></div></dl>
+        <p class="book-addr">Upstairs, above the flower shop. Upper peninsula, Charleston.</p>
+        <div class="book-act">
+          <button class="btn clay" type="button" data-book>Book this <svg aria-hidden="true"><use href="#arr"/></svg></button>
+          <a class="btn" href="tel:+18435550164">(843) 555-0164</a>
+        </div>
+      </div>
     </div>
   </div>
 </section>
 
 <section class="visit" id="visit">
-  <div class="wrap">
-    <p class="lab" style="color:#e5c3a8">Visit</p>
-    <h2 class="h2 rv" style="margin-top:18px">Upstairs, above the <em>flower shop.</em></h2>
-    <div class="visit-grid">
-      <div>
-        <p>A bright second-floor studio on the upper peninsula, with street parking out front and a bench for whoever's waiting on you.</p>
-        <a class="tel" href="tel:+18435550164">(843) 555-0164</a>
-        <div><button class="btn" type="button" data-book>Book a chair <svg aria-hidden="true"><use href="#arr"/></svg></button></div>
-      </div>
-      <div>
-        <h3>Hours</h3>
+  <div class="wrap visit-in">
+    <div class="visit-l">
+      <p class="lab">Visit</p>
+      <h2 class="h2 fu">Upstairs, above the flower shop.</h2>
+      <p class="visit-p">A bright second-floor studio on the upper peninsula, with street parking out front and a bench for whoever's waiting on you.</p>
+      <a class="tel" href="tel:+18435550164">(843) 555-0164</a>
+      <a class="lnk" href="#book">Book a chair</a>
+    </div>
+    <div class="visit-r">
+      <div class="fu">
+        <h3 class="lab grp-h"><b>Hours</b><span>01</span></h3>
         <ul>
           <li><span>Tue to Thu</span><span>10 to 7</span></li>
           <li><span>Friday</span><span>9 to 6</span></li>
@@ -568,8 +619,8 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
           <li><span>Sun &amp; Mon</span><span>Closed</span></li>
         </ul>
       </div>
-      <div>
-        <h3>Good to know</h3>
+      <div class="fu">
+        <h3 class="lab grp-h"><b>Good to know</b><span>02</span></h3>
         <ul>
           <li><span>Colour consults</span><span>Free, 15 min</span></li>
           <li><span>Running late</span><span>Text us</span></li>
@@ -577,6 +628,7 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
           <li><span>Gift cards</span><span>At the desk</span></li>
         </ul>
       </div>
+      <figure class="visit-ph fu"><img src="img/salon/glow-1400.webp" srcset="img/salon/glow-800.webp 800w, img/salon/glow-1400.webp 1400w" sizes="(max-width:1080px) 92vw, 46vw" alt="Close view of long, glossy hair catching warm light" loading="lazy"></figure>
     </div>
   </div>
 </section>
@@ -605,8 +657,8 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
     <h2 id="slip-h">The book is closed.</h2>
     <p>This is an example site, so booking is turned off. Nothing was booked and no chair is being held.</p>
     <div class="row">
-      <a class="btn" href="../index.html#work">See more example sites <svg aria-hidden="true"><use href="#arr"/></svg></a>
-      <button class="btn ghost" type="button" data-slip-x>Close</button>
+      <a class="btn ink" href="../index.html#work">See more example sites <svg aria-hidden="true"><use href="#arr"/></svg></a>
+      <button class="btn" type="button" data-slip-x>Close</button>
     </div>
   </div>
 </dialog>
@@ -621,7 +673,7 @@ function sc(){tk=0;var y=scrollY,ch=ph.offsetHeight;h.classList.toggle('solid',y
 addEventListener('scroll',function(){if(!tk)tk=requestAnimationFrame(sc)},{passive:true});addEventListener('resize',sc);sc();
 // fade-ups
 var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{rootMargin:'0px 0px -8% 0px'}):null;
-d.querySelectorAll('.fu,.rv').forEach(function(el){io?io.observe(el):el.classList.add('in')});
+d.querySelectorAll('.fu').forEach(function(el){io?io.observe(el):el.classList.add('in')});
 // menu sheet
 var ov=d.getElementById('nav'),opn=d.querySelector('[data-nav-open]');
 function nav(on,to){ov.classList.toggle('open',on);d.documentElement.style.overflow=on?'hidden':'';[].forEach.call(d.querySelectorAll('.concept,.hdr,main,.ssq,.ftr,.ss-back'),function(el){el.inert=on});
@@ -640,9 +692,8 @@ pearl:{n:'Pearl',t:'Soft, creamy blonde with a cool finish. Takes time to reach 
 var sec=d.getElementById('colour'),img=d.querySelector('.tone-pic img');
 d.querySelectorAll('.chip').forEach(function(c){c.addEventListener('click',function(){var v=T[c.dataset.t];
   d.querySelectorAll('.chip').forEach(function(x){x.setAttribute('aria-pressed',x===c)});
-  sec.style.setProperty('--t1',v.a);sec.style.setProperty('--t2',v.b);
   img.style.setProperty('--sep',v.sep);img.style.setProperty('--hue',v.hue+'deg');img.style.setProperty('--sat',v.sat);img.style.setProperty('--bri',v.bri);
-  d.querySelector('[data-d=name]').textContent=v.n;d.querySelector('[data-d=text]').textContent=v.t;d.querySelector('[data-d=up]').textContent=v.u;d.querySelector('[data-d=fade]').textContent=v.f})});
+  d.querySelector('[data-d=name]').textContent=v.n;d.querySelector('[data-d=cap]').textContent=v.n;d.querySelector('[data-d=text]').textContent=v.t;d.querySelector('[data-d=up]').textContent=v.u;d.querySelector('[data-d=fade]').textContent=v.f})});
 // finder
 var S={goal:'fresh',len:'m'},R={
 fresh:{n:'Precision cut',w:'A clean reshape with a wash and a finish you can copy at home.',t:[60,60,75],p:[75,85,95]},
@@ -691,48 +742,44 @@ addEventListener('load',function(){foot();later()});if(document.fonts&&document.
 foot();later()})();
 </script>
 <script>
-/* go: the grow-out. Strands are drawn on a canvas; nothing moves unless a week or tone is picked or a pointer runs through the hair. */
+/* go: the grow-out. One head of hair drawn three times, at week 1, 8 and 14. The strands fall into place once, when the row is first on screen, and the regrowth comes in; after that nothing moves unless a tone is picked or a pointer runs through the hair. */
 (function(){
 var d=document,sec=d.querySelector('[data-go]');if(!sec)return;
-var fig=sec.querySelector('.go-pic'),list=sec.querySelector('.go-list'),items=[].slice.call(list.children),note=sec.querySelector('.go-note');
-var cv=d.createElement('canvas');if(!cv.getContext)return;var cx=cv.getContext('2d');
+var cols=[].slice.call(sec.querySelectorAll('.go-col')),row=sec.querySelector('.go-cols'),hint=sec.querySelector('[data-go-hint]');
+var c0=d.createElement('canvas');if(!c0.getContext||!cols.length)return;
 var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-var PAL={honey:{r:'#38261b',b:'#6f4829',l:'#dcae6a',bg:'#efe6da'},copper:{r:'#3a1f15',b:'#8a3d1c',l:'#d98048',bg:'#efe6da'},mushroom:{r:'#332b26',b:'#6a5e53',l:'#b3a493',bg:'#f1ebe3'},espresso:{r:'#170d09',b:'#3a2418',l:'#6e4831',bg:'#efe6da'},pearl:{r:'#5a4a3a',b:'#b3a085',l:'#f3ecdf',bg:'#8f7e6f'}};
+var PAL={honey:{r:'#38261b',b:'#6f4829',l:'#dcae6a',bg:'#ebe1d6'},copper:{r:'#3a1f15',b:'#8a3d1c',l:'#d98048',bg:'#ebe1d6'},mushroom:{r:'#332b26',b:'#6a5e53',l:'#b3a493',bg:'#eee7de'},espresso:{r:'#170d09',b:'#3a2418',l:'#6e4831',bg:'#ebe1d6'},pearl:{r:'#5a4a3a',b:'#b3a085',l:'#f3ecdf',bg:'#8f7e6f'}};
 function rgb(h){return [parseInt(h.substr(1,2),16),parseInt(h.substr(3,2),16),parseInt(h.substr(5,2),16)]}
 function mix(a,b,t){return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t]}
 function css(c,k,al){k=k||1;return 'rgba('+Math.min(255,Math.round(c[0]*k))+','+Math.min(255,Math.round(c[1]*k))+','+Math.min(255,Math.round(c[2]*k))+','+(al==null?1:al)+')'}
 function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
 function out(t){return 1-Math.pow(1-t,3)}
-/* build the controls */
-var wks=d.createElement('div');wks.className='go-wks';wks.setAttribute('role','group');wks.setAttribute('aria-label','Weeks since your colour');
-var btns=items.map(function(li,i){var b=d.createElement('button');b.type='button';b.textContent='Week '+li.getAttribute('data-w');b.setAttribute('aria-pressed',i===0);wks.appendChild(b);b.addEventListener('click',function(){pick(i)});return b});
-list.parentNode.insertBefore(wks,list);list.setAttribute('aria-live','polite');
-var dl=d.createElement('dl');dl.className='go-dl';dl.innerHTML='<div><dt>Regrowth</dt><dd data-go-r></dd></div><div><dt data-go-ut></dt><dd data-go-u></dd></div>';
-list.parentNode.insertBefore(dl,note);
-var hint=d.createElement('span');note.appendChild(d.createTextNode(' '));note.appendChild(hint);
-cv.setAttribute('role','img');fig.appendChild(cv);sec.classList.add('on');
-/* state */
-var tone='honey',toneName='Honey',cur=0,W=0,H=0,dpr=1,S=[],raf=0,last=0,seen=rm,
-    g=+items[0].getAttribute('data-g'),g0=g,g1=g,gt=1,ent=rm?1:0,
-    cR=rgb(PAL.honey.r),cB=rgb(PAL.honey.b),cL=rgb(PAL.honey.l),fR=cR,fB=cB,fL=cL,tR=cR,tB=cB,tL=cL,ct=1;
 function rnd(a){return function(){a|=0;a=a+0x6D2B79F5|0;var t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
-function build(){
-  var r=fig.getBoundingClientRect();W=Math.round(r.width);H=Math.round(r.height);if(!W||!H)return;
-  dpr=Math.min(2,window.devicePixelRatio||1);cv.width=Math.round(W*dpr);cv.height=Math.round(H*dpr);
-  var R=rnd(7),n=W<340?230:320,back=Math.round(n*.24),cl=[],i,R2=W/2;S=[];
+var G0=.02,toneName='Honey',seen=rm,raf=0,last=0,
+    cR=rgb(PAL.honey.r),cB=rgb(PAL.honey.b),cL=rgb(PAL.honey.l),fR=cR,fB=cB,fL=cL,tR=cR,tB=cB,tL=cL,ct=1;
+/* one panel per week */
+var P=cols.map(function(li,i){var fig=li.querySelector('figure'),cv=d.createElement('canvas'),g1=+li.getAttribute('data-g');
+  cv.setAttribute('role','img');fig.appendChild(cv);
+  return {li:li,fig:fig,cv:cv,cx:cv.getContext('2d'),W:0,H:0,dpr:1,S:[],g1:g1,g:rm?g1:G0,gt:rm?1:0,ent:rm?1:0,wait:i*.3,lx:null,lt:0}});
+sec.classList.add('on');
+function build(p){
+  var r=p.fig.getBoundingClientRect(),W=p.W=Math.round(r.width),H=p.H=Math.round(r.height);if(!W||!H)return;
+  p.dpr=Math.min(2,window.devicePixelRatio||1);p.cv.width=Math.round(W*p.dpr);p.cv.height=Math.round(H*p.dpr);
+  var R=rnd(7),n=W<200?170:W<340?230:320,back=Math.round(n*.24),cl=[],i,R2=W/2,S=p.S=[];
   for(i=0;i<9;i++)cl.push({x:((i+.5)/9+(R()-.5)*.05)*W,A:(7+R()*8)*W/470,fr:2.7+R()*1.7,ph:R()*6.28});
   for(i=0;i<n+back;i++){var u=.05+R()*.9,x=u*W,bk=i<back,ci=Math.min(8,Math.max(0,Math.round(u*9-.5+(R()-.5)*.9)));
-    var bot=H-R2+Math.sqrt(Math.max(0,R2*R2-(x-R2)*(x-R2)));
-    S.push({x:x,L:(bot*.9+8)*(1-R()*R()*.13),c:cl[ci],pull:.4+R()*.5,A:(2+R()*5)*W/470,fr:2+R()*3.4,ph:R()*6.28,lean:(u-.5)*W*.05,
-      w:bk?(5+R()*5)*W/470:(1+R()*1.3),al:bk?.5:.72+R()*.28,bk:bk,pt:!bk&&R()<.4,j:R(),sh:bk?.7:.84+R()*.26,d:0,v:0,k:.8+R()*.5,dl:R()})}
-  draw()}
-function sx(s,t,L){return s.x+(s.c.x-s.x)*s.pull*Math.pow(t,1.4)+s.c.A*Math.sin(s.c.ph+t*s.c.fr)*Math.pow(t,1.15)+s.A*Math.sin(s.ph+t*s.fr)*t+s.lean*t+s.d*Math.pow(t,1.5)}
-function draw(){
-  if(!W)return;cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,W,H);cx.lineCap='round';cx.lineJoin='round';cx.globalCompositeOperation='source-over';
+    var bot=H-R2*.62+Math.sqrt(Math.max(0,R2*R2-(x-R2)*(x-R2)))*.62;
+    S.push({x:x,L:(bot*.86+8)*(1-R()*R()*.13),c:cl[ci],pull:.4+R()*.5,A:(2+R()*5)*W/470,fr:2+R()*3.4,ph:R()*6.28,lean:(u-.5)*W*.05,
+      w:bk?(5+R()*5)*W/470:(W<200?.8+R()*.8:1+R()*1.3),al:bk?.5:.72+R()*.28,bk:bk,pt:!bk&&R()<.4,j:R(),sh:bk?.7:.84+R()*.26,d:0,v:0,k:.8+R()*.5,dl:R()})}
+  draw(p)}
+function sx(s,t){return s.x+(s.c.x-s.x)*s.pull*Math.pow(t,1.4)+s.c.A*Math.sin(s.c.ph+t*s.c.fr)*Math.pow(t,1.15)+s.A*Math.sin(s.ph+t*s.fr)*t+s.lean*t+s.d*Math.pow(t,1.5)}
+function draw(p){
+  var W=p.W,H=p.H,cx=p.cx,S=p.S,g=p.g,ent=p.ent;if(!W)return;
+  cx.setTransform(p.dpr,0,0,p.dpr,0,0);cx.clearRect(0,0,W,H);cx.lineCap='round';cx.lineJoin='round';cx.globalCompositeOperation='source-over';
   var top=-8,grown=g*H,ls=1+(g-.02)*.36,fade=(g-.02)*.9,Lc=mix(cL,mix(cL,[255,250,240],.5),fade),i,k,N=11;
   for(i=0;i<S.length;i++){var s=S[i],e=ent>=1?1:out(Math.max(0,Math.min(1,ent*1.5-s.dl*.5)));if(e<=0)continue;
-    var L=s.L*ls*(.12+.88*e);cx.beginPath();var px=sx(s,0,L),py=top;cx.moveTo(px,py);
-    for(k=1;k<=N;k++){var t=k/N,x=sx(s,t,L),y=top+t*L;cx.quadraticCurveTo(px,py,(px+x)/2,(py+y)/2);px=x;py=y}
+    var L=s.L*ls*(.12+.88*e);cx.beginPath();var px=sx(s,0),py=top;cx.moveTo(px,py);
+    for(k=1;k<=N;k++){var t=k/N,x=sx(s,t),y=top+t*L;cx.quadraticCurveTo(px,py,(px+x)/2,(py+y)/2);px=x;py=y}
     cx.lineTo(px,py);
     var gr=cx.createLinearGradient(0,top,0,top+L),a=Math.min(.6,(grown+8)/L),end=s.pt?mix(Lc,[255,252,244],.12):mix(cB,Lc,.3);
     gr.addColorStop(0,css(cR,s.sh,s.al));
@@ -744,36 +791,39 @@ function draw(){
   cx.globalCompositeOperation='source-atop';var sg=cx.createLinearGradient(0,H*.3,0,H*.56);sg.addColorStop(0,'rgba(255,248,236,0)');sg.addColorStop(.5,'rgba(255,248,236,.17)');sg.addColorStop(1,'rgba(255,248,236,0)');
   cx.fillStyle=sg;cx.fillRect(0,H*.3,W,H*.26);cx.globalCompositeOperation='source-over'}
 function step(now){
-  raf=0;var dt=Math.min(.034,(now-last)/1000||.016);last=now;var busy=false,i;
-  if(ent<1){ent=Math.min(1,ent+dt/1.5);busy=true}
-  if(gt<1){gt=Math.min(1,gt+dt/1.15);g=g0+(g1-g0)*ease(gt);busy=true}
-  if(ct<1){ct=Math.min(1,ct+dt/.9);var c=ease(ct);cR=mix(fR,tR,c);cB=mix(fB,tB,c);cL=mix(fL,tL,c);busy=true}
-  for(i=0;i<S.length;i++){var s=S[i];if(s.d||s.v){s.v+=(-52*s.k*s.d-6.2*s.v)*dt;s.d+=s.v*dt;if(s.d>90)s.d=90;if(s.d<-90)s.d=-90;
-    if(Math.abs(s.d)<.06&&Math.abs(s.v)<.6){s.d=0;s.v=0}else busy=true}}
-  draw();if(busy)go()}
+  raf=0;var dt=Math.min(.034,(now-last)/1000||.016);last=now;var busy=false,tone=false,i,j;
+  if(ct<1){ct=Math.min(1,ct+dt/.9);var c=ease(ct);cR=mix(fR,tR,c);cB=mix(fB,tB,c);cL=mix(fL,tL,c);busy=tone=true}
+  for(j=0;j<P.length;j++){var p=P[j],mv=tone;
+    if(seen&&p.wait>0){p.wait-=dt;busy=true}
+    else if(seen){
+      if(p.ent<1){p.ent=Math.min(1,p.ent+dt/1.5);mv=true}
+      if(p.gt<1){p.gt=Math.min(1,p.gt+dt/1.9);p.g=G0+(p.g1-G0)*ease(p.gt);mv=true}}
+    for(i=0;i<p.S.length;i++){var s=p.S[i];if(s.d||s.v){s.v+=(-52*s.k*s.d-6.2*s.v)*dt;s.d+=s.v*dt;if(s.d>90)s.d=90;if(s.d<-90)s.d=-90;
+      if(Math.abs(s.d)<.06&&Math.abs(s.v)<.6){s.d=0;s.v=0}else mv=true}}
+    if(mv){draw(p);busy=true}}
+  if(busy)go()}
 function go(){if(!raf){if(!last||performance.now()-last>200)last=performance.now();raf=requestAnimationFrame(step)}}
-function sway(a){if(rm)return;for(var i=0;i<S.length;i++)S[i].v+=(Math.sin(S[i].x/W*5+a)*.6+.4)*a*26}
-function label(){var li=items[cur];sec.querySelector('[data-go-r]').textContent=li.getAttribute('data-r');
-  var up=d.querySelector('#colour [data-d=up]');sec.querySelector('[data-go-ut]').textContent='Upkeep in '+toneName;sec.querySelector('[data-go-u]').textContent=up?up.textContent:'Ask at the consult';
-  hint.innerHTML='Shown in <b>'+toneName+'</b>. '+(matchMedia('(hover:hover) and (pointer:fine)').matches?'Run your cursor through it.':'Swipe across it.');
-  cv.setAttribute('aria-label','Drawing of long hair in '+toneName+', week '+li.getAttribute('data-w')+' after colour. Regrowth: '+li.getAttribute('data-r').toLowerCase()+'.')}
-function pick(i){cur=i;btns.forEach(function(b,k){b.setAttribute('aria-pressed',k===i)});items.forEach(function(li,k){li.classList.toggle('cur',k===i)});
-  g0=g;g1=+items[i].getAttribute('data-g');label();if(rm||!seen){g=g1;gt=1;draw()}else{gt=0;sway(i%2?1:-1);go()}}
-function setTone(k,name,quick){if(!PAL[k])return;tone=k;toneName=name||toneName;var p=PAL[k];fig.style.setProperty('--go-bg',p.bg);
-  fR=cR;fB=cB;fL=cL;tR=rgb(p.r);tB=rgb(p.b);tL=rgb(p.l);label();if(rm||quick||!seen){cR=tR;cB=tB;cL=tL;ct=1;draw()}else{ct=0;go()}}
+function sway(p,a){if(rm)return;for(var i=0;i<p.S.length;i++)p.S[i].v+=(Math.sin(p.S[i].x/p.W*5+a)*.6+.4)*a*26*Math.min(1,p.W/300)}
+function label(){
+  var up=d.querySelector('#colour [data-d=up]'),u=up?up.textContent:'';
+  if(hint)hint.innerHTML='Shown in <b>'+toneName+'</b>. '+(u?'Upkeep: '+u.charAt(0).toLowerCase()+u.slice(1)+'. ':'')+(rm?'':matchMedia('(hover:hover) and (pointer:fine)').matches?'Run your cursor through the hair.':'Swipe across the hair.');
+  P.forEach(function(p){p.cv.setAttribute('aria-label','Drawing of long hair in '+toneName+', week '+p.li.getAttribute('data-w')+' after colour. Regrowth: '+p.li.getAttribute('data-rg').toLowerCase()+'.')})}
+function setTone(k,name,quick){if(!PAL[k])return;toneName=name||toneName;var c=PAL[k];sec.style.setProperty('--go-bg',c.bg);
+  fR=cR;fB=cB;fL=cL;tR=rgb(c.r);tB=rgb(c.b);tL=rgb(c.l);label();if(rm||quick||!seen){cR=tR;cB=tB;cL=tL;ct=1;P.forEach(draw)}else{ct=0;go()}}
 [].forEach.call(d.querySelectorAll('#colour .chip'),function(c){c.addEventListener('click',function(){setTimeout(function(){setTone(c.getAttribute('data-t'),c.textContent.trim())},0)})});
 /* a pointer run through the hair pushes the strands it touches */
-if(!rm){var lx=null,lt=0;
+if(!rm)P.forEach(function(p){var cv=p.cv;
   cv.addEventListener('pointermove',function(e){var r=cv.getBoundingClientRect(),x=e.clientX-r.left,y=e.clientY-r.top,now=e.timeStamp;
-    if(lx!==null&&now-lt<120){var dx=Math.max(-40,Math.min(40,x-lx));if(dx){var ls=1+(g-.02)*.36;
-      for(var i=0;i<S.length;i++){var s=S[i],t=(y+8)/(s.L*ls);if(t<.04||t>1.06)continue;t=Math.min(1,t);var q=Math.abs(sx(s,t)-x);if(q<64){var f=1-q/64;s.v+=dx*f*f*24*(.3+.7*t);if(s.v>900)s.v=900;if(s.v<-900)s.v=-900}}
+    if(p.lx!==null&&now-p.lt<120){var dx=Math.max(-40,Math.min(40,x-p.lx));if(dx){var ls=1+(p.g-.02)*.36,reach=Math.max(30,Math.min(64,p.W*.16));
+      for(var i=0;i<p.S.length;i++){var s=p.S[i],t=(y+8)/(s.L*ls);if(t<.04||t>1.06)continue;t=Math.min(1,t);var q=Math.abs(sx(s,t)-x);if(q<reach){var f=1-q/reach;s.v+=dx*f*f*24*(.3+.7*t);if(s.v>900)s.v=900;if(s.v<-900)s.v=-900}}
       go()}}
-    lx=x;lt=now});
-  cv.addEventListener('pointerleave',function(){lx=null});cv.addEventListener('pointercancel',function(){lx=null})}
-items[0].classList.add('cur');label();build();
-if('ResizeObserver' in window){var rw=0;new ResizeObserver(function(){var w=Math.round(fig.getBoundingClientRect().width);if(w&&w!==rw){rw=w;build()}}).observe(fig)}else addEventListener('resize',build);
-/* the hair falls into place once, when the picture is first on screen */
-if(!rm){if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting&&!seen){seen=true;io.disconnect();sway(1);go()}})},{threshold:.35});io.observe(fig)}else{seen=true;ent=1;draw()}}
+    p.lx=x;p.lt=now});
+  cv.addEventListener('pointerleave',function(){p.lx=null});cv.addEventListener('pointercancel',function(){p.lx=null})});
+label();P.forEach(build);
+if('ResizeObserver' in window){P.forEach(function(p){var rw=0,rh=0;new ResizeObserver(function(){var r=p.fig.getBoundingClientRect(),w=Math.round(r.width),h=Math.round(r.height);if(w&&(w!==rw||h!==rh)){rw=w;rh=h;build(p)}}).observe(p.fig)})}else addEventListener('resize',function(){P.forEach(build)});
+/* the hair falls into place once, when the row is first on screen */
+function see(){if(seen)return;var r=row.getBoundingClientRect(),h=window.VH||innerHeight;if(r.top<h*.74&&r.bottom>h*.1){seen=true;removeEventListener('scroll',see);removeEventListener('resize',see);P.forEach(function(p,i){sway(p,i%2?1:-1)});go()}}
+if(!rm){addEventListener('scroll',see,{passive:true});addEventListener('resize',see);see()}
 var pre=d.querySelector('#colour .chip[aria-pressed=true]');if(pre&&pre.getAttribute('data-t')!=='honey')setTone(pre.getAttribute('data-t'),pre.textContent.trim(),true);
 })();
 </script>

@@ -12,6 +12,7 @@
 <meta property="og:image" content="img/detail/gloss-1400.webp">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Crect width='48' height='48' rx='10' fill='%230a0a0b'/%3E%3Cpath d='M10 30h28M13 25h22M16 20h16' stroke='%23ecebe7' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E">
 <link rel="preload" href="img/detail/archivo-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/detail/plex-mono-400.woff2" as="font" type="font/woff2" crossorigin>
 <script data-vu>(function(){var d=document.documentElement,c=matchMedia("(pointer:coarse)").matches,w=-1,h=0;function s(){if(!c||innerWidth!==w||!h){w=innerWidth;h=innerHeight;d.style.setProperty("--vu",(h/100)+"px")}}s();addEventListener("resize",s);addEventListener("orientationchange",function(){setTimeout(function(){w=-1;s()},350)});try{Object.defineProperty(window,"VH",{configurable:true,get:function(){s();return h}})}catch(e){window.VH=h}})()</script>
 <script>document.documentElement.className+=' js';</script>
 <style>
@@ -89,7 +90,7 @@ ul,ol{padding:0;list-style:none}
 .mark{display:inline-flex;align-items:center;gap:12px;min-height:44px;text-decoration:none}
 .mark svg{width:30px;height:30px;flex:none}
 .mark b{font-stretch:125%;font-weight:400;font-size:19px;letter-spacing:.2em;line-height:1}
-.mark small{display:block;font-family:var(--mono);font-size:10px;letter-spacing:.24em;color:var(--mute);margin-top:4px}
+.mark small{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.18em;color:var(--mute);margin-top:4px}
 
 /* menu: a black panel slides in from the left */
 .mnav{position:fixed;inset:0;z-index:120;visibility:hidden;transition:visibility 0s .5s}
@@ -103,7 +104,7 @@ ul,ol{padding:0;list-style:none}
 .mnav ul{margin-top:10px;border-top:1px solid var(--line)}
 .mnav li{border-bottom:1px solid var(--line)}
 .mnav li a{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding:19px 0;font-stretch:120%;font-weight:300;font-size:21px;line-height:1.2;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;transition:padding .35s var(--arrive)}
-.mnav li a span{font-family:var(--mono);font-size:11px;letter-spacing:.1em;color:var(--mute);font-stretch:100%;white-space:nowrap}
+.mnav li a span{font-family:var(--mono);font-size:12px;letter-spacing:.1em;color:var(--mute);font-stretch:100%;white-space:nowrap}
 .mnav .tel{display:flex;align-items:center;min-height:48px;margin:18px 0 14px;font-family:var(--mono);font-size:14px;color:var(--chrome)}
 .mnav .btn{margin-top:auto}
 
@@ -112,7 +113,7 @@ ul,ol{padding:0;list-style:none}
 .hero-bg{position:absolute;inset:-9% 0;will-change:transform}
 .hero-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 27%;animation:heroIn 1s ease-out both}
 @keyframes heroIn{from{opacity:.4}to{opacity:1}}
-.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(6,6,7,.7) 0,rgba(6,6,7,.1) 22%,rgba(6,6,7,.1) 64%,rgba(6,6,7,.88) 100%),radial-gradient(48% 42% at 50% 50%,rgba(6,6,7,.55),rgba(6,6,7,0) 100%),linear-gradient(90deg,rgba(6,6,7,.92) 0,rgba(6,6,7,.6) 18%,rgba(6,6,7,0) 50%)}
+.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(6,6,7,.7) 0,rgba(6,6,7,.1) 22%,rgba(6,6,7,.1) 64%,rgba(6,6,7,.88) 100%),radial-gradient(54% 48% at 50% 46%,rgba(6,6,7,.66),rgba(6,6,7,0) 100%),linear-gradient(90deg,rgba(6,6,7,.92) 0,rgba(6,6,7,.6) 18%,rgba(6,6,7,0) 50%)}
 .hero-in{position:relative;z-index:1;width:100%;max-width:1180px;padding:calc(var(--hdr) + 20px) var(--pad) 76px}
 .hero .chap{color:var(--pearl);margin-bottom:22px}
 .hero h1{font-stretch:122%;font-weight:300;text-transform:uppercase;letter-spacing:.06em;font-size:clamp(29px,5.2vw,78px);line-height:1.05;max-width:11.5em;margin:0 auto;text-wrap:balance}
@@ -149,7 +150,7 @@ ul,ol{padding:0;list-style:none}
 .svc h3{font-stretch:120%;font-weight:300;text-transform:uppercase;letter-spacing:.06em;font-size:clamp(19px,2.3vw,34px);line-height:1.15}
 .svc .tm{font-size:15px;color:var(--chrome)}
 .svc .pr{font-family:var(--mono);font-size:16px;color:var(--pearl);text-align:right;white-space:nowrap}
-.svc .pr small{font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-right:.8em}
+.svc .pr small{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-right:.8em}
 .svc summary svg{width:17px;height:10px;justify-self:end;color:var(--chrome);transition:transform .35s var(--arrive)}
 .svc details[open] summary svg{transform:rotate(90deg)}
 .svc .more{display:grid;grid-template-columns:4.4em minmax(0,34em);gap:6px 20px;padding:0 0 26px}
@@ -159,9 +160,9 @@ ul,ol{padding:0;list-style:none}
 @keyframes moreIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
 
 /* signature: drag the pad */
-.cor-g{position:relative;margin-top:clamp(64px,8vw,120px)}
+.cor-g{position:relative;margin-top:clamp(48px,6vw,88px)}
 .cor-top{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:12px 32px;margin-bottom:20px}
-.cor{position:relative;aspect-ratio:16/9;background:#000;overflow:hidden;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none}
+.cor{position:relative;aspect-ratio:2/1;background:#000;overflow:hidden;touch-action:pan-y;cursor:ew-resize;user-select:none;-webkit-user-select:none}
 .cor img,.cor canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .cor .before{position:absolute;inset:0;clip-path:inset(0 0 0 var(--x,50%))}
 .cor .before img{filter:contrast(.84) brightness(1.06) saturate(.85) blur(.5px)}
@@ -193,7 +194,7 @@ ul,ol{padding:0;list-style:none}
 .stack .grid{position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px);background-size:100% 28px}
 .stack .lyr{position:absolute;left:12%;right:18%;display:flex;align-items:center;justify-content:space-between;padding:0 14px;font-family:var(--mono);font-size:12px;letter-spacing:.02em;transition:transform .5s var(--arrive),opacity .4s}
 .stack .lyr span:last-child{opacity:.85}
-.stack .lbl{position:absolute;right:3%;width:13%;font-family:var(--mono);font-size:11px;line-height:1.35;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
+.stack .lbl{position:absolute;right:3%;width:13%;font-family:var(--mono);font-size:12px;line-height:1.35;color:var(--mute);text-transform:uppercase;letter-spacing:.05em}
 .L-steel{bottom:8%;height:22%;background:repeating-linear-gradient(90deg,#55585e 0 2px,#4b4e53 2px 5px);color:#e8e9eb}
 .L-e{bottom:30%;height:6%;background:#2f3a33;color:#cfd6d0}
 .L-pr{bottom:36%;height:8%;background:#8c8a84;color:#1b1b1b}
@@ -235,7 +236,7 @@ ul,ol{padding:0;list-style:none}
 .pkgs .opt .pp{font-stretch:118%;font-weight:600;font-size:30px;line-height:1.1;margin-top:auto}
 .pkgs .opt p{font-size:14px;line-height:1.45;color:var(--chrome)}
 .pkgs .opt[aria-pressed=true] p{color:#3c3d40}
-.pkgs .opt .flag{order:-1;margin-bottom:-2px;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.pkgs .opt .flag{order:-1;margin-bottom:-2px;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
 .pkgs .opt[aria-pressed=true] .flag{color:#5d5f63}
 .adds{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .add{position:relative;display:flex;align-items:center;gap:12px;min-height:56px;padding:0 16px;border:1px solid var(--line-2);border-radius:var(--r);cursor:pointer;transition:border-color .2s,background-color .2s}
@@ -259,7 +260,7 @@ ul,ol{padding:0;list-style:none}
 .ticket li:first-child{border-top:0}
 .ticket li span:last-child{font-family:var(--mono);font-size:14px}
 .total{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;margin:18px 0}
-.total small{display:block;font-family:var(--mono);font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute-l)}
+.total small{display:block;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute-l)}
 .total output{display:block;font-stretch:118%;font-weight:700;font-size:clamp(44px,4.6vw,64px);line-height:1;letter-spacing:-.02em}
 .total .tm{text-align:right;font-size:15px}
 .ticket .btn{width:100%;background:var(--acc);color:var(--acc-ink);border-color:var(--ink)}
@@ -296,7 +297,7 @@ ul,ol{padding:0;list-style:none}
 .end-c .tel{font-family:var(--mono);font-size:14px;color:var(--chrome);display:inline-flex;align-items:center;min-height:44px;text-underline-offset:5px}
 .ftr{padding:clamp(48px,6vw,80px) 0 36px}
 .ftr-g{display:grid;grid-template-columns:minmax(0,1.4fr) repeat(3,minmax(0,1fr));gap:32px}
-.ftr h3{font-family:var(--mono);font-weight:500;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
+.ftr h3{font-family:var(--mono);font-weight:500;font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute);margin-bottom:10px}
 .ftr ul a,.ftr p a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:#d3d4d7}
 .ftr .hrs li{font-size:15px;color:#d3d4d7;padding:3px 0}
 .ftr-word{font-stretch:125%;font-weight:800;font-size:min(12.2vw,196px);line-height:.85;letter-spacing:-.04em;margin-top:clamp(40px,6vw,80px);color:transparent;-webkit-text-stroke:1px rgba(236,235,231,.35);white-space:nowrap;user-select:none}
@@ -357,7 +358,8 @@ ul,ol{padding:0;list-style:none}
   .end-in{grid-template-columns:1fr}
   .ftr-g{grid-template-columns:1fr 1fr}
   .ftr-g>div:first-child{grid-column:1/-1}
-  .dock{display:block}
+  .js .dock{display:block}
+  .cor{aspect-ratio:16/9}
   .js .hdr.sc .btn{background:transparent;color:var(--pearl);border-color:rgba(236,235,231,.6)}
   /* layer scene on phones: stack on top, words below */
   .lay.live .lay-pin{top:64px;height:calc(calc(var(--vu,1vh)*100) - 64px);align-items:stretch}
@@ -376,19 +378,19 @@ ul,ol{padding:0;list-style:none}
   .menu-b span{display:none}
   .mnav .menu-b span{display:inline}
   .mnav li a{font-size:19px}
-  .word{font-size:13px;letter-spacing:.2em;padding-left:.2em}
-  .hdr .btn{min-height:40px;padding:0 11px;font-size:10.5px;letter-spacing:.08em}
+  .word{font-size:13px;letter-spacing:.16em;padding-left:.16em}
+  .hdr .btn{min-height:44px;padding:0 10px;font-size:12px;letter-spacing:.04em}
   .hero-bg{inset:-7% 0}
   .hero-bg img{object-position:64% 14%}
-  .hero::after{background:linear-gradient(180deg,rgba(6,6,7,.72) 0,rgba(6,6,7,.08) 20%,rgba(6,6,7,.2) 40%,rgba(6,6,7,.9) 100%),radial-gradient(95% 36% at 50% 56%,rgba(6,6,7,.6),rgba(6,6,7,0) 100%)}
+  .hero::after{background:linear-gradient(180deg,rgba(6,6,7,.72) 0,rgba(6,6,7,.08) 20%,rgba(6,6,7,.2) 40%,rgba(6,6,7,.9) 100%),radial-gradient(100% 40% at 50% 50%,rgba(6,6,7,.68),rgba(6,6,7,0) 100%)}
   .hero-in{padding-bottom:64px}
-  .hero .chap{font-size:11.5px;letter-spacing:.12em;margin-bottom:16px}
+  .hero .chap{font-size:12px;letter-spacing:.1em;margin-bottom:16px}
   .hero h1{font-stretch:112%;font-size:clamp(27px,8vw,36px);letter-spacing:.05em}
   .hero-sub{margin-top:16px}
   .hero-cta{gap:6px 18px;margin-top:24px}
   .hero-cta .btn{padding:0 20px}
   .tel-l{font-size:14px}
-  .hero-next{bottom:16px;font-size:11px;text-align:right;padding-right:20px}
+  .hero-next{bottom:16px;font-size:12px;letter-spacing:.1em;text-align:right;padding-right:20px}
   .trio{grid-template-columns:1fr 1fr;gap:28px 14px}
   .trio figure:first-child{grid-column:1/-1}
   .trio figure:nth-child(2),.trio figure:nth-child(3){margin-top:0}
@@ -410,12 +412,19 @@ ul,ol{padding:0;list-style:none}
   .pkgs .opt{min-height:0}
   .pkgs .opt .pp{margin-top:6px;font-size:26px}
   .adds{grid-template-columns:1fr}
-  .stack .lyr{left:6%;right:6%;font-size:11px}
+  .stack .lyr{left:6%;right:6%;font-size:12px;padding:0 10px}
   .stack .lbl{display:none}
   .van li{grid-template-columns:1fr;gap:2px}
   .ftr-g{grid-template-columns:1fr}
   .qs details p{padding-right:0}
   .ftr-word{font-size:11.6vw}
+}
+@media (max-width:380px){
+  .word{font-size:12px;letter-spacing:.1em;padding-left:.1em}
+  .hdr .btn{padding:0 8px;letter-spacing:.02em}
+}
+@media (max-width:340px){
+  .word{left:45%}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -527,9 +536,9 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
       <p class="lede">Under a single bright light, most daily drivers show fine circular scratches from years of washes. Machine polishing takes them out of the clear coat instead of filling them in.</p>
     </div>
     <div class="trio">
-      <figure class="fu"><div class="shot"><img src="img/detail/hood-1100.webp" srcset="img/detail/hood-640.webp 640w, img/detail/hood-1100.webp 1100w, img/detail/hood-1600.webp 1600w" sizes="(max-width:640px) 100vw, 34vw" width="1100" height="1650" alt="Rain beading on the black hood and fender of a car" loading="lazy"></div><figcaption class="cap">Water beads up and rolls off a coated hood.</figcaption></figure>
-      <figure class="fu"><div class="shot"><img src="img/detail/headlight-1100.webp" srcset="img/detail/headlight-640.webp 640w, img/detail/headlight-1100.webp 1100w, img/detail/headlight-1600.webp 1600w" sizes="(max-width:640px) 50vw, 27vw" width="1100" height="1468" alt="The glowing headlights of a dark car at night" loading="lazy"></div><figcaption class="cap">Headlights polished back to clear.</figcaption></figure>
-      <figure class="fu"><div class="shot"><img src="img/detail/stitch-1100.webp" srcset="img/detail/stitch-640.webp 640w, img/detail/stitch-1100.webp 1100w, img/detail/stitch-1600.webp 1600w" sizes="(max-width:640px) 50vw, 36vw" width="1100" height="1461" alt="A tan perforated leather car seat with fine stitching" loading="lazy"></div><figcaption class="cap">Leather cleaned down to the stitching.</figcaption></figure>
+      <figure class="fu"><div class="shot"><img src="img/detail/hood-1100.webp" srcset="img/detail/hood-640.webp 640w, img/detail/hood-1100.webp 1100w, img/detail/hood-1600.webp 1600w" sizes="(max-width:640px) 100vw, 34vw" width="1100" height="1650" alt="Rain beading on the black hood and fender of a car" loading="lazy" decoding="async"></div><figcaption class="cap">Water beads up and rolls off a coated hood.</figcaption></figure>
+      <figure class="fu"><div class="shot"><img src="img/detail/headlight-1100.webp" srcset="img/detail/headlight-640.webp 640w, img/detail/headlight-1100.webp 1100w, img/detail/headlight-1600.webp 1600w" sizes="(max-width:640px) 50vw, 27vw" width="1100" height="1468" alt="The glowing headlights of a dark car at night" loading="lazy" decoding="async"></div><figcaption class="cap">Headlights polished back to clear.</figcaption></figure>
+      <figure class="fu"><div class="shot"><img src="img/detail/stitch-1100.webp" srcset="img/detail/stitch-640.webp 640w, img/detail/stitch-1100.webp 1100w, img/detail/stitch-1600.webp 1600w" sizes="(max-width:640px) 50vw, 36vw" width="1100" height="1461" alt="A tan perforated leather car seat with fine stitching" loading="lazy" decoding="async"></div><figcaption class="cap">Leather cleaned down to the stitching.</figcaption></figure>
     </div>
     <div class="cor-g fu" id="correction">
       <div class="cor-top">
@@ -537,8 +546,8 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
         <p class="cor-hint"><span>Drag, or use the arrow keys.</span><button type="button" data-pass>Run one full pass</button></p>
       </div>
       <div class="cor" data-cor style="--x:52%">
-        <img src="img/detail/panel-1600.webp" srcset="img/detail/panel-900.webp 900w, img/detail/panel-1600.webp 1600w" sizes="(max-width:1360px) 100vw, 1240px" width="1600" height="1200" alt="Black paint after correction, its reflections sharp and clear" loading="lazy">
-        <div class="before" aria-hidden="true"><img src="img/detail/panel-1600.webp" srcset="img/detail/panel-900.webp 900w, img/detail/panel-1600.webp 1600w" sizes="(max-width:1360px) 100vw, 1240px" width="1600" height="1200" alt="" loading="lazy"><canvas data-swirl></canvas><div class="haze"></div></div>
+        <img src="img/detail/panel-1600.webp" srcset="img/detail/panel-900.webp 900w, img/detail/panel-1600.webp 1600w" sizes="(max-width:1360px) 100vw, 1240px" width="1600" height="1200" alt="Black paint after correction, its reflections sharp and clear" loading="lazy" decoding="async">
+        <div class="before" aria-hidden="true"><img src="img/detail/panel-1600.webp" srcset="img/detail/panel-900.webp 900w, img/detail/panel-1600.webp 1600w" sizes="(max-width:1360px) 100vw, 1240px" width="1600" height="1200" alt="" loading="lazy" decoding="async"><canvas data-swirl></canvas><div class="haze"></div></div>
         <span class="line" aria-hidden="true"></span>
         <span class="pad" aria-hidden="true"><svg viewBox="0 0 150 20"><path d="M10 10h30M110 10h30M16 4l-6 6 6 6M134 4l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></span>
         <span class="tagl" aria-hidden="true">Corrected</span><span class="tagr" aria-hidden="true">As it came in</span>
@@ -657,7 +666,7 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
 <section class="sec" id="come" aria-labelledby="go-h" style="padding-top:0">
   <div class="wrap">
     <div class="go-g">
-      <figure class="go-pic"><div class="ph"><img src="img/detail/foam-1400.webp" srcset="img/detail/foam-800.webp 800w, img/detail/foam-1400.webp 1400w" sizes="(max-width:960px) 100vw, 46vw" width="1400" height="2100" alt="A black car covered in thick wash foam in a driveway" loading="lazy"></div></figure>
+      <figure class="go-pic"><div class="ph"><img src="img/detail/foam-1400.webp" srcset="img/detail/foam-800.webp 800w, img/detail/foam-1400.webp 1400w" sizes="(max-width:960px) 100vw, 46vw" width="1400" height="2100" alt="A black car covered in thick wash foam in a driveway" loading="lazy" decoding="async"></div></figure>
       <div>
         <h2 class="h2" id="go-h">We come <span class="thin">to you.</span></h2>
         <ul class="van">

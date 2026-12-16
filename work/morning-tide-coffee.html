@@ -146,7 +146,7 @@ h1,.h1{font-size:clamp(42px,12.2vw,62px);margin:0 0 24px}
 .th img{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:10px;margin-bottom:8px;opacity:.62;transition:opacity .4s}
 .th.is-on img{opacity:1}
 .th .n{font-size:13px;letter-spacing:.06em;font-variant-numeric:tabular-nums;transition:color .4s}
-.th.is-on .n{color:var(--em);font-weight:600}
+.th.is-on .n{color:var(--rust);font-weight:600}
 .th .l{font-size:14px;line-height:1.25;color:var(--ink)}
 @media (hover:hover) and (pointer:fine){.th:hover img{opacity:1}}
 @media (min-width:700px){
@@ -352,6 +352,7 @@ h1,.h1{font-size:clamp(42px,12.2vw,62px);margin:0 0 24px}
 /* roasts and beans by mail */
 .beans{display:grid;grid-auto-flow:column;grid-auto-columns:84%;gap:12px;margin:30px -20px 0;padding:0 20px 6px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .beans::-webkit-scrollbar{display:none}
+.beans{scroll-padding-inline:20px}
 .bean{scroll-snap-align:center;position:relative}
 .bean{display:flex;flex-direction:column;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:26px 26px 14px}
 .bean h3{font-size:32px;margin:8px 0}
@@ -381,7 +382,7 @@ h1,.h1{font-size:clamp(42px,12.2vw,62px);margin:0 0 24px}
 
 /* pastry case */
 .case{background:var(--crema)}
-.pcards{display:grid;grid-auto-flow:column;grid-auto-columns:58%;gap:14px;margin:30px -20px 0;padding:0 20px 6px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.pcards{display:grid;grid-auto-flow:column;grid-auto-columns:58%;gap:14px;margin:30px -20px 0;padding:0 20px 6px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:20px;scrollbar-width:none}
 .pcards::-webkit-scrollbar{display:none}
 .pc{scroll-snap-align:start}
 .pc img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:18px;background:var(--tint)}
@@ -424,7 +425,7 @@ h1,.h1{font-size:clamp(42px,12.2vw,62px);margin:0 0 24px}
 .bars[hidden]{display:none}
 .bars li{display:grid;gap:8px;justify-items:center}
 .bars .col{display:flex;align-items:flex-end;width:100%;height:124px}
-.bars .bar{display:block;width:100%;height:calc(var(--v)*1%);border-radius:7px 7px 3px 3px;background:var(--car2)}
+.bars .bar{display:block;width:100%;height:calc(var(--v)*1%);border-radius:7px 7px 3px 3px;background:var(--car)}
 .bars .peak .bar{background:var(--em)}
 .bars .now .bar{background:var(--ink)}
 .bars .h{font-size:13px;color:var(--ink2);font-variant-numeric:tabular-nums;white-space:nowrap}
@@ -432,6 +433,7 @@ h1,.h1{font-size:clamp(42px,12.2vw,62px);margin:0 0 24px}
 .bars .lv{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .typ{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:16px;font-size:13.5px;color:var(--ink2)}
 .typ .key{display:inline-flex;align-items:center;gap:8px}
+.chart:not(:has(.now)) .typ .key{display:none}
 .typ .key i{width:12px;height:12px;border-radius:3px;background:var(--ink)}
 @media (min-width:760px){.find-grid{grid-template-columns:1fr 1fr}.find-info{grid-column:1/-1}}
 @media (min-width:1100px){
@@ -458,7 +460,7 @@ details p{padding:0 40px 20px 0;color:var(--ink2);max-width:36em}
 .end{display:grid;gap:26px;margin-top:40px;padding-top:28px;border-top:1px solid var(--line2)}
 .flogo{display:inline-flex;align-items:center;min-height:44px;font-weight:500;font-size:16px;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;white-space:nowrap}
 .end-info{font-size:15px;color:var(--ink2);line-height:1.7}
-.end-nav{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
+.end-nav{display:flex;flex-wrap:wrap;gap:0 24px}
 .end-nav a{display:inline-flex;align-items:center;min-height:44px;font-size:15px;text-decoration:none}
 @media (hover:hover) and (pointer:fine){.end-nav a:hover{text-decoration:underline;text-underline-offset:4px}}
 .end-legal{font-size:14px;color:var(--ink2);margin-top:22px;line-height:1.6;max-width:70em}
@@ -484,6 +486,9 @@ details p{padding:0 40px 20px 0;color:var(--ink2);max-width:36em}
 .demo[open]{animation:fadein .3s ease}
 
 @media (max-width:699.98px){.hero-bg{aspect-ratio:6/5}}
+
+@media (max-width:999.98px){.hero .hero-in{padding-top:6px;padding-bottom:26px}}
+@media (min-width:1100px){.hrs th,.hrs td{padding:9px 0}}
 
 /* ssb: studio back button, shared by all example sites */
 .ss-back{position:fixed;left:20px;bottom:calc(20px + max(var(--ssb-lift,0px),env(safe-area-inset-bottom,0px)));z-index:34;display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 18px 0 14px;border-radius:999px;background:#a9cdea;color:#2a1d15;border:1px solid rgba(42,29,21,.28);box-shadow:0 10px 30px rgba(0,0,0,.32),0 2px 6px rgba(0,0,0,.18);font-family:inherit;font-size:14px;font-weight:600;line-height:1;font-style:normal;letter-spacing:0;text-transform:none;text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent;transition:bottom .3s cubic-bezier(.16,1,.3,1),background-color .2s,transform .15s,opacity .25s,visibility 0s}
@@ -595,7 +600,7 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
       </div>
       <div class="hcards">
         <a class="hcard" href="#beans"><img src="img/coffee/mt-table-320.webp" width="320" height="320" alt="" decoding="async"><span><span class="k">Today&rsquo;s roast</span><span class="t">Low Tide</span><span class="d num">On drip today, 3.25.</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        <a class="hcard" href="#mail"><img src="img/coffee/mt-bags-320.webp" width="320" height="320" alt="" decoding="async"><span><span class="k">Every 2 or 4 weeks</span><span class="t">Beans by mail</span><span class="d">Roasted Friday, mailed Monday.</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="hcard" href="#mail"><img src="img/coffee/mt-bags-320.webp" width="320" height="320" alt="" decoding="async"><span><span class="k">Every 2 or 4 weeks</span><span class="t">Beans by mail</span><span class="d">Mailed on Mondays.</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
     </div>
     <nav class="hnav rise" id="hnav" aria-label="In this site" style="--d:2">
@@ -784,9 +789,9 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
     <ul class="pcards" data-fu>
       <li class="pc"><img src="img/coffee/coffee-05-1100.webp" srcset="img/coffee/coffee-05-640.webp 640w, img/coffee/coffee-05-1100.webp 1100w" sizes="(min-width:860px) 19vw, 58vw" width="2000" height="1500" alt="A butter croissant on a round cork board" loading="lazy" decoding="async"><h3>Butter croissant</h3><p>4.25</p></li>
       <li class="pc"><img src="img/coffee/mt-ham-1100.webp" srcset="img/coffee/mt-ham-640.webp 640w, img/coffee/mt-ham-1100.webp 1100w" sizes="(min-width:860px) 19vw, 58vw" width="1100" height="1622" alt="A ham and cheese croissant on a white plate with an espresso behind it" loading="lazy" decoding="async"><h3>Ham and cheese croissant</h3><p>6.50</p></li>
-      <li class="pc"><img src="img/coffee/mt-banana-1100.webp" srcset="img/coffee/mt-banana-640.webp 640w, img/coffee/mt-banana-1100.webp 1100w" sizes="(min-width:860px) 19vw, 58vw" width="1100" height="1650" alt="Slices of banana bread on a white plate" loading="lazy" decoding="async"><h3>Banana bread</h3><p>4.00</p></li>
-      <li class="pc"><img src="img/coffee/mt-bfast-1100.webp" srcset="img/coffee/mt-bfast-640.webp 640w, img/coffee/mt-bfast-1100.webp 1100w" sizes="(min-width:860px) 19vw, 58vw" width="1100" height="709" alt="A breakfast sandwich on a biscuit with egg and greens" loading="lazy" decoding="async"><h3>Breakfast sandwich</h3><p>8.50</p></li>
-      <li class="pc"><img src="img/coffee/mt-benne-1100.webp" srcset="img/coffee/mt-benne-640.webp 640w, img/coffee/mt-benne-1100.webp 1100w" sizes="(min-width:860px) 19vw, 58vw" width="1100" height="733" alt="Seeded cookies piled in a cloth-lined basket" loading="lazy" decoding="async"><h3>Benne seed cookie</h3><p>3.00</p></li>
+      <li class="pc"><img src="img/coffee/mt-banana-1100.webp" srcset="img/coffee/mt-banana-640.webp 640w, img/coffee/mt-banana-1100.webp 1100w" sizes="(min-width:860px) 19vw, 58vw" width="1100" height="1100" alt="A loaf of banana bread with icing and banana chips on top" loading="lazy" decoding="async"><h3>Banana bread</h3><p>4.00</p></li>
+      <li class="pc"><img src="img/coffee/mt-bfast-1100.webp" srcset="img/coffee/mt-bfast-640.webp 640w, img/coffee/mt-bfast-1100.webp 1100w" sizes="(min-width:860px) 19vw, 58vw" width="1100" height="1100" alt="A breakfast sandwich on a plate next to a cup of tea" loading="lazy" decoding="async"><h3>Breakfast sandwich</h3><p>8.50</p></li>
+      <li class="pc"><img src="img/coffee/mt-benne-1100.webp" srcset="img/coffee/mt-benne-640.webp 640w, img/coffee/mt-benne-1100.webp 1100w" sizes="(min-width:860px) 19vw, 58vw" width="1100" height="1100" alt="Benne seed cookies stacked in a paper-lined tin" loading="lazy" decoding="async"><h3>Benne seed cookie</h3><p>3.00</p></li>
     </ul>
     <div class="case-end">
       <a class="tlink" href="#order" data-menu="2">Add some to an order<svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -886,7 +891,7 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
       <p class="end-info num">Downtown Beaufort, SC<br>(843) 555-0188<br>Mon to Fri 6:30 AM to 3 PM<br>Sat and Sun 7:30 AM to 2 PM</p>
       <nav class="end-nav" aria-label="Footer"><a href="#order">Order ahead</a><a href="#roast">Roasts</a><a href="#case">Pastry case</a><a href="#shop">The shop</a><a href="#find">Find us</a></nav>
     </div>
-    <p class="end-legal">Morning Tide Coffee is an example site, designed and built by <a href="../index.html">Site Seen Studio</a>. Photos from Unsplash by Centre for Ageing Better, Jordan Ryskamp, Battlecreek Coffee Roasters, Tom Chen, Haberdoedas, Jorge Salazar, Bahattin akg&uuml;ng&ouml;r, Kamil Switalski, Charmil Gandhi, Emma Smith, Seungmin Yoon, Vicky Nguyen, Orkun Orcan, Jeff Siepman, nmw brands, Towfiqu barbhuiya, Vitaly Gariev, Jacob Baltierra, Dan Jefferson and Alvan Nee.</p>
+    <p class="end-legal">Morning Tide Coffee is an example site, designed and built by <a href="../index.html">Site Seen Studio</a>. Photos from Unsplash by Centre for Ageing Better, Jordan Ryskamp, Battlecreek Coffee Roasters, Tom Chen, Haberdoedas, Jorge Salazar, Bahattin akg&uuml;ng&ouml;r, Kamil Switalski, Charmil Gandhi, Emma Smith, Seungmin Yoon, Vicky Nguyen, Orkun Orcan, Wouter Supardi Salari, Peace Creative, sheri silver, Vitaly Gariev, Jacob Baltierra, Dan Jefferson and Alvan Nee.</p>
     <p class="end-links"><a href="../privacy.html">Privacy</a><span aria-hidden="true">&middot;</span><a href="../terms.html">Terms</a></p>
   </div>
 </footer>

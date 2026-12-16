@@ -921,6 +921,7 @@ html.fw .fword.in .ch{transform:none}
 .side p.fp-x{margin-top:10px;font-size:14px;line-height:1.45;color:var(--soft);max-width:26em}
 .fp-x+.after-send{margin-top:26px}
 @media (max-width:899px){.quote .side .fp-x{order:1}.fp-x+.after-send{margin-top:18px}}
+.more-in .f-wide{grid-column:1/-1}
 </style>
 </head>
 <body class="sub">
@@ -968,6 +969,7 @@ html.fw .fword.in .ch{transform:none}
 <div class="more-in">
 <div class="f"><label class="lb" for="q-site">Site or Instagram <span class="opt">(optional)</span></label><input type="text" id="q-site" name="current_site" autocomplete="url" placeholder="yoursite.com or @handle"></div>
 <div class="f"><label class="lb" for="q-when">Timeline <span class="opt">(optional)</span></label><select id="q-when" name="timeline" aria-describedby="e-when"><option value="">Choose one</option><option>As soon as possible</option><option>Within a month</option><option>In the next few months</option><option>No set date yet</option></select><p class="err" id="e-when"></p></div>
+<div class="f f-wide"><label class="lb" for="q-phone">Phone <span class="opt">(optional)</span></label><input type="text" id="q-phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="If you would rather get a call or text"></div>
 <fieldset class="f" id="q-needs" aria-describedby="e-needs"><legend class="lb">What you need <span class="opt">(optional)</span></legend>
 <div class="tiles"><label class="tile"><input type="checkbox" name="needs" value="New website"><span class="tile-t">New website</span><svg class="tick" aria-hidden="true"><use href="#i-check"/></svg></label><label class="tile"><input type="checkbox" name="needs" value="Redesign"><span class="tile-t">Redesign</span><svg class="tick" aria-hidden="true"><use href="#i-check"/></svg></label><label class="tile"><input type="checkbox" name="needs" value="Booking or ordering"><span class="tile-t">Booking or ordering</span><svg class="tick" aria-hidden="true"><use href="#i-check"/></svg></label><label class="tile"><input type="checkbox" name="needs" value="Menus and schedules"><span class="tile-t">Menus and schedules</span><svg class="tick" aria-hidden="true"><use href="#i-check"/></svg></label><label class="tile"><input type="checkbox" name="needs" value="Google and local search"><span class="tile-t">Google and local search</span><svg class="tick" aria-hidden="true"><use href="#i-check"/></svg></label><label class="tile"><input type="checkbox" name="needs" value="Not sure yet"><span class="tile-t">Not sure yet</span><svg class="tick" aria-hidden="true"><use href="#i-check"/></svg></label></div><p class="err" id="e-needs"></p></fieldset>
 
@@ -1156,10 +1158,10 @@ var WEB3FORMS_KEY = "e842d193-0e8c-4f1a-9d2d-fc0c11f3e5be";
   }
   f.addEventListener('input',function(){if(tried)check()});
   f.addEventListener('change',function(){if(tried)check()});
-  function data(){return{business:val('q-biz'),name:val('q-name'),email:val('q-email'),what_you_do:val('q-what')||'Not given',current_site:val('q-site')||'None given',needs:needs().join(', ')||'Not given',timeline:val('q-when')||'Not given',message:val('q-msg')||'None'}}
+  function data(){return{business:val('q-biz'),name:val('q-name'),email:val('q-email'),phone:val('q-phone')||'Not given',what_you_do:val('q-what')||'Not given',current_site:val('q-site')||'None given',needs:needs().join(', ')||'Not given',timeline:val('q-when')||'Not given',message:val('q-msg')||'None'}}
   function show(html,cls){note.className='note'+(cls?' '+cls:'');note.innerHTML=html;note.hidden=false;note.focus({preventScroll:true});note.scrollIntoView({block:'nearest',behavior:still.matches?'auto':'smooth'})}
   function mailto(d){
-    var body='Business name: '+d.business+'\nYour name: '+d.name+'\nEmail: '+d.email+'\nWhat you do: '+d.what_you_do+'\nCurrent website or Instagram: '+d.current_site+'\nWhat you need: '+d.needs+'\nTimeline: '+d.timeline+'\nMessage: '+d.message+'\n';
+    var body='Business name: '+d.business+'\nYour name: '+d.name+'\nEmail: '+d.email+'\nPhone: '+d.phone+'\nWhat you do: '+d.what_you_do+'\nCurrent website or Instagram: '+d.current_site+'\nWhat you need: '+d.needs+'\nTimeline: '+d.timeline+'\nMessage: '+d.message+'\n';
     return 'mailto:'+EMAIL+'?subject='+encodeURIComponent('Quote request: '+d.business)+'&body='+encodeURIComponent(body);
   }
   function openMail(url){var a=document.createElement('a');a.href=url;a.style.display='none';document.body.appendChild(a);a.click();document.body.removeChild(a)}

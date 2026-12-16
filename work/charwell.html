@@ -76,12 +76,12 @@ a.tel{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-
 .concept .bk-s{display:none}
 
 /* header: one floating bar, Reserve on the left, the name in the middle, Menu on the right */
-.hdr{position:sticky;top:12px;z-index:70;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;width:min(600px,calc(100% - 16px));height:54px;margin:12px auto -66px;padding:0 6px;border-radius:999px;background:var(--soot);color:var(--cream);box-shadow:inset 0 0 0 1px rgba(246,239,227,.13),0 10px 30px rgba(10,8,6,.18);transition:background-color .4s,box-shadow .4s;animation:fadein .9s ease .25s both}
+.hdr{position:sticky;top:12px;z-index:70;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;width:min(640px,calc(100% - 16px));height:60px;margin:12px auto -72px;padding:0 6px;border-radius:999px;background:var(--soot);color:var(--cream);box-shadow:inset 0 0 0 1px rgba(246,239,227,.13),0 10px 30px rgba(10,8,6,.18);transition:background-color .4s,box-shadow .4s;animation:fadein .9s ease .25s both}
 .js .hdr.glass{background:rgba(21,17,14,.36);-webkit-backdrop-filter:blur(22px) saturate(1.15);backdrop-filter:blur(22px) saturate(1.15);box-shadow:inset 0 0 0 1px rgba(246,239,227,.2)}
 .hdr-nav{display:contents}
 .hdr-res{justify-self:start;display:inline-flex;align-items:center;height:44px;padding:0 22px;border-radius:999px;background:var(--ember);color:#fff;font-family:var(--caps);font-weight:500;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;transition:background-color .2s}
 .hdr-menu{justify-self:end;display:inline-flex;align-items:center;height:44px;padding:0 20px;font-family:var(--caps);font-weight:500;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
-.mark{display:inline-flex;align-items:center;height:44px;padding:0 8px 0 calc(8px + .22em);font-family:var(--serif);font-size:20px;line-height:1;letter-spacing:.22em;text-decoration:none}
+.mark{display:inline-flex;align-items:center;height:48px;padding:0 8px 0 calc(8px + .16em);font-family:var(--serif);font-size:29px;line-height:1;letter-spacing:.16em;text-decoration:none}
 @keyframes fadein{from{opacity:0}}
 
 /* first screen */
@@ -114,7 +114,7 @@ a.tel{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-
 .facts3 b{display:block;margin-bottom:6px;font-family:var(--serif);font-weight:400;font-size:22px;line-height:1.25;color:var(--ink)}
 
 /* tonight's menu */
-.menu{padding:0 0 var(--sec);scroll-margin-top:28px}
+.menu{padding:0 0 var(--sec);scroll-margin-top:34px}
 .menu-top{display:flex;align-items:flex-end;justify-content:space-between;gap:28px 40px;flex-wrap:wrap;padding-top:clamp(40px,5vw,72px)}
 .menu-top .lab{margin-bottom:18px}
 .printed{margin-top:16px;font-size:15px;color:var(--soft)}
@@ -397,8 +397,8 @@ dialog::backdrop{background:rgba(10,8,6,.72)}
   .hearth{display:block;min-height:0;padding:clamp(84px,22vw,104px) 0 56px}
   .hearth::before{display:none}
   .house-g{grid-template-columns:1fr;gap:30px}
-  .menu{scroll-margin-top:60px}
-  #reserve{scroll-margin-top:20px}
+  .menu{scroll-margin-top:66px}
+  #reserve{scroll-margin-top:26px}
   .house-ph{margin:0 calc(var(--pad)*-1)}
   .house-ph>img:first-child{border-radius:0}
   .intro h2{font-weight:400}
@@ -427,15 +427,14 @@ dialog::backdrop{background:rgba(10,8,6,.72)}
   .chips[data-days] span{border-radius:14px;padding:6px 0}
   .chips[data-days] span small{font-size:10.5px;letter-spacing:.04em}
   .hdr{grid-template-columns:auto 1fr auto}
-  .mark{justify-self:center}
+  .mark{justify-self:center;padding:0 2px 0 calc(2px + .12em);font-size:clamp(19px,6.1vw,26px);letter-spacing:.12em}
   .chips span{font-size:14.5px}
   .ftr-g{grid-template-columns:1fr}
   .step output{min-width:108px}
 }
 @media (max-width:400px){
-  .hdr-res{padding:0 18px}
-  .hdr-menu{padding:0 16px}
-  .mark{font-size:18px;letter-spacing:.2em}
+  .hdr-res{padding:0 15px}
+  .hdr-menu{padding:0 13px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}

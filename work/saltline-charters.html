@@ -42,7 +42,7 @@ a{color:inherit}
 h1,h2,h3,h4,p,dl,dd,ul,ol,figure,fieldset{margin:0;padding:0}
 fieldset{border:0;min-width:0}
 ul,ol{list-style:none}
-h1,h2,h3{font-family:var(--disp);font-weight:800;text-transform:uppercase;letter-spacing:.005em;line-height:.96;text-wrap:balance}
+h1,h2,h3{font-family:var(--disp);font-weight:800;text-transform:uppercase;letter-spacing:.005em;line-height:1;text-wrap:balance}
 p{text-wrap:pretty}
 button,input,select{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--buoy);outline-offset:3px}
@@ -63,8 +63,10 @@ button,input,select{font:inherit;color:inherit}
 
 /* photo treatment: slightly cool and a touch darker, same on every frame */
 .ph{position:relative;overflow:hidden;background:var(--ink-2);isolation:isolate}
-.ph img{width:100%;height:100%;object-fit:cover;filter:saturate(.86) contrast(1.06) brightness(.92)}
-.ph::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(170,205,214,.2),rgba(11,60,72,.3));mix-blend-mode:soft-light}
+.ph img{width:100%;height:100%;object-fit:cover;filter:saturate(.7) contrast(1.07) brightness(.94)}
+.hero .ph img,.close>.ph img{filter:saturate(.86) contrast(1.06) brightness(.92)}
+.ph::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:#12515f;opacity:.26;mix-blend-mode:color}
+.hero .ph::after,.close>.ph::after{background:linear-gradient(180deg,rgba(170,205,214,.2),rgba(11,60,72,.3));opacity:1;mix-blend-mode:soft-light}
 
 /* buttons */
 .btn{--bg:var(--buoy);display:inline-flex;align-items:center;justify-content:center;gap:.7em;min-height:52px;padding:.8em 1.4em;border:0;border-radius:var(--r);background:var(--bg);color:var(--ink);font-family:var(--sans);font-weight:600;font-size:1rem;line-height:1.1;text-decoration:none;cursor:pointer;white-space:nowrap;transition:background-color var(--ui) var(--arrive),transform var(--ui) var(--arrive)}
@@ -136,7 +138,7 @@ button,input,select{font:inherit;color:inherit}
 .kick span+span::before{content:"";width:5px;height:5px;background:var(--buoy);transform:rotate(45deg)}
 .lead{max-width:34ch;font-size:clamp(1.25rem,2vw,1.6rem);line-height:1.35;font-weight:500;margin-top:18px}
 .hero-act{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
-.next{display:flex;align-items:flex-start;line-height:1.4;padding-top:12px;gap:12px;color:var(--salt);font-size:var(--t-s);min-height:44px}
+.next{text-shadow:0 1px 14px rgba(7,22,25,.6);display:flex;align-items:flex-start;line-height:1.4;padding-top:12px;gap:12px;color:var(--salt);font-size:var(--t-s);min-height:44px}
 .next .dot{margin-top:5px;width:9px;height:9px;border-radius:50%;background:#7fd3b5;box-shadow:0 0 0 4px rgba(127,211,181,.18);flex:none}
 @media (min-width:900px){.hero-top{grid-template-columns:1fr auto}.hero-side{text-align:right;display:grid;justify-items:end;gap:10px}}
 
@@ -182,11 +184,11 @@ button,input,select{font:inherit;color:inherit}
 .say{padding-block:var(--sec)}
 .say-grid{display:grid;gap:clamp(40px,6.5vw,96px)}
 .say-head{display:grid;gap:clamp(20px,2.4vw,32px)}
-.say h2{font-size:var(--t-xl);line-height:.9}
+.say h2{font-size:var(--t-xl);line-height:.93}
 .say h2 em{font-style:normal;color:var(--buoy)}
 .say-txt{display:grid;gap:24px;max-width:48ch;color:var(--mute-d);font-size:var(--t-l);line-height:1.5}
 .say-txt strong{color:var(--salt);font-weight:500}
-.say .ph{aspect-ratio:4/5;border-radius:var(--r)}
+.say .ph{aspect-ratio:4/3;border-radius:var(--r)}
 .say figcaption{margin-top:14px;color:var(--mute-d);display:flex;justify-content:space-between;gap:12px}
 @media (min-width:980px){.say-grid{grid-template-columns:1fr minmax(300px,32%);column-gap:clamp(40px,6vw,96px);align-items:end}.say-head{grid-column:1/-1}.say-txt{grid-column:1}.say figure{grid-column:2;grid-row:2 / span 2;align-self:start}}
 
@@ -302,7 +304,7 @@ button,input,select{font:inherit;color:inherit}
 .trip .tx{padding:16px 16px 14px;display:flex;flex-direction:column;gap:6px}
 .trip .t-top{display:flex;justify-content:space-between;gap:10px;align-items:baseline}
 .trip b{font-family:var(--disp);font-weight:800;font-size:1.55rem;text-transform:uppercase;line-height:.95}
-.trip .pr{font-family:var(--mono);font-size:.875rem;white-space:nowrap}
+.trip .pr{font-family:var(--mono);font-size:1rem;font-weight:500;white-space:nowrap}
 .trip p{font-size:.9375rem;line-height:1.45;color:var(--mute-l)}
 .trip .meta{margin-top:auto;color:var(--mute-l);font-size:.75rem}
 .trip:has(input:checked){background:var(--ink);color:var(--salt);box-shadow:0 0 0 2px var(--buoy)}
@@ -566,11 +568,27 @@ footer ul a{min-height:48px}
   .dock-grid{align-items:stretch}
   .dmap{display:flex}
   .dmap svg{height:100%;overflow:visible}
-  .say .ph{aspect-ratio:4/3}
+  .say-grid{grid-template-columns:1fr minmax(300px,36%)}
+  .say .ph{aspect-ratio:3/2}
 }
 
 /* month table on small screens: fish names cover the scrolled cells right to the screen edge */
 @media (max-width:860px){.bt-wrap{padding-left:0}.bt tbody th,.bt thead tr>:first-child{padding-left:var(--pad)}}
+
+/* boat section: photo sits clear of the text */
+.boat{background:var(--ink)}
+.boat>.ph img{object-position:50% 62%}
+.boat>.ph::before{background:linear-gradient(180deg,rgba(7,22,25,0) 0%,rgba(7,22,25,0) 45%,rgba(7,22,25,.88) 100%),linear-gradient(90deg,rgba(7,22,25,.6) 0%,rgba(7,22,25,0) 50%)}
+.capt .ph::after,.bite-note .ph::after{opacity:.14}
+.capt .ph img,.bite-note .ph img{filter:saturate(.82) contrast(1.06) brightness(.96)}
+@media (max-width:699.98px){
+  .boat{display:block;min-height:0}
+  .boat>.ph{position:relative;inset:auto;aspect-ratio:4/3}
+  .boat>.ph img{object-position:56% 60%}
+  .boat>.ph::before{background:linear-gradient(180deg,rgba(11,34,41,0) 62%,var(--ink) 100%)}
+  .boat-in{padding-block:36px clamp(40px,5vw,72px)}
+}
+@media (max-width:860px){.bt tbody th{box-shadow:10px 0 14px -10px rgba(11,34,41,.35)}}
 
 /* sticky phone bar */
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:55;display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(7,22,25,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-top:1px solid var(--line-d);transform:translateY(110%);transition:transform .4s var(--arrive)}
@@ -716,7 +734,7 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
       <p>Bait, tackle, licenses, ice and water are on the boat. Bring shoes that can get wet and whoever you like fishing with.</p>
     </div>
     <figure class="fu">
-      <div class="ph"><img src="img/charter/charter-08-1100.webp" srcset="img/charter/charter-08-640.webp 640w, img/charter/charter-08-1100.webp 1100w" sizes="(min-width:980px) 32vw, 100vw" width="1100" height="1650" alt="An angler casting from the bow of a small skiff on glittering water." loading="lazy" style="object-position:50% 38%"></div>
+      <div class="ph"><img src="img/charter/charter-39-1100.webp" srcset="img/charter/charter-39-640.webp 640w, img/charter/charter-39-1100.webp 1100w, img/charter/charter-39-1600.webp 1600w" sizes="(min-width:980px) 36vw, 100vw" width="1600" height="1067" alt="Second Tide tied up at the dock: a grey center console with a T-top, marsh grass behind." loading="lazy" style="object-position:62% 50%"></div>
       <figcaption class="mono"><span>Second Tide</span><span>Hdg 135&deg; SE</span></figcaption>
     </figure>
   </div>
@@ -813,10 +831,10 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
         <fieldset class="step">
           <legend><b>Which trip</b><span class="mono">Whole boat</span></legend>
           <div class="trip-list">
-            <label class="trip"><input type="radio" name="trip" value="half" checked><span class="ph"><img src="img/charter/charter-31-640.webp" srcset="img/charter/charter-31-640.webp 640w, img/charter/charter-31-1100.webp 1100w" sizes="(min-width:1080px) 28vw, (min-width:700px) 46vw, 128px" width="1100" height="733" alt="A guest in a cap and sunglasses holding up a speckled trout on the bow." loading="lazy" style="object-position:42% 50%"></span><span class="tx"><span class="t-top"><b>Half day inshore</b><span class="pr">$450</span></span><p>Creeks, oyster bars and grass flats. The right first trip.</p><span class="meta mono">4 hrs &middot; 6:45 AM or 1:00 PM</span></span></label>
-            <label class="trip"><input type="radio" name="trip" value="full"><span class="ph"><img src="img/charter/charter-32-640.webp" srcset="img/charter/charter-32-640.webp 640w, img/charter/charter-32-1100.webp 1100w" sizes="(min-width:1080px) 28vw, (min-width:700px) 46vw, 128px" width="1100" height="733" alt="A rock jetty running out into green water." loading="lazy"></span><span class="tx"><span class="t-top"><b>Full day nearshore</b><span class="pr">$850</span></span><p>The harbor, the jetties and the reefs off the beach when the sea allows.</p><span class="meta mono">8 hrs &middot; 6:30 AM</span></span></label>
+            <label class="trip"><input type="radio" name="trip" value="half" checked><span class="ph"><img src="img/charter/charter-35-640.webp" srcset="img/charter/charter-35-640.webp 640w, img/charter/charter-35-1100.webp 1100w" sizes="(min-width:1080px) 28vw, (min-width:700px) 46vw, 128px" width="1100" height="733" alt="A tidal creek winding through golden marsh grass." loading="lazy" style="object-position:60% 50%"></span><span class="tx"><span class="t-top"><b>Half day inshore</b><span class="pr">$450</span></span><p>Creeks, oyster bars and grass flats. The right first trip.</p><span class="meta mono">4 hrs &middot; 6:45 AM or 1:00 PM</span></span></label>
+            <label class="trip"><input type="radio" name="trip" value="full"><span class="ph"><img src="img/charter/charter-36-640.webp" srcset="img/charter/charter-36-640.webp 640w, img/charter/charter-36-1100.webp 1100w" sizes="(min-width:1080px) 28vw, (min-width:700px) 46vw, 128px" width="1100" height="733" alt="A rock jetty running out into the harbor." loading="lazy"></span><span class="tx"><span class="t-top"><b>Full day nearshore</b><span class="pr">$850</span></span><p>The harbor, the jetties and the reefs off the beach when the sea allows.</p><span class="meta mono">8 hrs &middot; 6:30 AM</span></span></label>
             <label class="trip"><input type="radio" name="trip" value="sunset"><span class="ph"><img src="img/charter/charter-21-640.webp" srcset="img/charter/charter-21-640.webp 640w, img/charter/charter-21-1100.webp 1100w" sizes="(min-width:1080px) 28vw, (min-width:700px) 46vw, 128px" width="1100" height="733" alt="The harbor bridge at sunset, seen from above the water." loading="lazy"></span><span class="tx"><span class="t-top"><b>Sunset harbor cruise</b><span class="pr">$295</span></span><p>Light tackle past Fort Sumter, back at the creek by dark.</p><span class="meta mono">2 hrs &middot; before sunset</span></span></label>
-            <label class="trip" id="shark-card"><input type="radio" name="trip" value="shark"><span class="ph"><img src="img/charter/charter-22-640.webp" srcset="img/charter/charter-22-640.webp 640w, img/charter/charter-22-1100.webp 1100w" sizes="(min-width:1080px) 28vw, (min-width:700px) 46vw, 128px" width="1100" height="733" alt="A shark at the surface beside the boat." loading="lazy"></span><span class="tx"><span class="t-top"><b>Summer shark trip</b><span class="pr">$675</span></span><p>Blacktips on heavy gear in the harbor mouth.</p><span class="meta mono">6 hrs &middot; June to September</span></span></label>
+            <label class="trip" id="shark-card"><input type="radio" name="trip" value="shark"><span class="ph"><img src="img/charter/charter-37-640.webp" srcset="img/charter/charter-37-640.webp 640w, img/charter/charter-37-1100.webp 1100w" sizes="(min-width:1080px) 28vw, (min-width:700px) 46vw, 128px" width="1100" height="733" alt="A blacktip shark, the black tip showing on its fin." loading="lazy" style="object-position:72% 50%"></span><span class="tx"><span class="t-top"><b>Summer shark trip</b><span class="pr">$675</span></span><p>Blacktips on heavy gear in the harbor mouth.</p><span class="meta mono">6 hrs &middot; June to September</span></span></label>
           </div>
         </fieldset>
         <fieldset class="step">
@@ -897,7 +915,7 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
 </section>
 
 <section class="boat" id="boat" aria-labelledby="boat-h">
-  <div class="ph"><img src="img/charter/charter-18-1600.webp" srcset="img/charter/charter-18-640.webp 640w, img/charter/charter-18-1100.webp 1100w, img/charter/charter-18-1600.webp 1600w" sizes="100vw" width="1600" height="2134" alt="From above, a small white boat running across clear green water." loading="lazy"></div>
+  <div class="ph"><img src="img/charter/charter-40-1600.webp" srcset="img/charter/charter-40-640.webp 640w, img/charter/charter-40-1100.webp 1100w, img/charter/charter-40-1600.webp 1600w, img/charter/charter-40-2400.webp 2400w" sizes="100vw" width="2400" height="1600" alt="Second Tide at the end of the dock, bow on, with the marsh and open water behind." loading="lazy"></div>
   <div class="wrap boat-in">
     <p class="eyebrow mono"><b>05</b><span aria-hidden="true">/</span>The boat</p>
     <h2 id="boat-h">The boat is called Second Tide</h2>
@@ -912,7 +930,7 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
 <div class="gal-sec">
   <div class="wrap">
     <ul class="gal fu" aria-label="Photos of the boat">
-      <li class="ph g1"><img src="img/charter/charter-33-640.webp" srcset="img/charter/charter-33-640.webp 640w, img/charter/charter-33-1100.webp 1100w" sizes="(min-width:900px) 50vw, 100vw" width="1100" height="825" alt="The bow of the boat pointing out over open water." loading="lazy"></li>
+      <li class="ph g1"><img src="img/charter/charter-38-640.webp" srcset="img/charter/charter-38-640.webp 640w, img/charter/charter-38-1100.webp 1100w" sizes="(min-width:900px) 50vw, 100vw" width="1100" height="825" alt="Two rods rigged and laid out on the grey deck." loading="lazy"></li>
       <li class="ph"><img src="img/charter/charter-25-640.webp" srcset="img/charter/charter-25-640.webp 640w, img/charter/charter-25-1100.webp 1100w" sizes="(min-width:900px) 25vw, 50vw" width="1100" height="825" alt="The throttle and the wheel at the helm." loading="lazy"></li>
       <li class="ph"><img src="img/charter/charter-26-640.webp" srcset="img/charter/charter-26-640.webp 640w, img/charter/charter-26-1100.webp 1100w" sizes="(min-width:900px) 25vw, 50vw" width="1100" height="825" alt="The wake rolling out behind the outboard." loading="lazy"></li>
       <li class="ph"><img src="img/charter/charter-27-640.webp" srcset="img/charter/charter-27-640.webp 640w, img/charter/charter-27-1100.webp 1100w" sizes="(min-width:900px) 25vw, 50vw" width="1100" height="825" alt="Hands on a spinning reel, line out over the water." loading="lazy"></li>
@@ -923,7 +941,7 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
 
 <section class="capt" aria-labelledby="capt-h">
   <div class="wrap capt-grid fu">
-    <div class="ph"><img src="img/charter/charter-34-1100.webp" srcset="img/charter/charter-34-640.webp 640w, img/charter/charter-34-1100.webp 1100w" sizes="(min-width:980px) 40vw, 100vw" width="1100" height="1375" alt="The captain in a white shirt and sunglasses, smiling on the boat near sunset." loading="lazy" style="object-position:50% 35%"></div>
+    <div class="ph"><img src="img/charter/charter-41-1100.webp" srcset="img/charter/charter-41-640.webp 640w, img/charter/charter-41-1100.webp 1100w" sizes="(min-width:980px) 40vw, 100vw" width="1100" height="1375" alt="The captain at the wheel in a white shirt and cap, laughing." loading="lazy" style="object-position:50% 40%"></div>
     <div>
       <h2 class="vh" id="capt-h">The captain</h2>
       <blockquote>I would rather move your date than take your money to sit in a north wind and catch nothing.</blockquote>
@@ -1311,6 +1329,9 @@ function month(i){m0=i;$$('thead button',bt).forEach(function(b,j){b.setAttribut
 $$('thead button',bt).forEach(function(b,i){b.addEventListener('click',function(){month(i)})});
 month(M);
 (function(){var w=$('.bt-wrap'),b=$$('thead button',bt)[M];if(!w||!b||w.scrollWidth<=w.clientWidth+2)return;var c=b.parentNode,f=$('tbody th',bt);w.scrollLeft=Math.max(0,c.offsetLeft+c.offsetWidth-w.clientWidth+28)})();
+
+/* footer wordmark runs the full width of the page grid */
+(function(){var fw=$('.f-word');if(!fw||!document.createRange)return;function fitF(){fw.style.fontSize='';var r=document.createRange();r.selectNodeContents(fw);var w=r.getBoundingClientRect().width,box=fw.clientWidth,fs=parseFloat(getComputedStyle(fw).fontSize);if(w>0&&box>0)fw.style.fontSize=(fs*box/w*.992).toFixed(1)+'px'}fitF();addEventListener('resize',fitF);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitF)})();
 
 /* trip photos drift a little slower than their text (the page's second scroll moment) */
 (function(){

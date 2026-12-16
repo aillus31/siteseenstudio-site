@@ -24,7 +24,7 @@
   --sans:"IBM Plex Sans","Helvetica Neue",Arial,sans-serif;
   --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
   --pad:clamp(20px,5vw,72px); --max:1320px;
-  --sec:clamp(104px,13vw,200px); --head:clamp(44px,6vw,88px); --hdr:72px;
+  --sec:clamp(96px,10.5vw,152px); --head:clamp(44px,6vw,88px); --hdr:72px;
   --arrive:cubic-bezier(.16,1,.3,1); --leave:cubic-bezier(.5,0,.75,0);
   --r:4px; --r2:10px;
   --t-xs:.8125rem; --t-s:.9375rem; --t-b:1.0625rem; --t-l:1.25rem;
@@ -42,7 +42,7 @@ a{color:inherit}
 h1,h2,h3,h4,p,dl,dd,ul,ol,figure,fieldset{margin:0;padding:0}
 fieldset{border:0;min-width:0}
 ul,ol{list-style:none}
-h1,h2,h3{font-family:var(--disp);font-weight:800;text-transform:uppercase;letter-spacing:.005em;line-height:.9;text-wrap:balance}
+h1,h2,h3{font-family:var(--disp);font-weight:800;text-transform:uppercase;letter-spacing:.005em;line-height:.96;text-wrap:balance}
 p{text-wrap:pretty}
 button,input,select{font:inherit;color:inherit}
 :focus-visible{outline:2px solid var(--buoy);outline-offset:3px}
@@ -176,7 +176,7 @@ button,input,select{font:inherit;color:inherit}
 .contours path{fill:none;stroke:currentColor;stroke-width:1;vector-effect:non-scaling-stroke}
 .contours path.ix{stroke-dasharray:5 4}
 .day>.wrap,.trips>.wrap{position:relative;z-index:1}
-.trips{position:relative;overflow:hidden}
+.trips{position:relative;overflow:hidden;overflow:clip}
 .trips .contours{color:var(--ink);opacity:.09}
 /* ---------- statement ---------- */
 .say{padding-block:var(--sec)}
@@ -554,6 +554,24 @@ footer ul a{min-height:48px}
 .f-bot{gap:12px 32px}
 @media (min-width:900px){.f-top{grid-template-columns:1.3fr 1fr 1fr;gap:64px}}
 
+/* reviewer pass: form controls, dock map height, promise photo */
+.xtra input{appearance:none;-webkit-appearance:none;width:24px;height:24px;margin:0;border:1.5px solid var(--ink);border-radius:3px;background:#fffdf8;display:grid;place-content:center;cursor:pointer}
+.xtra input::after{content:"";width:12px;height:7px;border-left:2px solid var(--salt);border-bottom:2px solid var(--salt);transform:translateY(-1.5px) rotate(-45deg) scale(0);transition:transform .15s var(--arrive)}
+.xtra input:checked{background:var(--ink)}
+.xtra input:checked::after{transform:translateY(-1.5px) rotate(-45deg) scale(1)}
+.other input{font-family:var(--mono);font-size:16px;letter-spacing:.06em;text-transform:uppercase;color:var(--ink);border-color:rgba(11,34,41,.28);background:#fffdf8;-webkit-appearance:none;appearance:none}
+.other input::-webkit-calendar-picker-indicator{opacity:.7;cursor:pointer;padding:6px;margin-right:-6px}
+.other input::-webkit-datetime-edit{padding:0}
+@media (min-width:980px){
+  .dock-grid{align-items:stretch}
+  .dmap{display:flex}
+  .dmap svg{height:100%;overflow:visible}
+  .say .ph{aspect-ratio:4/3}
+}
+
+/* month table on small screens: fish names cover the scrolled cells right to the screen edge */
+@media (max-width:860px){.bt-wrap{padding-left:0}.bt tbody th,.bt thead tr>:first-child{padding-left:var(--pad)}}
+
 /* sticky phone bar */
 .dock{position:fixed;left:0;right:0;bottom:0;z-index:55;display:flex;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(7,22,25,.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-top:1px solid var(--line-d);transform:translateY(110%);transition:transform .4s var(--arrive)}
 .dock.on{transform:none}
@@ -742,7 +760,7 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
           <path class="c-route" id="route" d=""/>
           <path class="c-trail" id="trail" d=""/>
           <g id="stops"></g>
-          <g class="boat" id="boat"><circle r="6" fill="#ff6a3d" stroke="#0b2229" stroke-width="1"/><path d="M-2.1,1.9 L0,-2.9 L2.1,1.9 Z" fill="#0b2229" id="boat-arrow"/></g>
+          <g class="boat" id="boat-mark"><circle r="6" fill="#ff6a3d" stroke="#0b2229" stroke-width="1"/><path d="M-2.1,1.9 L0,-2.9 L2.1,1.9 Z" fill="#0b2229" id="boat-arrow"/></g>
           <g transform="translate(40 180)" stroke="#0b2229" fill="none" stroke-width=".5"><circle r="15"/><circle r="12.4" stroke-width=".3"/><circle r="13.7" stroke-width="1.6" stroke-dasharray=".25 2.44" stroke-opacity=".7"/><path d="M0,-21V21M-21,0H21" stroke-width=".35"/><path d="M-11,0l11,-2.2 11,2.2 -11,2.2z" fill="#f1eee6" stroke-width=".35"/><path d="M0,-15l2.6,15h-5.2z" fill="#ff6a3d" stroke="none"/><path d="M0,15l2.6,-15h-5.2z" fill="#0b2229" stroke="none"/></g>
           <text x="37" y="154" style="font-family:var(--mono);font-size:7px">N</text>
           <rect x="4.5" y="4.5" width="391" height="291" fill="none" stroke="#0b2229" stroke-width=".3" stroke-opacity=".7"/>
@@ -795,8 +813,8 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
         <fieldset class="step">
           <legend><b>Which trip</b><span class="mono">Whole boat</span></legend>
           <div class="trip-list">
-            <label class="trip"><input type="radio" name="trip" value="half" checked><span class="ph"><img src="img/charter/charter-19-640.webp" srcset="img/charter/charter-19-640.webp 640w, img/charter/charter-19-1100.webp 1100w" sizes="(min-width:1080px) 28vw, (min-width:700px) 46vw, 128px" width="1100" height="733" alt="An angler casting from the bow of a skiff on flat water." loading="lazy"></span><span class="tx"><span class="t-top"><b>Half day inshore</b><span class="pr">$450</span></span><p>Creeks, oyster bars and grass flats. The right first trip.</p><span class="meta mono">4 hrs &middot; 6:45 AM or 1:00 PM</span></span></label>
-            <label class="trip"><input type="radio" name="trip" value="full"><span class="ph"><img src="img/charter/charter-20-640.webp" srcset="img/charter/charter-20-640.webp 640w, img/charter/charter-20-1100.webp 1100w" sizes="(min-width:1080px) 28vw, (min-width:700px) 46vw, 128px" width="1100" height="733" alt="A center console boat idling on calm open water." loading="lazy"></span><span class="tx"><span class="t-top"><b>Full day nearshore</b><span class="pr">$850</span></span><p>The harbor, the jetties and the reefs off the beach when the sea allows.</p><span class="meta mono">8 hrs &middot; 6:30 AM</span></span></label>
+            <label class="trip"><input type="radio" name="trip" value="half" checked><span class="ph"><img src="img/charter/charter-31-640.webp" srcset="img/charter/charter-31-640.webp 640w, img/charter/charter-31-1100.webp 1100w" sizes="(min-width:1080px) 28vw, (min-width:700px) 46vw, 128px" width="1100" height="733" alt="A guest in a cap and sunglasses holding up a speckled trout on the bow." loading="lazy" style="object-position:42% 50%"></span><span class="tx"><span class="t-top"><b>Half day inshore</b><span class="pr">$450</span></span><p>Creeks, oyster bars and grass flats. The right first trip.</p><span class="meta mono">4 hrs &middot; 6:45 AM or 1:00 PM</span></span></label>
+            <label class="trip"><input type="radio" name="trip" value="full"><span class="ph"><img src="img/charter/charter-32-640.webp" srcset="img/charter/charter-32-640.webp 640w, img/charter/charter-32-1100.webp 1100w" sizes="(min-width:1080px) 28vw, (min-width:700px) 46vw, 128px" width="1100" height="733" alt="A rock jetty running out into green water." loading="lazy"></span><span class="tx"><span class="t-top"><b>Full day nearshore</b><span class="pr">$850</span></span><p>The harbor, the jetties and the reefs off the beach when the sea allows.</p><span class="meta mono">8 hrs &middot; 6:30 AM</span></span></label>
             <label class="trip"><input type="radio" name="trip" value="sunset"><span class="ph"><img src="img/charter/charter-21-640.webp" srcset="img/charter/charter-21-640.webp 640w, img/charter/charter-21-1100.webp 1100w" sizes="(min-width:1080px) 28vw, (min-width:700px) 46vw, 128px" width="1100" height="733" alt="The harbor bridge at sunset, seen from above the water." loading="lazy"></span><span class="tx"><span class="t-top"><b>Sunset harbor cruise</b><span class="pr">$295</span></span><p>Light tackle past Fort Sumter, back at the creek by dark.</p><span class="meta mono">2 hrs &middot; before sunset</span></span></label>
             <label class="trip" id="shark-card"><input type="radio" name="trip" value="shark"><span class="ph"><img src="img/charter/charter-22-640.webp" srcset="img/charter/charter-22-640.webp 640w, img/charter/charter-22-1100.webp 1100w" sizes="(min-width:1080px) 28vw, (min-width:700px) 46vw, 128px" width="1100" height="733" alt="A shark at the surface beside the boat." loading="lazy"></span><span class="tx"><span class="t-top"><b>Summer shark trip</b><span class="pr">$675</span></span><p>Blacktips on heavy gear in the harbor mouth.</p><span class="meta mono">6 hrs &middot; June to September</span></span></label>
           </div>
@@ -894,7 +912,7 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
 <div class="gal-sec">
   <div class="wrap">
     <ul class="gal fu" aria-label="Photos of the boat">
-      <li class="ph g1"><img src="img/charter/charter-24-640.webp" srcset="img/charter/charter-24-640.webp 640w, img/charter/charter-24-1100.webp 1100w" sizes="(min-width:900px) 50vw, 100vw" width="1100" height="825" alt="Second Tide on the drift, an angler working a rod from the bow." loading="lazy"></li>
+      <li class="ph g1"><img src="img/charter/charter-33-640.webp" srcset="img/charter/charter-33-640.webp 640w, img/charter/charter-33-1100.webp 1100w" sizes="(min-width:900px) 50vw, 100vw" width="1100" height="825" alt="The bow of the boat pointing out over open water." loading="lazy"></li>
       <li class="ph"><img src="img/charter/charter-25-640.webp" srcset="img/charter/charter-25-640.webp 640w, img/charter/charter-25-1100.webp 1100w" sizes="(min-width:900px) 25vw, 50vw" width="1100" height="825" alt="The throttle and the wheel at the helm." loading="lazy"></li>
       <li class="ph"><img src="img/charter/charter-26-640.webp" srcset="img/charter/charter-26-640.webp 640w, img/charter/charter-26-1100.webp 1100w" sizes="(min-width:900px) 25vw, 50vw" width="1100" height="825" alt="The wake rolling out behind the outboard." loading="lazy"></li>
       <li class="ph"><img src="img/charter/charter-27-640.webp" srcset="img/charter/charter-27-640.webp 640w, img/charter/charter-27-1100.webp 1100w" sizes="(min-width:900px) 25vw, 50vw" width="1100" height="825" alt="Hands on a spinning reel, line out over the water." loading="lazy"></li>
@@ -905,7 +923,7 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
 
 <section class="capt" aria-labelledby="capt-h">
   <div class="wrap capt-grid fu">
-    <div class="ph"><img src="img/charter/charter-30-1100.webp" srcset="img/charter/charter-30-640.webp 640w, img/charter/charter-30-1100.webp 1100w" sizes="(min-width:980px) 40vw, 100vw" width="1100" height="1375" alt="The captain at the wheel in a white shirt and cap, laughing." loading="lazy" style="object-position:50% 30%"></div>
+    <div class="ph"><img src="img/charter/charter-34-1100.webp" srcset="img/charter/charter-34-640.webp 640w, img/charter/charter-34-1100.webp 1100w" sizes="(min-width:980px) 40vw, 100vw" width="1100" height="1375" alt="The captain in a white shirt and sunglasses, smiling on the boat near sunset." loading="lazy" style="object-position:50% 35%"></div>
     <div>
       <h2 class="vh" id="capt-h">The captain</h2>
       <blockquote>I would rather move your date than take your money to sit in a north wind and catch nothing.</blockquote>
@@ -931,7 +949,7 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
           <rect width="640" height="400" fill="#e9e3d3"/>
           <path d="M-10,250 C90,236 160,200 240,200 S380,232 460,196 S600,120 660,96 L660,170 C600,190 520,250 460,262 S330,262 250,262 S110,300 -10,320 Z" fill="#c9dad8" stroke="#0b2229" stroke-width="1.2"/>
           <path d="M40,290 C120,272 180,240 250,236 S390,246 470,222" fill="none" stroke="#2c6a78" stroke-width=".8" stroke-dasharray="3 4"/>
-          <path d="M378,0 L410,400" stroke="#0b2229" stroke-width="16"/><path d="M378,0 L410,400" stroke="#f1eee6" stroke-width="12"/>
+          <path d="M362,-200 L426,600" stroke="#0b2229" stroke-width="16"/><path d="M362,-200 L426,600" stroke="#f1eee6" stroke-width="12"/>
           <text x="420" y="60" transform="rotate(85 420 60)" style="font:500 11px var(--mono);letter-spacing:.12em" fill="#0b2229">BRIDGE ROAD</text>
           <g fill="#f1eee6" stroke="#0b2229" stroke-width="1"><rect x="200" y="278" width="110" height="62"/></g>
           <g stroke="#0b2229" stroke-width=".8"><path d="M212,278v62M224,278v62M236,278v62M248,278v62M260,278v62M272,278v62M284,278v62M296,278v62"/></g>
@@ -1155,7 +1173,7 @@ var BITE=[
  ['Redfish and speckled trout','Sheepshead are back on the pilings too.'],
  ['Redfish, sheepshead and trout','Short days. Ray likes the warmer afternoons this time of year.']
 ];
-var route=$('#route'),trail=$('#trail'),boat=$('#boat'),stopsG=$('#stops'),range=$('#clock'),sky=$('#sky'),plan='am',len=0;
+var route=$('#route'),trail=$('#trail'),boat=$('#boat-mark'),stopsG=$('#stops'),range=$('#clock'),sky=$('#sky'),plan='am',len=0;
 var T0=300,T1=1260,W=400,Hs=170,narrow=matchMedia('(max-width:699.98px)');
 var tx=function(t){return (t-T0)/(T1-T0)*W};
 /* a sample semidiurnal tide: high near 9:10 AM, 5.6 ft range */
@@ -1292,6 +1310,7 @@ Object.keys(GRID).forEach(function(f){var tr=document.createElement('tr'),h='<th
 function month(i){m0=i;$$('thead button',bt).forEach(function(b,j){b.setAttribute('aria-pressed',j===i?'true':'false')});$$('td',tb).forEach(function(td){td.classList.toggle('col-on',+td.dataset.m===i)});$('#bn-m').textContent=MONTHS[i]+(i===M?', this month':'');$('#bn-h').textContent=BITE[i][0];$('#bn-p').textContent=BITE[i][1];$('#bn-s').textContent='Sunrise '+clockStr(RISE[i])+' · Sunset '+clockStr(SET[i])}
 $$('thead button',bt).forEach(function(b,i){b.addEventListener('click',function(){month(i)})});
 month(M);
+(function(){var w=$('.bt-wrap'),b=$$('thead button',bt)[M];if(!w||!b||w.scrollWidth<=w.clientWidth+2)return;var c=b.parentNode,f=$('tbody th',bt);w.scrollLeft=Math.max(0,c.offsetLeft+c.offsetWidth-w.clientWidth+28)})();
 
 /* trip photos drift a little slower than their text (the page's second scroll moment) */
 (function(){

@@ -490,6 +490,26 @@ details p{padding:0 40px 20px 0;color:var(--ink2);max-width:36em}
 @media (max-width:999.98px){.hero .hero-in{padding-top:6px;padding-bottom:26px}}
 @media (min-width:1100px){.hrs th,.hrs td{padding:9px 0}}
 
+/* hero photo runs edge to edge and fades into the page */
+.hero.full{overflow:hidden}
+.hero.full .hero-ph{position:absolute;top:0;left:0;right:0;height:calc(var(--vu,1vh)*43);margin:0;order:0}
+.hero.full .hero-bg{position:absolute;inset:0;aspect-ratio:auto;border-radius:0;background:var(--paper)}
+.hero.full .hero-bg::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,rgba(253,249,242,0) 58%,rgba(253,249,242,.8) 84%,var(--paper) 100%)}
+.hero.full .hero-copy,.hero.full .hnav{position:relative;z-index:2}
+@media (max-width:999.98px){
+  .hero.full .hero-in{min-height:calc(var(--vu,1vh)*100 - var(--strip) - var(--hh));align-content:end;padding-top:calc(var(--vu,1vh)*43 - 34px);padding-bottom:24px}
+}
+@media (min-width:1000px){
+  .hero.full .hero-in{min-height:clamp(600px,calc(var(--vu,1vh)*100 - var(--strip) - var(--hh)),920px)}
+  .hero.full .hero-ph{left:34%;height:auto;bottom:0;min-height:0}
+  .hero.full .hero-bg::after{background:linear-gradient(90deg,var(--paper) 0%,rgba(253,249,242,.88) 10%,rgba(253,249,242,.4) 22%,rgba(253,249,242,0) 34%)}
+  .hero.full .hcards{left:auto;right:max(40px,calc(50vw - 640px));bottom:34px;width:min(600px,calc(100% - 80px))}
+  .hero.full .hero-copy{grid-column:1/-1}
+}
+@media (min-width:1000px) and (max-width:1279.98px){
+  .hero.full .hcards{grid-template-columns:1fr;width:292px}
+}
+
 /* ssb: studio back button, shared by all example sites */
 .ss-back{position:fixed;left:20px;bottom:calc(20px + max(var(--ssb-lift,0px),env(safe-area-inset-bottom,0px)));z-index:34;display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 18px 0 14px;border-radius:999px;background:#a9cdea;color:#2a1d15;border:1px solid rgba(42,29,21,.28);box-shadow:0 10px 30px rgba(0,0,0,.32),0 2px 6px rgba(0,0,0,.18);font-family:inherit;font-size:14px;font-weight:600;line-height:1;font-style:normal;letter-spacing:0;text-transform:none;text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent;transition:bottom .3s cubic-bezier(.16,1,.3,1),background-color .2s,transform .15s,opacity .25s,visibility 0s}
 .ss-back.ssb-off{opacity:0;visibility:hidden;pointer-events:none;transition:bottom .3s cubic-bezier(.16,1,.3,1),opacity .2s,visibility 0s .2s}
@@ -582,7 +602,7 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
 
 <main id="top" tabindex="-1">
 
-<section class="hero" id="hero" aria-label="Morning Tide Coffee">
+<section class="hero full" id="hero" aria-label="Morning Tide Coffee">
   <div class="wrap hero-in">
     <div class="hero-copy">
       <div class="stat rise" id="stat" aria-live="off" style="--d:0"><i aria-hidden="true"></i><p class="stat-big" id="statBig">Open daily</p><p class="stat-sub num" id="statSub">Weekdays from 6:30 AM</p></div>
@@ -594,9 +614,9 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
     </div>
     <div class="hero-ph rise" style="--d:1">
       <div class="hero-bg">
-        <div class="slide is-on" style="--op:74% 50%"><img src="img/coffee/mt-hello-1100.webp" srcset="img/coffee/mt-hello-640.webp 640w, img/coffee/mt-hello-1100.webp 1100w, img/coffee/mt-hello-1600.webp 1600w" sizes="(min-width:1400px) 700px, (min-width:1000px) 52vw, 100vw" width="1600" height="1440" alt="A barista in a green apron laughing as she steams milk at the espresso machine" fetchpriority="high"></div>
-        <div class="slide"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="img/coffee/mt-cups-1100.webp" data-srcset="img/coffee/mt-cups-640.webp 640w, img/coffee/mt-cups-1100.webp 1100w, img/coffee/mt-cups-1600.webp 1600w" sizes="(min-width:1400px) 700px, (min-width:1000px) 52vw, 100vw" width="1600" height="1440" alt="Lattes with leaf patterns in white cups on a wooden board"></div>
-        <div class="slide"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="img/coffee/mt-backroom-1100.webp" data-srcset="img/coffee/mt-backroom-640.webp 640w, img/coffee/mt-backroom-1100.webp 1100w, img/coffee/mt-backroom-1600.webp 1600w" sizes="(min-width:1400px) 700px, (min-width:1000px) 52vw, 100vw" width="1600" height="1440" alt="Marcus at the roaster in the white-tiled back room as beans drop into the cooling tray"></div>
+        <div class="slide is-on"><img src="img/coffee/mt-glass-1100.webp" srcset="img/coffee/mt-glass-640.webp 640w, img/coffee/mt-glass-1100.webp 1100w, img/coffee/mt-glass-1600.webp 1600w, img/coffee/mt-glass-2400.webp 2400w" sizes="(min-width:1000px) 66vw, 100vw" width="2400" height="2160" alt="A glass of coffee on a white table in morning sun, with leaf shadows" fetchpriority="high"></div>
+        <div class="slide"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="img/coffee/mt-cups-1100.webp" data-srcset="img/coffee/mt-cups-640.webp 640w, img/coffee/mt-cups-1100.webp 1100w, img/coffee/mt-cups-1600.webp 1600w, img/coffee/mt-cups-2400.webp 2400w" sizes="(min-width:1000px) 66vw, 100vw" width="2400" height="2160" alt="Lattes with leaf patterns in white cups on a wooden board"></div>
+        <div class="slide"><img src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" data-src="img/coffee/mt-backroom-1100.webp" data-srcset="img/coffee/mt-backroom-640.webp 640w, img/coffee/mt-backroom-1100.webp 1100w, img/coffee/mt-backroom-1600.webp 1600w, img/coffee/mt-backroom-2400.webp 2400w" sizes="(min-width:1000px) 66vw, 100vw" width="2400" height="2160" alt="Marcus at the roaster in the white-tiled back room as beans drop into the cooling tray"></div>
       </div>
       <div class="hcards">
         <a class="hcard" href="#beans"><img src="img/coffee/mt-table-320.webp" width="320" height="320" alt="" decoding="async"><span><span class="k">Today&rsquo;s roast</span><span class="t">Low Tide</span><span class="d num">On drip today, 3.25.</span></span><svg viewBox="0 0 24 24" aria-hidden="true"><use href="#i-arrow"/></svg></a>
@@ -604,7 +624,7 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
       </div>
     </div>
     <nav class="hnav rise" id="hnav" aria-label="In this site" style="--d:2">
-      <a class="th is-on" href="#order"><img src="img/coffee/mt-hello-640.webp" width="640" height="576" alt="" decoding="async"><span class="n">01</span><span class="l">Order ahead</span></a>
+      <a class="th is-on" href="#order"><img src="img/coffee/mt-glass-640.webp" width="640" height="576" alt="" decoding="async"><span class="n">01</span><span class="l">Order ahead</span></a>
       <a class="th" href="#cup"><img src="img/coffee/mt-cups-640.webp" width="640" height="576" alt="" decoding="async"><span class="n">02</span><span class="l">What&rsquo;s in the cup</span></a>
       <a class="th" href="#roast"><img src="img/coffee/mt-backroom-640.webp" width="640" height="576" alt="" decoding="async"><span class="n">03</span><span class="l">Roasted in the back room</span></a>
     </nav>
@@ -891,7 +911,7 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
       <p class="end-info num">Downtown Beaufort, SC<br>(843) 555-0188<br>Mon to Fri 6:30 AM to 3 PM<br>Sat and Sun 7:30 AM to 2 PM</p>
       <nav class="end-nav" aria-label="Footer"><a href="#order">Order ahead</a><a href="#roast">Roasts</a><a href="#case">Pastry case</a><a href="#shop">The shop</a><a href="#find">Find us</a></nav>
     </div>
-    <p class="end-legal">Morning Tide Coffee is an example site, designed and built by <a href="../index.html">Site Seen Studio</a>. Photos from Unsplash by Centre for Ageing Better, Jordan Ryskamp, Battlecreek Coffee Roasters, Tom Chen, Haberdoedas, Jorge Salazar, Bahattin akg&uuml;ng&ouml;r, Kamil Switalski, Charmil Gandhi, Emma Smith, Seungmin Yoon, Vicky Nguyen, Orkun Orcan, Wouter Supardi Salari, Peace Creative, sheri silver, Vitaly Gariev, Jacob Baltierra, Dan Jefferson and Alvan Nee.</p>
+    <p class="end-legal">Morning Tide Coffee is an example site, designed and built by <a href="../index.html">Site Seen Studio</a>. Photos from Unsplash by Jarek Ceborski, Jordan Ryskamp, Battlecreek Coffee Roasters, Tom Chen, Haberdoedas, Jorge Salazar, Bahattin akg&uuml;ng&ouml;r, Kamil Switalski, Charmil Gandhi, Emma Smith, Seungmin Yoon, Vicky Nguyen, Orkun Orcan, Wouter Supardi Salari, Peace Creative, sheri silver, Vitaly Gariev, Jacob Baltierra, Dan Jefferson and Alvan Nee.</p>
     <p class="end-links"><a href="../privacy.html">Privacy</a><span aria-hidden="true">&middot;</span><a href="../terms.html">Terms</a></p>
   </div>
 </footer>

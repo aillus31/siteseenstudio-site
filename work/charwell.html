@@ -189,7 +189,7 @@ html:not(.js) .next{display:none}
 .fc-o{margin-top:6px;min-height:1.6em;font-size:15px;color:var(--ash)}
 .fc-o b{font-weight:600;color:var(--cream)}
 .fc-r{position:relative;margin-top:16px}
-.fc-r input{-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;margin:0;background:transparent;cursor:pointer;touch-action:pan-y}
+.fc-r input{position:relative;z-index:1;-webkit-appearance:none;appearance:none;display:block;width:100%;height:44px;margin:0;background:transparent;cursor:pointer;touch-action:pan-y}
 .fc-r input::-webkit-slider-runnable-track{height:3px;border-radius:2px;background:linear-gradient(90deg,#e0b48c 0,#cf7f66 28%,#b95a43 58%,#a05a47 84%,#8a5646 100%)}
 .fc-r input::-moz-range-track{height:3px;border-radius:2px;background:linear-gradient(90deg,#e0b48c 0,#cf7f66 28%,#b95a43 58%,#a05a47 84%,#8a5646 100%)}
 .fc-r input::-webkit-slider-thumb{-webkit-appearance:none;appearance:none;width:26px;height:26px;margin-top:-11.5px;border-radius:50%;border:2px solid var(--cream);background:var(--ember);box-shadow:0 0 0 6px rgba(185,90,67,.24),0 0 22px rgba(207,127,102,.55);transition:transform .2s var(--arrive)}
@@ -1003,8 +1003,8 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
       var list=st.long?days.filter(function(x){return x.dow===0||x.dow===3||x.dow===4}):days,cur=dayObj();
       if(!cur||list.indexOf(cur)<0)st.day=list.length?list[0].id:null;
       daysEl.innerHTML=list.map(function(x){
-        var long=DAYN[x.dow]+', '+MONN[x.m]+' '+x.d;
-        return chip('day',x.id,'<small>'+(x.tonight?'Tonight':DAYS[x.dow])+'</small>'+x.d,x.id===st.day,long);
+        var long=(x.tonight?'Tonight, ':'')+DAYN[x.dow]+', '+MONN[x.m]+' '+x.d;
+        return chip('day',x.id,'<small>'+DAYS[x.dow]+'</small>'+x.d,x.id===st.day,long);
       }).join('');
     }
     function drawTimes(){

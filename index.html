@@ -762,9 +762,6 @@ html{scrollbar-color:#b6a58c transparent}
   .dev .scr{border-radius:20px}
 }
 /* round 5: the home page says less. Full detail lives on the Services page. */
-body:not(.sub) .includes .specs span.d{display:none}
-body:not(.sub) .includes .specs li{flex-direction:row;align-items:center;gap:14px;padding:20px 0}
-body:not(.sub) .includes .specs b{font-size:17px}
 .next li{align-items:center}
 .next b{align-self:center}
 /* round 5b: matched to the reference site's economy: one sentence per service on the home page; the ticks live on the Services page */
@@ -794,11 +791,11 @@ body:not(.sub) .includes .specs b{font-size:17px}
 .svr-d{font-size:16px;line-height:1.45;color:var(--soft);text-wrap:pretty}
 .svr-a{width:20px;height:20px;justify-self:end;color:var(--brown);transition:transform .35s var(--arrive)}
 .svr a:active .svr-w{opacity:.75}
-.svr.sc .svr-w{color:#84735f}
-.svr.sc li.on .svr-w{color:var(--deep);transform:translateX(8px)}
+.svr.sc .svr-w{color:var(--brown)}
+.svr.sc li.on .svr-w{color:var(--deep)}
 .svr.sc li.on .svr-a{transform:rotate(-45deg)}
 @media (hover:hover) and (pointer:fine){
-  .svr-w{color:#84735f}
+  .svr-w{color:var(--brown)}
   .svr a:hover .svr-w,.svr a:focus-visible .svr-w{color:var(--deep);transform:translateX(16px)}
   .svr a:hover .svr-a,.svr a:focus-visible .svr-a{transform:rotate(-45deg)}
 }
@@ -855,7 +852,7 @@ html.fx .why h2{font-size:clamp(30px,3.5vw,54px);line-height:1;transform-origin:
 }
 
 /* ---- round 6b: about paragraph lights up word by word, footer word rises ---- */
-html.wl .about .big .wd{opacity:.5;transition:opacity .4s linear}
+html.wl .about .big .wd{opacity:.72;transition:opacity .4s linear}
 html.wl .about .big .wd.on{opacity:1}
 html.fw .fword .ch{display:inline-block;transform:translateY(108%);transition:transform 1s var(--arrive);transition-delay:calc(var(--i)*55ms)}
 html.fw .fword.in .ch{transform:none}
@@ -877,6 +874,49 @@ html.fw .fword.in .ch{transform:none}
 @media (hover:hover) and (pointer:fine){.more>summary:hover i{background:var(--blue)}}
 @media (max-width:640px){.more-in{grid-template-columns:1fr;gap:20px;padding-bottom:22px}}
 @media (prefers-reduced-motion:reduce){.more>summary i{transition:none}.js .more[open] .more-in{animation:none}}
+
+/* the one price on the site, as a small label */
+.fp{display:inline-block;font-weight:600;font-size:15px;line-height:1.2;letter-spacing:-.005em;color:var(--deep);background:var(--blue);padding:.5em .9em .56em;border-radius:999px}
+/* who is behind the studio: a small photo and one line */
+.who{display:flex;align-items:center;gap:14px;font-size:15px;line-height:1.42;color:var(--soft);max-width:25em}
+.who img{flex:none;width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 22%;background:var(--sand)}
+.who b{font-weight:600;color:var(--deep)}
+.cta-n{margin-top:16px;font-size:14px!important;line-height:1.45;color:var(--soft)}
+
+.hnote .hprice{display:block;margin-bottom:5px;font-weight:600;font-size:15px;color:var(--deep)}
+@media (min-width:761px){.hcopy .btns{bottom:calc(calc(var(--vu,1vh)*5) + 58px)}}
+@media (min-width:900px) and (max-height:760px){.hcopy .btns{bottom:calc(var(--vu,1vh)*7)}}
+
+.side-fp{margin-top:22px}
+.side-fp+.after-send{margin-top:30px}
+.side .who{margin-top:34px;padding-top:22px;border-top:1px solid var(--line);font-size:15px;line-height:1.42;color:var(--soft);max-width:25em}
+@media (max-width:899px){.side-fp{margin-top:16px}.side-fp+.after-send{margin-top:18px}.side .who{margin-top:20px;padding-top:16px}.side .who img{width:44px;height:44px}}
+
+.top::before{content:"";position:absolute;left:0;right:0;top:0;height:44px;z-index:-1;pointer-events:none;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);-webkit-mask-image:linear-gradient(#000 34%,transparent);mask-image:linear-gradient(#000 34%,transparent)}
+
+
+
+
+@media (max-width:899px){
+  .quote .split{display:flex;flex-direction:column;gap:0}
+  .quote .side{display:contents}
+  .quote .side>*{order:0}
+  .quote .desk{order:1;margin-top:22px}
+  .quote .side .after-send{order:2;margin-top:26px}
+  .quote .side .who{order:3;margin-top:14px;padding-top:16px}
+  .side-fp+.after-send{margin-top:26px}
+}
+.side p.fp-x{margin-top:10px;font-size:14px;line-height:1.45;color:var(--soft);max-width:26em}
+.fp-x+.after-send{margin-top:26px}
+@media (max-width:899px){.quote .side .fp-x{order:1}.fp-x+.after-send{margin-top:18px}}
+.faq{padding-bottom:calc(var(--sec)*.42)}
+.more-in .f-wide{grid-column:1/-1}
+
+body:not(.sub) .includes .specs span.d{display:none}
+body:not(.sub) .includes .specs li{flex-direction:row;align-items:center;gap:14px;padding:20px 0}
+body:not(.sub) .includes .specs b{font-size:17px}
+
+@media (max-width:760px){html.fx .why .wrap{height:calc(calc(var(--vu,1vh)*100) + (var(--fxn,4) + 1.3)*calc(var(--vu,1vh)*44))}}
 </style>
 </head>
 <body>
@@ -912,9 +952,9 @@ html.fw .fword.in .ch{transform:none}
   </picture>
   <h1 class="word" aria-label="Make your site seen"><span class="wi"><em class="pre">make your</em><span class="w w1">SITE</span> <span class="w w2">SEEN</span></span></h1>
   <div class="hcopy">
-    <p>Websites for small businesses, built to look like the business and to bring in calls, bookings and walk-ins.<span class="wk"> Most are ready within a week.</span></p>
+    <p>Websites for small businesses, built to look like the business and to bring in calls, bookings and walk-ins.</p>
     <div class="btns"><a class="pill dark go" href="#quote">Get a quote <i><svg viewBox="0 0 14 14" fill="none" stroke="#2a1d15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></i></a><a class="pill line" href="#work">See the work</a></div>
-    <div class="hnote">Free quote, usually within a day. One fixed price, agreed before any work starts.</div>
+    <div class="hnote"><b class="hprice">Founding price: sites from $600</b>Free quote, usually within a day.</div>
   </div>
   <div class="hmeta"><b>Based in Charleston, SC</b>Working with businesses anywhere</div>
 </div>
@@ -925,7 +965,7 @@ html.fw .fword.in .ch{transform:none}
 <section class="work" id="work" aria-labelledby="work-h">
 <div class="pin">
 <div class="track" id="track">
-  <div class="intro"><h2 id="work-h">Every business gets its own look.</h2><div class="ilede"><p class="lede">Five example sites, each built from scratch for a different kind of business.</p><a class="visit" href="work.html"><span>Six more, by kind of business</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a></div></div>
+  <div class="intro"><h2 id="work-h">Every business gets its own look.</h2><div class="ilede"><p class="lede">Five example sites, each built from scratch for a different kind of business.</p><a class="visit" href="work.html"><span>See all eleven</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a></div></div>
 <div class="row" id="row">
   <article class="piece" data-room="#0f0d0b" data-dk="1" style="--room:#0f0d0b"><a class="frame" href="work/charwell.html" tabindex="-1" aria-hidden="true"><span class="xs"><i class="xs-bar"><b></b><b></b><b></b></i><img src="assets/shots/charwell-desktop-hd-960.webp" srcset="assets/shots/charwell-desktop-hd-960.webp 960w, assets/shots/charwell-desktop-hd-1920.webp 1920w" sizes="(min-width:900px) 64vw, 92vw" width="1920" height="1200" alt="" decoding="async" loading="lazy"></span><span class="xp"><img src="assets/shots/charwell-phone-hd-390.webp" srcset="assets/shots/charwell-phone-hd-390.webp 390w, assets/shots/charwell-phone-hd-780.webp 780w" sizes="(max-width:640px) 62vw, (min-width:900px) 12vw, 20vw" width="390" height="844" alt="" loading="lazy" decoding="async"></span></a><div class="label"><h3>Charwell</h3><p class="kind">Wood-fired supper house</p><span class="tag">Example site</span><a class="visit" href="work/charwell.html" aria-label="Visit the site: Charwell, an example site"><span>Visit the site</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a></div></article>
   <article class="piece" data-room="#5b3f2c" data-dk="1" style="--room:#5b3f2c"><a class="frame" href="work/ropeworks-boxing.html" tabindex="-1" aria-hidden="true"><span class="xs"><i class="xs-bar"><b></b><b></b><b></b></i><img src="assets/shots/ropeworks-boxing-desktop-hd-960.webp" srcset="assets/shots/ropeworks-boxing-desktop-hd-960.webp 960w, assets/shots/ropeworks-boxing-desktop-hd-1920.webp 1920w" sizes="(min-width:900px) 64vw, 92vw" width="1920" height="1200" alt="" decoding="async" loading="lazy"></span><span class="xp"><img src="assets/shots/ropeworks-boxing-phone-hd-390.webp" srcset="assets/shots/ropeworks-boxing-phone-hd-390.webp 390w, assets/shots/ropeworks-boxing-phone-hd-780.webp 780w" sizes="(max-width:640px) 62vw, (min-width:900px) 12vw, 20vw" width="390" height="844" alt="" loading="lazy" decoding="async"></span></a><div class="label"><h3>Ropeworks Boxing</h3><p class="kind">Boxing gym</p><span class="tag">Example site</span><a class="visit" href="work/ropeworks-boxing.html" aria-label="Visit the site: Ropeworks Boxing, an example site"><span>Visit the site</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a></div></article>
@@ -964,7 +1004,7 @@ html.fw .fword.in .ch{transform:none}
       <li><a href="services.html#booking"><span class="svr-w">Booking</span><span class="svr-d">Works with the booking app you already use.</span><svg class="svr-a" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a></li>
       <li><a href="services.html#menus"><span class="svr-w">Menus</span><span class="svr-d">Menus, prices and hours at a glance.</span><svg class="svr-a" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a></li>
       <li><a href="services.html#search"><span class="svr-w">Local search</span><span class="svr-d">So people nearby can find you.</span><svg class="svr-a" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a></li>
-      <li><a href="services.html#care"><span class="svr-w">Care</span><span class="svr-d">Updates after launch, as things change.</span><svg class="svr-a" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a></li>
+      <li><a href="services.html#care"><span class="svr-w">Care</span><span class="svr-d">Updates after launch, on an optional monthly plan.</span><svg class="svr-a" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a></li>
     </ul>
 <p class="more"><a class="visit" href="services.html"><span>Each service in detail</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a></p>
 </div></section>
@@ -982,7 +1022,6 @@ html.fw .fword.in .ch{transform:none}
 <li><span class="tk"><svg class="ck" aria-hidden="true"><use href="#i-check"/></svg></span><div><b>Tested before launch</b><span class="d">Every page, button and form is checked on phones, tablets and laptops before it goes live.</span></div></li>
 </ol>
 </div></section>
-
 <section class="faq" id="faq" aria-labelledby="faq-h"><div class="wrap">
 <div class="head"><h2 id="faq-h">Questions.</h2><p class="lede">The six asked most.</p></div>
 <div class="qs2"><div class="qs">
@@ -991,7 +1030,7 @@ html.fw .fword.in .ch{transform:none}
 <details><summary><span>Who pays for hosting and the domain?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><div><p>Hosting and the domain are your own, in your name, and usually cost little. Exact figures are given in the quote.</p></div></div></details>
 </div><div class="qs">
 <details><summary><span>Is it a template?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><div><p>No. Each site is designed and built from scratch for one business. No theme and no page builder.</p></div></div></details>
-<details><summary><span>Do I need photos or a logo?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><div><p>No. Send what you have. Where photos are missing, the studio chooses licensed photos that fit your services, and they can be swapped for your own later.</p></div></div></details>
+<details><summary><span>Do I need photos or a logo?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><div><p>No. Send what you have. Where photos are missing, we choose licensed photos that fit your services, and they can be swapped for your own later.</p></div></div></details>
 <details><summary><span>Can I see it before it goes live?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><div><p>Yes. You get a private preview link, and nothing goes live until you say so.</p></div></div></details>
 </div></div>
 <p class="more"><a class="visit" href="questions.html"><span>See every question</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a></p>
@@ -1001,6 +1040,7 @@ html.fw .fword.in .ch{transform:none}
 <div class="side">
 <h2 id="quote-h">Get a quote.</h2>
 <p>Tell us about your business and what the site needs to do.</p>
+<p class="side-fp"><span class="fp">Founding price: sites from $600</span></p><p class="fp-x">The rate for our first clients, for a one-page site.</p>
 <div class="after-send"><b>After you send it</b>
 <p class="as-one">A reply usually within a day, then a quote in writing and a private preview.</p>
 <ol class="next">
@@ -1009,6 +1049,7 @@ html.fw .fword.in .ch{transform:none}
 <li><b>A private preview before it goes live</b></li>
 </ol>
 <a class="visit" href="how-it-works.html"><span>See every step</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a></div>
+<p class="who"><img src="assets/story/alex-360.webp" width="640" height="800" alt="" loading="lazy" decoding="async"><span><b>Alexander Illus</b> designs and builds every site.</span></p>
 </div>
 <div class="desk">
 <form id="qf" novalidate action="mailto:alex@siteseenstudio.com" method="post" enctype="text/plain">
@@ -1021,6 +1062,7 @@ html.fw .fword.in .ch{transform:none}
 <div class="more-in">
 <div class="f"><label class="lb" for="q-site">Site or Instagram <span class="opt">(optional)</span></label><input type="text" id="q-site" name="current_site" autocomplete="url" placeholder="yoursite.com or @handle"></div>
 <div class="f"><label class="lb" for="q-when">Timeline <span class="opt">(optional)</span></label><select id="q-when" name="timeline" aria-describedby="e-when"><option value="">Choose one</option><option>As soon as possible</option><option>Within a month</option><option>In the next few months</option><option>No set date yet</option></select><p class="err" id="e-when"></p></div>
+<div class="f f-wide"><label class="lb" for="q-phone">Phone <span class="opt">(optional)</span></label><input type="text" id="q-phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="If you would rather get a call or text"></div>
 <fieldset class="f" id="q-needs" aria-describedby="e-needs"><legend class="lb">What you need <span class="opt">(optional)</span></legend>
 <div class="tiles"><label class="tile"><input type="checkbox" name="needs" value="New website"><span class="tile-t">New website</span><svg class="tick" aria-hidden="true"><use href="#i-check"/></svg></label><label class="tile"><input type="checkbox" name="needs" value="Redesign"><span class="tile-t">Redesign</span><svg class="tick" aria-hidden="true"><use href="#i-check"/></svg></label><label class="tile"><input type="checkbox" name="needs" value="Booking or ordering"><span class="tile-t">Booking or ordering</span><svg class="tick" aria-hidden="true"><use href="#i-check"/></svg></label><label class="tile"><input type="checkbox" name="needs" value="Menus and schedules"><span class="tile-t">Menus and schedules</span><svg class="tick" aria-hidden="true"><use href="#i-check"/></svg></label><label class="tile"><input type="checkbox" name="needs" value="Google and local search"><span class="tile-t">Google and local search</span><svg class="tick" aria-hidden="true"><use href="#i-check"/></svg></label><label class="tile"><input type="checkbox" name="needs" value="Not sure yet"><span class="tile-t">Not sure yet</span><svg class="tick" aria-hidden="true"><use href="#i-check"/></svg></label></div><p class="err" id="e-needs"></p></fieldset>
 
@@ -1199,7 +1241,7 @@ var WEB3FORMS_KEY = "e842d193-0e8c-4f1a-9d2d-fc0c11f3e5be";
   var note=document.getElementById('q-note'),send=document.getElementById('q-send'),sendT=document.getElementById('q-send-t'),tried=false;
   var LABEL=WEB3FORMS_KEY?'Send quote request':'Open email with my answers';
   sendT.textContent=LABEL;
-  if(WEB3FORMS_KEY){el('q-how').textContent='Your answers come straight to the studio inbox.'}
+  if(WEB3FORMS_KEY){el('q-how').textContent='Free, and no obligation. Your answers come straight to our inbox.'}
   function el(id){return document.getElementById(id)}
   function val(id){return el(id).value.trim()}
   function needs(){return [].slice.call(f.querySelectorAll('input[name=needs]:checked')).map(function(i){return i.value})}
@@ -1217,10 +1259,10 @@ var WEB3FORMS_KEY = "e842d193-0e8c-4f1a-9d2d-fc0c11f3e5be";
   }
   f.addEventListener('input',function(){if(tried)check()});
   f.addEventListener('change',function(){if(tried)check()});
-  function data(){return{business:val('q-biz'),name:val('q-name'),email:val('q-email'),what_you_do:val('q-what')||'Not given',current_site:val('q-site')||'None given',needs:needs().join(', ')||'Not given',timeline:val('q-when')||'Not given',message:val('q-msg')||'None'}}
+  function data(){return{business:val('q-biz'),name:val('q-name'),email:val('q-email'),phone:val('q-phone')||'Not given',what_you_do:val('q-what')||'Not given',current_site:val('q-site')||'None given',needs:needs().join(', ')||'Not given',timeline:val('q-when')||'Not given',message:val('q-msg')||'None'}}
   function show(html,cls){note.className='note'+(cls?' '+cls:'');note.innerHTML=html;note.hidden=false;note.focus({preventScroll:true});note.scrollIntoView({block:'nearest',behavior:still.matches?'auto':'smooth'})}
   function mailto(d){
-    var body='Business name: '+d.business+'\nYour name: '+d.name+'\nEmail: '+d.email+'\nWhat you do: '+d.what_you_do+'\nCurrent website or Instagram: '+d.current_site+'\nWhat you need: '+d.needs+'\nTimeline: '+d.timeline+'\nMessage: '+d.message+'\n';
+    var body='Business name: '+d.business+'\nYour name: '+d.name+'\nEmail: '+d.email+'\nPhone: '+d.phone+'\nWhat you do: '+d.what_you_do+'\nCurrent website or Instagram: '+d.current_site+'\nWhat you need: '+d.needs+'\nTimeline: '+d.timeline+'\nMessage: '+d.message+'\n';
     return 'mailto:'+EMAIL+'?subject='+encodeURIComponent('Quote request: '+d.business)+'&body='+encodeURIComponent(body);
   }
   function openMail(url){var a=document.createElement('a');a.href=url;a.style.display='none';document.body.appendChild(a);a.click();document.body.removeChild(a)}
@@ -1258,8 +1300,8 @@ var WEB3FORMS_KEY = "e842d193-0e8c-4f1a-9d2d-fc0c11f3e5be";
   l.classList.add('wait');
   var io=new IntersectionObserver(function(es){es.forEach(function(e){
     if(!e.isIntersecting)return;io.disconnect();
-    [].forEach.call(l.children,function(li,i){setTimeout(function(){li.classList.add('t')},i*110)});
-  })},{threshold:.15,rootMargin:'0px 0px -12% 0px'});
+    [].forEach.call(l.children,function(li,i){setTimeout(function(){li.classList.add('t')},i*60)});
+  })},{threshold:0,rootMargin:'0px 0px -4% 0px'});
   io.observe(l);
 })();
 
@@ -1386,7 +1428,7 @@ var WEB3FORMS_KEY = "e842d193-0e8c-4f1a-9d2d-fc0c11f3e5be";
       var x=Math.min(n-.26,X-INTRO),k=Math.floor(x),u=x-k,last=k===n-1;
       var f=u<.42?ss(u/.42):(u>.78&&!last)?1-ss((u-.78)/.22):1,inn=u<.6;
       var sc=inn?1.55-.55*f:.82+.18*f,edge=Math.min(1,u/.06,last?1:(1-u)/.06),o=ns[k];
-      if(shown!==k){if(shown>-1)ns[shown].it.style.visibility='hidden';o.it.style.visibility='visible';shown=k}
+      if(shown!==k){if(shown>-1)ns[shown].it.style.visibility='hidden';o.it.style.visibility='visible';shown=k;ct.textContent=two(k+1)+' / '+two(n)}
       o.it.style.transform='scale('+sc.toFixed(4)+')';o.sh.style.opacity=(f*f).toFixed(3);o.bl.style.opacity=((1-f)*edge).toFixed(3);
       var a2=f>.7?k:-1;
       if(a2!==cur){if(cur>-1)cl[cur].classList.remove('on');if(a2>-1){cl[a2].classList.add('on');ct.textContent=two(a2+1)+' / '+two(n)}cur=a2}
@@ -1446,7 +1488,7 @@ var WEB3FORMS_KEY = "e842d193-0e8c-4f1a-9d2d-fc0c11f3e5be";
 /* quote form: Add details starts open on wide screens, and opens when a field inside already has a value */
 (function(){var m=document.getElementById('q-more');if(!m)return;
   var filled=[].some.call(m.querySelectorAll('input[type=text],select,textarea'),function(e){return e.value})||m.querySelector('input[name=needs]:checked');
-  if(filled||matchMedia('(min-width:900px)').matches)m.open=true;
+  if(filled)m.open=true;
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "06e93a301a7948e6877346062781d6a1"}'></script><!-- End Cloudflare Web Analytics -->

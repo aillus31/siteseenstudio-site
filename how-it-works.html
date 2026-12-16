@@ -961,6 +961,30 @@ html.fw .fword.in .ch{transform:none}
 }
 @media (prefers-reduced-motion:reduce){.st-n{transition:none}.hvis-form .hfone,.hvis-prev .hfone{transform:none}}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* the one price on the site, as a small label */
+.fp{display:inline-block;font-weight:600;font-size:15px;line-height:1.2;letter-spacing:-.005em;color:var(--deep);background:var(--blue);padding:.5em .9em .56em;border-radius:999px}
+/* who is behind the studio: a small photo and one line */
+.who{display:flex;align-items:center;gap:14px;font-size:15px;line-height:1.42;color:var(--soft);max-width:25em}
+.who img{flex:none;width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 22%;background:var(--sand)}
+.who b{font-weight:600;color:var(--deep)}
+.cta-n{margin-top:16px;font-size:14px!important;line-height:1.45;color:var(--soft)}
+
+.top::before{content:"";position:absolute;left:0;right:0;top:0;height:44px;z-index:-1;pointer-events:none;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);-webkit-mask-image:linear-gradient(#000 34%,transparent);mask-image:linear-gradient(#000 34%,transparent)}
+
+@media (min-width:900px){
+  .phead{padding:clamp(118px,calc(var(--vu,1vh)*15),164px) 0 clamp(36px,4.2vw,60px)}
+  .phead h1{font-size:clamp(76px,12.4vw,198px)}
+}
+
+.cta{padding:calc(var(--sec)*.62) 0 calc(var(--sec)*.62 + 44px)}
+.cta-fp{margin-top:22px}
+.cta-fp+.cta-n{margin-top:10px}
+@media (max-width:899px){.cta{padding-bottom:calc(var(--sec)*.62 + 32px)}}
+.after-n{margin-top:18px;font-size:17px;line-height:1.5;opacity:.8;max-width:30em}
+@media (min-width:900px){.cta .wrap{align-items:start}.cta h2{margin-top:-.06em}}
+@media (min-width:900px){#how>.ph:first-child{padding-top:clamp(20px,2.4vw,40px)}}
+@media (min-width:900px){.ph-a .wrap{align-items:start}.ph-a .hvis{margin-top:-40px}}
 </style>
 </head>
 <body class="sub">
@@ -991,22 +1015,22 @@ html.fw .fword.in .ch{transform:none}
 <div class="ph-t"><p class="ph-k"><b>Start</b><span>Steps 1 and 2</span></p>
 <ol class="stp" start="1">
 <li class="st" id="s1"><span class="st-n" aria-hidden="true">1</span><div class="st-b"><h2><span class="vh">Step 1: </span>Ask for a quote</h2><p>A few lines about your business and what the site should do.</p></div></li>
-<li class="st" id="s2"><span class="st-n" aria-hidden="true">2</span><div class="st-b"><h2><span class="vh">Step 2: </span>Get a quote and a date</h2><p>One price, the launch date and the terms, in writing before any work starts.</p></div></li>
+<li class="st" id="s2"><span class="st-n" aria-hidden="true">2</span><div class="st-b"><h2><span class="vh">Step 2: </span>Get a quote and a date</h2><p>One price, the launch date and when payment is due, in writing before any work starts.</p></div></li>
 </ol></div>
-<div class="hvis hvis-form"><div class="hfone"><img src="assets/how/form-390.webp" srcset="assets/how/form-390.webp 390w, assets/how/form-780.webp 780w" sizes="(min-width:900px) 300px, 62vw" width="390" height="844" alt="The quote form on a phone: business name, your name, email and what you need." decoding="async"></div></div>
+<div class="hvis hvis-form"><div class="hfone"><img src="assets/how/form-390.webp" srcset="assets/how/form-390.webp 390w, assets/how/form-780.webp 780w" sizes="(min-width:900px) 300px, 62vw" width="390" height="844" alt="The quote form on a phone: business name, your name, email and what you do." decoding="async"></div></div>
 </div></section>
 <section class="ph ph-b dark" aria-label="Build: steps 3 and 4"><div class="wrap">
 <div class="ph-t"><p class="ph-k"><b>Build</b><span>Steps 3 and 4</span></p>
 <ol class="stp" start="3">
 <li class="st" id="s3"><span class="st-n" aria-hidden="true">3</span><div class="st-b"><h2><span class="vh">Step 3: </span>Send what you have</h2><p>Services, prices, hours, and any photos or a logo. None of it has to be polished.</p></div></li>
-<li class="st" id="s4"><span class="st-n" aria-hidden="true">4</span><div class="st-b"><h2><span class="vh">Step 4: </span>The site is designed and built</h2><p>Made from scratch for your business, phone first.</p></div></li>
+<li class="st" id="s4"><span class="st-n" aria-hidden="true">4</span><div class="st-b"><h2><span class="vh">Step 4: </span>We design and build the site</h2><p>Made from scratch for your business, phone first.</p></div></li>
 </ol></div>
-<div class="hvis hvis-build"><div class="hlap"><img src="assets/shots/charwell-desktop-hd-960.webp" srcset="assets/shots/charwell-desktop-hd-960.webp 960w, assets/shots/charwell-desktop-hd-1920.webp 1920w" sizes="(min-width:900px) 560px, 84vw" width="1440" height="900" alt="An example site on a laptop." loading="lazy" decoding="async"></div><div class="hfone"><img src="assets/shots/charwell-phone-hd-390.webp" srcset="assets/shots/charwell-phone-hd-390.webp 390w, assets/shots/charwell-phone-hd-780.webp 780w" sizes="150px" width="390" height="844" alt="The same site on a phone." loading="lazy" decoding="async"></div></div>
+<div class="hvis hvis-build"><div class="hlap"><img src="assets/shots/marlowe-hair-studio-desktop-hd-960.webp" srcset="assets/shots/marlowe-hair-studio-desktop-hd-960.webp 960w, assets/shots/marlowe-hair-studio-desktop-hd-1920.webp 1920w" sizes="(min-width:900px) 560px, 84vw" width="1440" height="900" alt="An example site on a laptop." loading="lazy" decoding="async"></div><div class="hfone"><img src="assets/shots/marlowe-hair-studio-phone-hd-390.webp" srcset="assets/shots/marlowe-hair-studio-phone-hd-390.webp 390w, assets/shots/marlowe-hair-studio-phone-hd-780.webp 780w" sizes="150px" width="390" height="844" alt="The same site on a phone." loading="lazy" decoding="async"></div></div>
 </div></section>
 <section class="ph ph-c" aria-label="Launch: steps 5 and 6"><div class="wrap">
 <div class="ph-t"><p class="ph-k"><b>Launch</b><span>Steps 5 and 6</span></p>
 <ol class="stp" start="5">
-<li class="st" id="s5"><span class="st-n" aria-hidden="true">5</span><div class="st-b"><h2><span class="vh">Step 5: </span>Look it over in private</h2><p>A private preview link to open on your own phone. Nothing goes live until you say so.</p></div></li>
+<li class="st" id="s5"><span class="st-n" aria-hidden="true">5</span><div class="st-b"><h2><span class="vh">Step 5: </span>Look it over in private</h2><p>A private preview link to open on your own phone. Changes are included. Nothing goes live until you approve it.</p></div></li>
 <li class="st" id="s6"><span class="st-n" aria-hidden="true">6</span><div class="st-b"><h2><span class="vh">Step 6: </span>Launch and handover</h2><p>Live on your own domain, with the logins and files handed over.</p></div></li>
 </ol></div>
 <div class="hvis hvis-prev"><div class="hfone"><img src="assets/shots/scrollwork-walks-phone-hd-390.webp" srcset="assets/shots/scrollwork-walks-phone-hd-390.webp 390w, assets/shots/scrollwork-walks-phone-hd-780.webp 780w" sizes="(min-width:900px) 300px, 62vw" width="390" height="844" alt="An example site open on a phone." loading="lazy" decoding="async"></div></div>
@@ -1029,7 +1053,7 @@ html.fw .fword.in .ch{transform:none}
 </div></section>
 <section class="cta" aria-labelledby="cta-h"><div class="wrap">
 <h2 id="cta-h">Get a quote.</h2>
-<div><p>Step one takes a few lines about your business.</p><div class="acts"><a class="pill dark go" href="quote.html">Get a quote <i><svg viewBox="0 0 14 14" fill="none" stroke="#2a1d15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></i></a><a class="pill line" href="work.html">See the work</a></div></div>
+<div><p>Step one takes a few lines about your business.</p><div class="acts"><a class="pill dark go" href="quote.html">Get a quote <i><svg viewBox="0 0 14 14" fill="none" stroke="#2a1d15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></i></a><a class="pill line" href="work.html">See the work</a></div><p class="cta-fp"><span class="fp">Founding price: sites from $600</span></p><p class="cta-n">Free quote, usually within a day.</p></div>
 </div></section>
 </main>
 <footer class="dark"><div class="wrap">

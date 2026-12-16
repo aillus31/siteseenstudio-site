@@ -4,21 +4,21 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Work | Site Seen Studio</title>
-<meta name="description" content="Example sites designed and built from scratch by Site Seen Studio, sorted by kind of business: a barbershop, a clothing boutique, a fishing charter, mobile detailing, a pilates studio and a tattoo studio.">
+<meta name="description" content="Example sites designed and built from scratch by Site Seen Studio, one for each kind of business: a supper house, a boxing gym, a coffee shop, walking tours, a hair studio, a barbershop, a clothing boutique, a fishing charter, mobile detailing, a pilates studio and a tattoo studio.">
 <link rel="canonical" href="https://siteseenstudio.com/work.html">
 <meta name="theme-color" content="#efe6d6">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Site Seen Studio">
 <meta property="og:url" content="https://siteseenstudio.com/work.html">
 <meta property="og:title" content="Work | Site Seen Studio">
-<meta property="og:description" content="Example sites designed and built from scratch by Site Seen Studio, sorted by kind of business: a barbershop, a clothing boutique, a fishing charter, mobile detailing, a pilates studio and a tattoo studio.">
+<meta property="og:description" content="Example sites designed and built from scratch by Site Seen Studio, one for each kind of business: a supper house, a boxing gym, a coffee shop, walking tours, a hair studio, a barbershop, a clothing boutique, a fishing charter, mobile detailing, a pilates studio and a tattoo studio.">
 <meta property="og:image" content="https://siteseenstudio.com/assets/og.jpg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Site Seen Studio: make your site seen.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Work | Site Seen Studio">
-<meta name="twitter:description" content="Example sites designed and built from scratch by Site Seen Studio, sorted by kind of business: a barbershop, a clothing boutique, a fishing charter, mobile detailing, a pilates studio and a tattoo studio.">
+<meta name="twitter:description" content="Example sites designed and built from scratch by Site Seen Studio, one for each kind of business: a supper house, a boxing gym, a coffee shop, walking tours, a hair studio, a barbershop, a clothing boutique, a fishing charter, mobile detailing, a pilates studio and a tattoo studio.">
 <meta name="twitter:image" content="https://siteseenstudio.com/assets/og.jpg">
 <link rel="icon" href="favicon.ico" sizes="48x48">
 <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
@@ -967,6 +967,124 @@ html.fw .fword.in .ch{transform:none}
 .g-more{margin-top:clamp(36px,4vw,56px);font-size:16px;line-height:1.5;color:var(--soft);max-width:38em}
 @media (min-width:641px) and (max-width:860px){.gal{grid-template-columns:1fr 1fr}}
 @media (max-width:640px){.gal{grid-template-columns:1fr}.g-im{aspect-ratio:16/8.6}.g-you .g{margin-top:22px}.g-t b{font-size:19px}}
+
+/* the one price on the site, as a small label */
+.fp{display:inline-block;font-weight:600;font-size:15px;line-height:1.2;letter-spacing:-.005em;color:var(--deep);background:var(--blue);padding:.5em .9em .56em;border-radius:999px}
+/* who is behind the studio: a small photo and one line */
+.who{display:flex;align-items:center;gap:14px;font-size:15px;line-height:1.42;color:var(--soft);max-width:25em}
+.who img{flex:none;width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 22%;background:var(--sand)}
+.who b{font-weight:600;color:var(--deep)}
+.cta-n{margin-top:16px;font-size:14px!important;line-height:1.45;color:var(--soft)}
+
+/* the work: every example as a laptop and phone pair, in its own room colour */
+.wk{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(44px,4.6vw,72px) clamp(24px,2.6vw,40px);margin-top:clamp(40px,5vw,72px)}
+.wk li{scroll-margin-top:110px}
+.w{display:block;text-decoration:none;color:var(--deep)}
+.w-im{display:block;position:relative;aspect-ratio:16/8.9;border-radius:16px;overflow:hidden;background:var(--room);box-shadow:inset 0 0 0 1px rgba(42,29,21,.08)}
+.w-sc{position:absolute;left:7%;right:17%;top:11%;bottom:-2px;border-radius:10px 10px 0 0;overflow:hidden;background:#1c130d;padding:6px 6px 0;box-shadow:0 26px 46px -20px rgba(0,0,0,.6);transition:transform .35s var(--leave)}
+.w-sc img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0;border-radius:5px 5px 0 0}
+.w-ph{position:absolute;right:6%;top:19%;width:17.5%;aspect-ratio:390/844;border-radius:16px;background:#1c130d;padding:4px;box-shadow:0 26px 44px -18px rgba(0,0,0,.7),0 0 0 1px rgba(255,255,255,.1) inset;transition:transform .35s var(--leave)}
+.w-ph img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0;border-radius:12px}
+.w-t{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;align-items:start;padding:18px 2px 0}
+.w-k{grid-column:1/-1;font-size:12.5px;font-weight:500;letter-spacing:.13em;text-transform:uppercase;color:var(--soft)}
+.w-k i{font-style:normal}
+.w-k i::before{content:"\00b7";margin:0 .6em 0 .35em}
+.w-t b{grid-column:1;font-weight:600;font-size:clamp(21px,1.75vw,27px);line-height:1.2;letter-spacing:-.015em}
+.w-d{grid-column:1;font-size:16px;line-height:1.45;color:var(--soft);max-width:28em;text-wrap:pretty}
+.w-go{grid-column:2;grid-row:2;align-self:center;display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;white-space:nowrap}
+.w-go span{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px;text-decoration-color:var(--line-strong)}
+.w-go svg{width:14px;height:14px;flex:none;transition:transform .2s var(--leave)}
+.w:active .w-im{opacity:.92}
+.wk .g-you{margin-top:clamp(0px,1vw,12px)}
+@media (hover:hover) and (pointer:fine){
+  .w:hover .w-sc{transform:translateY(-8px);transition:transform .45s var(--arrive)}
+  .w:hover .w-ph{transform:translateY(-14px);transition:transform .5s var(--arrive)}
+  .w:hover .w-go span{text-decoration-color:currentColor}
+  .w:hover .w-go svg{transform:translateX(3px);transition:transform .3s var(--arrive)}
+}
+@media (max-width:760px){
+  .wk{grid-template-columns:1fr;gap:40px}
+  .w-im{aspect-ratio:16/9.1;border-radius:14px}
+  .w-sc{left:6%;right:18%;top:12%;padding:4px 4px 0;border-radius:8px 8px 0 0}
+  .w-ph{right:5%;top:13%;width:20.5%;border-radius:12px;padding:3px}
+  .w-ph img{border-radius:10px}
+  .w-t{grid-template-columns:1fr;padding-top:16px}
+  .w-t b{font-size:22px}
+  .w-go{grid-column:1;grid-row:auto;min-height:44px;margin-top:2px}
+}
+@media (prefers-reduced-motion:reduce){.w-sc,.w-ph,.w-go svg{transition:none}}
+
+.top::before{content:"";position:absolute;left:0;right:0;top:0;height:44px;z-index:-1;pointer-events:none;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);-webkit-mask-image:linear-gradient(#000 34%,transparent);mask-image:linear-gradient(#000 34%,transparent)}
+
+@media (min-width:900px){
+  .phead{padding:clamp(118px,calc(var(--vu,1vh)*15),164px) 0 clamp(36px,4.2vw,60px)}
+  .phead h1{font-size:clamp(76px,12.4vw,198px)}
+}
+
+/* three things each example does */
+.w-f{grid-column:1;display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.w-f i{font-style:normal;font-size:13.5px;line-height:1.2;color:var(--soft);padding:.5em .8em .54em;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line-strong);white-space:nowrap}
+.w-go{grid-row:2/4}
+.w-blank{background:transparent;box-shadow:inset 0 0 0 1.5px var(--line-strong);display:grid;place-items:center}
+@media (hover:hover) and (pointer:fine){.w:hover .g-plus{transform:scale(1.08);transition:transform .45s var(--arrive)}}
+/* phones: each example as its phone screen, large */
+@media (max-width:640px){
+  .w-im{aspect-ratio:4/4.5}
+  .w-sc{display:none}
+  .w-ph{left:50%;right:auto;top:8%;width:66%;margin-left:-33%;border-radius:26px;padding:6px}
+  .w-ph img{border-radius:21px}
+  .w-you .w-im{aspect-ratio:16/7}
+  .w-go{grid-row:auto}
+}
+/* close-ups */
+.feat{padding:calc(var(--sec)*.72) 0 var(--sec)}
+.feat-h{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px 64px;align-items:end}
+.feat-h h2{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(44px,6.6vw,104px);line-height:.96;letter-spacing:.002em;color:var(--brown)}
+.feat-h .lede{max-width:24em}
+.fzl{list-style:none;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2vw,30px);margin-top:clamp(36px,4.4vw,64px)}
+.fz{display:block;text-decoration:none;color:var(--deep)}
+.fz-im{display:block;aspect-ratio:390/610;border-radius:26px;overflow:hidden;background:#1c130d;padding:6px;box-shadow:0 30px 50px -28px rgba(42,29,21,.55)}
+.fz-im img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0;border-radius:20px}
+.fz-t{display:flex;flex-direction:column;gap:5px;padding:18px 2px 0}
+.fz-k{font-size:12.5px;font-weight:500;letter-spacing:.13em;text-transform:uppercase;color:var(--soft)}
+.fz-t b{font-weight:600;font-size:clamp(19px,1.5vw,23px);line-height:1.2;letter-spacing:-.015em}
+.fz-d{font-size:15.5px;line-height:1.45;color:var(--soft);text-wrap:pretty}
+@media (hover:hover) and (pointer:fine){.fz-im{transition:transform .35s var(--leave)}.fz:hover .fz-im{transform:translateY(-8px);transition:transform .45s var(--arrive)}.fz:hover b{text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}}
+@media (max-width:899px){
+  .feat-h{grid-template-columns:1fr}
+  .fzl{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;margin-left:calc(var(--pad)*-1);margin-right:calc(var(--pad)*-1);padding:0 var(--pad) 8px;scroll-padding-left:var(--pad)}
+  .fzl::-webkit-scrollbar{display:none}
+  .fzl li{flex:0 0 min(68vw,300px);scroll-snap-align:start}
+}
+@media (prefers-reduced-motion:reduce){.fz-im{transition:none}}
+
+.cta{padding:calc(var(--sec)*.62) 0 calc(var(--sec)*.62 + 44px)}
+.cta-fp{margin-top:22px}
+.cta-fp+.cta-n{margin-top:10px}
+@media (max-width:899px){.cta{padding-bottom:calc(var(--sec)*.62 + 32px)}}
+
+.w-j{grid-column:1;margin-top:7px;font-size:15.5px;line-height:1.45;color:var(--soft);max-width:31em;text-wrap:pretty}
+.w-f{margin-top:12px}
+@media (min-width:900px){.w-go{grid-row:2;align-self:start;padding-top:6px}}
+.wjump{display:none}
+.fz-sw{display:none}
+@media (max-width:899px){
+  .wjump{display:flex;gap:8px;overflow-x:auto;margin:26px calc(var(--pad)*-1) 0;padding:2px var(--pad) 6px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .wjump::-webkit-scrollbar{display:none}
+  .wjump a{flex:none;display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--line-strong);font-size:15px;font-weight:500;color:var(--deep);text-decoration:none;white-space:nowrap}
+  .wjump+.wk{margin-top:28px}
+  .fz-sw{display:block;margin-top:18px;font-size:12.5px;font-weight:500;letter-spacing:.13em;text-transform:uppercase;color:var(--soft)}
+  .fz-sw+.fzl{margin-top:14px}
+}
+@media (min-width:900px){.cta .wrap{align-items:start}.cta h2{margin-top:-.06em}}
+
+.w-f i.m{background:var(--sand);box-shadow:none;color:var(--deep)}
+.wk-m{margin-top:clamp(36px,4vw,56px);padding-top:18px;border-top:1px solid var(--line);font-size:14.5px;line-height:1.5;color:var(--soft);max-width:46em}
+.wk-m b{font-weight:600;color:var(--deep)}
+
+.feat-top{padding:clamp(48px,5.6vw,88px) 0 0}
+.wk-h{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(40px,5.4vw,84px);line-height:.96;letter-spacing:.002em;color:var(--brown);margin-top:clamp(64px,7.4vw,112px);scroll-margin-top:100px}
+.wk-h+.wk{margin-top:clamp(28px,3.4vw,48px)}
 </style>
 </head>
 <body class="sub">
@@ -990,13 +1108,18 @@ html.fw .fword.in .ch{transform:none}
 <main id="main" tabindex="-1">
 <div class="phead"><div class="wrap">
 <h1>The work.</h1>
-<div class="prow"><p class="lede">Six more example sites, sorted by kind of business. Open one and try it.</p></div>
-<ol class="gal"><li id="cobble"><a class="g" href="work/cobble-barber-co.html" aria-label="Cobble Barber Co., Barbershop, an example site"><span class="g-im" style="--room:#b98d4a"><span class="g-sc"><img src="assets/shots/cobble-barber-co-desktop-hd-960.webp" sizes="(min-width:900px) 30vw, (min-width:641px) 44vw, 120px" srcset="assets/shots/cobble-barber-co-desktop-hd-960.webp 960w, assets/shots/cobble-barber-co-desktop-hd-1920.webp 1920w" width="1440" height="900" alt="" decoding="async"></span></span><span class="g-t"><b>Barbershop</b><span class="g-n">Cobble Barber Co.</span></span></a></li><li id="fennick"><a class="g" href="work/fennick.html" aria-label="Fennick, Clothing boutique, an example site"><span class="g-im dk" style="--room:#1d4743"><span class="g-sc"><img src="assets/shots/fennick-desktop-hd-960.webp" sizes="(min-width:900px) 30vw, (min-width:641px) 44vw, 120px" srcset="assets/shots/fennick-desktop-hd-960.webp 960w, assets/shots/fennick-desktop-hd-1920.webp 1920w" width="1440" height="900" alt="" decoding="async"></span></span><span class="g-t"><b>Clothing boutique</b><span class="g-n">Fennick</span></span></a></li><li id="saltline"><a class="g" href="work/saltline-charters.html" aria-label="Saltline Charters, Fishing charter, an example site"><span class="g-im dk" style="--room:#0a1f29"><span class="g-sc"><img src="assets/shots/saltline-charters-desktop-hd-960.webp" sizes="(min-width:900px) 30vw, (min-width:641px) 44vw, 120px" srcset="assets/shots/saltline-charters-desktop-hd-960.webp 960w, assets/shots/saltline-charters-desktop-hd-1920.webp 1920w" width="1440" height="900" alt="" decoding="async"></span></span><span class="g-t"><b>Fishing charter</b><span class="g-n">Saltline Charters</span></span></a></li><li id="deepcoat"><a class="g" href="work/deepcoat-detail-co.html" aria-label="Deepcoat Detail Co., Mobile detailing, an example site"><span class="g-im dk" style="--room:#16181a"><span class="g-sc"><img src="assets/shots/deepcoat-detail-co-desktop-hd-960.webp" sizes="(min-width:900px) 30vw, (min-width:641px) 44vw, 120px" srcset="assets/shots/deepcoat-detail-co-desktop-hd-960.webp 960w, assets/shots/deepcoat-detail-co-desktop-hd-1920.webp 1920w" width="1440" height="900" alt="" loading="lazy" decoding="async"></span></span><span class="g-t"><b>Mobile detailing</b><span class="g-n">Deepcoat Detail Co.</span></span></a></li><li id="keel"><a class="g" href="work/keel.html" aria-label="Keel, Pilates and strength studio, an example site"><span class="g-im" style="--room:#b3c2a4"><span class="g-sc"><img src="assets/shots/keel-desktop-hd-960.webp" sizes="(min-width:900px) 30vw, (min-width:641px) 44vw, 120px" srcset="assets/shots/keel-desktop-hd-960.webp 960w, assets/shots/keel-desktop-hd-1920.webp 1920w" width="1440" height="900" alt="" loading="lazy" decoding="async"></span></span><span class="g-t"><b>Pilates and strength studio</b><span class="g-n">Keel</span></span></a></li><li id="quiet-hand"><a class="g" href="work/quiet-hand-tattoo.html" aria-label="Quiet Hand Tattoo, Tattoo studio, an example site"><span class="g-im" style="--room:#dedad1"><span class="g-sc"><img src="assets/shots/quiet-hand-tattoo-desktop-hd-960.webp" sizes="(min-width:900px) 30vw, (min-width:641px) 44vw, 120px" srcset="assets/shots/quiet-hand-tattoo-desktop-hd-960.webp 960w, assets/shots/quiet-hand-tattoo-desktop-hd-1920.webp 1920w" width="1440" height="900" alt="" loading="lazy" decoding="async"></span></span><span class="g-t"><b>Tattoo studio</b><span class="g-n">Quiet Hand Tattoo</span></span></a></li><li class="g-you"><a class="g" href="quote.html"><span class="g-im g-blank"><span class="g-plus" aria-hidden="true"></span></span><span class="g-t"><b>Your business</b><span class="g-k">Next</span></span></a></li></ol>
-<p class="g-more">On the home page: a supper house, a boxing gym, a coffee shop, walking tours and a hair studio. <a class="lk" href="index.html#work">See those five</a></p>
+<div class="prow"><p class="lede">Eleven example sites, each built from scratch for a different kind of business. Open one and try it.</p></div>
+<section class="feat feat-top" aria-labelledby="feat-h">
+<div class="feat-h"><h2 id="feat-h">Built to be used.</h2><p class="lede">Four of the working parts, up close.</p></div>
+<p class="fz-sw" aria-hidden="true">Swipe to see all four</p>
+<ol class="fzl"><li><a class="fz" href="work/cobble-barber-co.html" aria-label="Cobble Barber Co.: Book a chair in three steps. Open the example site"><span class="fz-im"><img src="assets/shots/cobble-barber-co-feature-390.webp" srcset="assets/shots/cobble-barber-co-feature-390.webp 390w, assets/shots/cobble-barber-co-feature-780.webp 780w" sizes="(min-width:900px) 22vw, 70vw" width="390" height="844" alt="" loading="lazy" decoding="async"></span><span class="fz-t"><span class="fz-k">Cobble Barber Co.</span><b>Book a chair in three steps</b></span></a></li><li><a class="fz" href="work/keel.html" aria-label="Keel: A timetable you can filter. Open the example site"><span class="fz-im"><img src="assets/shots/keel-feature-390.webp" srcset="assets/shots/keel-feature-390.webp 390w, assets/shots/keel-feature-780.webp 780w" sizes="(min-width:900px) 22vw, 70vw" width="390" height="844" alt="" loading="lazy" decoding="async"></span><span class="fz-t"><span class="fz-k">Keel</span><b>A timetable you can filter</b></span></a></li><li><a class="fz" href="work/scrollwork-walks.html" aria-label="Scrollwork Walks: The route, before you book. Open the example site"><span class="fz-im"><img src="assets/shots/scrollwork-walks-feature-390.webp" srcset="assets/shots/scrollwork-walks-feature-390.webp 390w, assets/shots/scrollwork-walks-feature-780.webp 780w" sizes="(min-width:900px) 22vw, 70vw" width="390" height="844" alt="" loading="lazy" decoding="async"></span><span class="fz-t"><span class="fz-k">Scrollwork Walks</span><b>The route, before you book</b></span></a></li><li><a class="fz" href="work/saltline-charters.html" aria-label="Saltline Charters: Read the water first. Open the example site"><span class="fz-im"><img src="assets/shots/saltline-charters-feature-390.webp" srcset="assets/shots/saltline-charters-feature-390.webp 390w, assets/shots/saltline-charters-feature-780.webp 780w" sizes="(min-width:900px) 22vw, 70vw" width="390" height="844" alt="" loading="lazy" decoding="async"></span><span class="fz-t"><span class="fz-k">Saltline Charters</span><b>Read the water first</b></span></a></li></ol>
+</section>
+<h2 class="wk-h" id="all">All eleven.</h2>
+<ol class="wk"><li id="charwell"><a class="w" href="work/charwell.html" aria-label="Charwell, Wood-fired supper house, an example site"><span class="w-im" style="--room:#0f0d0b"><span class="w-sc"><img src="assets/shots/charwell-desktop-hd-960.webp" srcset="assets/shots/charwell-desktop-hd-960.webp 960w, assets/shots/charwell-desktop-hd-1920.webp 1920w" sizes="(min-width:761px) 38vw, 78vw" width="1440" height="900" alt="" decoding="async"></span><span class="w-ph"><img src="assets/shots/charwell-phone-hd-390.webp" srcset="assets/shots/charwell-phone-hd-390.webp 390w, assets/shots/charwell-phone-hd-780.webp 780w" sizes="(min-width:761px) 9vw, 22vw" width="390" height="844" alt="" decoding="async"></span></span><span class="w-t"><span class="w-k">Charwell <i>Example site</i></span><b>Wood-fired supper house</b><span class="w-go"><span>Visit the site</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></span></span></a></li><li id="ropeworks"><a class="w" href="work/ropeworks-boxing.html" aria-label="Ropeworks Boxing, Boxing gym, an example site"><span class="w-im" style="--room:#5b3f2c"><span class="w-sc"><img src="assets/shots/ropeworks-boxing-desktop-hd-960.webp" srcset="assets/shots/ropeworks-boxing-desktop-hd-960.webp 960w, assets/shots/ropeworks-boxing-desktop-hd-1920.webp 1920w" sizes="(min-width:761px) 38vw, 78vw" width="1440" height="900" alt="" decoding="async"></span><span class="w-ph"><img src="assets/shots/ropeworks-boxing-phone-hd-390.webp" srcset="assets/shots/ropeworks-boxing-phone-hd-390.webp 390w, assets/shots/ropeworks-boxing-phone-hd-780.webp 780w" sizes="(min-width:761px) 9vw, 22vw" width="390" height="844" alt="" decoding="async"></span></span><span class="w-t"><span class="w-k">Ropeworks Boxing <i>Example site</i></span><b>Boxing gym</b><span class="w-go"><span>Visit the site</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></span></span></a></li><li id="morning-tide"><a class="w" href="work/morning-tide-coffee.html" aria-label="Morning Tide Coffee, Coffee shop and roaster, an example site"><span class="w-im" style="--room:#d6c2a4"><span class="w-sc"><img src="assets/shots/morning-tide-coffee-desktop-hd-960.webp" srcset="assets/shots/morning-tide-coffee-desktop-hd-960.webp 960w, assets/shots/morning-tide-coffee-desktop-hd-1920.webp 1920w" sizes="(min-width:761px) 38vw, 78vw" width="1440" height="900" alt="" loading="lazy" decoding="async"></span><span class="w-ph"><img src="assets/shots/morning-tide-coffee-phone-hd-390.webp" srcset="assets/shots/morning-tide-coffee-phone-hd-390.webp 390w, assets/shots/morning-tide-coffee-phone-hd-780.webp 780w" sizes="(min-width:761px) 9vw, 22vw" width="390" height="844" alt="" loading="lazy" decoding="async"></span></span><span class="w-t"><span class="w-k">Morning Tide Coffee <i>Example site</i></span><b>Coffee shop and roaster</b><span class="w-go"><span>Visit the site</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></span></span></a></li><li id="scrollwork"><a class="w" href="work/scrollwork-walks.html" aria-label="Scrollwork Walks, Walking tours, an example site"><span class="w-im" style="--room:#1c2721"><span class="w-sc"><img src="assets/shots/scrollwork-walks-desktop-hd-960.webp" srcset="assets/shots/scrollwork-walks-desktop-hd-960.webp 960w, assets/shots/scrollwork-walks-desktop-hd-1920.webp 1920w" sizes="(min-width:761px) 38vw, 78vw" width="1440" height="900" alt="" loading="lazy" decoding="async"></span><span class="w-ph"><img src="assets/shots/scrollwork-walks-phone-hd-390.webp" srcset="assets/shots/scrollwork-walks-phone-hd-390.webp 390w, assets/shots/scrollwork-walks-phone-hd-780.webp 780w" sizes="(min-width:761px) 9vw, 22vw" width="390" height="844" alt="" loading="lazy" decoding="async"></span></span><span class="w-t"><span class="w-k">Scrollwork Walks <i>Example site</i></span><b>Walking tours</b><span class="w-go"><span>Visit the site</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></span></span></a></li><li id="marlowe"><a class="w" href="work/marlowe-hair-studio.html" aria-label="Marlowe Hair Studio, Hair studio, an example site"><span class="w-im" style="--room:#8c4d3c"><span class="w-sc"><img src="assets/shots/marlowe-hair-studio-desktop-hd-960.webp" srcset="assets/shots/marlowe-hair-studio-desktop-hd-960.webp 960w, assets/shots/marlowe-hair-studio-desktop-hd-1920.webp 1920w" sizes="(min-width:761px) 38vw, 78vw" width="1440" height="900" alt="" loading="lazy" decoding="async"></span><span class="w-ph"><img src="assets/shots/marlowe-hair-studio-phone-hd-390.webp" srcset="assets/shots/marlowe-hair-studio-phone-hd-390.webp 390w, assets/shots/marlowe-hair-studio-phone-hd-780.webp 780w" sizes="(min-width:761px) 9vw, 22vw" width="390" height="844" alt="" loading="lazy" decoding="async"></span></span><span class="w-t"><span class="w-k">Marlowe Hair Studio <i>Example site</i></span><b>Hair studio</b><span class="w-go"><span>Visit the site</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></span></span></a></li><li id="cobble"><a class="w" href="work/cobble-barber-co.html" aria-label="Cobble Barber Co., Barbershop, an example site"><span class="w-im" style="--room:#b98d4a"><span class="w-sc"><img src="assets/shots/cobble-barber-co-desktop-hd-960.webp" srcset="assets/shots/cobble-barber-co-desktop-hd-960.webp 960w, assets/shots/cobble-barber-co-desktop-hd-1920.webp 1920w" sizes="(min-width:761px) 38vw, 78vw" width="1440" height="900" alt="" loading="lazy" decoding="async"></span><span class="w-ph"><img src="assets/shots/cobble-barber-co-phone-hd-390.webp" srcset="assets/shots/cobble-barber-co-phone-hd-390.webp 390w, assets/shots/cobble-barber-co-phone-hd-780.webp 780w" sizes="(min-width:761px) 9vw, 22vw" width="390" height="844" alt="" loading="lazy" decoding="async"></span></span><span class="w-t"><span class="w-k">Cobble Barber Co. <i>Example site</i></span><b>Barbershop</b><span class="w-go"><span>Visit the site</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></span></span></a></li><li id="fennick"><a class="w" href="work/fennick.html" aria-label="Fennick, Clothing boutique, an example site"><span class="w-im" style="--room:#1d4743"><span class="w-sc"><img src="assets/shots/fennick-desktop-hd-960.webp" srcset="assets/shots/fennick-desktop-hd-960.webp 960w, assets/shots/fennick-desktop-hd-1920.webp 1920w" sizes="(min-width:761px) 38vw, 78vw" width="1440" height="900" alt="" loading="lazy" decoding="async"></span><span class="w-ph"><img src="assets/shots/fennick-phone-hd-390.webp" srcset="assets/shots/fennick-phone-hd-390.webp 390w, assets/shots/fennick-phone-hd-780.webp 780w" sizes="(min-width:761px) 9vw, 22vw" width="390" height="844" alt="" loading="lazy" decoding="async"></span></span><span class="w-t"><span class="w-k">Fennick <i>Example site</i></span><b>Clothing boutique</b><span class="w-go"><span>Visit the site</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></span></span></a></li><li id="saltline"><a class="w" href="work/saltline-charters.html" aria-label="Saltline Charters, Fishing charter, an example site"><span class="w-im" style="--room:#0a1f29"><span class="w-sc"><img src="assets/shots/saltline-charters-desktop-hd-960.webp" srcset="assets/shots/saltline-charters-desktop-hd-960.webp 960w, assets/shots/saltline-charters-desktop-hd-1920.webp 1920w" sizes="(min-width:761px) 38vw, 78vw" width="1440" height="900" alt="" loading="lazy" decoding="async"></span><span class="w-ph"><img src="assets/shots/saltline-charters-phone-hd-390.webp" srcset="assets/shots/saltline-charters-phone-hd-390.webp 390w, assets/shots/saltline-charters-phone-hd-780.webp 780w" sizes="(min-width:761px) 9vw, 22vw" width="390" height="844" alt="" loading="lazy" decoding="async"></span></span><span class="w-t"><span class="w-k">Saltline Charters <i>Example site</i></span><b>Fishing charter</b><span class="w-go"><span>Visit the site</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></span></span></a></li><li id="deepcoat"><a class="w" href="work/deepcoat-detail-co.html" aria-label="Deepcoat Detail Co., Mobile detailing, an example site"><span class="w-im" style="--room:#16181a"><span class="w-sc"><img src="assets/shots/deepcoat-detail-co-desktop-hd-960.webp" srcset="assets/shots/deepcoat-detail-co-desktop-hd-960.webp 960w, assets/shots/deepcoat-detail-co-desktop-hd-1920.webp 1920w" sizes="(min-width:761px) 38vw, 78vw" width="1440" height="900" alt="" loading="lazy" decoding="async"></span><span class="w-ph"><img src="assets/shots/deepcoat-detail-co-phone-hd-390.webp" srcset="assets/shots/deepcoat-detail-co-phone-hd-390.webp 390w, assets/shots/deepcoat-detail-co-phone-hd-780.webp 780w" sizes="(min-width:761px) 9vw, 22vw" width="390" height="844" alt="" loading="lazy" decoding="async"></span></span><span class="w-t"><span class="w-k">Deepcoat Detail Co. <i>Example site</i></span><b>Mobile detailing</b><span class="w-go"><span>Visit the site</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></span></span></a></li><li id="keel"><a class="w" href="work/keel.html" aria-label="Keel, Pilates and strength studio, an example site"><span class="w-im" style="--room:#b3c2a4"><span class="w-sc"><img src="assets/shots/keel-desktop-hd-960.webp" srcset="assets/shots/keel-desktop-hd-960.webp 960w, assets/shots/keel-desktop-hd-1920.webp 1920w" sizes="(min-width:761px) 38vw, 78vw" width="1440" height="900" alt="" loading="lazy" decoding="async"></span><span class="w-ph"><img src="assets/shots/keel-phone-hd-390.webp" srcset="assets/shots/keel-phone-hd-390.webp 390w, assets/shots/keel-phone-hd-780.webp 780w" sizes="(min-width:761px) 9vw, 22vw" width="390" height="844" alt="" loading="lazy" decoding="async"></span></span><span class="w-t"><span class="w-k">Keel <i>Example site</i></span><b>Pilates and strength studio</b><span class="w-go"><span>Visit the site</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></span></span></a></li><li id="quiet-hand"><a class="w" href="work/quiet-hand-tattoo.html" aria-label="Quiet Hand Tattoo, Tattoo studio, an example site"><span class="w-im" style="--room:#dedad1"><span class="w-sc"><img src="assets/shots/quiet-hand-tattoo-desktop-hd-960.webp" srcset="assets/shots/quiet-hand-tattoo-desktop-hd-960.webp 960w, assets/shots/quiet-hand-tattoo-desktop-hd-1920.webp 1920w" sizes="(min-width:761px) 38vw, 78vw" width="1440" height="900" alt="" loading="lazy" decoding="async"></span><span class="w-ph"><img src="assets/shots/quiet-hand-tattoo-phone-hd-390.webp" srcset="assets/shots/quiet-hand-tattoo-phone-hd-390.webp 390w, assets/shots/quiet-hand-tattoo-phone-hd-780.webp 780w" sizes="(min-width:761px) 9vw, 22vw" width="390" height="844" alt="" loading="lazy" decoding="async"></span></span><span class="w-t"><span class="w-k">Quiet Hand Tattoo <i>Example site</i></span><b>Tattoo studio</b><span class="w-go"><span>Visit the site</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></span></span></a></li><li class="w-you"><a class="w" href="quote.html"><span class="w-im w-blank"><span class="g-plus" aria-hidden="true"></span></span><span class="w-t"><span class="w-k">Next</span><b>Your business</b><span class="w-go"><span>Get a quote</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></span></span></a></li></ol>
 </div></div>
 <section class="cta" aria-labelledby="cta-h"><div class="wrap">
 <h2 id="cta-h">Get a quote.</h2>
-<div><p>A site like these starts with a few lines about your business.</p><div class="acts"><a class="pill dark go" href="quote.html">Get a quote <i><svg viewBox="0 0 14 14" fill="none" stroke="#2a1d15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></i></a><a class="pill line" href="how-it-works.html">How it works</a></div></div>
+<div><p>A site like these starts with a few lines about your business.</p><div class="acts"><a class="pill dark go" href="quote.html">Get a quote <i><svg viewBox="0 0 14 14" fill="none" stroke="#2a1d15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></i></a><a class="pill line" href="how-it-works.html">How it works</a></div><p class="cta-fp"><span class="fp">Founding price: sites from $600</span></p><p class="cta-n">Free quote, usually within a day.</p></div>
 </div></section>
 </main>
 <footer class="dark"><div class="wrap">

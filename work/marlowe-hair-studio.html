@@ -62,7 +62,7 @@ em,.it{font-family:var(--serif);font-style:italic;font-weight:400}
 .concept .bk-s{display:none}
 
 /* header: a two-line menu mark and Book, nothing else */
-.hdr{position:relative;z-index:70;height:0;color:var(--cream)}
+.hdr{position:relative;z-index:70;height:0;color:var(--ink)}
 .js .hdr{position:sticky;top:0}
 .hdr-in{position:absolute;left:0;right:0;top:0;height:84px;display:flex;align-items:center;justify-content:space-between;padding:0 calc(var(--pad) - 10px);transition:height .35s var(--arrive),background-color .3s,color .3s,box-shadow .3s}
 .hdr.solid .hdr-in{height:60px;background:rgba(248,242,236,.97);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
@@ -97,24 +97,24 @@ em,.it{font-family:var(--serif);font-style:italic;font-weight:400}
 .ov-side a{color:var(--cream);text-underline-offset:4px;display:inline-flex;align-items:center;min-height:44px;width:fit-content}
 
 /* hero: one portrait, the name across it */
-.hero{position:relative;container-type:inline-size;background:#2b2019;color:var(--cream);--cover:max(540px,calc(var(--vu,1vh)*100 - var(--strip)));--name:calc((100vw - 2*var(--pad))/4.9);--name:calc((100cqw - 2*var(--pad))/4.86);--base:clamp(20px,2.4vw,38px);--g:clamp(16px,1.7vw,28px)}
+.hero{position:relative;container-type:inline-size;background:#d9d6d6;color:var(--ink);--cover:max(540px,calc(var(--vu,1vh)*100 - var(--strip)));--name:calc((100vw - 2*var(--pad))/4.9);--name:calc((100cqw - 2*var(--pad))/4.86);--base:clamp(20px,2.4vw,38px);--g:clamp(16px,1.7vw,28px)}
 .hero-ph{position:absolute;inset:0;overflow:hidden}
 .hero-par{position:absolute;inset:0 0 -14% 0;will-change:transform}
 .hero-par picture{display:block;width:100%;height:100%}
-.hero-par img{width:100%;height:100%;object-fit:cover;object-position:40% 26%;filter:brightness(1.22) contrast(.96) saturate(1.04);animation:settle 2.8s var(--arrive) both}
+.hero-par img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;filter:sepia(.16) saturate(1.04);animation:settle 2.8s var(--arrive) both}
 @keyframes settle{from{transform:scale(1.09)}}
-.hero-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,25,14,.3) 0%,rgba(40,25,14,.02) 30%,rgba(36,22,13,.14) 62%,rgba(27,17,10,.6) 100%)}
+.hero-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(248,242,236,.3) 0%,rgba(248,242,236,0) 24%,rgba(248,242,236,.06) 58%,rgba(248,242,236,.5) 100%)}
 .hero-in{position:relative;min-height:var(--cover)}
 .hero-top{position:absolute;left:var(--pad);right:var(--pad);bottom:var(--base)}
 .hero-k{margin-bottom:var(--g)}
 .hero-n{font-family:var(--serif);font-weight:400;font-size:var(--name);line-height:.8;text-transform:uppercase;letter-spacing:-.012em;white-space:nowrap;margin-left:-.03em}
 .hero-side{position:absolute;right:var(--pad);bottom:calc(var(--base) + var(--name)*.8 + var(--g));width:min(31vw,430px)}
-.hero-side .lab{display:block;padding-bottom:14px;margin-bottom:16px;border-bottom:1px solid rgba(248,242,236,.42)}
+.hero-side .lab{display:block;padding-bottom:14px;margin-bottom:16px;border-bottom:1px solid rgba(29,26,24,.34)}
 .hero-p{font-size:clamp(15px,1.12vw,17px);line-height:1.55;text-wrap:pretty}
 .kr{letter-spacing:.024em}
-@media (min-width:761px){.hero-p{font-weight:500}.hero-p,.hero-side .lnk,.hero-side .lab{text-shadow:0 1px 20px rgba(20,12,8,.7)}}
+@media (min-width:761px){.hero-p{font-weight:500}.hero-p,.hero-side .lnk,.hero-side .lab{text-shadow:0 0 18px rgba(236,232,230,.9)}}
 .hero-act{display:flex;flex-wrap:wrap;align-items:center;gap:8px 26px;margin-top:22px}
-.hero-btn{min-height:48px;padding:0 24px;background:var(--cream);border-color:var(--cream);color:var(--ink)}
+.hero-btn{min-height:48px;padding:0 24px;background:var(--ink);border-color:var(--ink);color:var(--cream)}
 @media (hover:hover){.hero-btn:hover{background:var(--clay-b);border-color:var(--clay-b);color:var(--cream)}}
 .hero-k,.hero-n,.hero-side{animation:rise 1.1s var(--arrive) both}
 .hero-n{animation-delay:.12s}.hero-side{animation-delay:.3s}
@@ -326,8 +326,8 @@ dialog.slip::backdrop{background:rgba(29,26,24,.6);-webkit-backdrop-filter:blur(
   .ov-side{justify-self:start;justify-items:start;text-align:left}
   .hero{background:var(--cream);--cover:max(440px,calc(var(--vu,1vh)*100 - var(--strip) - 238px))}
   .hero-ph{inset:0 0 auto 0;height:var(--cover)}
-  .hero-par img{object-position:46% 30%}
-  .hero-ph::after{background:linear-gradient(180deg,rgba(40,25,14,.28) 0%,rgba(40,25,14,0) 28%,rgba(36,22,13,.12) 60%,rgba(27,17,10,.62) 100%)}
+  .hero-par img{object-position:50% 30%}
+  .hero-ph::after{background:linear-gradient(180deg,rgba(248,242,236,.3) 0%,rgba(248,242,236,0) 24%,rgba(248,242,236,.08) 56%,rgba(248,242,236,.62) 100%)}
   .hero-in{min-height:0}
   .hero-top{position:relative;left:auto;right:auto;bottom:auto;min-height:var(--cover);display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--pad) 20px}
   .hero-k{margin-bottom:14px}
@@ -477,7 +477,7 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
 
 <main id="main">
 <section class="hero" id="top">
-  <div class="hero-ph"><div class="hero-par" data-par><picture><source media="(max-width:760px)" srcset="img/salon/muse-p-780.webp 780w, img/salon/muse-p-1200.webp 1200w" sizes="100vw"><img src="img/salon/muse-1600.webp" srcset="img/salon/muse-640.webp 640w, img/salon/muse-1100.webp 1100w, img/salon/muse-1600.webp 1600w, img/salon/muse-2400.webp 2400w, img/salon/muse-3200.webp 3200w" sizes="100vw" alt="A woman with long golden-blonde hair blowing across her face, lit warm against a dark wall" fetchpriority="high"></picture></div></div>
+  <div class="hero-ph"><div class="hero-par" data-par><picture><source media="(max-width:760px)" srcset="img/salon/muse-p-780.webp 780w, img/salon/muse-p-1200.webp 1200w" sizes="100vw"><img src="img/salon/muse-1600.webp" srcset="img/salon/muse-640.webp 640w, img/salon/muse-1100.webp 1100w, img/salon/muse-1600.webp 1600w, img/salon/muse-2400.webp 2400w, img/salon/muse-3200.webp 3200w" sizes="100vw" alt="A smiling woman with long, glossy blonde waves, running a brush through the ends" fetchpriority="high"></picture></div></div>
   <div class="hero-in">
     <div class="hero-top">
       <p class="lab hero-k" aria-hidden="true">Hair Studio</p>
@@ -501,7 +501,7 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
       <a class="lnk" href="#menu">See the menu</a>
     </div>
     <figure class="state-ph fu">
-      <div><img src="img/salon/melt-1100.webp" srcset="img/salon/melt-640.webp 640w, img/salon/melt-1100.webp 1100w, img/salon/melt-1600.webp 1600w" sizes="(max-width:760px) 90vw, 32vw" alt="A woman in profile with a soft blonde bob and a wispy fringe, in a black roll-neck" loading="lazy"></div>
+      <div><img src="img/salon/melt-1100.webp" srcset="img/salon/melt-640.webp 640w, img/salon/melt-1100.webp 1100w, img/salon/melt-1600.webp 1600w" sizes="(max-width:760px) 90vw, 32vw" alt="A woman with long waves that run from a soft brown root to blonde ends, lit by a window" loading="lazy"></div>
       <figcaption class="lab"><span>Lived-in colour</span><span>Soft at the root</span></figcaption>
     </figure>
   </div>
@@ -573,10 +573,10 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
   <div class="wrap">
     <div class="work-top"><h2 class="work-h" id="work-h">In the chair</h2><p class="lab work-hint">Four looks, with the time and starting price for each</p></div>
     <ul class="work-row">
-      <li class="fu"><figure><div><img src="img/salon/wave-640.webp" srcset="img/salon/wave-640.webp 640w, img/salon/wave-1100.webp 1100w" sizes="(max-width:760px) 45vw, 23vw" alt="Long, loose, dark blonde waves caught mid-swing over a beige trench coat" loading="lazy"></div><figcaption><span class="work-n">Lived-in balayage</span><span class="lab">3 hrs, from $240</span></figcaption></figure></li>
-      <li class="fu"><figure><div><img src="img/salon/sleek-640.webp" srcset="img/salon/sleek-640.webp 640w, img/salon/sleek-1100.webp 1100w" sizes="(max-width:760px) 45vw, 23vw" alt="Long, straight, glossy dark hair falling down the back of a white T-shirt" loading="lazy"></div><figcaption><span class="work-n">Gloss &amp; toner</span><span class="lab">45 min, from $65</span></figcaption></figure></li>
-      <li class="fu"><figure><div><img src="img/salon/coil-640.webp" srcset="img/salon/coil-640.webp 640w, img/salon/coil-1100.webp 1100w" sizes="(max-width:760px) 45vw, 23vw" alt="Dark curls with lighter ends, seen from behind against a grey wall" loading="lazy"></div><figcaption><span class="work-n">Curl reset</span><span class="lab">90 min, from $120</span></figcaption></figure></li>
-      <li class="fu"><figure><div><img src="img/salon/bun-640.webp" srcset="img/salon/bun-640.webp 640w, img/salon/bun-1100.webp 1100w" sizes="(max-width:760px) 45vw, 23vw" alt="A woman in profile with her hair in a polished top knot" loading="lazy"></div><figcaption><span class="work-n">Event styling</span><span class="lab">75 min, from $95</span></figcaption></figure></li>
+      <li class="fu"><figure><div><img src="img/salon/wave-640.webp" srcset="img/salon/wave-640.webp 640w, img/salon/wave-1100.webp 1100w" sizes="(max-width:760px) 45vw, 23vw" alt="Shoulder-length waves with honey-blonde pieces painted through light brown hair" loading="lazy"></div><figcaption><span class="work-n">Lived-in balayage</span><span class="lab">3 hrs, from $240</span></figcaption></figure></li>
+      <li class="fu"><figure><div><img src="img/salon/sleek-640.webp" srcset="img/salon/sleek-640.webp 640w, img/salon/sleek-1100.webp 1100w" sizes="(max-width:760px) 45vw, 23vw" alt="Long, straight, glossy dark hair with a centre parting" loading="lazy"></div><figcaption><span class="work-n">Gloss &amp; toner</span><span class="lab">45 min, from $65</span></figcaption></figure></li>
+      <li class="fu"><figure><div><img src="img/salon/coil-640.webp" srcset="img/salon/coil-640.webp 640w, img/salon/coil-1100.webp 1100w" sizes="(max-width:760px) 45vw, 23vw" alt="A smiling woman in profile with defined dark curls" loading="lazy"></div><figcaption><span class="work-n">Curl reset</span><span class="lab">90 min, from $120</span></figcaption></figure></li>
+      <li class="fu"><figure><div><img src="img/salon/bun-640.webp" srcset="img/salon/bun-640.webp 640w, img/salon/bun-1100.webp 1100w" sizes="(max-width:760px) 45vw, 23vw" alt="Brown hair pinned in a low, twisted chignon, seen from the side" loading="lazy"></div><figcaption><span class="work-n">Event styling</span><span class="lab">75 min, from $95</span></figcaption></figure></li>
     </ul>
   </div>
 </section>
@@ -720,7 +720,7 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
 <footer class="ftr">
   <div class="wrap">
     <p>Marlowe Hair Studio is an example site, designed and built by <a href="../index.html">Site Seen Studio</a>.</p>
-    <p>Photos: see plus, Mathilde Langevin, Rafaella Mendes Diniz, Giorgio Trovato, ola szkolda, Siednji Leon, Felix Fischer, Alexander Krivitskiy and others on Unsplash</p>
+    <p>Photos: TYMO Beauty, Andra Cojocaru, Rafaella Mendes Diniz, Giorgio Trovato, OmAr Taha, Siednji Leon, Some Tale, Olga Solo and others on Unsplash</p>
   </div>
 </footer>
 

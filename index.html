@@ -792,7 +792,7 @@ html{scrollbar-color:#b6a58c transparent}
 .svr-a{width:20px;height:20px;justify-self:end;color:var(--brown);transition:transform .35s var(--arrive)}
 .svr a:active .svr-w{opacity:.75}
 .svr.sc .svr-w{color:var(--brown)}
-.svr.sc li.on .svr-w{color:var(--deep);transform:translateX(8px)}
+.svr.sc li.on .svr-w{color:var(--deep)}
 .svr.sc li.on .svr-a{transform:rotate(-45deg)}
 @media (hover:hover) and (pointer:fine){
   .svr-w{color:var(--brown)}
@@ -813,7 +813,7 @@ html{scrollbar-color:#b6a58c transparent}
 html.fx .why{padding:0;overflow:clip;background:#150d09}
 html.fx .why::before{display:none}
 html.fx .why .stats{display:none}
-html.fx .why .wrap{max-width:none;padding:0;height:calc(var(--vu,1vh)*420);height:calc(calc(var(--vu,1vh)*100) + (var(--fxn,4) + 1.3)*calc(var(--vu,1vh)*52))}
+html.fx .why .wrap{max-width:none;padding:0;height:calc(var(--vu,1vh)*420);height:calc(calc(var(--vu,1vh)*100) + (var(--fxn,4) + 1.3)*calc(var(--vu,1vh)*70))}
 html.fx .fx-pin{position:sticky;top:0;height:calc(var(--vu,1vh)*100);height:calc(var(--vu,1vh)*100);overflow:hidden;--bh:min(calc(var(--vu,1vh)*50),40vw);--sep:.34;--edge:max(calc(var(--pad) - 12px),calc((100% - 1336px)/2 + var(--pad) - 12px))}
 .fx-ph{position:absolute;left:0;top:0;max-width:none;height:auto;pointer-events:none;will-change:transform,opacity}
 .fx-sh{position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,rgba(21,13,9,.62) 0%,rgba(21,13,9,.2) 46%,rgba(21,13,9,0) 70%)}
@@ -884,35 +884,18 @@ html.fw .fword.in .ch{transform:none}
 .cta-n{margin-top:16px;font-size:14px!important;line-height:1.45;color:var(--soft)}
 
 .hnote .hprice{display:block;margin-bottom:5px;font-weight:600;font-size:15px;color:var(--deep)}
-@media (min-width:761px){.hcopy .btns{bottom:calc(calc(var(--vu,1vh)*5) + 80px)}}
+@media (min-width:761px){.hcopy .btns{bottom:calc(calc(var(--vu,1vh)*5) + 58px)}}
 @media (min-width:900px) and (max-height:760px){.hcopy .btns{bottom:calc(var(--vu,1vh)*7)}}
 
 .side-fp{margin-top:22px}
 .side-fp+.after-send{margin-top:30px}
 .side .who{margin-top:34px;padding-top:22px;border-top:1px solid var(--line);font-size:15px;line-height:1.42;color:var(--soft);max-width:25em}
 @media (max-width:899px){.side-fp{margin-top:16px}.side-fp+.after-send{margin-top:18px}.side .who{margin-top:20px;padding-top:16px}.side .who img{width:44px;height:44px}}
-.about .who{margin-top:30px;font-size:15px;line-height:1.42}
 
 .top::before{content:"";position:absolute;left:0;right:0;top:0;height:44px;z-index:-1;pointer-events:none;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);-webkit-mask-image:linear-gradient(#000 34%,transparent);mask-image:linear-gradient(#000 34%,transparent)}
 
-/* phones: the four figures as one still block, two by two */
-@media (max-width:760px){
-  .why{padding:56px 0 52px}
-  .why .head h2{font-size:clamp(34px,10.4vw,46px)}
-  .stats{grid-template-columns:1fr 1fr;gap:30px 12px;margin-top:30px}
-  .num{font-size:clamp(64px,21vw,96px)}
-  .lab{margin-top:12px;padding:13px 13px 2px}
-  .lab .st{font-size:14.5px;line-height:1.4}
-  .lab .src{padding:10px 0 10px;font-size:12px;line-height:1.35}
-}
 
-@media (max-width:899px){.includes .specs li{align-items:flex-start;padding:18px 0}.includes .specs span.d{margin-top:4px}.includes .specs b{font-size:18px}}
 
-@media (min-width:900px){
-  .why{padding:calc(var(--sec) - 40px) 0}
-  .stats{margin-top:64px}
-  .num{font-size:clamp(88px,9.6vw,156px)}
-}
 
 @media (max-width:899px){
   .quote .split{display:flex;flex-direction:column;gap:0}
@@ -928,8 +911,10 @@ html.fw .fword.in .ch{transform:none}
 @media (max-width:899px){.quote .side .fp-x{order:1}.fp-x+.after-send{margin-top:18px}}
 .faq{padding-bottom:calc(var(--sec)*.42)}
 .more-in .f-wide{grid-column:1/-1}
-.about+.services{padding-top:calc(var(--sec)*.3)}
-.why{margin-bottom:calc(var(--sec)*.55)}
+
+body:not(.sub) .includes .specs span.d{display:none}
+body:not(.sub) .includes .specs li{flex-direction:row;align-items:center;gap:14px;padding:20px 0}
+body:not(.sub) .includes .specs b{font-size:17px}
 </style>
 </head>
 <body>
@@ -965,9 +950,9 @@ html.fw .fword.in .ch{transform:none}
   </picture>
   <h1 class="word" aria-label="Make your site seen"><span class="wi"><em class="pre">make your</em><span class="w w1">SITE</span> <span class="w w2">SEEN</span></span></h1>
   <div class="hcopy">
-    <p>Websites for small businesses, built to look like the business and to bring in calls, bookings and walk-ins.<span class="wk"> Most are ready within a week.</span></p>
+    <p>Websites for small businesses, built to look like the business and to bring in calls, bookings and walk-ins.</p>
     <div class="btns"><a class="pill dark go" href="#quote">Get a quote <i><svg viewBox="0 0 14 14" fill="none" stroke="#2a1d15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></i></a><a class="pill line" href="#work">See the work</a></div>
-    <div class="hnote"><b class="hprice">Founding price: sites from $600</b>Free quote, usually within a day. One fixed price, agreed before any work starts.</div>
+    <div class="hnote"><b class="hprice">Founding price: sites from $600</b>Free quote, usually within a day.</div>
   </div>
   <div class="hmeta"><b>Based in Charleston, SC</b>Working with businesses anywhere</div>
 </div>
@@ -995,9 +980,18 @@ html.fw .fword.in .ch{transform:none}
 <h2 id="about-h">The business, seen.</h2>
 <div>
 <p class="big">Most small businesses end up on the same template as the shop next door. Each site here is built around what makes a business itself, so customers see your business, not a theme.</p>
-<p class="who"><img src="assets/story/alex-360.webp" width="640" height="800" alt="" loading="lazy" decoding="async"><span><b>Alexander Illus</b> designs and builds each site, start to finish.</span></p>
 <a class="visit" href="story.html"><span>The story behind the studio</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
 </div>
+</div></section>
+
+<section class="why dark" id="why" aria-labelledby="why-h"><div class="wrap">
+<div class="head"><h2 id="why-h">Why the website matters.</h2></div>
+<ol class="stats">
+<li class="stat"><p class="num"><span class="n" data-to="50">50</span><span class="u2">ms</span></p><div class="lab"><p class="st">to form a first impression of a web page.</p><span class="src">Lindgaard et al., 2006, via Nature</span></div></li>
+<li class="stat"><p class="num"><span class="n" data-to="54">54</span><span class="u2">%</span></p><div class="lab"><p class="st">visit a business&rsquo;s website after reading good reviews.</p><span class="src">BrightLocal, 2026</span></div></li>
+<li class="stat"><p class="num"><span class="n" data-to="76">76</span><span class="u2">%</span></p><div class="lab"><p class="st">who search nearby on a phone visit a business within a day.</p><span class="src">Google, 2016</span></div></li>
+<li class="stat"><p class="num"><span class="n" data-to="53">53</span><span class="u2">%</span></p><div class="lab"><p class="st">of mobile visits are abandoned if a page takes over 3 seconds to load.</p><span class="src">Google, 2016</span></div></li>
+</ol>
 </div></section>
 
 <section class="services" id="services" aria-labelledby="svc-h"><div class="wrap">
@@ -1017,7 +1011,7 @@ html.fw .fword.in .ch{transform:none}
 <div class="head"><h2 id="inc-h">Every site includes.</h2><p class="lede">Eight things, standard.</p></div>
 <ol class="specs" id="specs">
 <li><span class="tk"><svg class="ck" aria-hidden="true"><use href="#i-check"/></svg></span><div><b>Made for phones first</b><span class="d">Most customers will see the site on a phone, so it is designed there first, then for larger screens.</span></div></li>
-<li><span class="tk"><svg class="ck" aria-hidden="true"><use href="#i-check"/></svg></span><div><b>Quick to load</b><span class="d">Small images, clean code and no heavy page builder, so pages open fast on a cell signal. Every example site showed its first screen in under two seconds in our 4G test.</span></div></li>
+<li><span class="tk"><svg class="ck" aria-hidden="true"><use href="#i-check"/></svg></span><div><b>Quick to load</b><span class="d">Small images, clean code and no heavy page builder, so pages open fast on a cell signal.</span></div></li>
 <li><span class="tk"><svg class="ck" aria-hidden="true"><use href="#i-check"/></svg></span><div><b>Your domain, your name</b><span class="d">The domain and hosting are set up in your name. Logins and files are handed over at launch.</span></div></li>
 <li><span class="tk"><svg class="ck" aria-hidden="true"><use href="#i-check"/></svg></span><div><b>Ready for search</b><span class="d">Page titles, descriptions, a sitemap and business details that Google can read.</span></div></li>
 <li><span class="tk"><svg class="ck" aria-hidden="true"><use href="#i-check"/></svg></span><div><b>Looks right when shared</b><span class="d">A preview image and title show up when the link is texted or posted.</span></div></li>
@@ -1026,17 +1020,6 @@ html.fw .fword.in .ch{transform:none}
 <li><span class="tk"><svg class="ck" aria-hidden="true"><use href="#i-check"/></svg></span><div><b>Tested before launch</b><span class="d">Every page, button and form is checked on phones, tablets and laptops before it goes live.</span></div></li>
 </ol>
 </div></section>
-
-<section class="why dark" id="why" aria-labelledby="why-h"><div class="wrap">
-<div class="head"><h2 id="why-h">Why the website matters.</h2></div>
-<ol class="stats">
-<li class="stat"><p class="num"><span class="n" data-to="50">50</span><span class="u2">ms</span></p><div class="lab"><p class="st">to form a first impression of a web page.</p><span class="src">Lindgaard et al., 2006, via Nature</span></div></li>
-<li class="stat"><p class="num"><span class="n" data-to="54">54</span><span class="u2">%</span></p><div class="lab"><p class="st">visit a business&rsquo;s website after reading good reviews.</p><span class="src">BrightLocal, 2026</span></div></li>
-<li class="stat"><p class="num"><span class="n" data-to="76">76</span><span class="u2">%</span></p><div class="lab"><p class="st">who search nearby on a phone visit a business within a day.</p><span class="src">Google, 2016</span></div></li>
-<li class="stat"><p class="num"><span class="n" data-to="53">53</span><span class="u2">%</span></p><div class="lab"><p class="st">of mobile visits are abandoned if a page takes over 3 seconds to load.</p><span class="src">Google, 2016</span></div></li>
-</ol>
-</div></section>
-
 <section class="faq" id="faq" aria-labelledby="faq-h"><div class="wrap">
 <div class="head"><h2 id="faq-h">Questions.</h2><p class="lede">The six asked most.</p></div>
 <div class="qs2"><div class="qs">
@@ -1055,7 +1038,7 @@ html.fw .fword.in .ch{transform:none}
 <div class="side">
 <h2 id="quote-h">Get a quote.</h2>
 <p>Tell us about your business and what the site needs to do.</p>
-<p class="side-fp"><span class="fp">Founding price: sites from $600</span></p><p class="fp-x">The rate for our first clients. It covers a one-page site. More pages, booking or ordering are quoted from there.</p>
+<p class="side-fp"><span class="fp">Founding price: sites from $600</span></p><p class="fp-x">The rate for our first clients, for a one-page site.</p>
 <div class="after-send"><b>After you send it</b>
 <p class="as-one">A reply usually within a day, then a quote in writing and a private preview.</p>
 <ol class="next">
@@ -1064,7 +1047,7 @@ html.fw .fword.in .ch{transform:none}
 <li><b>A private preview before it goes live</b></li>
 </ol>
 <a class="visit" href="how-it-works.html"><span>See every step</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a></div>
-<p class="who"><img src="assets/story/alex-360.webp" width="640" height="800" alt="" loading="lazy" decoding="async"><span><b>Alexander Illus</b> designs and builds each site, and reads and answers every request.</span></p>
+<p class="who"><img src="assets/story/alex-360.webp" width="640" height="800" alt="" loading="lazy" decoding="async"><span><b>Alexander Illus</b> designs and builds every site.</span></p>
 </div>
 <div class="desk">
 <form id="qf" novalidate action="mailto:alex@siteseenstudio.com" method="post" enctype="text/plain">
@@ -1400,8 +1383,7 @@ var WEB3FORMS_KEY = "e842d193-0e8c-4f1a-9d2d-fc0c11f3e5be";
   (function(){
     var why=d.getElementById('why');if(!why)return;
     var wrap=why.querySelector('.wrap'),head=why.querySelector('.head'),stats=[].slice.call(why.querySelectorAll('.stat')),n=stats.length;
-    var VIEWER=false;/* true brings back the pinned lookout viewer on wide screens */
-    if(!VIEWER||!wrap||!head||n<2||still||matchMedia('(max-width:760px)').matches||!window.CSS||!CSS.supports('overflow','clip')||!CSS.supports('position','sticky')||!(CSS.supports('mask','linear-gradient(#000,#000)')||CSS.supports('-webkit-mask','linear-gradient(#000,#000)')))return;
+    if(!wrap||!head||n<2||still||!window.CSS||!CSS.supports('overflow','clip')||!CSS.supports('position','sticky')||!(CSS.supports('mask','linear-gradient(#000,#000)')||CSS.supports('-webkit-mask','linear-gradient(#000,#000)')))return;
     function el(t,c,h){var e=d.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
     /* the photo: 2400 x 3600, the two lens centres and the radius of a lens ring, as fractions of its width */
     var PH={asp:1.5,ax:.378,bx:.586,y:.43,ring:.072},SRC=['assets/why/viewer-900.webp','assets/why/viewer-1600.webp','assets/why/viewer-2400.webp'],INTRO=1.3,SEP=.34,SEP0=(PH.bx-PH.ax)/(4*PH.ring);
@@ -1504,7 +1486,7 @@ var WEB3FORMS_KEY = "e842d193-0e8c-4f1a-9d2d-fc0c11f3e5be";
 /* quote form: Add details starts open on wide screens, and opens when a field inside already has a value */
 (function(){var m=document.getElementById('q-more');if(!m)return;
   var filled=[].some.call(m.querySelectorAll('input[type=text],select,textarea'),function(e){return e.value})||m.querySelector('input[name=needs]:checked');
-  if(filled||matchMedia('(min-width:900px)').matches)m.open=true;
+  if(filled)m.open=true;
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "06e93a301a7948e6877346062781d6a1"}'></script><!-- End Cloudflare Web Analytics -->

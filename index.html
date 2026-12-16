@@ -762,9 +762,6 @@ html{scrollbar-color:#b6a58c transparent}
   .dev .scr{border-radius:20px}
 }
 /* round 5: the home page says less. Full detail lives on the Services page. */
-body:not(.sub) .includes .specs span.d{display:none}
-body:not(.sub) .includes .specs li{flex-direction:row;align-items:center;gap:14px;padding:20px 0}
-body:not(.sub) .includes .specs b{font-size:17px}
 .next li{align-items:center}
 .next b{align-self:center}
 /* round 5b: matched to the reference site's economy: one sentence per service on the home page; the ticks live on the Services page */
@@ -816,7 +813,7 @@ body:not(.sub) .includes .specs b{font-size:17px}
 html.fx .why{padding:0;overflow:clip;background:#150d09}
 html.fx .why::before{display:none}
 html.fx .why .stats{display:none}
-html.fx .why .wrap{max-width:none;padding:0;height:calc(var(--vu,1vh)*420);height:calc(calc(var(--vu,1vh)*100) + (var(--fxn,4) + 1.3)*calc(var(--vu,1vh)*70))}
+html.fx .why .wrap{max-width:none;padding:0;height:calc(var(--vu,1vh)*420);height:calc(calc(var(--vu,1vh)*100) + (var(--fxn,4) + 1.3)*calc(var(--vu,1vh)*52))}
 html.fx .fx-pin{position:sticky;top:0;height:calc(var(--vu,1vh)*100);height:calc(var(--vu,1vh)*100);overflow:hidden;--bh:min(calc(var(--vu,1vh)*50),40vw);--sep:.34;--edge:max(calc(var(--pad) - 12px),calc((100% - 1336px)/2 + var(--pad) - 12px))}
 .fx-ph{position:absolute;left:0;top:0;max-width:none;height:auto;pointer-events:none;will-change:transform,opacity}
 .fx-sh{position:absolute;inset:0;pointer-events:none;background:linear-gradient(100deg,rgba(21,13,9,.62) 0%,rgba(21,13,9,.2) 46%,rgba(21,13,9,0) 70%)}
@@ -892,9 +889,24 @@ html.fw .fword.in .ch{transform:none}
 
 .side-fp{margin-top:22px}
 .side-fp+.after-send{margin-top:30px}
-.side .who{margin-top:34px;padding-top:22px;border-top:1px solid var(--line)}
+.side .who{margin-top:34px;padding-top:22px;border-top:1px solid var(--line);font-size:15px;line-height:1.42;color:var(--soft);max-width:25em}
 @media (max-width:899px){.side-fp{margin-top:16px}.side-fp+.after-send{margin-top:18px}.side .who{margin-top:20px;padding-top:16px}.side .who img{width:44px;height:44px}}
-.about .who{margin-top:30px}
+.about .who{margin-top:30px;font-size:15px;line-height:1.42}
+
+.top::before{content:"";position:absolute;left:0;right:0;top:0;height:44px;z-index:-1;pointer-events:none;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);-webkit-mask-image:linear-gradient(#000 34%,transparent);mask-image:linear-gradient(#000 34%,transparent)}
+
+/* phones: the four figures as one still block, two by two */
+@media (max-width:760px){
+  .why{padding:56px 0 52px}
+  .why .head h2{font-size:clamp(34px,10.4vw,46px)}
+  .stats{grid-template-columns:1fr 1fr;gap:30px 12px;margin-top:30px}
+  .num{font-size:clamp(64px,21vw,96px)}
+  .lab{margin-top:12px;padding:13px 13px 2px}
+  .lab .st{font-size:14.5px;line-height:1.4}
+  .lab .src{padding:10px 0 10px;font-size:12px;line-height:1.35}
+}
+
+@media (max-width:899px){.includes .specs li{align-items:flex-start;padding:18px 0}.includes .specs span.d{margin-top:4px}.includes .specs b{font-size:18px}}
 </style>
 </head>
 <body>
@@ -1364,7 +1376,7 @@ var WEB3FORMS_KEY = "e842d193-0e8c-4f1a-9d2d-fc0c11f3e5be";
   (function(){
     var why=d.getElementById('why');if(!why)return;
     var wrap=why.querySelector('.wrap'),head=why.querySelector('.head'),stats=[].slice.call(why.querySelectorAll('.stat')),n=stats.length;
-    if(!wrap||!head||n<2||still||!window.CSS||!CSS.supports('overflow','clip')||!CSS.supports('position','sticky')||!(CSS.supports('mask','linear-gradient(#000,#000)')||CSS.supports('-webkit-mask','linear-gradient(#000,#000)')))return;
+    if(!wrap||!head||n<2||still||matchMedia('(max-width:760px)').matches||!window.CSS||!CSS.supports('overflow','clip')||!CSS.supports('position','sticky')||!(CSS.supports('mask','linear-gradient(#000,#000)')||CSS.supports('-webkit-mask','linear-gradient(#000,#000)')))return;
     function el(t,c,h){var e=d.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
     /* the photo: 2400 x 3600, the two lens centres and the radius of a lens ring, as fractions of its width */
     var PH={asp:1.5,ax:.378,bx:.586,y:.43,ring:.072},SRC=['assets/why/viewer-900.webp','assets/why/viewer-1600.webp','assets/why/viewer-2400.webp'],INTRO=1.3,SEP=.34,SEP0=(PH.bx-PH.ax)/(4*PH.ring);
@@ -1407,7 +1419,7 @@ var WEB3FORMS_KEY = "e842d193-0e8c-4f1a-9d2d-fc0c11f3e5be";
       var x=Math.min(n-.26,X-INTRO),k=Math.floor(x),u=x-k,last=k===n-1;
       var f=u<.42?ss(u/.42):(u>.78&&!last)?1-ss((u-.78)/.22):1,inn=u<.6;
       var sc=inn?1.55-.55*f:.82+.18*f,edge=Math.min(1,u/.06,last?1:(1-u)/.06),o=ns[k];
-      if(shown!==k){if(shown>-1)ns[shown].it.style.visibility='hidden';o.it.style.visibility='visible';shown=k}
+      if(shown!==k){if(shown>-1)ns[shown].it.style.visibility='hidden';o.it.style.visibility='visible';shown=k;ct.textContent=two(k+1)+' / '+two(n)}
       o.it.style.transform='scale('+sc.toFixed(4)+')';o.sh.style.opacity=(f*f).toFixed(3);o.bl.style.opacity=((1-f)*edge).toFixed(3);
       var a2=f>.7?k:-1;
       if(a2!==cur){if(cur>-1)cl[cur].classList.remove('on');if(a2>-1){cl[a2].classList.add('on');ct.textContent=two(a2+1)+' / '+two(n)}cur=a2}

@@ -101,9 +101,9 @@ em,.it{font-family:var(--serif);font-style:italic;font-weight:400}
 .hero-ph{position:absolute;inset:0;overflow:hidden}
 .hero-par{position:absolute;inset:0 0 -14% 0;will-change:transform}
 .hero-par picture{display:block;width:100%;height:100%}
-.hero-par img{width:100%;height:100%;object-fit:cover;object-position:40% 26%;animation:settle 2.8s var(--arrive) both}
+.hero-par img{width:100%;height:100%;object-fit:cover;object-position:40% 26%;filter:brightness(1.22) contrast(.96) saturate(1.04);animation:settle 2.8s var(--arrive) both}
 @keyframes settle{from{transform:scale(1.09)}}
-.hero-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,25,14,.5) 0%,rgba(40,25,14,.16) 30%,rgba(36,22,13,.44) 62%,rgba(27,17,10,.84) 100%)}
+.hero-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(40,25,14,.3) 0%,rgba(40,25,14,.02) 30%,rgba(36,22,13,.14) 62%,rgba(27,17,10,.6) 100%)}
 .hero-in{position:relative;min-height:var(--cover)}
 .hero-top{position:absolute;left:var(--pad);right:var(--pad);bottom:var(--base)}
 .hero-k{margin-bottom:var(--g)}
@@ -327,7 +327,7 @@ dialog.slip::backdrop{background:rgba(29,26,24,.6);-webkit-backdrop-filter:blur(
   .hero{background:var(--cream);--cover:max(440px,calc(var(--vu,1vh)*100 - var(--strip) - 238px))}
   .hero-ph{inset:0 0 auto 0;height:var(--cover)}
   .hero-par img{object-position:46% 30%}
-  .hero-ph::after{background:linear-gradient(180deg,rgba(40,25,14,.46) 0%,rgba(40,25,14,.1) 28%,rgba(36,22,13,.3) 60%,rgba(27,17,10,.82) 100%)}
+  .hero-ph::after{background:linear-gradient(180deg,rgba(40,25,14,.28) 0%,rgba(40,25,14,0) 28%,rgba(36,22,13,.12) 60%,rgba(27,17,10,.62) 100%)}
   .hero-in{min-height:0}
   .hero-top{position:relative;left:auto;right:auto;bottom:auto;min-height:var(--cover);display:flex;flex-direction:column;justify-content:flex-end;padding:0 var(--pad) 20px}
   .hero-k{margin-bottom:14px}

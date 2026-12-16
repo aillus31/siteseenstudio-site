@@ -427,6 +427,7 @@ button,input,select{font:inherit;color:inherit}
 .dmap svg{width:100%;height:auto}
 .addr{background:var(--ink);color:var(--salt);border-radius:var(--r2);padding:26px 24px}
 .addr h3{font-size:2.2rem}
+.addr h3+p{margin-top:10px}
 .addr .tel{display:inline-flex;align-items:center;min-height:48px;font-family:var(--disp);font-weight:800;font-size:2.4rem;text-decoration:none;color:var(--buoy);margin:8px 0 6px}
 .addr ul{display:grid;margin:14px 0 22px;border-top:1px solid var(--line-d)}
 .addr li{padding:12px 0;border-bottom:1px solid var(--line-d);color:var(--mute-d);font-size:.9375rem}
@@ -1133,7 +1134,7 @@ function onScroll(){
   tick=0;var y=scrollY;
   hdr.classList.toggle('solid',y>40||!menu.hidden);
   if(!reduce.matches){var h=hero.offsetHeight,p=Math.max(0,Math.min(1,y/(h*.7)));mast.style.setProperty('--wl',(58-p*44).toFixed(2)+'%')}
-  var past=hero.getBoundingClientRect().bottom<80,trips=$('#trips').getBoundingClientRect(),inTrips=trips.top<VH*.6&&trips.bottom>VH*.4,foot=$('footer').getBoundingClientRect().top<VH;
+  var past=hero.getBoundingClientRect().bottom<80,trips=$('#trips').getBoundingClientRect(),inTrips=trips.top<VH*.6&&trips.bottom>VH*.4,foot=$('.close').getBoundingClientRect().top<VH*.8;
   dockbar.classList.toggle('on',past&&!inTrips&&!foot);
 }
 addEventListener('scroll',function(){if(!tick)tick=requestAnimationFrame(onScroll)},{passive:true});

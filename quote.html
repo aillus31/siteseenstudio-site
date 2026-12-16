@@ -908,6 +908,16 @@ html.fw .fword.in .ch{transform:none}
 @media (max-width:899px){.side-fp{margin-top:16px}.side-fp+.after-send{margin-top:18px}.side .who{margin-top:20px;padding-top:16px}.side .who img{width:44px;height:44px}}
 
 .top::before{content:"";position:absolute;left:0;right:0;top:0;height:44px;z-index:-1;pointer-events:none;-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);-webkit-mask-image:linear-gradient(#000 34%,transparent);mask-image:linear-gradient(#000 34%,transparent)}
+
+@media (max-width:899px){
+  .quote .split{display:flex;flex-direction:column;gap:0}
+  .quote .side{display:contents}
+  .quote .side>*{order:0}
+  .quote .desk{order:1;margin-top:22px}
+  .quote .side .after-send{order:2;margin-top:26px}
+  .quote .side .who{order:3;margin-top:14px;padding-top:16px}
+  .side-fp+.after-send{margin-top:26px}
+}
 </style>
 </head>
 <body class="sub">
@@ -1125,7 +1135,7 @@ var WEB3FORMS_KEY = "e842d193-0e8c-4f1a-9d2d-fc0c11f3e5be";
   var note=document.getElementById('q-note'),send=document.getElementById('q-send'),sendT=document.getElementById('q-send-t'),tried=false;
   var LABEL=WEB3FORMS_KEY?'Send quote request':'Open email with my answers';
   sendT.textContent=LABEL;
-  if(WEB3FORMS_KEY){el('q-how').textContent='Free, and no obligation. Your answers come straight to the studio inbox.'}
+  if(WEB3FORMS_KEY){el('q-how').textContent='Free, and no obligation. Your answers come straight to our inbox.'}
   function el(id){return document.getElementById(id)}
   function val(id){return el(id).value.trim()}
   function needs(){return [].slice.call(f.querySelectorAll('input[name=needs]:checked')).map(function(i){return i.value})}

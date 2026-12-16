@@ -791,11 +791,11 @@ html{scrollbar-color:#b6a58c transparent}
 .svr-d{font-size:16px;line-height:1.45;color:var(--soft);text-wrap:pretty}
 .svr-a{width:20px;height:20px;justify-self:end;color:var(--brown);transition:transform .35s var(--arrive)}
 .svr a:active .svr-w{opacity:.75}
-.svr.sc .svr-w{color:#84735f}
+.svr.sc .svr-w{color:var(--brown)}
 .svr.sc li.on .svr-w{color:var(--deep);transform:translateX(8px)}
 .svr.sc li.on .svr-a{transform:rotate(-45deg)}
 @media (hover:hover) and (pointer:fine){
-  .svr-w{color:#84735f}
+  .svr-w{color:var(--brown)}
   .svr a:hover .svr-w,.svr a:focus-visible .svr-w{color:var(--deep);transform:translateX(16px)}
   .svr a:hover .svr-a,.svr a:focus-visible .svr-a{transform:rotate(-45deg)}
 }
@@ -852,7 +852,7 @@ html.fx .why h2{font-size:clamp(30px,3.5vw,54px);line-height:1;transform-origin:
 }
 
 /* ---- round 6b: about paragraph lights up word by word, footer word rises ---- */
-html.wl .about .big .wd{opacity:.5;transition:opacity .4s linear}
+html.wl .about .big .wd{opacity:.72;transition:opacity .4s linear}
 html.wl .about .big .wd.on{opacity:1}
 html.fw .fword .ch{display:inline-block;transform:translateY(108%);transition:transform 1s var(--arrive);transition-delay:calc(var(--i)*55ms)}
 html.fw .fword.in .ch{transform:none}
@@ -907,6 +907,22 @@ html.fw .fword.in .ch{transform:none}
 }
 
 @media (max-width:899px){.includes .specs li{align-items:flex-start;padding:18px 0}.includes .specs span.d{margin-top:4px}.includes .specs b{font-size:18px}}
+
+@media (min-width:900px){
+  .why{padding:calc(var(--sec) - 40px) 0}
+  .stats{margin-top:64px}
+  .num{font-size:clamp(88px,9.6vw,156px)}
+}
+
+@media (max-width:899px){
+  .quote .split{display:flex;flex-direction:column;gap:0}
+  .quote .side{display:contents}
+  .quote .side>*{order:0}
+  .quote .desk{order:1;margin-top:22px}
+  .quote .side .after-send{order:2;margin-top:26px}
+  .quote .side .who{order:3;margin-top:14px;padding-top:16px}
+  .side-fp+.after-send{margin-top:26px}
+}
 </style>
 </head>
 <body>
@@ -1022,7 +1038,7 @@ html.fw .fword.in .ch{transform:none}
 <details><summary><span>Who pays for hosting and the domain?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><div><p>Hosting and the domain are your own, in your name, and usually cost little. Exact figures are given in the quote.</p></div></div></details>
 </div><div class="qs">
 <details><summary><span>Is it a template?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><div><p>No. Each site is designed and built from scratch for one business. No theme and no page builder.</p></div></div></details>
-<details><summary><span>Do I need photos or a logo?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><div><p>No. Send what you have. Where photos are missing, the studio chooses licensed photos that fit your services, and they can be swapped for your own later.</p></div></div></details>
+<details><summary><span>Do I need photos or a logo?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><div><p>No. Send what you have. Where photos are missing, we choose licensed photos that fit your services, and they can be swapped for your own later.</p></div></div></details>
 <details><summary><span>Can I see it before it goes live?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><div><p>Yes. You get a private preview link, and nothing goes live until you say so.</p></div></div></details>
 </div></div>
 <p class="more"><a class="visit" href="questions.html"><span>See every question</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a></p>
@@ -1232,7 +1248,7 @@ var WEB3FORMS_KEY = "e842d193-0e8c-4f1a-9d2d-fc0c11f3e5be";
   var note=document.getElementById('q-note'),send=document.getElementById('q-send'),sendT=document.getElementById('q-send-t'),tried=false;
   var LABEL=WEB3FORMS_KEY?'Send quote request':'Open email with my answers';
   sendT.textContent=LABEL;
-  if(WEB3FORMS_KEY){el('q-how').textContent='Free, and no obligation. Your answers come straight to the studio inbox.'}
+  if(WEB3FORMS_KEY){el('q-how').textContent='Free, and no obligation. Your answers come straight to our inbox.'}
   function el(id){return document.getElementById(id)}
   function val(id){return el(id).value.trim()}
   function needs(){return [].slice.call(f.querySelectorAll('input[name=needs]:checked')).map(function(i){return i.value})}
@@ -1291,8 +1307,8 @@ var WEB3FORMS_KEY = "e842d193-0e8c-4f1a-9d2d-fc0c11f3e5be";
   l.classList.add('wait');
   var io=new IntersectionObserver(function(es){es.forEach(function(e){
     if(!e.isIntersecting)return;io.disconnect();
-    [].forEach.call(l.children,function(li,i){setTimeout(function(){li.classList.add('t')},i*110)});
-  })},{threshold:.15,rootMargin:'0px 0px -12% 0px'});
+    [].forEach.call(l.children,function(li,i){setTimeout(function(){li.classList.add('t')},i*60)});
+  })},{threshold:0,rootMargin:'0px 0px -4% 0px'});
   io.observe(l);
 })();
 
@@ -1376,7 +1392,8 @@ var WEB3FORMS_KEY = "e842d193-0e8c-4f1a-9d2d-fc0c11f3e5be";
   (function(){
     var why=d.getElementById('why');if(!why)return;
     var wrap=why.querySelector('.wrap'),head=why.querySelector('.head'),stats=[].slice.call(why.querySelectorAll('.stat')),n=stats.length;
-    if(!wrap||!head||n<2||still||matchMedia('(max-width:760px)').matches||!window.CSS||!CSS.supports('overflow','clip')||!CSS.supports('position','sticky')||!(CSS.supports('mask','linear-gradient(#000,#000)')||CSS.supports('-webkit-mask','linear-gradient(#000,#000)')))return;
+    var VIEWER=false;/* true brings back the pinned lookout viewer on wide screens */
+    if(!VIEWER||!wrap||!head||n<2||still||matchMedia('(max-width:760px)').matches||!window.CSS||!CSS.supports('overflow','clip')||!CSS.supports('position','sticky')||!(CSS.supports('mask','linear-gradient(#000,#000)')||CSS.supports('-webkit-mask','linear-gradient(#000,#000)')))return;
     function el(t,c,h){var e=d.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
     /* the photo: 2400 x 3600, the two lens centres and the radius of a lens ring, as fractions of its width */
     var PH={asp:1.5,ax:.378,bx:.586,y:.43,ring:.072},SRC=['assets/why/viewer-900.webp','assets/why/viewer-1600.webp','assets/why/viewer-2400.webp'],INTRO=1.3,SEP=.34,SEP0=(PH.bx-PH.ax)/(4*PH.ring);

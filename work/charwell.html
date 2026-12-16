@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Charwell | Wood-fired supper house, Charleston</title>
-<meta name="description" content="Charwell is a forty-seat supper house in Charleston built around one wood-burning hearth. Dinner Wednesday to Sunday from 5 PM. See tonight's menu and request a table.">
+<meta name="description" content="Charwell is a forty-seat supper house in Charleston built around one wood-burning hearth. Dinner Wednesday to Sunday from 5 PM. See tonight’s menu and request a table.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#15110e">
 <meta property="og:title" content="Charwell | Wood-fired supper house">
@@ -13,6 +13,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48'%3E%3Ccircle cx='24' cy='24' r='24' fill='%2315110e'/%3E%3Ccircle cx='24' cy='24' r='20' fill='none' stroke='%23f6efe3' stroke-width='1.2'/%3E%3Ctext x='24' y='32' text-anchor='middle' font-family='Georgia,serif' font-size='23' fill='%23f6efe3'%3EC%3C/text%3E%3C/svg%3E">
 <link rel="preload" href="img/supper/red-hat-display-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="img/supper/marcellus-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="img/supper/figtree-var-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script data-vu>(function(){var d=document.documentElement,c=matchMedia("(pointer:coarse)").matches,w=-1,h=0;function s(){if(!c||innerWidth!==w||!h){w=innerWidth;h=innerHeight;d.style.setProperty("--vu",(h/100)+"px")}}s();addEventListener("resize",s);addEventListener("orientationchange",function(){setTimeout(function(){w=-1;s()},350)});try{Object.defineProperty(window,"VH",{configurable:true,get:function(){s();return h}})}catch(e){window.VH=h}})()</script>
 <script>document.documentElement.className+=' js';</script>
 <style>
@@ -77,7 +78,8 @@ a.tel{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-
 /* header: one floating bar, Reserve on the left, the name in the middle, Menu on the right */
 .hdr{position:sticky;top:12px;z-index:70;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;width:min(600px,calc(100% - 16px));height:54px;margin:12px auto -66px;padding:0 6px;border-radius:999px;background:var(--soot);color:var(--cream);box-shadow:inset 0 0 0 1px rgba(246,239,227,.13),0 10px 30px rgba(10,8,6,.18);transition:background-color .4s,box-shadow .4s;animation:fadein .9s ease .25s both}
 .js .hdr.glass{background:rgba(21,17,14,.36);-webkit-backdrop-filter:blur(22px) saturate(1.15);backdrop-filter:blur(22px) saturate(1.15);box-shadow:inset 0 0 0 1px rgba(246,239,227,.2)}
-.hdr-res{justify-self:start;display:inline-flex;align-items:center;height:42px;padding:0 22px;border-radius:999px;background:var(--ember);color:#fff;font-family:var(--caps);font-weight:500;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;transition:background-color .2s}
+.hdr-nav{display:contents}
+.hdr-res{justify-self:start;display:inline-flex;align-items:center;height:44px;padding:0 22px;border-radius:999px;background:var(--ember);color:#fff;font-family:var(--caps);font-weight:500;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none;transition:background-color .2s}
 .hdr-menu{justify-self:end;display:inline-flex;align-items:center;height:44px;padding:0 20px;font-family:var(--caps);font-weight:500;font-size:12.5px;letter-spacing:.12em;text-transform:uppercase;text-decoration:none}
 .mark{display:inline-flex;align-items:center;height:44px;padding:0 8px 0 calc(8px + .22em);font-family:var(--serif);font-size:20px;line-height:1;letter-spacing:.22em;text-decoration:none}
 @keyframes fadein{from{opacity:0}}
@@ -103,17 +105,17 @@ a.tel{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-
 .js .fu.on{opacity:1;transform:none}
 
 /* intro */
-.intro{padding:clamp(88px,12vw,176px) 0 clamp(80px,10vw,144px);text-align:center}
+.intro{padding:clamp(80px,9.4vw,136px) 0 clamp(48px,5vw,72px);text-align:center}
 .intro .lab{margin-bottom:clamp(22px,2.4vw,32px)}
 .intro h2{max-width:21em;margin:0 auto;font-family:var(--caps);font-weight:300;font-size:clamp(1.5rem,3.35vw,3rem);line-height:1.14;letter-spacing:.08em;text-transform:uppercase;text-wrap:balance}
-.facts3{display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(56px,7.5vw,112px);border-top:1px solid var(--line)}
-.facts3 li{padding:clamp(22px,2.4vw,32px) clamp(16px,2.6vw,40px) 4px;font-size:15.5px;line-height:1.55;color:var(--soft)}
+.facts3{display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(48px,6vw,88px);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.facts3 li{text-wrap:balance;padding:clamp(22px,2.4vw,32px) clamp(16px,5.2vw,76px) clamp(22px,2.4vw,32px);font-size:15.5px;line-height:1.55;color:var(--soft)}
 .facts3 li+li{border-left:1px solid var(--line)}
 .facts3 b{display:block;margin-bottom:6px;font-family:var(--serif);font-weight:400;font-size:22px;line-height:1.25;color:var(--ink)}
 
 /* tonight's menu */
 .menu{padding:0 0 var(--sec);scroll-margin-top:28px}
-.menu-top{display:flex;align-items:flex-end;justify-content:space-between;gap:28px 40px;flex-wrap:wrap;padding-top:clamp(56px,7vw,96px);border-top:1px solid var(--line)}
+.menu-top{display:flex;align-items:flex-end;justify-content:space-between;gap:28px 40px;flex-wrap:wrap;padding-top:clamp(40px,5vw,72px)}
 .menu-top .lab{margin-bottom:18px}
 .printed{margin-top:16px;font-size:15px;color:var(--soft)}
 .tabs{display:inline-flex;gap:4px;padding:4px;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line)}
@@ -128,6 +130,7 @@ a.tel{display:inline-flex;align-items:center;min-height:44px;color:inherit;font-
 .course h4{display:flex;align-items:baseline;gap:16px;padding-bottom:14px;font-family:var(--serif);font-weight:400;font-size:clamp(24px,2.1vw,29px);line-height:1.1;letter-spacing:.06em;text-transform:uppercase}
 .course h4 .num{font-family:var(--caps);font-weight:500;font-size:12px;letter-spacing:.16em;color:var(--ember-ink)}
 .course figure{margin:0 0 18px}
+.course figure img.mute{filter:saturate(.72) sepia(.14) brightness(.95)}
 html:not(.js) .course figure{max-width:620px}
 .course figure img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;border-radius:6px;background:var(--cream-2)}
 .course figcaption{margin-top:10px;font-family:var(--caps);font-weight:500;font-size:11.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft)}
@@ -136,6 +139,8 @@ html:not(.js) .course figure{max-width:620px}
 .dish b,.dish i{align-self:baseline}
 .dish i{font-style:normal;font-weight:500;font-size:17px;line-height:1.3;white-space:nowrap;font-variant-numeric:tabular-nums}
 .dish span{grid-column:1;font-size:15.5px;line-height:1.5;color:var(--soft)}
+.next{margin-top:clamp(22px,3vw,36px)}
+html:not(.js) .next{display:none}
 .menu-note{margin-top:28px;padding-top:20px;border-top:1px solid var(--line);font-size:15px;color:var(--soft)}
 @media (min-width:901px){
   /* the photo stays beside the list and changes with the course being read */
@@ -144,7 +149,7 @@ html:not(.js) .course figure{max-width:620px}
   .js .course figure{grid-column:1;grid-row:1/span 14;position:sticky;top:96px;margin:0;opacity:0;transition:opacity .7s ease}
   .js .course.on figure{opacity:1}
   .js .course figure img{aspect-ratio:4/5;max-height:calc(var(--vu,1vh)*100 - 190px)}
-  .js .course h4,.js .course ul{grid-column:2}
+  .js .course h4,.js .course ul,.js .panel>.next{grid-column:2}
   .js .course+.course h4{margin-top:clamp(36px,4vw,52px)}
   .menu-foot{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:clamp(40px,7vw,112px)}
   .menu-foot .menu-note{grid-column:2}
@@ -166,8 +171,11 @@ html:not(.js) .course figure{max-width:620px}
 .hearth-ph>img,.hearth-ph>canvas{position:absolute;inset:0;width:100%;height:100%}
 .hearth-ph>img{object-fit:cover;object-position:50% 50%}
 .hearth-ph>canvas{pointer-events:none}
-.hearth-ph>img.coal{opacity:var(--coal,0);filter:sepia(.62) saturate(1.7) hue-rotate(-10deg) brightness(var(--coal-b,1));transition:opacity .5s linear,filter .5s linear}
-.hearth-ph>img.flame{filter:brightness(var(--flame-b,1));transition:filter .5s linear}
+.hearth-ph>img.food{opacity:var(--food,0);filter:sepia(.15) saturate(1.05);transition:opacity .9s ease}
+.hearth-ph>img.log{opacity:var(--log,0);filter:sepia(.8) saturate(1.7) hue-rotate(-16deg) brightness(.96);transition:opacity .9s ease}
+.hearth-ph>img.coal{opacity:var(--coal,0);filter:sepia(.25) saturate(1.2) brightness(var(--coal-b,1));transition:opacity .9s ease,filter .9s ease}
+.hearth-ph>img.ash{opacity:var(--ash,0);filter:sepia(.3) saturate(1.15) brightness(var(--ash-b,1));transition:opacity .9s ease,filter .9s ease}
+.hearth-ph>img.flame{filter:brightness(var(--flame-b,1));transition:filter .9s ease}
 .fc{margin-top:clamp(36px,4vw,56px)}
 .fc-h{font-family:var(--caps);font-weight:500;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--ash)}
 .fc-list{list-style:none;margin:16px 0 0;padding:0}
@@ -175,7 +183,7 @@ html:not(.js) .course figure{max-width:620px}
 .fc-list b{display:inline-block;min-width:5.6em;font-weight:600;color:var(--cream)}
 .fc.on .fc-list{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .fc-read{display:flex;align-items:baseline;flex-wrap:wrap;gap:6px 18px;margin-top:12px}
-.fc-t{font-family:var(--serif);font-size:clamp(44px,4.8vw,66px);line-height:1;color:var(--cream);font-variant-numeric:tabular-nums}
+.fc-t{font-family:var(--caps);font-weight:300;font-size:clamp(44px,4.8vw,66px);line-height:1;letter-spacing:.02em;color:var(--cream);font-variant-numeric:tabular-nums}
 .fc-s{font-family:var(--caps);font-weight:500;font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:var(--ember-lt)}
 .fc-d{margin-top:14px;min-height:3.1em;font-size:18px;line-height:1.5;color:var(--cream)}
 .fc-o{margin-top:6px;min-height:1.6em;font-size:15px;color:var(--ash)}
@@ -192,17 +200,20 @@ html:not(.js) .course figure{max-width:620px}
 .fc-m i{position:absolute;top:0;width:1px;height:6px;background:rgba(246,239,227,.42)}
 .fc-k{display:flex;justify-content:space-between;margin-top:2px;font-size:13px;letter-spacing:.04em;color:var(--ash)}
 .fc-k span:nth-child(2){position:absolute;left:35.3%;transform:translateX(-50%)}
-.fc-p{position:absolute;top:-15px;right:0;min-height:44px;padding:0;border:0;background:transparent;color:var(--ash);font-family:var(--caps);font-weight:500;font-size:12px;letter-spacing:.16em;text-transform:uppercase;text-decoration:underline;text-decoration-color:rgba(246,239,227,.34);text-underline-offset:5px;cursor:pointer}
+.fc-p{display:block;margin-top:6px;min-height:44px;padding:0;border:0;background:transparent;color:var(--ash);font-family:var(--caps);font-weight:500;font-size:11px;letter-spacing:.14em;text-transform:uppercase;text-decoration:underline;text-decoration-color:rgba(246,239,227,.34);text-underline-offset:5px;cursor:pointer}
 .fc-p[hidden]{display:none}
 
 /* four cards: the rest of the house */
 .rest{padding:clamp(72px,8vw,112px) 0}
 .rest-top{margin-bottom:clamp(30px,3.6vw,52px)}
+.rest-top{text-align:center}
 .rest-top .lab{margin-bottom:18px}
 .cards{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.1vw,16px)}
-.tcard{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;height:clamp(440px,calc(var(--vu,1vh)*100 - 380px),600px);padding:28px 18px 18px;border-radius:6px;background:var(--soot);color:var(--cream);text-align:center;text-decoration:none;--mc:var(--soot)}
+.cards-n{display:none}
+.tcard{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:space-between;height:clamp(400px,calc(var(--vu,1vh)*100 - 430px),540px);padding:28px 18px 18px;border-radius:6px;background:var(--soot);color:var(--cream);text-align:center;text-decoration:none;--mc:var(--soot)}
 .tcard-ph{position:absolute;inset:0;border-radius:6px;overflow:hidden}
 .tcard-ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--arrive)}
+.tcard-ph img.seal{filter:hue-rotate(10deg) saturate(.95)}
 .tcard-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(21,17,14,.78) 0,rgba(21,17,14,.3) 20%,rgba(21,17,14,0) 38%),linear-gradient(0deg,rgba(21,17,14,.9) 0,rgba(21,17,14,.62) 24%,rgba(21,17,14,0) 54%)}
 .tcard h3,.tcard-b{position:relative;z-index:1}
 .tcard h3{font-family:var(--serif);font-weight:400;font-size:clamp(19px,1.55vw,23px);line-height:1.25;letter-spacing:.08em;text-transform:uppercase;text-wrap:balance}
@@ -230,20 +241,22 @@ html:not(.js) .course figure{max-width:620px}
 .ht .facts li{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding:12px 0;font-size:15.5px}
 .ht .facts li:last-child{border-bottom:1px solid var(--line)}
 .ht .facts b{display:inline;margin:0;font-size:18px}
-.card{grid-area:f;background:var(--cream-2);padding:clamp(22px,3vw,40px);border-radius:6px;scroll-margin-top:96px}
+.card{grid-area:f;align-self:start;background:var(--cream-2);padding:clamp(22px,3vw,40px);border-radius:6px;scroll-margin-top:96px}
 fieldset{border:0;padding:0;margin:0 0 30px;min-width:0}
 legend,.field label{padding:0;font-family:var(--caps);font-weight:500;font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--soft)}
 legend{margin-bottom:12px}
 .step{display:inline-flex;align-items:center;gap:6px}
 .step button{width:48px;height:48px;border-radius:50%;border:0;background:transparent;box-shadow:inset 0 0 0 1px rgba(28,24,20,.52);font-size:22px;line-height:1;cursor:pointer;transition:transform .15s var(--arrive),background-color .15s}
+.step button{display:inline-grid;place-items:center}
+.step svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round}
 .step button:active{transform:scale(.94)}
 .step button:disabled{opacity:.35;cursor:default}
 .step output{min-width:124px;text-align:center;font-family:var(--serif);font-size:26px}
 .longlink{display:block;margin-top:10px;font-size:15px;color:var(--soft)}
 .longlink[hidden]{display:none}
 .longlink button{border:0;background:none;padding:10px 0;min-height:44px;text-decoration:underline;text-underline-offset:4px;color:var(--ink);cursor:pointer}
-.chips{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
-.chips[data-times]{grid-template-columns:repeat(5,minmax(0,1fr))}
+.chips{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px}
+.chips[data-times]{grid-template-columns:repeat(auto-fill,minmax(54px,1fr))}
 .chips label{position:relative;cursor:pointer}
 .chips input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
 .chips span{display:grid;place-items:center;min-height:48px;padding:6px 4px;border-radius:999px;box-shadow:inset 0 0 0 1px rgba(28,24,20,.52);font-size:15px;line-height:1.15;text-align:center;transition:background-color .15s,color .15s,transform .15s var(--arrive)}
@@ -259,7 +272,7 @@ legend{margin-bottom:12px}
 .field .err{display:none;margin-top:8px;font-size:15px;color:#8f2616}
 .field.bad .err{display:block}
 .field.bad input{box-shadow:inset 0 0 0 2px #8f2616}
-.sum{margin:28px 0 18px;padding-top:22px;border-top:1px solid var(--line);font-family:var(--serif);font-size:clamp(20px,2vw,24px);line-height:1.3}
+.sum{margin:28px 0 18px;padding-top:22px;border-top:1px solid var(--line);font-weight:500;font-size:clamp(17px,1.45vw,19px);line-height:1.4;font-variant-numeric:tabular-nums}
 html:not(.js) .card>:not(noscript){display:none}
 .card .nojs{font-family:var(--serif);font-size:22px;line-height:1.35}
 .card .btn{width:100%}
@@ -284,7 +297,25 @@ html:not(.js) .card>:not(noscript){display:none}
 .visit .p{padding-top:12px;color:var(--soft);font-size:15.5px;line-height:1.55}
 .visit .p+.p{padding-top:6px}
 .visit .p .tel{font-weight:500;font-size:20px;letter-spacing:.01em;color:var(--ink);font-variant-numeric:tabular-nums}
-#gift-cards{scroll-margin-top:96px}
+#gift-cards{scroll-margin-top:110px}
+.house{padding:clamp(80px,9vw,128px) 0}
+.house-g{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,6vw,96px);align-items:center}
+.house-ph{position:relative;margin:0}
+.house-ph img{display:block;width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:6px}
+.house-t .lab{margin-bottom:20px}
+.house .h2{font-size:clamp(2rem,3.9vw,3.4rem)}
+.house-p{max-width:26em;margin-top:22px;color:var(--cream);font-size:17px;line-height:1.55}
+.house-dl{margin:clamp(22px,2.6vw,32px) 0 0}
+.house-dl div{display:grid;grid-template-columns:7.6em minmax(0,1fr);align-items:baseline;gap:16px;padding:13px 0;border-top:1px solid var(--line-d)}
+.house-dl div:last-child{border-bottom:1px solid var(--line-d)}
+.house-dl dt{font-family:var(--serif);font-size:20px;line-height:1.3;white-space:nowrap}
+.house-dl dd{margin:0;color:var(--ash);font-size:15.5px;line-height:1.45;text-wrap:pretty}
+.house-gift{margin-top:clamp(30px,3.4vw,44px)}
+.house-h3{font-family:var(--serif);font-weight:400;font-size:22px;line-height:1.15;letter-spacing:.06em;text-transform:uppercase}
+.house-gift p{text-wrap:pretty;max-width:27em;margin-top:10px;color:var(--ash);font-size:15.5px;line-height:1.55}
+.house-gift p+p{margin-top:2px}
+.house-gift .txt{color:var(--cream)}
+.vcard .vres{padding-top:22px}
 
 /* footer */
 .ftr{background:var(--cream);color:var(--soft);padding:clamp(56px,7vw,96px) 0 28px}
@@ -311,7 +342,7 @@ dialog::backdrop{background:rgba(10,8,6,.72)}
 .slip dl div{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-top:1px solid var(--line)}
 .slip dl div:last-child{border-bottom:1px solid var(--line)}
 .slip dt{font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);padding-top:4px}
-.slip dd{font-family:var(--serif);font-size:20px;text-align:right}
+.slip dd{font-weight:500;font-size:17px;text-align:right;font-variant-numeric:tabular-nums}
 .slip p:not(.lab){color:var(--soft);font-size:16px}
 .slip .row{margin-top:24px;gap:10px}
 
@@ -325,6 +356,7 @@ dialog::backdrop{background:rgba(10,8,6,.72)}
   .chips label:hover input:not(:checked)+span{background:rgba(28,24,20,.06)}
   .step button:not(:disabled):hover{background:rgba(28,24,20,.06)}
   .ftr li a:hover,.ftr-note a:hover{color:var(--ink);text-decoration:underline}
+  .ftr li a{min-height:28px}
   .concept a:hover{color:var(--cream);text-decoration:underline}
   .tcard:hover .tcard-ph img{transform:scale(1.045)}
   .fc-p:hover{color:var(--cream);text-decoration-color:currentColor}
@@ -341,6 +373,9 @@ dialog::backdrop{background:rgba(10,8,6,.72)}
   /* the cards become a row you swipe */
   .cards{display:flex;gap:10px;margin:0 calc(var(--pad)*-1);padding:0 var(--pad) 2px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding:0 var(--pad);scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .cards::-webkit-scrollbar{display:none}
+  .js .cards-n{display:flex;gap:6px;margin-top:18px}
+  .cards-n i{width:22px;height:2px;border-radius:1px;background:rgba(28,24,20,.2);transition:background-color .2s}
+  .cards-n i.on{background:var(--ink)}
   .cards li{flex:0 0 min(74%,330px);scroll-snap-align:start}
   .tcard{height:clamp(400px,calc(var(--vu,1vh)*60),500px)}
 }
@@ -361,7 +396,13 @@ dialog::backdrop{background:rgba(10,8,6,.72)}
   /* the fire: words, then the photo, then the slider right under it */
   .hearth{display:block;min-height:0;padding:clamp(84px,22vw,104px) 0 56px}
   .hearth::before{display:none}
-  .hearth-ph{position:relative;inset:auto;width:auto;margin:30px calc(var(--pad)*-1) 0;aspect-ratio:16/10}
+  .house-g{grid-template-columns:1fr;gap:30px}
+  .menu{scroll-margin-top:60px}
+  #reserve{scroll-margin-top:20px}
+  .house-ph{margin:0 calc(var(--pad)*-1)}
+  .house-ph>img:first-child{border-radius:0}
+  .intro h2{font-weight:400}
+  .hearth-ph{position:relative;inset:auto;width:auto;margin:30px calc(var(--pad)*-1) 0;aspect-ratio:1/1;max-height:calc(var(--vu,1vh)*46)}
   .hearth-ph::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,var(--soot) 0,rgba(21,17,14,0) 22%,rgba(21,17,14,0) 70%,var(--soot) 100%)}
   .hearth-ph>img{object-position:60% 50%}
   .fc{margin-top:6px}
@@ -380,7 +421,13 @@ dialog::backdrop{background:rgba(10,8,6,.72)}
   .vcard-g{grid-template-columns:1fr;gap:34px}
 }
 @media (max-width:520px){
+  .ftr .ftr-name{font-size:17.2vw;letter-spacing:.02em}
   .tabs{width:100%}.tabs button{flex:1;padding:0 8px}
+  .chips[data-days]{grid-template-columns:repeat(7,minmax(0,1fr));gap:5px}
+  .chips[data-days] span{border-radius:14px;padding:6px 0}
+  .chips[data-days] span small{font-size:10.5px;letter-spacing:.04em}
+  .hdr{grid-template-columns:auto 1fr auto}
+  .mark{justify-self:center}
   .chips span{font-size:14.5px}
   .ftr-g{grid-template-columns:1fr}
   .step output{min-width:108px}
@@ -446,9 +493,11 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
 </div>
 
 <header class="hdr" data-hdr>
+  <nav class="hdr-nav" aria-label="Main">
   <a class="hdr-res" href="#reserve">Reserve</a>
   <a class="mark" href="#top" aria-label="Charwell, back to top">CHARWELL</a>
   <a class="hdr-menu" href="#menu">Menu</a>
+  </nav>
 </header>
 
 <main id="main">
@@ -461,7 +510,7 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
     <p class="hero-sub">Wednesday to Sunday, seating from 5 PM.</p>
     <div class="hero-row">
       <a class="btn" href="#reserve">Reserve a table</a>
-      <a class="more" href="#menu"><span data-tn="See this week's menu">See tonight's menu</span> <i aria-hidden="true"><svg><use href="#go"/></svg></i></a>
+      <a class="more" href="#menu"><span data-tn="See this week’s menu">See tonight’s menu</span> <i aria-hidden="true"><svg><use href="#go"/></svg></i></a>
     </div>
   </div>
 </section>
@@ -483,7 +532,7 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
     <div class="menu-top fu">
       <div>
         <p class="lab">The menu</p>
-        <h2 class="h2" data-menu-h>Tonight's menu</h2>
+        <h2 class="h2" data-menu-h>Tonight’s menu</h2>
         <p class="printed" data-printed>Printed this afternoon</p>
       </div>
       <div class="tabs" role="tablist" aria-label="Menus" data-tabs hidden>
@@ -493,7 +542,7 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
       </div>
     </div>
 
-    <div class="panel" id="p-supper" role="tabpanel" aria-labelledby="t-supper">
+    <div class="panel" id="p-supper" role="tabpanel" tabindex="0" aria-labelledby="t-supper">
       <h3>Supper</h3>
       <div class="course on">
         <h4><span class="num" aria-hidden="true">01</span>To start</h4>
@@ -507,7 +556,7 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
       </div>
       <div class="course">
         <h4><span class="num" aria-hidden="true">02</span>From the fire</h4>
-        <figure><img src="img/supper/lamb-800.webp" srcset="img/supper/lamb-800.webp 800w, img/supper/lamb-1400.webp 1400w" sizes="(max-width:900px) 92vw, 40vw" alt="Lamb shank in a dark bowl with roasted peppers" width="800" height="532" loading="lazy"><figcaption>Pictured: Lamb shank, slow over oak</figcaption></figure>
+        <figure><img src="img/supper/hearth-grate-800.webp" srcset="img/supper/hearth-grate-800.webp 800w, img/supper/hearth-grate-1400.webp 1400w" sizes="(max-width:900px) 92vw, 40vw" alt="A brick hearth with a wood fire and an iron grate lowered over the coals" width="800" height="1000" loading="lazy"><figcaption>Pictured: The hearth during service</figcaption></figure>
         <ul>
           <li class="dish"><b>Whole grilled flounder</b><i class="tn">36</i><span>Brown butter, capers</span></li>
           <li class="dish"><b>Half chicken</b><i class="tn">29</i><span>Pepper vinegar, grilled lemon</span></li>
@@ -518,7 +567,7 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
       </div>
       <div class="course">
         <h4><span class="num" aria-hidden="true">03</span>On the side</h4>
-        <figure><img src="img/supper/sweet-potato-800.webp" srcset="img/supper/sweet-potato-800.webp 800w, img/supper/sweet-potato-1400.webp 1400w" sizes="(max-width:900px) 92vw, 40vw" alt="Whole sweet potatoes on a dark wooden table" width="800" height="600" loading="lazy"><figcaption>Pictured: Sweet potatoes, before the embers</figcaption></figure>
+        <figure><img class="mute" src="img/supper/sweet-potato-800.webp" srcset="img/supper/sweet-potato-800.webp 800w, img/supper/sweet-potato-1400.webp 1400w" sizes="(max-width:900px) 92vw, 40vw" alt="Whole sweet potatoes on a dark wooden table" width="800" height="600" loading="lazy"><figcaption>Pictured: Sweet potatoes, before the embers</figcaption></figure>
         <ul>
           <li class="dish"><b>Skillet cornbread</b><i class="tn">8</i><span>Sorghum butter</span></li>
           <li class="dish"><b>Ember-baked sweet potato</b><i class="tn">9</i><span>Pecans, sea salt</span></li>
@@ -527,20 +576,21 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
       </div>
       <div class="course">
         <h4><span class="num" aria-hidden="true">04</span>To finish</h4>
-        <figure><img src="img/supper/figs-800.webp" srcset="img/supper/figs-800.webp 800w, img/supper/figs-1400.webp 1400w" sizes="(max-width:900px) 92vw, 40vw" alt="Figs on a white plate beside a lit candle" width="800" height="533" loading="lazy"><figcaption>Pictured: Roasted figs</figcaption></figure>
+        <figure><img src="img/supper/figs-linen-800.webp" srcset="img/supper/figs-linen-800.webp 800w, img/supper/figs-linen-1400.webp 1400w" sizes="(max-width:900px) 92vw, 40vw" alt="Whole and halved figs on a linen cloth in low light" width="800" height="534" loading="lazy"><figcaption>Pictured: Figs, before roasting</figcaption></figure>
         <ul>
           <li class="dish"><b>Roasted figs</b><i class="tn">11</i><span>Burnt honey, cream</span></li>
           <li class="dish"><b>Burnt honey custard</b><i class="tn">10</i><span>Benne wafer</span></li>
           <li class="dish"><b>Chocolate tart</b><i class="tn">11</i><span>Smoked salt</span></li>
         </ul>
       </div>
+      <p class="next"><a class="more" href="#menu" data-next="1">Next: Raw bar <i aria-hidden="true"><svg><use href="#go"/></svg></i></a></p>
     </div>
 
-    <div class="panel" id="p-raw" role="tabpanel" aria-labelledby="t-raw">
+    <div class="panel" id="p-raw" role="tabpanel" tabindex="0" aria-labelledby="t-raw">
       <h3>Raw bar</h3>
       <div class="course on">
         <h4><span class="num" aria-hidden="true">01</span>On ice</h4>
-        <figure><img src="img/supper/oysters-800.webp" srcset="img/supper/oysters-800.webp 800w, img/supper/oysters-1400.webp 1400w" sizes="(max-width:900px) 92vw, 40vw" alt="Oysters on crushed ice with lemon in a metal tray" width="800" height="600" loading="lazy"><figcaption>Pictured: Oysters on the half shell</figcaption></figure>
+        <figure><img src="img/supper/oysters-board-800.webp" srcset="img/supper/oysters-board-800.webp 800w, img/supper/oysters-board-1400.webp 1400w" sizes="(max-width:900px) 92vw, 40vw" alt="Oysters on the half shell over crushed ice, with lemon, on a wooden board" width="800" height="1200" loading="lazy"><figcaption>Pictured: Oysters on the half shell</figcaption></figure>
         <ul>
           <li class="dish"><b>Oysters on the half shell</b><i class="tn">19 / 36</i><span>Six or twelve, mignonette, lemon</span></li>
           <li class="dish"><b>Chilled shrimp</b><i class="tn">17</i><span>Cocktail sauce, lemon</span></li>
@@ -555,9 +605,10 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
           <li class="dish"><b>The tower</b><i class="tn">68</i><span>Twelve oysters, shrimp, crudo and dip</span></li>
         </ul>
       </div>
+      <p class="next"><a class="more" href="#menu" data-next="2">Next: Drinks <i aria-hidden="true"><svg><use href="#go"/></svg></i></a></p>
     </div>
 
-    <div class="panel" id="p-drinks" role="tabpanel" aria-labelledby="t-drinks">
+    <div class="panel" id="p-drinks" role="tabpanel" tabindex="0" aria-labelledby="t-drinks">
       <h3>Drinks</h3>
       <div class="course on">
         <h4><span class="num" aria-hidden="true">01</span>Cocktails</h4>
@@ -576,6 +627,7 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
           <li class="dish"><b>Local beer</b><i class="tn">8</i><span>Two taps and a few cans</span></li>
         </ul>
       </div>
+      <p class="next"><a class="more" href="#menu" data-next="0">Back to Supper <i aria-hidden="true"><svg><use href="#go"/></svg></i></a></p>
     </div>
     <div class="menu-foot"><p class="menu-note">Prices in dollars. Tell your server about any allergy before you order. The full wine list is at the table.</p></div>
   </div>
@@ -590,11 +642,14 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
     </div>
     <div class="hearth-ph">
       <img class="flame" src="img/supper/hearth-1300.webp" srcset="img/supper/hearth-1300.webp 1300w, img/supper/hearth-2400.webp 2400w" sizes="(max-width:820px) 100vw, 74vw" alt="Split logs burning in a dark hearth" width="2400" height="1600" loading="lazy">
-      <img class="coal" src="img/supper/coals-1200.webp" srcset="img/supper/coals-1200.webp 1200w, img/supper/coals-2400.webp 2400w" sizes="(max-width:820px) 100vw, 74vw" alt="" width="2400" height="1600" loading="lazy" aria-hidden="true">
+      <img class="coal" src="img/supper/oakcoals-1100.webp" srcset="img/supper/oakcoals-640.webp 640w, img/supper/oakcoals-1100.webp 1100w, img/supper/oakcoals-1600.webp 1600w" sizes="(max-width:820px) 100vw, 74vw" alt="" width="1600" height="1333" loading="lazy" aria-hidden="true">
+      <img class="food" src="img/supper/steaks-1100.webp" srcset="img/supper/steaks-640.webp 640w, img/supper/steaks-1100.webp 1100w, img/supper/steaks-1600.webp 1600w" sizes="(max-width:820px) 100vw, 74vw" alt="" width="1600" height="1200" loading="lazy" aria-hidden="true">
+      <img class="log" src="img/supper/log-1100.webp" srcset="img/supper/log-640.webp 640w, img/supper/log-1100.webp 1100w, img/supper/log-1600.webp 1600w" sizes="(max-width:820px) 100vw, 74vw" alt="" width="1600" height="1334" loading="lazy" aria-hidden="true">
+      <img class="ash" src="img/supper/ash-1100.webp" srcset="img/supper/ash-640.webp 640w, img/supper/ash-1100.webp 1100w, img/supper/ash-1600.webp 1600w" sizes="(max-width:820px) 100vw, 74vw" alt="" width="1600" height="1067" loading="lazy" aria-hidden="true">
       <canvas data-sparks aria-hidden="true"></canvas>
     </div>
     <div class="fc" data-fc>
-      <p class="fc-h">A Friday, 2 PM to 10:30 PM</p>
+      <p class="fc-h">Drag through a Friday night</p>
       <ol class="fc-list">
         <li data-at="0" data-s="Lit" data-on="Nothing yet"><b>2:00 PM</b> Split oak goes on. Nothing cooks yet.</li>
         <li data-at="4" data-s="Flame" data-on="Lamb shank"><b>3:00 PM</b> Lamb shanks go on, high above the flame, for the long cook.</li>
@@ -603,7 +658,7 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
         <li data-at="20" data-s="Hottest coals" data-on="Whole flounder, ribeye, half chicken"><b>7:00 PM</b> The busiest hour. Flounder and ribeye go over the hottest part.</li>
         <li data-at="28" data-s="Pecan smoke" data-on="Half chicken, smoked mushrooms"><b>9:00 PM</b> A log of pecan goes on for smoke.</li>
         <li data-at="32" data-s="Embers" data-on="Roasted figs, sweet potato"><b>10:00 PM</b> Figs and sweet potatoes roast in what is left.</li>
-        <li data-at="34" data-s="Last table" data-on="Nothing more tonight"><b>10:30 PM</b> The kitchen closes and the embers are banked for tomorrow.</li>
+        <li data-at="34" data-s="Banked" data-on="Nothing more tonight"><b>10:30 PM</b> The kitchen closes and the embers are banked for tomorrow.</li>
       </ol>
     </div>
   </div>
@@ -619,24 +674,48 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
       <li><a class="tcard" href="#hearth-table">
         <span class="tcard-ph"><img src="img/supper/table-1100.webp" srcset="img/supper/table-1100.webp 1100w, img/supper/table-2000.webp 2000w" sizes="(max-width:1000px) 120vw, 40vw" alt="" width="2000" height="1334" loading="lazy"></span>
         <h3>The hearth table</h3>
-        <span class="tcard-b"><span class="tcard-l">For nine to fourteen, with a set menu to share.</span><span class="more">See more <i aria-hidden="true"><svg><use href="#go"/></svg></i></span></span>
+        <span class="tcard-b"><span class="tcard-l">The one table closest to the fire, with a set menu to share.</span><span class="more">See the details <i aria-hidden="true"><svg><use href="#go"/></svg></i></span></span>
       </a></li>
       <li><a class="tcard" href="#gift-cards">
-        <span class="tcard-ph"><img src="img/supper/giftcard-640.webp" srcset="img/supper/giftcard-640.webp 640w, img/supper/giftcard-1100.webp 1100w, img/supper/giftcard-1600.webp 1600w" sizes="(max-width:1000px) 74vw, 24vw" alt="" width="1600" height="2667" loading="lazy"></span>
+        <span class="tcard-ph"><img class="seal" src="img/supper/giftcard-640.webp" srcset="img/supper/giftcard-640.webp 640w, img/supper/giftcard-1100.webp 1100w" sizes="(max-width:1000px) 74vw, 24vw" alt="" width="1600" height="2667" loading="lazy"></span>
         <h3>Gift cards</h3>
-        <span class="tcard-b"><span class="tcard-l">Give someone a supper by the fire.</span><span class="more">See more <i aria-hidden="true"><svg><use href="#go"/></svg></i></span></span>
+        <span class="tcard-b"><span class="tcard-l">Give someone a supper by the fire.</span><span class="more">How to buy one <i aria-hidden="true"><svg><use href="#go"/></svg></i></span></span>
       </a></li>
-      <li><a class="tcard" href="#visit">
-        <span class="tcard-ph"><img src="img/supper/room-640.webp" srcset="img/supper/room-640.webp 640w, img/supper/room-1100.webp 1100w, img/supper/room-1600.webp 1600w" sizes="(max-width:1000px) 74vw, 24vw" alt="" width="1600" height="2667" loading="lazy"></span>
+      <li><a class="tcard" href="#room">
+        <span class="tcard-ph"><img src="img/supper/room-640.webp" srcset="img/supper/room-640.webp 640w, img/supper/room-1100.webp 1100w" sizes="(max-width:1000px) 74vw, 24vw" alt="" width="1600" height="2667" loading="lazy"></span>
         <h3>The room</h3>
-        <span class="tcard-b"><span class="tcard-l">A counter facing the fire, and tables behind it.</span><span class="more">See more <i aria-hidden="true"><svg><use href="#go"/></svg></i></span></span>
+        <span class="tcard-b"><span class="tcard-l">A counter facing the fire, and tables behind it.</span><span class="more">See the room <i aria-hidden="true"><svg><use href="#go"/></svg></i></span></span>
       </a></li>
       <li><a class="tcard" href="#menu">
-        <span class="tcard-ph"><img src="img/supper/figs-800.webp" srcset="img/supper/figs-800.webp 800w, img/supper/figs-1400.webp 1400w" sizes="(max-width:1000px) 140vw, 50vw" alt="" width="1400" height="933" loading="lazy"></span>
-        <h3><span data-tn="This week's">Tonight's</span> menu</h3>
-        <span class="tcard-b"><span class="tcard-l">Supper, raw bar and drinks.</span><span class="more">See more <i aria-hidden="true"><svg><use href="#go"/></svg></i></span></span>
+        <span class="tcard-ph"><img src="img/supper/fish-640.webp" srcset="img/supper/fish-640.webp 640w, img/supper/fish-1100.webp 1100w" sizes="(max-width:1000px) 74vw, 24vw" alt="" width="1600" height="2667" loading="lazy"></span>
+        <h3><span data-tn="This week’s">Tonight’s</span> menu</h3>
+        <span class="tcard-b"><span class="tcard-l">Supper, raw bar and drinks.</span><span class="more">Read the menu <i aria-hidden="true"><svg><use href="#go"/></svg></i></span></span>
       </a></li>
     </ul>
+    <p class="cards-n" aria-hidden="true" data-cards-n><i class="on"></i><i></i><i></i><i></i></p>
+  </div>
+</section>
+
+<section class="house dark" id="room" aria-labelledby="room-h">
+  <div class="wrap house-g">
+    <figure class="house-ph fu">
+      <img src="img/supper/counter-1100.webp" srcset="img/supper/counter-640.webp 640w, img/supper/counter-1100.webp 1100w, img/supper/counter-1600.webp 1600w" sizes="(max-width:820px) 100vw, 50vw" alt="A cook standing at an open wood fire behind a counter" width="1600" height="1067" loading="lazy">
+    </figure>
+    <div class="house-t fu">
+      <p class="lab">The room</p>
+      <h2 class="h2" id="room-h">Where you sit</h2>
+      <p class="house-p">The hearth is at one end and the counter runs along it. Every seat can see the fire.</p>
+      <dl class="house-dl">
+        <div><dt>Counter</dt><dd>Twelve seats facing the fire, kept for walk‑ins</dd></div>
+        <div><dt>Tables</dt><dd>For two to eight, booked ahead</dd></div>
+        <div><dt>Hearth table</dt><dd>The one closest to the fire, for larger parties</dd></div>
+      </dl>
+      <div class="house-gift" id="gift-cards">
+        <h3 class="house-h3">Gift cards</h3>
+        <p>Sold in any amount, at the door on the nights we are open or by phone from 2 PM. Good for supper, the raw bar and drinks.</p>
+        <p><a class="txt" href="tel:+18435550127"><span>Call <span class="tn">(843) 555-0127</span> to order one</span></a></p>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -654,9 +733,9 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
         <fieldset>
           <legend id="lg-party">Party</legend>
           <div class="step" role="group" aria-labelledby="lg-party">
-            <button type="button" data-less aria-label="One fewer guest">&minus;</button>
-            <output data-party aria-live="polite">2 guests</output>
-            <button type="button" data-more aria-label="One more guest">+</button>
+            <button type="button" data-less aria-label="One fewer guest"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10"/></svg></button>
+            <output data-party aria-live="off">2 guests</output>
+            <button type="button" data-more aria-label="One more guest"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7h10M7 2v10"/></svg></button>
           </div>
           <span class="longlink" data-longnote hidden>Booking the hearth table, 9 to 14 guests. <button type="button" data-short>Switch to a regular table</button></span>
         </fieldset>
@@ -687,7 +766,7 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
       <div class="ht" id="hearth-table">
         <p class="lab">Private dining</p>
         <h3>The hearth table</h3>
-        <p>The one table closest to the fire, kept for parties of nine to fourteen. We cook a set menu for the whole table and bring it out to share.</p>
+        <p>The one table closest to the fire, kept for larger parties. We cook a set menu for the whole table and bring it out to share.</p>
         <ul class="facts">
           <li><b>Guests</b><span>9 to 14</span></li>
           <li><b>Menu</b><span>Set, served family style</span></li>
@@ -718,19 +797,15 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
             <div data-d="2"><dt>Tuesday</dt><dd>Closed</dd></div>
           </dl>
           <p class="status"><span class="dot" data-dot></span><span data-status2>Dinner from 5 PM, Wednesday to Sunday.</span></p>
-          <p class="p vres"><a class="txt" href="#reserve">Reserve a table</a></p>
         </div>
         <div>
           <h3>Find us</h3>
           <address>On the peninsula<br>Charleston, SC</address>
           <p class="p">Street parking out front. Ours is the door with the lantern.</p>
-          <p class="p">Inside, twelve seats at the counter face the fire and the tables sit behind them.</p>
           <h3>Reach us</h3>
           <p class="p"><a class="tn tel" href="tel:+18435550127">(843) 555-0127</a></p>
           <p class="p">Answered from 2 PM on the days we are open.</p>
-          <h3 id="gift-cards">Gift cards</h3>
-          <p class="p">Sold at the door or by phone, in any amount.</p>
-          <p class="p"><a class="txt" href="tel:+18435550127">Call to order one</a></p>
+          <p class="p vres"><a class="txt" href="#reserve">Reserve a table</a></p>
         </div>
       </div>
     </div>
@@ -751,7 +826,7 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
 <footer class="ftr" data-tone="light">
   <div class="wrap">
     <div class="ftr-g">
-      <div><p class="ftr-lede">Forty seats, one hearth, dinner five nights a week.</p></div>
+      <div><p class="ftr-lede">Dinner over oak and pecan, Wednesday to Sunday.</p></div>
       <div>
         <h3>Hours</h3>
         <p class="tn">Wed and Thu, 5 to 9:30<br>Fri and Sat, 5 to 10:30<br>Sun, 5 to 9</p>
@@ -822,7 +897,7 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
   var now=nyNow();
 
   var printed=$('[data-printed]');
-  if(printed){var pk=now.dow,pi=0;while(!HOURS[pk]&&pi<7){pi++;pk=(pk+6)%7}var pd=new Date(now.date.getTime()-pi*864e5);printed.textContent='Printed '+DAYN[pk]+', '+MONN[pd.getUTCMonth()]+' '+pd.getUTCDate();var mh=$('[data-menu-h]');if(mh&&pi)mh.textContent='This week\'s menu';if(pi)$$('[data-tn]').forEach(function(x){x.textContent=x.getAttribute('data-tn')})}
+  if(printed){var pk=now.dow,pi=0;while(!HOURS[pk]&&pi<7){pi++;pk=(pk+6)%7}var pd=new Date(now.date.getTime()-pi*864e5);printed.textContent='Printed '+DAYN[pk]+', '+MONN[pd.getUTCMonth()]+' '+pd.getUTCDate();var mh=$('[data-menu-h]');if(mh&&pi)mh.textContent='This week’s menu';if(pi)$$('[data-tn]').forEach(function(x){x.textContent=x.getAttribute('data-tn')})}
 
   (function(){
     var h=HOURS[now.dow],txt,on=false;
@@ -839,7 +914,7 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
   })();
 
   /* ---------- header: glass over photos and dark sections, soot over cream ---------- */
-  var hdr=$('[data-hdr]'),lights=$$('[data-tone="light"]');
+  var hdr=$('[data-hdr]'),lights=$$('[data-tone="light"],.ssq');
   function tone(){
     var r=hdr.getBoundingClientRect(),y=r.top+r.height/2,light=false;
     for(var i=0;i<lights.length;i++){var s=lights[i].getBoundingClientRect();if(s.top<=y&&s.bottom>y){light=true;break}}
@@ -879,6 +954,7 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
       var co=new IntersectionObserver(function(es){if(es[0].isIntersecting){cards.classList.add('on');co.disconnect()}},{threshold:.15});
       co.observe(cards);
     }else cards.classList.add('on');
+    var cn=$$('[data-cards-n] i');if(cn.length){var ct=0;cards.addEventListener('scroll',function(){if(ct)return;ct=requestAnimationFrame(function(){ct=0;var li=cards.children[0],w=li?li.offsetWidth+10:1,n=Math.max(0,Math.min(cn.length-1,Math.round(cards.scrollLeft/w)));if(cards.scrollLeft+cards.clientWidth>=cards.scrollWidth-4)n=cn.length-1;cn.forEach(function(x,k){x.classList.toggle('on',k===n)})})},{passive:true})}
   }
 
   /* ---------- menu tabs ---------- */
@@ -899,6 +975,7 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
       });
     });
     pick(0);
+    $$('[data-next]').forEach(function(a){a.addEventListener('click',function(){pick(+a.getAttribute('data-next'),true)})});
   }
 
   /* ---------- table request ---------- */
@@ -917,7 +994,7 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
       if(i===0&&now.min>h[2]-15)continue;
       days.push({id:dt.toISOString().slice(0,10),dow:dow,d:dt.getUTCDate(),m:dt.getUTCMonth(),tonight:i===0});
     }
-    function save(){try{localStorage.setItem(KEY,JSON.stringify(st))}catch(e){}}
+    function save(){try{localStorage.setItem(KEY,JSON.stringify({party:st.party,long:st.long,day:st.day,time:st.time}))}catch(e){}}
     function dayObj(){for(var i=0;i<days.length;i++)if(days[i].id===st.day)return days[i];return null}
     function chip(name,val,html,checked,label){
       return '<label><input type="radio" name="'+name+'" value="'+val+'"'+(checked?' checked':'')+(label?' aria-label="'+label+'"':'')+'><span>'+html+'</span></label>';
@@ -1004,20 +1081,20 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
   var still=matchMedia('(prefers-reduced-motion: reduce)').matches,MAX=34;
   function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
   var read=el('div','fc-read'),tm=el('span','fc-t'),st=el('span','fc-s'),d=el('p','fc-d'),o=el('p','fc-o'),r=el('div','fc-r'),inp=el('input'),k=el('div','fc-k'),pb=el('button','fc-p','Pause the sparks');
-  d.setAttribute('aria-live','polite');inp.type='range';inp.min=0;inp.max=MAX;inp.step=1;inp.value=0;inp.setAttribute('aria-label','Time of the evening, from 2 PM to 10:30 PM');
-  ['2 PM','Doors, 5 PM','10:30'].forEach(function(x){k.appendChild(el('span','',x))});
+  inp.type='range';inp.min=0;inp.max=MAX;inp.step=1;inp.value=0;inp.setAttribute('aria-label','Time of the evening, from 2 PM to 10:30 PM');
+  ['2 PM','Doors, 5 PM','10:30 PM'].forEach(function(x){k.appendChild(el('span','',x))});
   pb.type='button';pb.setAttribute('aria-pressed','false');pb.hidden=still;
   read.appendChild(tm);read.appendChild(st);r.appendChild(inp);var mk=el('div','fc-m');rows.forEach(function(x){var t=el('i');t.style.left='calc(13px + (100% - 26px)*'+(x.at/MAX).toFixed(4)+')';mk.appendChild(t)});r.appendChild(mk);r.appendChild(k);
   [read,d,o,r,pb].forEach(function(e){fc.appendChild(e)});fc.classList.add('on');
   function lerp(pts,v){for(var i=1;i<pts.length;i++){if(v<=pts[i][0]){var a=pts[i-1],b=pts[i];return a[1]+(b[1]-a[1])*(v-a[0])/(b[0]-a[0])}}return pts[pts.length-1][1]}
-  var COAL=[[0,0],[6,0],[12,1],[34,1]],COALB=[[0,1],[12,.95],[20,1.3],[26,1],[28,1.5],[30,.95],[32,.7],[34,.45]],FLB=[[0,.5],[3,1],[34,1]],RATE=[[0,.3],[3,1],[8,.7],[12,.35],[20,.5],[27,.4],[28,.9],[30,.4],[32,.15],[34,.04]];
+  var COAL=[[0,0],[5,0],[11,1],[34,1]],LOG=[[0,0],[25,0],[28,1],[29,1],[32,0],[34,0]],COALB=[[0,1.15],[12,1.22],[26,1.15],[30,1.1],[34,.9]],FOOD=[[0,0],[15,0],[19,1],[22,1],[26,0],[34,0]],ASH=[[0,0],[30,0],[34,1]],ASHB=[[0,1],[32,1],[34,.8]],FLB=[[0,.42],[4,1],[34,1]],RATE=[[0,.3],[3,1],[8,.7],[12,.35],[16,.08],[24,.08],[27,.4],[28,.8],[30,.35],[32,.15],[34,.04]];
   var rate=0,cur=-1;
   function clock(v){var m=14*60+v*15,h=Math.floor(m/60),mm=m%60;return (h>12?h-12:h)+':'+(mm<10?'0':'')+mm+' PM'}
   function set(v,quiet){
     v=Math.max(0,Math.min(MAX,v));var vi=Math.round(v);
-    sec.style.setProperty('--coal',lerp(COAL,v).toFixed(3));sec.style.setProperty('--coal-b',lerp(COALB,v).toFixed(3));sec.style.setProperty('--flame-b',lerp(FLB,v).toFixed(3));rate=lerp(RATE,v);
-    tm.textContent=clock(vi);inp.setAttribute('aria-valuetext',clock(vi));
-    var i=0;rows.forEach(function(x,n){if(x.at<=vi)i=n});
+    sec.style.setProperty('--coal',lerp(COAL,v).toFixed(3));sec.style.setProperty('--coal-b',lerp(COALB,v).toFixed(3));sec.style.setProperty('--ash',lerp(ASH,v).toFixed(3));sec.style.setProperty('--food',lerp(FOOD,v).toFixed(3));sec.style.setProperty('--log',lerp(LOG,v).toFixed(3));sec.style.setProperty('--ash-b',lerp(ASHB,v).toFixed(3));sec.style.setProperty('--flame-b',lerp(FLB,v).toFixed(3));rate=lerp(RATE,v);
+    tm.textContent=clock(vi);
+    var i=0;rows.forEach(function(x,n){if(x.at<=vi)i=n});inp.setAttribute('aria-valuetext',clock(vi)+', '+rows[i].s+'. '+rows[i].d);
     if(i!==cur){cur=i;st.textContent=rows[i].s;if(!quiet){d.textContent=rows[i].d;o.textContent='';o.appendChild(el('span','','On the fire: '));o.appendChild(el('b','',rows[i].on))}}
   }
   function show(){var x=rows[cur];d.textContent=x.d;o.textContent='';o.appendChild(el('span','','On the fire: '));o.appendChild(el('b','',x.on))}

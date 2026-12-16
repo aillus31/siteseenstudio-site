@@ -29,7 +29,7 @@
   --sans:"Manrope",system-ui,-apple-system,"Segoe UI",sans-serif;
 }
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:72px}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:60px;font-variant-numeric:lining-nums}
 body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--sans);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased}
 img{display:block;max-width:100%}
 a{color:inherit;-webkit-tap-highlight-color:transparent}
@@ -111,6 +111,8 @@ em,.it{font-family:var(--serif);font-style:italic;font-weight:400}
 .hero-side{position:absolute;right:var(--pad);bottom:calc(var(--base) + var(--name)*.8 + var(--g));width:min(31vw,430px)}
 .hero-side .lab{display:block;padding-bottom:14px;margin-bottom:16px;border-bottom:1px solid rgba(248,242,236,.42)}
 .hero-p{font-size:clamp(15px,1.12vw,17px);line-height:1.55;text-wrap:pretty}
+.kr{letter-spacing:.024em}
+@media (min-width:761px){.hero-p{font-weight:500}.hero-p,.hero-side .lnk,.hero-side .lab{text-shadow:0 1px 20px rgba(20,12,8,.7)}}
 .hero-act{display:flex;flex-wrap:wrap;align-items:center;gap:8px 26px;margin-top:22px}
 .hero-btn{min-height:48px;padding:0 24px;background:var(--cream);border-color:var(--cream);color:var(--ink)}
 @media (hover:hover){.hero-btn:hover{background:var(--clay-b);border-color:var(--clay-b);color:var(--cream)}}
@@ -188,16 +190,15 @@ em,.it{font-family:var(--serif);font-style:italic;font-weight:400}
 
 /* in the chair: four looks */
 .work{padding:var(--sec) 0 0}
-.work-top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding-bottom:6px;border-bottom:1px solid var(--line-2);margin-bottom:clamp(14px,1.6vw,22px)}
+.work-top{display:flex;justify-content:space-between;align-items:baseline;gap:16px;padding-bottom:14px;border-bottom:1px solid var(--line-2);margin-bottom:clamp(14px,1.6vw,22px)}
 .work-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,24px)}
 .work-row div{aspect-ratio:4/5;overflow:hidden;background:var(--sand)}
 .work-row img{width:100%;height:100%;object-fit:cover;filter:var(--grade);transition:transform 1.4s var(--arrive)}
 @media (hover:hover){.work-row li:hover img{transform:scale(1.04)}}
-.work-row figcaption{display:flex;justify-content:space-between;gap:10px;margin-top:12px;color:var(--soft)}
-.work-row figcaption span:first-child{color:var(--ink)}
-.work-a{display:block;text-decoration:none;color:inherit}
+.work-h{font-family:var(--serif);font-weight:400;font-size:clamp(28px,2.8vw,42px);line-height:1.1}
+.work-row figcaption{display:grid;gap:5px;margin-top:14px;color:var(--soft)}
+.work-n{font-family:var(--serif);font-size:clamp(19px,1.6vw,23px);line-height:1.2;color:var(--ink)}
 .work-hint{color:var(--soft)}
-@media (hover:hover){.work-a:hover figcaption span:first-child{color:var(--clay-d)}}
 
 /* shared section top: label, heading, a short note on the right */
 .rule{border-top:1px solid var(--line-2);padding-top:clamp(56px,7vw,100px)}
@@ -214,8 +215,8 @@ em,.it{font-family:var(--serif);font-style:italic;font-weight:400}
 .go-col h3{font-family:var(--serif);font-weight:400;font-size:clamp(23px,2.1vw,30px);line-height:1.15;margin-top:20px}
 .go-col>p:last-child{color:var(--soft);font-size:15.5px;margin-top:8px;max-width:27em}
 .sec-note b{color:var(--ink);font-weight:600}
-.go-mk{position:absolute;top:0;right:3.4%;width:7px;border:1px solid var(--go-mk,rgba(29,26,24,.66));border-left:0;color:var(--go-mk,rgba(29,26,24,.66));opacity:0;pointer-events:none}
-.go-mk b{position:absolute;top:100%;right:0;margin-top:7px;font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;white-space:nowrap;line-height:1}
+.go-mk{position:absolute;top:0;right:2.6%;width:7px;border:1px solid var(--go-mk,rgba(29,26,24,.66));border-left:0;color:var(--go-mk,rgba(29,26,24,.66));opacity:0;pointer-events:none}
+.go-mk b{position:absolute;top:100%;right:0;margin-top:7px;font-size:10.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;line-height:1}
 .go-tabs{display:none}
 @media (min-width:761px){
   .go .sec-top{display:block;text-align:center}
@@ -236,12 +237,12 @@ em,.it{font-family:var(--serif);font-style:italic;font-weight:400}
 .steps-grid{grid-column:6/-1;grid-row:2;align-self:start;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(16px,2vw,28px);margin-top:clamp(40px,4.6vw,66px)}
 .step{border-top:1px solid rgba(248,242,236,.42);padding-top:18px}
 .step-n{display:block;font-family:var(--serif);font-style:italic;font-size:clamp(40px,3.6vw,54px);line-height:1;color:#e2c3ae}
-.step h3{font-family:var(--serif);font-weight:400;font-size:clamp(23px,2.1vw,30px);line-height:1.15;min-height:2.3em;margin-top:clamp(20px,2.4vw,34px)}
+.step h3{font-family:var(--serif);font-weight:400;font-size:clamp(23px,2.1vw,30px);line-height:1.15;margin-top:clamp(20px,2.4vw,34px)}
 .step>p{color:#cfc4b8;font-size:15.5px;margin-top:8px;max-width:27em}
 
 /* book: the two-question finder in a cream card */
 .book{background:var(--shell);padding:var(--sec) 0}
-.book-card{background:var(--cream);display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);padding:clamp(26px,4.6vw,68px);box-shadow:0 30px 70px -50px rgba(29,26,24,.5)}
+.book-card{background:var(--cream);display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);padding:clamp(26px,4.6vw,68px);box-shadow:0 26px 60px -40px rgba(29,26,24,.42)}
 .book-q{padding-right:clamp(26px,4.4vw,68px)}
 .book-q>.lab,.result>.lab{color:var(--soft)}
 .book-q .h2{font-size:clamp(36px,4.6vw,70px);margin-top:clamp(14px,1.8vw,24px)}
@@ -373,7 +374,7 @@ dialog.slip::backdrop{background:rgba(29,26,24,.6);-webkit-backdrop-filter:blur(
   .steps-grid{grid-template-columns:1fr;gap:0;margin-top:34px}
   .step{display:grid;grid-template-columns:62px minmax(0,1fr);column-gap:8px;padding:22px 0 24px}
   .step-n{grid-row:1/3;font-size:38px;margin:0}
-  .step h3{margin-top:2px;min-height:0}
+  .step h3{margin-top:2px}
   .visit-r{grid-template-columns:1fr}
   .visit-ph{aspect-ratio:16/11}
   .result dd{font-size:21px}
@@ -386,6 +387,7 @@ dialog.slip::backdrop{background:rgba(29,26,24,.6);-webkit-backdrop-filter:blur(
   .q-sum b{font-family:var(--serif);font-weight:400;font-size:21px;line-height:1.2}
   .q-sum span{font-size:14.5px;color:var(--soft)}
   .result{border-top:0;padding-top:0}
+  .result dl{display:none}
   .book-act .btn{flex:1 1 auto}
 }
 @media (prefers-reduced-motion:reduce){
@@ -455,7 +457,7 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
     <a class="ov-x" href="#top" aria-label="Close the menu" data-nav-x></a>
     <a class="hdr-book" href="#book" data-nav-go><span>Book</span></a>
   </div>
-  <p class="ov-h" aria-hidden="true">Marlowe</p>
+  <p class="ov-h" aria-hidden="true">M<span class="kr">a</span>rlowe</p>
   <div class="ov-b">
     <nav class="ov-nav" aria-label="Main">
       <a href="#menu" data-nav-go><span>Services and prices</span></a>
@@ -479,7 +481,7 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
   <div class="hero-in">
     <div class="hero-top">
       <p class="lab hero-k" aria-hidden="true">Hair Studio</p>
-      <h1 class="hero-n">Marlowe<span class="vh"> Hair Studio</span></h1>
+      <h1 class="hero-n">M<span class="kr">a</span>rlowe<span class="vh"> Hair Studio</span></h1>
     </div>
     <div class="hero-side">
       <p class="lab">Upstairs, above the flower shop</p>
@@ -499,7 +501,7 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
       <a class="lnk" href="#menu">See the menu</a>
     </div>
     <figure class="state-ph fu">
-      <div><img src="img/salon/melt-1100.webp" srcset="img/salon/melt-640.webp 640w, img/salon/melt-1100.webp 1100w, img/salon/melt-1600.webp 1600w" sizes="(max-width:760px) 90vw, 32vw" alt="A woman seen from behind, turned in profile, with a dark root that melts into long blonde curls" loading="lazy"></div>
+      <div><img src="img/salon/melt-1100.webp" srcset="img/salon/melt-640.webp 640w, img/salon/melt-1100.webp 1100w, img/salon/melt-1600.webp 1600w" sizes="(max-width:760px) 90vw, 32vw" alt="A woman in profile with a dark root that melts into long blonde curls" loading="lazy"></div>
       <figcaption class="lab"><span>Lived-in colour</span><span>Soft at the root</span></figcaption>
     </figure>
   </div>
@@ -551,7 +553,7 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
   </figure>
   <div class="tone-t">
     <p class="lab">The colour room</p>
-    <h2 class="h2 fu">Pick a tone. We'll tell you the truth about it.</h2>
+    <h2 class="h2 fu">Pick a tone. We&rsquo;ll tell you the truth about it.</h2>
     <div class="chips" role="group" aria-label="Colour tones">
       <button class="chip" type="button" aria-pressed="true" data-t="honey" style="--c:linear-gradient(135deg,#d9a964,#9c6a34)"><i></i>Honey</button>
       <button class="chip" type="button" aria-pressed="false" data-t="copper" style="--c:linear-gradient(135deg,#c86a3a,#7a2f17)"><i></i>Copper</button>
@@ -569,12 +571,12 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
 
 <section class="work" aria-labelledby="work-h">
   <div class="wrap">
-    <div class="work-top"><h2 class="lab" id="work-h">In the chair</h2><p class="lab work-hint">Pick a look to see its time and price</p></div>
+    <div class="work-top"><h2 class="work-h" id="work-h">In the chair</h2><p class="lab work-hint">Four looks, with the time and starting price for each</p></div>
     <ul class="work-row">
-      <li class="fu"><a class="work-a" href="#menu" data-open="Lived-in balayage"><figure><div><img src="img/salon/wave-640.webp" srcset="img/salon/wave-640.webp 640w, img/salon/wave-1100.webp 1100w" sizes="(max-width:760px) 45vw, 23vw" alt="A wavy golden bob with brighter pieces through the ends, seen from the side" loading="lazy"></div><figcaption class="lab"><span>Lived-in balayage</span><span>01</span></figcaption></figure></a></li>
-      <li class="fu"><a class="work-a" href="#menu" data-open="Gloss &amp; toner"><figure><div><img src="img/salon/sleek-640.webp" srcset="img/salon/sleek-640.webp 640w, img/salon/sleek-1100.webp 1100w" sizes="(max-width:760px) 45vw, 23vw" alt="Sleek, glossy brown hair seen from behind" style="object-position:50% 30%" loading="lazy"></div><figcaption class="lab"><span>Gloss &amp; toner</span><span>02</span></figcaption></figure></a></li>
-      <li class="fu"><a class="work-a" href="#menu" data-open="Curl reset"><figure><div><img src="img/salon/coil-640.webp" srcset="img/salon/coil-640.webp 640w, img/salon/coil-1100.webp 1100w" sizes="(max-width:760px) 45vw, 23vw" alt="A woman in profile with long dark curls against a warm tan wall" loading="lazy"></div><figcaption class="lab"><span>Curl reset</span><span>03</span></figcaption></figure></a></li>
-      <li class="fu"><a class="work-a" href="#menu" data-open="Event styling"><figure><div><img src="img/salon/bun-640.webp" srcset="img/salon/bun-640.webp 640w, img/salon/bun-1100.webp 1100w" sizes="(max-width:760px) 45vw, 23vw" alt="Dark hair in a low twisted bun, seen from behind" style="object-position:50% 30%" loading="lazy"></div><figcaption class="lab"><span>Event styling</span><span>04</span></figcaption></figure></a></li>
+      <li class="fu"><figure><div><img src="img/salon/wave-640.webp" srcset="img/salon/wave-640.webp 640w, img/salon/wave-1100.webp 1100w" sizes="(max-width:760px) 45vw, 23vw" alt="A wavy golden bob with brighter pieces through the ends, seen from behind" loading="lazy"></div><figcaption><span class="work-n">Lived-in balayage</span><span class="lab">3 hrs, from $240</span></figcaption></figure></li>
+      <li class="fu"><figure><div><img src="img/salon/sleek-640.webp" srcset="img/salon/sleek-640.webp 640w, img/salon/sleek-1100.webp 1100w" sizes="(max-width:760px) 45vw, 23vw" alt="Long, straight, glossy light brown hair worn loose over a trench coat" loading="lazy"></div><figcaption><span class="work-n">Gloss &amp; toner</span><span class="lab">45 min, from $65</span></figcaption></figure></li>
+      <li class="fu"><figure><div><img src="img/salon/coil-640.webp" srcset="img/salon/coil-640.webp 640w, img/salon/coil-1100.webp 1100w" sizes="(max-width:760px) 45vw, 23vw" alt="A woman in profile with long dark curls against a warm tan wall" loading="lazy"></div><figcaption><span class="work-n">Curl reset</span><span class="lab">90 min, from $120</span></figcaption></figure></li>
+      <li class="fu"><figure><div><img src="img/salon/bun-640.webp" srcset="img/salon/bun-640.webp 640w, img/salon/bun-1100.webp 1100w" sizes="(max-width:760px) 45vw, 23vw" alt="A woman in profile with her hair in a polished top knot" loading="lazy"></div><figcaption><span class="work-n">Event styling</span><span class="lab">75 min, from $95</span></figcaption></figure></li>
     </ul>
   </div>
 </section>
@@ -593,13 +595,13 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
         <h3>Fresh from the chair</h3>
         <p>Bright through the ends and soft at the root. This is the easy part.</p>
       </li>
-      <li class="go-col fu" data-w="8" data-g="0.13" data-rg="About 1 inch" data-mk="1 in">
+      <li class="go-col fu" data-w="8" data-g="0.15" data-rg="About 1 inch" data-mk="1 in">
         <p class="lab go-cap"><b>Week 8</b><span>About 1 inch</span></p>
         <figure></figure>
         <h3>An inch of your own colour</h3>
         <p>It has come in at the root. The painted pieces start at different heights below it, so there is no hard line.</p>
       </li>
-      <li class="go-col fu" data-w="14" data-g="0.25" data-rg="About 1&frac12; inches" data-mk="1&frac12; in">
+      <li class="go-col fu" data-w="14" data-g="0.28" data-rg="About 1&frac12; inches" data-mk="1&frac12; in">
         <p class="lab go-cap"><b>Week 14</b><span>About 1&frac12; inches</span></p>
         <figure></figure>
         <h3>Still no line</h3>
@@ -618,9 +620,9 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
     </div>
     <figure class="steps-ph fu"><img src="img/salon/sitter-1100.webp" srcset="img/salon/sitter-640.webp 640w, img/salon/sitter-1100.webp 1100w, img/salon/sitter-1600.webp 1600w" sizes="(max-width:760px) 90vw, 30vw" alt="A woman with soft golden waves looking over her shoulder, one hand in her hair" loading="lazy"></figure>
     <ol class="steps-grid">
-      <li class="step fu"><span class="step-n" aria-hidden="true">01</span><h3>We talk first</h3><p>Ten minutes on how you wear your hair, how often you'll come back, and photos you love or hate.</p></li>
+      <li class="step fu"><span class="step-n" aria-hidden="true">01</span><h3>We talk first</h3><p>Ten minutes on how you wear your hair, how often you&rsquo;ll come back, and photos you love or hate.</p></li>
       <li class="step fu"><span class="step-n" aria-hidden="true">02</span><h3>Then the work</h3><p>Unhurried cut and colour, with time built in. No handing you off halfway through.</p></li>
-      <li class="step fu"><span class="step-n" aria-hidden="true">03</span><h3>You leave with a plan</h3><p>What to use, how to style it, and when it will actually need a visit.</p></li>
+      <li class="step fu"><span class="step-n" aria-hidden="true">03</span><h3>Leave with a plan</h3><p>What to use, how to style it, and when it will actually need a visit.</p></li>
     </ol>
   </div>
 </section>
@@ -651,7 +653,7 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
         <p class="q-sum" aria-hidden="true" data-r="sum"><b>Precision cut</b><span>60 min, from $85</span></p>
       </div>
       <div class="result" aria-live="polite">
-        <p class="lab" data-r="lead">We'd book you for</p>
+        <p class="lab" data-r="lead">We&rsquo;d book you for</p>
         <h3 data-r="name">Precision cut</h3>
         <p data-r="why">A clean reshape with a wash and a finish you can copy at home.</p>
         <dl><div><dt>Time</dt><dd data-r="time">60 min</dd></div><div><dt data-r="pl">From</dt><dd data-r="price">$85</dd></div></dl>
@@ -671,7 +673,7 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
     <div class="visit-l">
       <p class="lab">Visit</p>
       <h2 class="h2 fu">Upstairs, above the flower shop.</h2>
-      <p class="visit-p">A bright second-floor studio on the upper peninsula, with street parking out front and a bench for whoever's waiting on you.</p>
+      <p class="visit-p">A bright second-floor studio on the upper peninsula, with street parking out front and a bench for whoever&rsquo;s waiting on you.</p>
       <a class="tel" href="tel:+18435550164">(843) 555-0164</a>
     </div>
     <div class="visit-r">
@@ -700,7 +702,7 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
 <section class="end" aria-label="Book a chair">
   <div class="wrap">
     <div class="end-top"><p>See you upstairs.</p><a class="btn clay" href="#book">Book a chair <svg aria-hidden="true"><use href="#arr"/></svg></a></div>
-    <p class="end-w" aria-hidden="true">Marlowe</p>
+    <p class="end-w" aria-hidden="true">M<span class="kr">a</span>rlowe</p>
   </div>
 </section>
 </main>
@@ -718,7 +720,7 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
 <footer class="ftr">
   <div class="wrap">
     <p>Marlowe Hair Studio is an example site, designed and built by <a href="../index.html">Site Seen Studio</a>.</p>
-    <p>Photos: see plus, Z Bielinska, Rafaella Mendes Diniz, Giorgio Trovato, Crystal Clark, Lu, ALMA, Zs&oacute;fia Vera Mezei and others on Unsplash</p>
+    <p>Photos: see plus, Z Bielinska, Rafaella Mendes Diniz, Giorgio Trovato, Crystal Clark, Natalia Loziak, ALMA, Alexander Krivitskiy and others on Unsplash</p>
   </div>
 </footer>
 
@@ -780,15 +782,12 @@ function put(lead,n,w,t,pr){var from=/^\$/.test(pr);d.querySelector('[data-r=lea
   if(!rm){res.classList.remove('flip');void res.offsetWidth;res.classList.add('flip')}}
 function upd(){var r=R[S.goal],i={s:0,m:1,l:2}[S.len];
   d.querySelectorAll('.opts').forEach(function(g){g.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x.dataset.v===S[g.dataset.q])})});
-  put("We'd book you for",r.n,r.w,fmt(r.t[i]),r.p[i]?'$'+r.p[i]:'Free')}
+  put("We\u2019d book you for",r.n,r.w,fmt(r.t[i]),r.p[i]?'$'+r.p[i]:'Free')}
 d.querySelectorAll('.opts').forEach(function(g){g.addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;S[g.dataset.q]=b.dataset.v;upd()})});
 // Book this, on a row of the price list, carries that service to the booking card
 d.querySelectorAll('.svc-b').forEach(function(a){a.addEventListener('click',function(){var r=a.closest('.svc'),pr=r.querySelector('.svc-p').cloneNode(true),sm=pr.querySelector('small');if(sm)sm.parentNode.removeChild(sm);
   d.querySelectorAll('.opts button').forEach(function(x){x.setAttribute('aria-pressed','false')});
   put('You picked',r.querySelector('.svc-n').textContent,a.parentNode.firstChild.textContent.trim(),r.querySelector('.svc-t').textContent,pr.textContent.trim())})});
-// a look in the gallery opens its row of the price list
-d.querySelectorAll('[data-open]').forEach(function(a){a.addEventListener('click',function(e){var n=a.getAttribute('data-open'),row=null;d.querySelectorAll('.svc').forEach(function(x){if(x.querySelector('.svc-n').textContent===n)row=x});if(!row)return;
-  e.preventDefault();row.open=true;row.scrollIntoView({block:'center'});row.querySelector('summary').focus({preventScroll:true})})});
 // booking note
 var slip=d.getElementById('slip');
 d.querySelectorAll('[data-book]').forEach(function(b){b.addEventListener('click',function(){if(slip.showModal)slip.showModal();else slip.setAttribute('open','')})});
@@ -830,7 +829,7 @@ var d=document,sec=d.querySelector('[data-go]');if(!sec)return;
 var cols=[].slice.call(sec.querySelectorAll('.go-col')),row=sec.querySelector('.go-cols'),hint=sec.querySelector('[data-go-hint]');
 var c0=d.createElement('canvas');if(!c0.getContext||!cols.length)return;
 var rm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-var PAL={honey:{r:'#38261b',b:'#6f4829',l:'#dcae6a',bg:'#ebe1d6'},copper:{r:'#3a1f15',b:'#8a3d1c',l:'#d98048',bg:'#ebe1d6'},mushroom:{r:'#332b26',b:'#6a5e53',l:'#b3a493',bg:'#eee7de'},espresso:{r:'#170d09',b:'#3a2418',l:'#6e4831',bg:'#ebe1d6'},pearl:{r:'#5a4a3a',b:'#b3a085',l:'#f3ecdf',bg:'#8f7e6f'}};
+var PAL={honey:{r:'#2b1c13',b:'#6f4829',l:'#dcae6a',bg:'#ebe1d6'},copper:{r:'#2f1a12',b:'#8a3d1c',l:'#d98048',bg:'#ebe1d6'},mushroom:{r:'#332b26',b:'#6a5e53',l:'#b3a493',bg:'#eee7de'},espresso:{r:'#170d09',b:'#3a2418',l:'#6e4831',bg:'#ebe1d6'},pearl:{r:'#5a4a3a',b:'#b3a085',l:'#f3ecdf',bg:'#8f7e6f'}};
 function rgb(h){return [parseInt(h.substr(1,2),16),parseInt(h.substr(3,2),16),parseInt(h.substr(5,2),16)]}
 function mix(a,b,t){return [a[0]+(b[0]-a[0])*t,a[1]+(b[1]-a[1])*t,a[2]+(b[2]-a[2])*t]}
 function css(c,k,al){k=k||1;return 'rgba('+Math.min(255,Math.round(c[0]*k))+','+Math.min(255,Math.round(c[1]*k))+','+Math.min(255,Math.round(c[2]*k))+','+(al==null?1:al)+')'}
@@ -855,8 +854,8 @@ function build(p){
   var r=p.fig.getBoundingClientRect(),W=p.W=Math.round(r.width),H=p.H=Math.round(r.height);if(!W||!H)return;
   p.dpr=Math.min(2,window.devicePixelRatio||1);p.cv.width=Math.round(W*p.dpr);p.cv.height=Math.round(H*p.dpr);
   var R=rnd(7),n=W<200?170:W<340?230:320,back=Math.round(n*.55),cl=[],i,R2=W/2,S=p.S=[];
-  for(i=0;i<9;i++)cl.push({x:(.04+((i+.5)/9+(R()-.5)*.05)*.8)*W,A:(7+R()*8)*W/470,fr:2.7+R()*1.7,ph:R()*6.28});
-  for(i=0;i<n+back;i++){var u0=R(),u=.04+u0*.8,x=u*W,bk=i<back,ci=Math.min(8,Math.max(0,Math.round(u0*9-.5+(R()-.5)*.9)));
+  for(i=0;i<9;i++)cl.push({x:(.04+((i+.5)/9+(R()-.5)*.05)*.78)*W+.02*W,A:(7+R()*8)*W/470,fr:2.7+R()*1.7,ph:R()*6.28});
+  for(i=0;i<n+back;i++){var u0=R(),u=.06+u0*.78,x=u*W,bk=i<back,ci=Math.min(8,Math.max(0,Math.round(u0*9-.5+(R()-.5)*.9)));
     var bot=H-R2*.62+Math.sqrt(Math.max(0,R2*R2-(x-R2)*(x-R2)))*.62;
     S.push({x:x,L:(bot*.86+8)*(1-R()*R()*.08)*(bk?.95:1),c:cl[ci],pull:.14+R()*.24,A:(2+R()*5)*W/470,fr:2+R()*3.4,ph:R()*6.28,lean:(u-.5)*W*.05,
       w:bk?(9+R()*8)*W/470:(W<200?.8+R()*.8:1+R()*1.3),al:bk?.97:.72+R()*.28,bk:bk,pt:!bk&&R()<.4,j:R(),sh:bk?.76:.84+R()*.26,d:0,v:0,k:.8+R()*.5,dl:R()})}
@@ -872,8 +871,8 @@ function draw(p){
     cx.lineTo(px,py);
     var gr=cx.createLinearGradient(0,top,0,top+L),a=Math.min(.6,(grown+8)/L),end=s.pt?mix(Lc,[255,252,244],.12):mix(cB,Lc,.3);
     gr.addColorStop(0,css(cR,s.sh,s.al));
-    if(s.pt){var st=Math.min(.7,a*(.5+s.j*.7)+.03);gr.addColorStop(st,css(mix(cR,cB,.4),s.sh,s.al));gr.addColorStop(Math.min(.86,st+.2),css(Lc,s.sh,s.al))}
-    else{var a0=a*(.4+s.dl*.6);gr.addColorStop(a0,css(mix(cR,cB,.22),s.sh,s.al));gr.addColorStop(Math.min(.82,a0+.2+s.j*.14),css(cB,s.sh,s.al))}
+    if(s.pt){var st=Math.min(.7,a*(.5+s.j*.7)+.03);gr.addColorStop(st,css(mix(cR,cB,.4),s.sh,s.al));gr.addColorStop(Math.min(.86,st+.14),css(Lc,s.sh,s.al))}
+    else{var a0=a*(.4+s.dl*.6);gr.addColorStop(a0,css(mix(cR,cB,.22),s.sh,s.al));gr.addColorStop(Math.min(.82,a0+.12+s.j*.12),css(cB,s.sh,s.al))}
     gr.addColorStop(s.bk?.8:.93,css(end,s.sh,s.al));gr.addColorStop(1,css(end,s.sh,0));
     cx.strokeStyle=gr;cx.lineWidth=s.w;cx.stroke()}
   /* one band of shine, only where there is hair */

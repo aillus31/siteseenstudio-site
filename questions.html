@@ -898,6 +898,14 @@ html.fw .fword.in .ch{transform:none}
   .qg .wrap{grid-template-columns:1fr}
   .qg-h{position:static}
 }
+
+/* the one price on the site, as a small label */
+.fp{display:inline-block;font-weight:600;font-size:15px;line-height:1.2;letter-spacing:-.005em;color:var(--deep);background:var(--blue);padding:.5em .9em .56em;border-radius:999px}
+/* who is behind the studio: a small photo and one line */
+.who{display:flex;align-items:center;gap:14px;font-size:15px;line-height:1.42;color:var(--soft);max-width:25em}
+.who img{flex:none;width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 22%;background:var(--sand)}
+.who b{font-weight:600;color:var(--deep)}
+.cta-n{margin-top:16px;font-size:14px!important;line-height:1.45;color:var(--soft)}
 </style>
 </head>
 <body class="sub">
@@ -921,7 +929,7 @@ html.fw .fword.in .ch{transform:none}
 <main id="main" tabindex="-1">
 <div class="phead"><div class="wrap">
 <h1>Questions.</h1>
-<div class="prow"><p class="lede">Twelve plain answers.</p></div>
+<div class="prow"><p class="lede">Fourteen plain answers.</p></div>
 </div></div>
 <section class="qg" id="start" aria-labelledby="start-h"><div class="wrap">
 <div class="qg-h"><h2 id="start-h">Before you start</h2></div>
@@ -938,13 +946,15 @@ html.fw .fword.in .ch{transform:none}
 <details><summary><span>How long does it take?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><div><p>Most sites are ready within a week of getting your details. A site with booking, ordering or many pages can take a little longer, and the quote names the date before any work starts.</p></div></div></details>
 <details><summary><span>Who writes the text?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><div><p>The studio drafts it with you. You share the facts about your business, and the wording comes back for you to approve.</p></div></div></details>
 <details><summary><span>Can I see it before it goes live?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><div><p>Yes. You get a private preview link, and nothing goes live until you say so.</p></div></div></details>
+<details><summary><span>What if I want changes?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><div><p>Say so on the preview. Changes are made before anything goes live, and the site launches only when you approve it.</p></div></div></details>
 <details><summary><span>Can it work with the booking or ordering tool I already use?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><div><p>Yes. The site connects to OpenTable, Resy, Square, Toast, Mindbody, FareHarbor, Booksy, Vagaro, Fresha, Calendly and others, by linking to it or showing it on the page. If you have no tool yet, a simple request form does the job.</p></div></div></details>
 </div>
 </div></section>
 <section class="qg" id="cost" aria-labelledby="cost-h"><div class="wrap">
 <div class="qg-h"><h2 id="cost-h">Cost and ownership</h2></div>
 <div class="qs">
-<details><summary><span>How does pricing work?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><div><p>Each project gets one fixed price, agreed in writing before any work starts. It depends on which services you pick, how many pages the site needs and whether it takes bookings or orders.</p></div></div></details>
+<details><summary><span>How does pricing work?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><div><p>Founding price: sites from $600. Each project gets one fixed price, agreed in writing before any work starts. It depends on which services you pick, how many pages the site needs and whether it takes bookings or orders.</p></div></div></details>
+<details><summary><span>When do I pay?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><div><p>Asking for a quote is free and commits you to nothing. The quote sets out the price and when payment is due, in writing, before any work starts.</p></div></div></details>
 <details><summary><span>Who owns the site?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><div><p>You do. Once it is paid in full, the site belongs to you.</p></div></div></details>
 <details><summary><span>Who pays for hosting and the domain?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><div><p>Hosting and the domain are your own, in your name, and usually cost little. Exact figures are given in the quote.</p></div></div></details>
 <details><summary><span>Can the site change later?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><div><p>Yes. Hours, menus and prices change, and the site is built so updates are simple. How edits after launch work is set out in the quote.</p></div></div></details>
@@ -952,7 +962,7 @@ html.fw .fword.in .ch{transform:none}
 </div></section>
 <section class="cta" aria-labelledby="cta-h"><div class="wrap">
 <h2 id="cta-h">Get a quote.</h2>
-<div><p>Something else? Ask in the form.</p><div class="acts"><a class="pill dark go" href="quote.html">Get a quote <i><svg viewBox="0 0 14 14" fill="none" stroke="#2a1d15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></i></a><a class="pill line" href="how-it-works.html">How it works</a></div></div>
+<div><p>Something else? Ask in the form.</p><div class="acts"><a class="pill dark go" href="quote.html">Get a quote <i><svg viewBox="0 0 14 14" fill="none" stroke="#2a1d15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></i></a><a class="pill line" href="how-it-works.html">How it works</a></div><p class="cta-n">Free quote, usually within a day. One fixed price, agreed before any work starts.</p></div>
 </div></section>
 </main>
 <footer class="dark"><div class="wrap">
@@ -1112,7 +1122,7 @@ var WEB3FORMS_KEY = "e842d193-0e8c-4f1a-9d2d-fc0c11f3e5be";
   var note=document.getElementById('q-note'),send=document.getElementById('q-send'),sendT=document.getElementById('q-send-t'),tried=false;
   var LABEL=WEB3FORMS_KEY?'Send quote request':'Open email with my answers';
   sendT.textContent=LABEL;
-  if(WEB3FORMS_KEY){el('q-how').textContent='Your answers come straight to the studio inbox.'}
+  if(WEB3FORMS_KEY){el('q-how').textContent='Free, and no obligation. Your answers come straight to the studio inbox.'}
   function el(id){return document.getElementById(id)}
   function val(id){return el(id).value.trim()}
   function needs(){return [].slice.call(f.querySelectorAll('input[name=needs]:checked')).map(function(i){return i.value})}

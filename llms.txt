@@ -7,7 +7,7 @@ Each site is built around one business: what it sells, how it talks and who walk
 ## Key pages
 
 - [Home](https://siteseenstudio.com/): what the studio does, with example sites
-- [Work](https://siteseenstudio.com/work.html): example sites by kind of business, including a barbershop, a clothing boutique, a fishing charter, mobile detailing, a pilates studio and a tattoo studio
+- [Work](https://siteseenstudio.com/work.html): eleven example sites, one for each kind of business, including a supper house, a boxing gym, a coffee shop, walking tours, a hair studio, a barbershop, a clothing boutique, a fishing charter, mobile detailing, a pilates studio and a tattoo studio
 - [Services](https://siteseenstudio.com/services.html): new websites, redesigns, booking and ordering, menus and schedules, local search, care after launch, and how pricing works
 - [How it works](https://siteseenstudio.com/how-it-works.html): six steps from the first message to launch day, and what happens after
 - [Questions](https://siteseenstudio.com/questions.html): what is needed to start, how long a site takes, how pricing works, who owns the site

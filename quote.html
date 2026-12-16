@@ -893,6 +893,19 @@ html.fw .fword.in .ch{transform:none}
   .sub .quote .desk{animation:prise .7s var(--arrive) .1s both}
 }
 .sub footer.dark{margin-top:0}
+
+/* the one price on the site, as a small label */
+.fp{display:inline-block;font-weight:600;font-size:15px;line-height:1.2;letter-spacing:-.005em;color:var(--deep);background:var(--blue);padding:.5em .9em .56em;border-radius:999px}
+/* who is behind the studio: a small photo and one line */
+.who{display:flex;align-items:center;gap:14px;font-size:15px;line-height:1.42;color:var(--soft);max-width:25em}
+.who img{flex:none;width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 22%;background:var(--sand)}
+.who b{font-weight:600;color:var(--deep)}
+.cta-n{margin-top:16px;font-size:14px!important;line-height:1.45;color:var(--soft)}
+
+.side-fp{margin-top:22px}
+.side-fp+.after-send{margin-top:30px}
+.side .who{margin-top:34px;padding-top:22px;border-top:1px solid var(--line)}
+@media (max-width:899px){.side-fp{margin-top:16px}.side-fp+.after-send{margin-top:18px}.side .who{margin-top:20px;padding-top:16px}.side .who img{width:44px;height:44px}}
 </style>
 </head>
 <body class="sub">
@@ -918,6 +931,7 @@ html.fw .fword.in .ch{transform:none}
 <div class="side">
 <h1 id="quote-h">Get a quote.</h1>
 <p>Tell us about your business and what the site needs to do.</p>
+<p class="side-fp"><span class="fp">Founding price: sites from $600</span></p>
 <div class="after-send"><b>After you send it</b>
 <p class="as-one">A reply usually within a day, then a quote in writing and a private preview.</p>
 <ol class="next">
@@ -926,6 +940,7 @@ html.fw .fword.in .ch{transform:none}
 <li><b>A private preview before it goes live</b></li>
 </ol>
 <a class="visit" href="how-it-works.html"><span>See every step</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a></div>
+<p class="who"><img src="assets/story/alex-360.webp" width="640" height="800" alt="" loading="lazy" decoding="async"><span><b>Alexander Illus</b> designs and builds each site, and reads and answers every request.</span></p>
 </div>
 <div class="desk">
 <form id="qf" novalidate action="mailto:alex@siteseenstudio.com" method="post" enctype="text/plain">
@@ -1108,7 +1123,7 @@ var WEB3FORMS_KEY = "e842d193-0e8c-4f1a-9d2d-fc0c11f3e5be";
   var note=document.getElementById('q-note'),send=document.getElementById('q-send'),sendT=document.getElementById('q-send-t'),tried=false;
   var LABEL=WEB3FORMS_KEY?'Send quote request':'Open email with my answers';
   sendT.textContent=LABEL;
-  if(WEB3FORMS_KEY){el('q-how').textContent='Your answers come straight to the studio inbox.'}
+  if(WEB3FORMS_KEY){el('q-how').textContent='Free, and no obligation. Your answers come straight to the studio inbox.'}
   function el(id){return document.getElementById(id)}
   function val(id){return el(id).value.trim()}
   function needs(){return [].slice.call(f.querySelectorAll('input[name=needs]:checked')).map(function(i){return i.value})}

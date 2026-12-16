@@ -877,6 +877,24 @@ html.fw .fword.in .ch{transform:none}
 @media (hover:hover) and (pointer:fine){.more>summary:hover i{background:var(--blue)}}
 @media (max-width:640px){.more-in{grid-template-columns:1fr;gap:20px;padding-bottom:22px}}
 @media (prefers-reduced-motion:reduce){.more>summary i{transition:none}.js .more[open] .more-in{animation:none}}
+
+/* the one price on the site, as a small label */
+.fp{display:inline-block;font-weight:600;font-size:15px;line-height:1.2;letter-spacing:-.005em;color:var(--deep);background:var(--blue);padding:.5em .9em .56em;border-radius:999px}
+/* who is behind the studio: a small photo and one line */
+.who{display:flex;align-items:center;gap:14px;font-size:15px;line-height:1.42;color:var(--soft);max-width:25em}
+.who img{flex:none;width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 22%;background:var(--sand)}
+.who b{font-weight:600;color:var(--deep)}
+.cta-n{margin-top:16px;font-size:14px!important;line-height:1.45;color:var(--soft)}
+
+.hnote .hprice{display:block;margin-bottom:5px;font-weight:600;font-size:15px;color:var(--deep)}
+@media (min-width:761px){.hcopy .btns{bottom:calc(calc(var(--vu,1vh)*5) + 80px)}}
+@media (min-width:900px) and (max-height:760px){.hcopy .btns{bottom:calc(var(--vu,1vh)*7)}}
+
+.side-fp{margin-top:22px}
+.side-fp+.after-send{margin-top:30px}
+.side .who{margin-top:34px;padding-top:22px;border-top:1px solid var(--line)}
+@media (max-width:899px){.side-fp{margin-top:16px}.side-fp+.after-send{margin-top:18px}.side .who{margin-top:20px;padding-top:16px}.side .who img{width:44px;height:44px}}
+.about .who{margin-top:30px}
 </style>
 </head>
 <body>
@@ -914,7 +932,7 @@ html.fw .fword.in .ch{transform:none}
   <div class="hcopy">
     <p>Websites for small businesses, built to look like the business and to bring in calls, bookings and walk-ins.<span class="wk"> Most are ready within a week.</span></p>
     <div class="btns"><a class="pill dark go" href="#quote">Get a quote <i><svg viewBox="0 0 14 14" fill="none" stroke="#2a1d15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></i></a><a class="pill line" href="#work">See the work</a></div>
-    <div class="hnote">Free quote, usually within a day. One fixed price, agreed before any work starts.</div>
+    <div class="hnote"><b class="hprice">Founding price: sites from $600</b>Free quote, usually within a day. One fixed price, agreed before any work starts.</div>
   </div>
   <div class="hmeta"><b>Based in Charleston, SC</b>Working with businesses anywhere</div>
 </div>
@@ -925,7 +943,7 @@ html.fw .fword.in .ch{transform:none}
 <section class="work" id="work" aria-labelledby="work-h">
 <div class="pin">
 <div class="track" id="track">
-  <div class="intro"><h2 id="work-h">Every business gets its own look.</h2><div class="ilede"><p class="lede">Five example sites, each built from scratch for a different kind of business.</p><a class="visit" href="work.html"><span>Six more, by kind of business</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a></div></div>
+  <div class="intro"><h2 id="work-h">Every business gets its own look.</h2><div class="ilede"><p class="lede">Five example sites, each built from scratch for a different kind of business.</p><a class="visit" href="work.html"><span>See all eleven</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a></div></div>
 <div class="row" id="row">
   <article class="piece" data-room="#0f0d0b" data-dk="1" style="--room:#0f0d0b"><a class="frame" href="work/charwell.html" tabindex="-1" aria-hidden="true"><span class="xs"><i class="xs-bar"><b></b><b></b><b></b></i><img src="assets/shots/charwell-desktop-hd-960.webp" srcset="assets/shots/charwell-desktop-hd-960.webp 960w, assets/shots/charwell-desktop-hd-1920.webp 1920w" sizes="(min-width:900px) 64vw, 92vw" width="1920" height="1200" alt="" decoding="async" loading="lazy"></span><span class="xp"><img src="assets/shots/charwell-phone-hd-390.webp" srcset="assets/shots/charwell-phone-hd-390.webp 390w, assets/shots/charwell-phone-hd-780.webp 780w" sizes="(max-width:640px) 62vw, (min-width:900px) 12vw, 20vw" width="390" height="844" alt="" loading="lazy" decoding="async"></span></a><div class="label"><h3>Charwell</h3><p class="kind">Wood-fired supper house</p><span class="tag">Example site</span><a class="visit" href="work/charwell.html" aria-label="Visit the site: Charwell, an example site"><span>Visit the site</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a></div></article>
   <article class="piece" data-room="#5b3f2c" data-dk="1" style="--room:#5b3f2c"><a class="frame" href="work/ropeworks-boxing.html" tabindex="-1" aria-hidden="true"><span class="xs"><i class="xs-bar"><b></b><b></b><b></b></i><img src="assets/shots/ropeworks-boxing-desktop-hd-960.webp" srcset="assets/shots/ropeworks-boxing-desktop-hd-960.webp 960w, assets/shots/ropeworks-boxing-desktop-hd-1920.webp 1920w" sizes="(min-width:900px) 64vw, 92vw" width="1920" height="1200" alt="" decoding="async" loading="lazy"></span><span class="xp"><img src="assets/shots/ropeworks-boxing-phone-hd-390.webp" srcset="assets/shots/ropeworks-boxing-phone-hd-390.webp 390w, assets/shots/ropeworks-boxing-phone-hd-780.webp 780w" sizes="(max-width:640px) 62vw, (min-width:900px) 12vw, 20vw" width="390" height="844" alt="" loading="lazy" decoding="async"></span></a><div class="label"><h3>Ropeworks Boxing</h3><p class="kind">Boxing gym</p><span class="tag">Example site</span><a class="visit" href="work/ropeworks-boxing.html" aria-label="Visit the site: Ropeworks Boxing, an example site"><span>Visit the site</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a></div></article>
@@ -942,6 +960,7 @@ html.fw .fword.in .ch{transform:none}
 <h2 id="about-h">The business, seen.</h2>
 <div>
 <p class="big">Most small businesses end up on the same template as the shop next door. Each site here is built around what makes a business itself, so customers see your business, not a theme.</p>
+<p class="who"><img src="assets/story/alex-360.webp" width="640" height="800" alt="" loading="lazy" decoding="async"><span><b>Alexander Illus</b> designs and builds each site, start to finish.</span></p>
 <a class="visit" href="story.html"><span>The story behind the studio</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
 </div>
 </div></section>
@@ -1001,6 +1020,7 @@ html.fw .fword.in .ch{transform:none}
 <div class="side">
 <h2 id="quote-h">Get a quote.</h2>
 <p>Tell us about your business and what the site needs to do.</p>
+<p class="side-fp"><span class="fp">Founding price: sites from $600</span></p>
 <div class="after-send"><b>After you send it</b>
 <p class="as-one">A reply usually within a day, then a quote in writing and a private preview.</p>
 <ol class="next">
@@ -1009,6 +1029,7 @@ html.fw .fword.in .ch{transform:none}
 <li><b>A private preview before it goes live</b></li>
 </ol>
 <a class="visit" href="how-it-works.html"><span>See every step</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a></div>
+<p class="who"><img src="assets/story/alex-360.webp" width="640" height="800" alt="" loading="lazy" decoding="async"><span><b>Alexander Illus</b> designs and builds each site, and reads and answers every request.</span></p>
 </div>
 <div class="desk">
 <form id="qf" novalidate action="mailto:alex@siteseenstudio.com" method="post" enctype="text/plain">
@@ -1199,7 +1220,7 @@ var WEB3FORMS_KEY = "e842d193-0e8c-4f1a-9d2d-fc0c11f3e5be";
   var note=document.getElementById('q-note'),send=document.getElementById('q-send'),sendT=document.getElementById('q-send-t'),tried=false;
   var LABEL=WEB3FORMS_KEY?'Send quote request':'Open email with my answers';
   sendT.textContent=LABEL;
-  if(WEB3FORMS_KEY){el('q-how').textContent='Your answers come straight to the studio inbox.'}
+  if(WEB3FORMS_KEY){el('q-how').textContent='Free, and no obligation. Your answers come straight to the studio inbox.'}
   function el(id){return document.getElementById(id)}
   function val(id){return el(id).value.trim()}
   function needs(){return [].slice.call(f.querySelectorAll('input[name=needs]:checked')).map(function(i){return i.value})}

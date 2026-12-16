@@ -961,6 +961,14 @@ html.fw .fword.in .ch{transform:none}
 }
 @media (prefers-reduced-motion:reduce){.st-n{transition:none}.hvis-form .hfone,.hvis-prev .hfone{transform:none}}
 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+/* the one price on the site, as a small label */
+.fp{display:inline-block;font-weight:600;font-size:15px;line-height:1.2;letter-spacing:-.005em;color:var(--deep);background:var(--blue);padding:.5em .9em .56em;border-radius:999px}
+/* who is behind the studio: a small photo and one line */
+.who{display:flex;align-items:center;gap:14px;font-size:15px;line-height:1.42;color:var(--soft);max-width:25em}
+.who img{flex:none;width:52px;height:52px;border-radius:50%;object-fit:cover;object-position:50% 22%;background:var(--sand)}
+.who b{font-weight:600;color:var(--deep)}
+.cta-n{margin-top:16px;font-size:14px!important;line-height:1.45;color:var(--soft)}
 </style>
 </head>
 <body class="sub">
@@ -991,7 +999,7 @@ html.fw .fword.in .ch{transform:none}
 <div class="ph-t"><p class="ph-k"><b>Start</b><span>Steps 1 and 2</span></p>
 <ol class="stp" start="1">
 <li class="st" id="s1"><span class="st-n" aria-hidden="true">1</span><div class="st-b"><h2><span class="vh">Step 1: </span>Ask for a quote</h2><p>A few lines about your business and what the site should do.</p></div></li>
-<li class="st" id="s2"><span class="st-n" aria-hidden="true">2</span><div class="st-b"><h2><span class="vh">Step 2: </span>Get a quote and a date</h2><p>One price, the launch date and the terms, in writing before any work starts.</p></div></li>
+<li class="st" id="s2"><span class="st-n" aria-hidden="true">2</span><div class="st-b"><h2><span class="vh">Step 2: </span>Get a quote and a date</h2><p>One price, the launch date and when payment is due, in writing before any work starts.</p></div></li>
 </ol></div>
 <div class="hvis hvis-form"><div class="hfone"><img src="assets/how/form-390.webp" srcset="assets/how/form-390.webp 390w, assets/how/form-780.webp 780w" sizes="(min-width:900px) 300px, 62vw" width="390" height="844" alt="The quote form on a phone: business name, your name, email and what you need." decoding="async"></div></div>
 </div></section>
@@ -1006,7 +1014,7 @@ html.fw .fword.in .ch{transform:none}
 <section class="ph ph-c" aria-label="Launch: steps 5 and 6"><div class="wrap">
 <div class="ph-t"><p class="ph-k"><b>Launch</b><span>Steps 5 and 6</span></p>
 <ol class="stp" start="5">
-<li class="st" id="s5"><span class="st-n" aria-hidden="true">5</span><div class="st-b"><h2><span class="vh">Step 5: </span>Look it over in private</h2><p>A private preview link to open on your own phone. Nothing goes live until you say so.</p></div></li>
+<li class="st" id="s5"><span class="st-n" aria-hidden="true">5</span><div class="st-b"><h2><span class="vh">Step 5: </span>Look it over in private</h2><p>A private preview link to open on your own phone. Say what to change, and it is changed. Nothing goes live until you say so.</p></div></li>
 <li class="st" id="s6"><span class="st-n" aria-hidden="true">6</span><div class="st-b"><h2><span class="vh">Step 6: </span>Launch and handover</h2><p>Live on your own domain, with the logins and files handed over.</p></div></li>
 </ol></div>
 <div class="hvis hvis-prev"><div class="hfone"><img src="assets/shots/scrollwork-walks-phone-hd-390.webp" srcset="assets/shots/scrollwork-walks-phone-hd-390.webp 390w, assets/shots/scrollwork-walks-phone-hd-780.webp 780w" sizes="(min-width:900px) 300px, 62vw" width="390" height="844" alt="An example site open on a phone." loading="lazy" decoding="async"></div></div>
@@ -1029,7 +1037,7 @@ html.fw .fword.in .ch{transform:none}
 </div></section>
 <section class="cta" aria-labelledby="cta-h"><div class="wrap">
 <h2 id="cta-h">Get a quote.</h2>
-<div><p>Step one takes a few lines about your business.</p><div class="acts"><a class="pill dark go" href="quote.html">Get a quote <i><svg viewBox="0 0 14 14" fill="none" stroke="#2a1d15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></i></a><a class="pill line" href="work.html">See the work</a></div></div>
+<div><p>Step one takes a few lines about your business.</p><div class="acts"><a class="pill dark go" href="quote.html">Get a quote <i><svg viewBox="0 0 14 14" fill="none" stroke="#2a1d15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></i></a><a class="pill line" href="work.html">See the work</a></div><p class="cta-n">Free quote, usually within a day. One fixed price, agreed before any work starts.</p></div>
 </div></section>
 </main>
 <footer class="dark"><div class="wrap">

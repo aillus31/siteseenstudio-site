@@ -90,7 +90,7 @@ html:not(.js) .menu-b{display:none!important}
 .hero{position:relative;height:calc(calc(var(--vu,1vh)*100) - 40px);min-height:500px;max-height:60vw;overflow:hidden;background:linear-gradient(180deg,#214245,#193338);color:var(--paper)}
 .hero-ph{position:absolute;right:0;top:-21vw;width:72vw;transform:translate3d(0,var(--py,0px),0)}
 .hero-ph img{width:100%;height:auto;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%);mask-image:linear-gradient(90deg,transparent 0,#000 30%)}
-.hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(40vw 30vw at 100% 100%,rgba(9,24,25,.74),rgba(9,24,25,0) 72%)}
+.hero::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(36vw 28vw at 100% 100%,rgba(9,24,25,.84),rgba(9,24,25,.5) 42%,rgba(9,24,25,0) 74%)}
 .hero-name{position:absolute;z-index:2;left:var(--pad);bottom:clamp(22px,2.8vw,46px)}
 .name{font-family:var(--name);font-weight:400;font-size:15vw;line-height:.9;letter-spacing:-.005em;text-transform:uppercase;margin-left:-.035em;white-space:nowrap}
 .hero-sub{margin-top:.75em;font-size:clamp(15px,1.3vw,20px);font-weight:500;line-height:1.2}
@@ -256,6 +256,8 @@ legend,.l{display:block;font-size:15px;font-weight:500;color:var(--soft);margin-
 /* nora and teddy */
 .team{padding:var(--sec) 0}
 .team-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr) minmax(0,.8fr);gap:clamp(20px,2.6vw,44px);align-items:start}
+.team-l{align-self:stretch;display:flex;flex-direction:column}
+.team-l .fees{margin-top:auto;width:100%}
 .team-l>p{margin-top:22px;max-width:32ch;color:var(--soft);font-size:18px;line-height:1.5}
 .fees{margin-top:clamp(24px,3vw,40px);border-top:1px solid var(--line-2);max-width:380px}
 .fees div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line-2);font-size:16px}
@@ -347,7 +349,8 @@ legend,.l{display:block;font-size:15px;font-weight:500;color:var(--soft);margin-
   .ed-grid{grid-template-columns:1fr;align-items:start}
   .fit-grid{grid-template-columns:1fr;grid-template-areas:"board" "opts" "tag";grid-template-rows:none}
   .team-grid{grid-template-columns:1fr 1fr}
-  .team-l{grid-column:1/-1}
+  .team-l{grid-column:1/-1;display:block}
+  .team-l .fees{margin-top:clamp(24px,3vw,40px)}
   .vi-cols{grid-template-columns:1fr 1fr}
   .vi-cols>div:last-child{grid-column:1/-1}
 }
@@ -583,7 +586,7 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
         <div class="ed-ph">
           <img class="on" src="img/fennick/edit-women-700.webp" srcset="img/fennick/edit-women-700.webp 700w, img/fennick/edit-women-1400.webp 1400w" sizes="(max-width:1100px) 100vw, 52vw" width="1400" height="933" alt="A rail of patterned blouses and soft tops on wooden hangers by a window" loading="lazy">
           <img src="img/fennick/edit-men-700.webp" srcset="img/fennick/edit-men-700.webp 700w, img/fennick/edit-men-1400.webp 1400w" sizes="(max-width:1100px) 100vw, 52vw" width="1400" height="933" alt="Five men's jackets on a black rail: olive, camel, black leather, cream and denim, with a felt hat" loading="lazy">
-          <img src="img/fennick/l-mohair-900.webp" width="900" height="1125" alt="A cream mohair cardigan on a hanger beside a lace curtain" loading="lazy">
+          <img src="img/fennick/edit-knit-700.webp" srcset="img/fennick/edit-knit-700.webp 700w, img/fennick/edit-knit-1400.webp 1400w" sizes="(max-width:1100px) 100vw, 52vw" width="1400" height="933" alt="A stack of folded knit sweaters on a wooden table beside a jug of dried flowers" loading="lazy">
           <img src="img/fennick/edit-denim-700.webp" srcset="img/fennick/edit-denim-700.webp 700w, img/fennick/edit-denim-1400.webp 1400w" sizes="(max-width:1100px) 100vw, 52vw" width="1400" height="1051" alt="A neat stack of folded jeans from dark indigo to light wash" loading="lazy">
         </div>
         <div class="ed-plan">
@@ -753,7 +756,7 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
     </div>
     <div class="ft-bot">
       <p>Fennick is an example site, designed and built by <a href="../index.html">Site Seen Studio</a>.</p>
-      <p>Photos from Unsplash by Marcus Loke, Ihor Rapita, Milada Vigerova, Junior REIS, Petr Sevcovic and others.</p>
+      <p>Photos from Unsplash by Marcus Loke, Ihor Rapita, Milada Vigerova, Junior REIS, Petr Sevcovic, Sarah Shull and others.</p>
     </div>
   </div>
 </footer>

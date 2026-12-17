@@ -106,12 +106,12 @@ h1 em,h2 em,h3 em{font-style:italic;font-weight:300}
 .hero{position:relative;display:flex;align-items:flex-end;height:calc(var(--vu,1vh)*100 - 40px);min-height:540px;max-height:1200px;background:#cdbfae;color:var(--white);overflow:hidden}
 .hero-ph{position:absolute;inset:0}
 .hero-ph img{width:100%;height:100%;object-fit:cover;object-position:40% 38%}
-.hero-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(58,44,32,.36),rgba(58,44,32,0) 24%),linear-gradient(24deg,rgba(58,44,32,.74) 0%,rgba(58,44,32,.4) 32%,rgba(58,44,32,0) 60%)}
+.hero-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(58,44,32,.46),rgba(58,44,32,0) 24%),linear-gradient(322deg,rgba(58,44,32,.62) 0%,rgba(58,44,32,.3) 18%,rgba(58,44,32,0) 38%),linear-gradient(24deg,rgba(58,44,32,.74) 0%,rgba(58,44,32,.4) 32%,rgba(58,44,32,0) 60%)}
 .hero-in{position:relative;z-index:2;width:100%;display:flex;align-items:flex-end;justify-content:space-between;gap:32px;padding:0 var(--gut) clamp(40px,5.4vw,80px)}
 .hero h1{font-size:clamp(46px,7vw,124px);line-height:.98;letter-spacing:-.028em}
 .hero h1 span{display:block}
 .hero .pill{margin-top:clamp(22px,2.4vw,36px)}
-.hero-note{flex:none;max-width:25ch;padding-bottom:14px;font-size:15px;line-height:1.45;text-align:right}
+.hero-note{flex:none;max-width:25ch;padding-bottom:14px;font-size:15px;font-weight:500;line-height:1.45;text-align:right;text-shadow:0 1px 16px rgba(58,44,32,.6)}
 .js .hero-ph img{animation:settle 2.4s var(--arrive) both}
 .js .hero-in>*{animation:rise 1s var(--arrive) .15s both}
 .js .hero-in>.hero-note{animation-delay:.4s}
@@ -144,15 +144,15 @@ html:not(.js) .reel-ctl{display:none}
 .m-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.05);transition:opacity .9s ease,transform 1.6s var(--arrive)}
 .m-photo img.on{opacity:1;transform:none}
 .m-photo .cap{position:absolute;left:24px;top:24px;z-index:2;display:inline-flex;align-items:center;min-height:34px;padding:0 16px;border-radius:999px;background:var(--white);color:var(--ink);font-size:14px;font-weight:500}
-.m-body{display:flex;flex-direction:column;padding:clamp(32px,4.4vw,68px) var(--pad) clamp(28px,3.4vw,48px) clamp(32px,5vw,88px)}
-.m-body h2{font-size:clamp(40px,4.6vw,74px);line-height:.98;max-width:12ch}
+.m-body{display:flex;flex-direction:column;padding:clamp(28px,min(4.4vw,calc(var(--vu,1vh)*6)),68px) var(--pad) clamp(24px,min(3.4vw,calc(var(--vu,1vh)*4)),48px) clamp(32px,5vw,88px)}
+.m-body h2{font-size:clamp(38px,min(4.6vw,calc(var(--vu,1vh)*6.8)),74px);line-height:.98;max-width:12ch}
 .m-intro{margin-top:20px;max-width:44ch}
-.m-clock{display:flex;align-items:baseline;gap:12px;margin-top:auto;font-family:var(--serif);font-weight:300}
-.m-clock b{font-weight:300;font-size:clamp(84px,9vw,148px);line-height:.85;letter-spacing:-.05em}
+.m-clock{display:flex;align-items:baseline;gap:12px;margin-top:auto;padding-top:34px;font-family:var(--serif);font-weight:300}
+.m-clock b{font-weight:300;font-size:clamp(72px,min(9vw,calc(var(--vu,1vh)*12.5)),148px);line-height:.85;letter-spacing:-.05em}
 .m-clock span{font-size:22px;font-style:italic;color:var(--soft)}
-.m-rig{margin-top:22px}
+.m-rig{margin-top:clamp(12px,calc(var(--vu,1vh)*2.4),22px);max-width:calc(var(--vu,1vh)*88)}
 .m-rig svg{display:block;width:100%;height:auto;overflow:visible}
-.m-ph{position:relative;margin-top:22px;min-height:112px}
+.m-ph{position:relative;margin-top:clamp(12px,calc(var(--vu,1vh)*2.4),22px);min-height:112px}
 .m-ph article{position:absolute;inset:0 0 auto;opacity:0;transform:translateY(10px);transition:opacity .45s var(--arrive),transform .45s var(--arrive);pointer-events:none}
 .m-ph article.on{opacity:1;transform:none;pointer-events:auto}
 .m-ph h3{font-size:30px;line-height:1.1}
@@ -275,6 +275,7 @@ html:not(.js) .tt-body{grid-template-columns:1fr}
 .pay .pr{font-family:var(--serif);font-size:22px}
 .due{display:flex;justify-content:space-between;align-items:baseline;margin-top:20px;padding-top:16px;border-top:1px solid rgba(38,48,43,.25)}
 .due b{font-family:var(--serif);font-weight:300;font-size:36px;line-height:1}
+.room-win.plain{background:rgba(255,255,255,.5)}
 .pick .pill{width:100%;margin-top:16px}
 .pick .pill.todo{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 .pick.wl .pay,.pick.wl .due{display:none}
@@ -336,7 +337,7 @@ html:not(.js) .tt-body{grid-template-columns:1fr}
 .close-ph{position:absolute;inset:0;overflow:hidden}
 .close-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
 .close-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(24deg,rgba(58,44,32,.8) 0%,rgba(58,44,32,.46) 34%,rgba(58,44,32,.08) 64%)}
-.close-in{position:relative;z-index:2;width:100%;padding:0 var(--gut) clamp(40px,5vw,72px)}
+.close-in{position:relative;z-index:2;width:100%;padding:0 var(--gut) clamp(92px,7vw,112px)}
 .close h2{font-size:clamp(46px,7vw,124px);line-height:.98;letter-spacing:-.028em}
 .close .pill{margin-top:clamp(22px,2.4vw,36px)}
 
@@ -386,7 +387,7 @@ html:not(.js) .tt-body{grid-template-columns:1fr}
   .m-list h2{font-size:clamp(42px,11.4vw,60px);line-height:.98}
   .m-list .m-intro{margin-top:18px}
   .m-list figure{margin-top:32px;aspect-ratio:4/4.4;overflow:hidden;background:var(--putty)}
-  .m-list figure img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
+  .m-list figure img{width:100%;height:100%;object-fit:cover}
   .m-list ol{margin-top:34px;border-left:1px solid rgba(38,48,43,.3);margin-left:58px}
   .m-list li{position:relative;padding:0 0 30px 26px}
   .m-list li:last-child{padding-bottom:0}
@@ -457,7 +458,8 @@ html:not(.js) .tt-body{grid-template-columns:1fr}
   .js .fu:not(.on){opacity:1;transform:none}
   .m-scroll{height:auto}.m-stick{display:none}.m-list{display:block;padding:90px 0}
 }
-@media (prefers-reduced-motion:reduce) and (min-width:901px){
+@media (max-height:719px) and (min-width:901px){.m-scroll{height:auto}.m-stick{display:none}.m-list{display:block;padding:90px 0}}
+@media (prefers-reduced-motion:reduce) and (min-width:901px),(max-height:719px) and (min-width:901px){
   .m-list .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:72px;align-items:start}
   .m-list h2{font-size:clamp(40px,4.6vw,74px);line-height:.98}
   .m-list .m-intro{margin-top:18px}
@@ -655,7 +657,7 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
         <h2>fifty minutes, at a pace you can <em>hold</em>.</h2>
         <p class="m-intro lede">We teach fewer exercises and stay with each one longer. The springs add load, the slow tempo does the rest. You leave tired in the right places and never sore in the wrong ones.</p>
       </div>
-      <figure><img src="img/keel/side-1400.webp" srcset="img/keel/side-700.webp 700w, img/keel/side-1400.webp 1400w" sizes="(max-width:900px) 100vw, 40vw" width="1400" height="1772" alt="A side plank on the reformer, one arm reaching up" loading="lazy"></figure>
+      <figure><img src="img/keel/kneel-1400.webp" srcset="img/keel/kneel-700.webp 700w, img/keel/kneel-1400.webp 1400w" sizes="(max-width:900px) 100vw, 40vw" width="1400" height="1980" alt="Kneeling on the carriage, pulling a strap with one arm" loading="lazy"></figure>
       <ol>
         <li><span class="t tn">0</span><h3>Set up</h3><p>Your instructor helps you set the springs, the footbar and the headrest. On your first visit we do it with you.</p></li>
         <li><span class="t tn">5</span><h3>Warm up</h3><p>Footwork and breathing on the carriage. Slow enough that you can feel where each movement starts.</p></li>
@@ -812,7 +814,7 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
     </div>
     <div class="qa fu">
       <details><summary>I have never done pilates. Is that a problem?<i aria-hidden="true"></i></summary><p>Not at all. Book Reformer Foundations first. It covers how the reformer works and the handful of positions every other class builds on.</p></details>
-      <details><summary>How is this different from a regular gym?<i aria-hidden="true"></i></summary><p>Every session is a coached class with twelve people or fewer. Someone is watching your form the whole hour, and the plan changes week to week so you keep progressing.</p></details>
+      <details><summary>How is this different from a regular gym?<i aria-hidden="true"></i></summary><p>Every session is a coached class with twelve people or fewer. Someone is watching your form the whole class, and the plan changes week to week so you keep progressing.</p></details>
       <details><summary>Can I come if I'm pregnant or recovering from an injury?<i aria-hidden="true"></i></summary><p>Usually, yes. Check with your doctor first, then tell your instructor before class. Reformer work is easy to adjust, and we will give you a version of each exercise that suits.</p></details>
       <details><summary>Can I choose my reformer?<i aria-hidden="true"></i></summary><p>Yes. Pick it when you book. If you need to be near the door or away from the windows in summer, choose that spot and it is yours for the class.</p></details>
       <details><summary>What is the cancellation policy?<i aria-hidden="true"></i></summary><p>Cancel up to eight hours before class and the credit goes straight back to your account. Later than that, or a no-show, and the class is used.</p></details>
@@ -879,7 +881,7 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
 </dialog>
 <script>
 (function(){
-var D=document,H=D.documentElement,mq=matchMedia('(max-width:900px)'),ph=matchMedia('(max-width:700px)'),rm=matchMedia('(prefers-reduced-motion:reduce)');
+var D=document,H=D.documentElement,mq=matchMedia('(max-width:900px)'),sh=matchMedia('(max-height:719px)'),ph=matchMedia('(max-width:700px)'),rm=matchMedia('(prefers-reduced-motion:reduce)');
 function go(sel){var t=D.querySelector(sel);if(t)t.scrollIntoView({behavior:rm.matches?'auto':'smooth'})}
 
 /* header + current section */
@@ -935,7 +937,7 @@ var PH=[0,5,15,35,45],NAMES=['Set up','Warm up','The main work','Load','Stretch 
 })();
 var lastPh=-1;
 function methodUp(){
-  if(mq.matches||rm.matches)return;
+  if(mq.matches||rm.matches||sh.matches)return;
   var r=ms.getBoundingClientRect(),span=r.height-stick.offsetHeight,p=Math.max(0,Math.min(1,-r.top/span));
   var m=p*50,x=X0+p*XR,ph_=0;for(var i=0;i<PH.length;i++){if(m>=PH[i]-.001)ph_=i}
   minEl.textContent=Math.round(m);
@@ -1038,7 +1040,7 @@ function render(){
   }
   list.forEach(function(s){
     var li=D.createElement('li'),b=D.createElement('button');b.type='button';b.className='slot';b.setAttribute('data-id',s.id);
-    var lt=s.past?'Started':s.left===0?'Full, waitlist':s.left+' left';
+    var nw=new Date(),lt=s.past?(nw.getHours()*60+nw.getMinutes()>=s.m+s.c.len?'Finished':'Started'):s.left===0?'Full, waitlist':s.left+' left';
     b.innerHTML='<span class="t">'+fmtS(s.m)+'<small>'+(s.m<720?'AM':'PM')+'</small></span><span><span class="n">'+s.c.n+'</span><span class="w">'+s.who+', '+s.c.len+' min</span></span><span class="l'+(s.past?'':s.left===0?' full':s.left<=3?' tn sp low':' tn sp')+'">'+lt+'</span>';
     b.setAttribute('aria-pressed',sel&&sel.id===s.id?'true':'false');
     if(s.past)b.disabled=true;
@@ -1063,7 +1065,7 @@ D.querySelectorAll('[data-f] button').forEach(function(b){b.addEventListener('cl
 function spotName(s,q){var R=ROOM[s.c.room],row=Math.floor(q/R.cols);return R.word+' '+(q+1)+', '+R.rows[Math.min(row,R.rows.length-1)]}
 function buildRoom(s){
   var R=ROOM[s.c.room];roomEl.className='room-grid '+s.c.room;roomEl.style.gridTemplateColumns='repeat('+R.cols+',minmax(0,1fr))';
-  D.querySelector('[data-room-top]').textContent=R.top;
+  D.querySelector('[data-room-top]').textContent=R.top;D.querySelector('.room-win').classList.toggle('plain',R.top!=='Windows');
   roomEl.innerHTML='';spot=null;var first=null;
   for(var q=0;q<s.c.cap;q++){
     var b=D.createElement('button');b.type='button';b.setAttribute('role','radio');b.setAttribute('aria-checked','false');b.textContent=q+1;b.setAttribute('data-q',q);
@@ -1131,7 +1133,7 @@ var demo=D.getElementById('demo'),lastF=null;
 D.querySelector('[data-reserve]').addEventListener('click',function(e){
   if(!sel)return;
   if(sel.left&&spot===null){
-    say.innerHTML='Pick a free '+ROOM[sel.c.room].word.toLowerCase()+' first.<small>Tap any outlined spot in the plan above.</small>';
+    say.innerHTML='Pick a free '+ROOM[sel.c.room].word.toLowerCase()+' first.<small>Choose any outlined spot in the plan above.</small>';
     if(!rm.matches&&roomEl.animate)roomEl.animate([{transform:'translateX(0)'},{transform:'translateX(-6px)'},{transform:'translateX(5px)'},{transform:'translateX(0)'}],{duration:320,easing:'ease-out'});
     var f=roomEl.querySelector('button[tabindex="0"]');if(f)f.focus();return;
   }

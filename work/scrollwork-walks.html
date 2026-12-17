@@ -77,13 +77,14 @@ ul,ol{padding:0;list-style:none}
 .mnav :focus-visible{outline-color:var(--haint)}
 .mnav-top{display:flex;justify-content:space-between;align-items:center;min-height:56px}
 .mnav-top .hd-logo{justify-items:start}
+.mnav-top .hd-logo b,.mnav-top .hd-logo small,.ftr .hd-logo b,.ftr .hd-logo small{padding-left:0}
 .mnav-x{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line-d);background:transparent;cursor:pointer;position:relative}
 .mnav-x::before,.mnav-x::after{content:"";position:absolute;left:13px;right:13px;top:22px;height:1.8px;background:var(--stone);transform:rotate(45deg)}
 .mnav-x::after{transform:rotate(-45deg)}
 .mnav ul{margin:26px 0 30px;width:100%;max-width:min(620px,46vw)}
 .mnav li a{display:flex;align-items:baseline;justify-content:space-between;gap:14px;min-height:64px;font-family:var(--serif);font-weight:500;font-size:34px;line-height:1.1;text-decoration:none;border-bottom:1px solid var(--line-d);padding-top:14px}
 .mnav li a span{font-family:var(--sans);font-size:11.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--haint)}
-.mnav .btn{margin-top:auto;align-self:flex-start}
+.mnav .btn{margin-top:6px;align-self:flex-start}
 .mnav-ph{position:absolute;top:0;right:0;bottom:0;width:46%;background:#2c3a32}
 .mnav-ph img{width:100%;height:100%;object-fit:cover}
 .mnav-x{position:relative;z-index:1;background:var(--moss-d)}
@@ -91,7 +92,7 @@ ul,ol{padding:0;list-style:none}
 .hr{position:relative;isolation:isolate;margin-top:calc(var(--hh)*-1);min-height:max(560px,calc(var(--vu,1vh)*100 - 40px));display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(var(--hh) + 28px) var(--pad) 40px;text-align:center;color:var(--stone);background:var(--moss)}
 .hr picture{position:absolute;inset:0;z-index:-2}
 .hr-bg{width:100%;height:100%;object-fit:cover}
-.hr::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 58% 52% at 50% 52%,rgba(24,36,29,.5),rgba(24,36,29,0) 72%),linear-gradient(180deg,rgba(24,36,29,.5) 0,rgba(24,36,29,0) 24%),rgba(62,90,69,.34)}
+.hr::before{content:"";position:absolute;inset:0;z-index:-1;background:radial-gradient(ellipse 58% 52% at 50% 52%,rgba(24,36,29,.5),rgba(24,36,29,0) 72%),linear-gradient(180deg,rgba(24,36,29,.66) 0,rgba(24,36,29,0) 26%),rgba(62,90,69,.3)}
 .hr-in{display:flex;flex-direction:column;align-items:center}
 .hr h1{font-family:var(--serif);font-weight:500;text-transform:uppercase;letter-spacing:.14em;padding-left:.14em;font-size:clamp(48px,6.6vw,104px);line-height:1.02;margin-top:20px;text-shadow:0 2px 28px rgba(16,24,19,.35)}
 .hr-sub{font-family:var(--serif);font-weight:500;font-size:clamp(21px,1.75vw,27px);line-height:1.3;margin-top:20px;text-shadow:0 1px 16px rgba(16,24,19,.5)}
@@ -128,10 +129,8 @@ ul,ol{padding:0;list-style:none}
 .mp-stops{position:absolute;inset:0;pointer-events:none}
 .mp-stop{position:absolute;width:48px;height:48px;margin:-24px 0 0 -24px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;pointer-events:auto;display:grid;place-items:center;opacity:0;transform:scale(.4);transition:opacity .45s,transform .6s var(--arrive)}
 .mp.seen .mp-stop{opacity:1;transform:none}
-.mp-stop i{display:block;width:26px;height:26px;border-radius:50%;background:rgba(62,90,69,.25);position:relative;transition:background-color .25s,transform .3s var(--arrive)}
-.mp-stop i::after{content:"";position:absolute;inset:8px;border-radius:50%;background:var(--moss);transition:background-color .25s}
-.mp-stop[aria-pressed=true] i{background:var(--moss);transform:scale(1.25)}
-.mp-stop[aria-pressed=true] i::after{background:var(--stone)}
+.mp-stop i{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--moss);color:var(--stone);font-style:normal;font-size:12.5px;font-weight:700;line-height:1;font-variant-numeric:lining-nums;box-shadow:0 0 0 5px rgba(62,90,69,.22);transition:background-color .25s,transform .3s var(--arrive),box-shadow .25s}
+.mp-stop[aria-pressed=true] i{background:var(--iron);transform:scale(1.25);box-shadow:0 0 0 4px var(--card)}
 .mp-stop:focus-visible{outline:2.5px solid var(--brick);outline-offset:-4px;border-radius:50%}
 .mp-stop b{position:absolute;left:50%;top:calc(100% - 6px);transform:translateX(-50%);font-size:10.5px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;padding-left:.24em;color:var(--iron);white-space:nowrap;text-shadow:0 1px 6px rgba(239,232,218,.9)}
 .mp-head{position:absolute;z-index:2;right:var(--pad);top:clamp(44px,calc(var(--vu,1vh)*10),96px);width:min(390px,31vw);pointer-events:none}
@@ -159,13 +158,19 @@ html:not(.js) .mp-tabs{display:none}
 .sp-x::after{transform:rotate(-45deg)}
 .sp-x:focus-visible{outline:2.5px solid var(--haint);outline-offset:-2px}
 .sp-body{flex:1;min-height:0;overflow:auto;padding:28px 28px 8px}
-.sp-ph{aspect-ratio:4/3;background:#cfc7b4;border-radius:2px;overflow:hidden;margin-bottom:22px}
+.sp-ph{aspect-ratio:16/10;background:#cfc7b4;border-radius:2px;overflow:hidden;margin-bottom:22px}
 .sp-ph[hidden]{display:none}
 .sp-ph img{width:100%;height:100%;object-fit:cover}
 .sp-w{font-size:11.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--moss)}
 .sp-body h3{font-family:var(--serif);font-weight:500;font-size:clamp(28px,2.3vw,34px);line-height:1.1;margin-top:8px}
 .sp-body h3:focus{outline:0}
 .sp-body p.sp-p{margin-top:12px;font-size:16.5px;line-height:1.55;color:var(--body);text-wrap:pretty}
+.sp-list{list-style:none;margin:20px 0 0;padding:12px 0 0;border-top:1px solid var(--line-2)}
+.sp-list button{display:flex;align-items:center;gap:12px;width:100%;min-height:36px;padding:0;border:0;background:none;color:var(--soft);font:inherit;font-size:15px;line-height:1.2;text-align:left;cursor:pointer}
+.sp-list i{flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;font-style:normal;font-size:11px;font-weight:700;line-height:1;color:var(--iron);box-shadow:inset 0 0 0 1.5px var(--line-2)}
+.sp-list [aria-current=true]{color:var(--iron);font-weight:600}
+.sp-list [aria-current=true] i{background:var(--moss);color:var(--stone);box-shadow:none}
+.sp-list button:focus-visible{outline:2.5px solid var(--brick);outline-offset:2px}
 .sp-nav{flex:none;display:flex;align-items:center;gap:8px;padding:14px 28px 22px}
 .sp-nav button{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line-2);background:none;color:var(--iron);cursor:pointer;display:grid;place-items:center;transition:background-color .2s,color .2s,border-color .2s}
 .sp-nav button svg{width:17px;height:10px}
@@ -214,7 +219,7 @@ html:not(.js) .mp-tabs{display:none}
 .gl path{stroke:currentColor}
 .gl::before{content:"";position:absolute;top:24%;bottom:0;left:-5px;width:9px;border-radius:5px 5px 0 0;background:currentColor}
 .gl.r::before{left:auto;right:-5px}
-.gate.fx{height:calc(var(--vu,1vh)*290)}
+.gate.fx{height:calc(var(--vu,1vh)*240)}
 .gate.fx .gate-pin{position:sticky;top:0}
 .gate.fx .gl path{stroke-dasharray:1;stroke-dashoffset:1}
 /* before you go */
@@ -274,6 +279,8 @@ html:not(.js) .bk-js{display:none}
 .time[aria-pressed=true] small{color:#d5e6e2}
 .time:disabled{opacity:.5;cursor:not-allowed}
 .ppl{display:grid;border-top:1px solid var(--line-2)}
+.who-note{margin-top:10px;font-size:14px;color:var(--soft)}
+.who-note[hidden]{display:none}
 .prow{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:8px 0;border-bottom:1px solid var(--line)}
 .prow b{font-weight:700;margin-right:10px}
 .prow span{font-size:15px;color:var(--soft)}
@@ -312,7 +319,11 @@ html:not(.js) .bk-js{display:none}
 .qs details p{padding:0 0 22px;color:var(--body);max-width:36em;text-wrap:pretty}
 /* where we meet */
 .vs{background:var(--moss);color:var(--stone);padding:clamp(56px,5.2vw,80px) 0}
-.visit-g{display:grid;grid-template-columns:minmax(0,1.25fr) repeat(2,minmax(0,.8fr));gap:clamp(24px,4.4vw,72px);max-width:1160px;margin:0 auto;align-items:start}
+.visit-g{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:clamp(28px,4.4vw,72px);max-width:1160px;margin:0 auto;align-items:center}
+.vs-ph{aspect-ratio:4/3;border-radius:4px;overflow:hidden;background:#2c3a32}
+.vs-ph img{width:100%;height:100%;object-fit:cover}
+.vs-r{display:grid;gap:clamp(26px,2.8vw,40px)}
+.vs-2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,3vw,48px);align-items:start}
 .vs .lab{color:var(--haint)}
 .vs .cap{margin-top:14px;font-size:clamp(30px,3.1vw,46px)}
 .vs-p{margin-top:16px;max-width:29em;color:#e6dfcf;text-wrap:pretty}
@@ -382,9 +393,10 @@ html:not(.js) .bk-js{display:none}
   .hr{justify-content:flex-start;padding-bottom:24px}
   .hr-in{flex:1;justify-content:center;padding:28px 0 32px}
   .hr h1{font-size:clamp(46px,14.6vw,64px)}
-  .hr::before{background:radial-gradient(ellipse 100% 46% at 50% 40%,rgba(24,36,29,.55),rgba(24,36,29,0) 75%),linear-gradient(180deg,rgba(24,36,29,.6) 0,rgba(24,36,29,0) 22%),rgba(62,90,69,.5)}
+  .hr::before{background:radial-gradient(ellipse 110% 46% at 50% 40%,rgba(24,36,29,.68),rgba(24,36,29,0) 78%),linear-gradient(180deg,rgba(24,36,29,.7) 0,rgba(24,36,29,0) 24%),rgba(62,90,69,.36)}
   .next{position:static;width:100%;max-width:440px}
   .mnav-ph{display:none}
+  .mnav .btn{margin-top:auto}
   .mnav ul{max-width:620px}
   .mnav-x{background:transparent}
   .mp-view{height:auto;display:flex;flex-direction:column}
@@ -393,24 +405,26 @@ html:not(.js) .bk-js{display:none}
   .mp-head .cap{padding-left:.14em}
   .mp-facts{justify-content:center;margin-top:16px;font-size:11px;letter-spacing:.16em}
   .mp-facts span+span::before{margin:0 8px}
-  .mp-stage{position:relative;inset:auto;height:clamp(400px,calc(var(--vu,1vh)*56),520px);overflow:hidden;overflow:clip}
+  .mp-stage{position:relative;inset:auto;height:clamp(480px,calc(var(--vu,1vh)*64),580px);overflow:hidden;overflow:clip}
+  .sp-list{display:none}
   .mp-tabs{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:22px;border:0;background:var(--card);box-shadow:inset 0 0 0 1px var(--line-2);border-radius:3px;overflow:hidden}
-  .mp-tab{justify-content:center;text-align:center;min-height:58px;padding:6px 8px;border:0;color:var(--iron);opacity:1;font-family:var(--sans);font-size:10.5px;font-weight:700;letter-spacing:.14em;line-height:1.4;text-transform:uppercase}
+  .mp-tab{justify-content:center;text-align:center;min-height:58px;padding:6px 8px;border:0;color:var(--iron);opacity:1;font-family:var(--sans);font-size:11px;font-weight:700;letter-spacing:.12em;line-height:1.4;text-transform:uppercase}
   .mp-tab::before{display:none}
   .mp-tab+.mp-tab{box-shadow:-1px 0 0 var(--line-2)}
   .mp-tab[aria-selected=true]{background:var(--moss);color:var(--stone);box-shadow:none;font-weight:700}
   .mp-compass,.m-lbl-m{display:none}
-  .mp-panel{top:auto;left:0;right:0;bottom:0;width:auto;max-height:78%;transform:translateY(102%);border-radius:10px 10px 0 0;box-shadow:0 -24px 50px -30px rgba(10,16,12,.7)}
-  .sp-bar{min-height:48px;padding-left:20px;border-radius:10px 10px 0 0}
-  .sp-body{display:grid;grid-template-columns:108px minmax(0,1fr);gap:0 16px;align-items:start;padding:18px 20px 4px}
+  .mp-panel{top:auto;left:0;right:0;bottom:0;width:auto;max-height:62%;transform:translateY(102%);border-radius:10px 10px 0 0;box-shadow:0 -24px 50px -30px rgba(10,16,12,.7)}
+  .sp-bar{min-height:44px;padding-left:20px;border-radius:10px 10px 0 0}
+  .sp-body{display:grid;grid-template-columns:96px minmax(0,1fr);gap:0 16px;align-items:start;padding:14px 20px 2px}
   .sp-ph{aspect-ratio:1;margin:0}
   .sp-ph[hidden]+.sp-tx{grid-column:1/-1}
   .sp-body h3{font-size:25px;margin-top:4px}
   .sp-body p.sp-p{font-size:15.5px;line-height:1.5;margin-top:6px}
-  .sp-nav{padding:8px 20px 14px}
+  .sp-nav{padding:4px 20px 10px}
   .sp-nav button{width:44px;height:44px}
   .mp-data{grid-template-columns:1fr}
   .wk-g{grid-template-columns:1fr;max-width:520px;margin:0 auto}
+  @media (min-width:700px){.wk-g{grid-template-columns:repeat(3,minmax(0,1fr));max-width:none;gap:14px}.wk-t{padding:18px 16px 16px}.wk-t h3{font-size:25px}.wk-d{font-size:15px}.wk-s{grid-template-columns:1fr;gap:0;padding-top:14px}.wk-s div{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding-top:8px;margin-top:6px}.wk-s dd{font-size:19px}}
   .wk-ph{aspect-ratio:16/10}
   .gate-iron{width:min(96vw,calc(calc(var(--vu,1vh)*50)*600/640));bottom:60px}
   .gate-t{top:84px}
@@ -425,8 +439,7 @@ html:not(.js) .bk-js{display:none}
   .sum{position:static}
   .faq-g .sec-head{text-align:center}
   .faq-g .sec-head .cap{padding-left:.14em}
-  .visit-g{grid-template-columns:1fr 1fr}
-  .visit-g>div:first-child{grid-column:1/-1}
+  .visit-g{grid-template-columns:1fr;max-width:560px}
   .ftr-g{grid-template-columns:1fr 1fr}
   .ftr-g>div:first-child{grid-column:1/-1}
 }
@@ -444,7 +457,7 @@ html:not(.js) .bk-js{display:none}
   .gd-m{width:60px;height:60px;font-size:31px}
   .dates{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;padding:2px 40px 8px 2px;margin:0 calc(var(--pad)*-1) 0 -2px;-webkit-mask-image:linear-gradient(90deg,#000 84%,transparent);mask-image:linear-gradient(90deg,#000 84%,transparent)}
   .date{flex:none;width:70px;scroll-snap-align:start}
-  .visit-g,.ftr-g{grid-template-columns:1fr}
+  .visit-g,.ftr-g,.vs-2{grid-template-columns:1fr}
   .mnav li a{font-size:30px}
 }
 @media (prefers-reduced-motion:reduce){
@@ -528,18 +541,18 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
     <li><a href="#visit" data-close>Meeting point <span>And contact</span></a></li>
   </ul>
   <a class="btn" href="#book" data-close>Book a walk <svg aria-hidden="true"><use href="#arr"/></svg></a>
-  <div class="mnav-ph" aria-hidden="true"><img src="img/scrollwork/row-1000.webp" srcset="img/scrollwork/row-1000.webp 1000w, img/scrollwork/row-2400.webp 2400w" sizes="46vw" width="2400" height="1600" alt="" loading="lazy"></div>
+  <div class="mnav-ph" aria-hidden="true"><img src="img/scrollwork/street-1000.webp" srcset="img/scrollwork/street-1000.webp 1000w, img/scrollwork/street-1600.webp 1600w" sizes="46vw" width="1600" height="2000" alt="" loading="lazy"></div>
 </div>
 
 <main id="main">
 <section class="hr" id="top">
   <picture>
-    <source media="(max-width:700px)" srcset="img/scrollwork/roofs-p-900.webp">
-    <img class="hr-bg" src="img/scrollwork/roofs-1600.webp" srcset="img/scrollwork/roofs-640.webp 640w, img/scrollwork/roofs-1100.webp 1100w, img/scrollwork/roofs-1600.webp 1600w, img/scrollwork/roofs-2400.webp 2400w" sizes="100vw" width="2400" height="1350" alt="Rooftops and tree-lined streets of the old city, seen from above" fetchpriority="high">
+    <source media="(max-width:700px)" srcset="img/scrollwork/above-p-900.webp">
+    <img class="hr-bg" src="img/scrollwork/above-1600.webp" srcset="img/scrollwork/above-640.webp 640w, img/scrollwork/above-1100.webp 1100w, img/scrollwork/above-1600.webp 1600w, img/scrollwork/above-2400.webp 2400w" sizes="100vw" width="2400" height="1349" alt="Old brick storefronts and palmetto trees along a downtown street, seen from above" fetchpriority="high">
   </picture>
   <div class="hr-in">
     <p class="lab">In the heart of</p>
-    <h1>The Old City</h1>
+    <h1><span class="vh">Scrollwork walking tours in </span>The Old City</h1>
     <p class="hr-sub">Small-group walking tours. Twelve people, no headsets.</p>
     <a class="btn-o" href="#map">Explore the map</a>
   </div>
@@ -607,6 +620,7 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
           <p class="sp-w" data-sp-w>Gates and Gardens</p>
           <h3 id="sp-h" tabindex="-1" data-sp-h>The first gate</h3>
           <p class="sp-p" data-sp-p></p>
+          <ol class="sp-list" data-sp-list aria-label="Stops on this walk"></ol>
         </div>
       </div>
       <div class="sp-nav"><button type="button" aria-label="Previous stop" data-prev><svg aria-hidden="true"><use href="#arr"/></svg></button><button type="button" aria-label="Next stop" data-next-stop><svg aria-hidden="true"><use href="#arr"/></svg></button><a href="#book" data-sp-book>Book this walk</a></div>
@@ -629,14 +643,14 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
         <li data-xy="500,690" data-img="lantern-800" data-alt="A wall lantern glowing at night"><b>The first lamp</b><span>Same bench as the morning walk, under the first gas lamp of the night. The street already looks like a different place.</span></li>
         <li data-xy="640,560" data-img="alley-800" data-alt="A narrow alley lit by one lantern"><b>The lamplit alley</b><span>Barely wide enough for two. The alley that gave this walk its name.</span></li>
         <li data-xy="780,430" data-img="steeple-1000" data-alt="A white church steeple above a street of old storefronts"><b>The steeple that rings late</b><span>The bell is said to ring at hours nobody set. Calvin has the newspaper clippings.</span></li>
-        <li data-xy="640,430" data-img="doors-1100" data-set="doors" data-alt="A white house with a red double door at the top of stone steps"><b>The house with two doors</b><span>One for the family and one for everyone else. A story about who used which, and why the second door was bricked up.</span></li>
+        <li data-xy="640,430" data-img="doors-1100" data-set="doors" data-alt="A dark front door between two lit lanterns on a white house"><b>The house with two doors</b><span>One for the family and one for everyone else. A story about who used which, and why the second door was bricked up.</span></li>
         <li data-xy="500,300" data-img="court-1100" data-set="court" data-alt="A small courtyard at dusk with string lights, plants and a bench"><b>The courtyard</b><span>We finish here with cider or hot chocolate, and answer every question you saved up.</span></li>
       </ol>
     </section>
     <section data-walk="water" data-d="M500 690L500 560L920 560L917 650Q910 745 868 800L905 880">
       <h3>Sundown on the Water</h3>
       <ol>
-        <li data-xy="500,690" data-img="row-1000" data-alt="Pastel townhouses behind palmetto trees"><b>The blue bench</b><span>We head for the water while the light is still high, past the painted row.</span></li>
+        <li data-xy="500,690" data-img="bench-1100" data-set="bench" data-alt="An iron bench on a brick sidewalk beside pots of flowers"><b>The blue bench</b><span>We head for the water while the light is still high, past the painted row.</span></li>
         <li data-xy="640,560" data-img="wharf-1100" data-set="wharf" data-alt="A cobblestone street under old trees"><b>The old wharf street</b><span>Where carriages still turn and the warehouses once held rice and cotton. Now they mostly smell of dinner.</span></li>
         <li data-xy="920,560" data-img="harbor-1100" data-set="harbor" data-alt="A wooden walkway along the harbor in low evening sun"><b>The harbor wall</b><span>Our longest stop, looking out over the harbor while the light goes gold. Bring a layer; the wind picks up here.</span></li>
         <li data-xy="905,880" data-img="marsh-800" data-alt="A boardwalk over the salt marsh at sunset"><b>The marsh boardwalk</b><span>The end of the walk, right as the sky turns. Stay as long as you like.</span></li>
@@ -690,7 +704,7 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
   <div class="gate-pin">
     <img class="gate-ph" src="img/scrollwork/garden-1200.webp" srcset="img/scrollwork/garden-1200.webp 1200w, img/scrollwork/garden-2000.webp 2000w" sizes="100vw" width="2000" height="1333" alt="A brick path between flower beds leading to a stone fountain under old trees" loading="lazy">
     <div class="gate-t">
-      <p class="lab">The ironwork walk</p>
+      <p class="lab">Gates and Gardens</p>
       <h2 id="gate-h">Some gardens you only see through the bars</h2>
       <div class="gate-more">
         <p>Two of them open for us on weekday mornings.</p>
@@ -712,7 +726,7 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
       <div class="kn-c"><h3>Rain</h3><p>We walk in light rain and bring spare umbrellas. Lightning or heavy storms, we move you to another day or refund you in full.</p></div>
       <div class="kn-c"><h3>Kids</h3><p>Welcome on every walk. Under 6 walk free, 6 to 12 are half price. Strollers are fine on Sundown, harder on the other two.</p></div>
       <div class="kn-c"><h3>Access</h3><p>Sundown is step-free start to finish. The other walks have two short stretches of uneven brick. Tell us when you book and we will plan around it.</p></div>
-      <div class="kn-c"><h3>Water and stops</h3><p>Every walk has a shaded sit-down stop halfway. Bring water in summer; we carry extra.</p></div>
+      <div class="kn-c"><h3>Water and stops</h3><p>Every walk has a shaded sit-down stop. Bring water in summer; we carry extra.</p></div>
       <div class="kn-c"><h3>Dogs</h3><p>Leashed, friendly dogs are welcome on the morning and sundown walks. The lantern walk goes through two private courtyards, so no dogs there.</p></div>
     </div>
   </div>
@@ -728,7 +742,7 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
       <article class="gd-c fu">
         <span class="gd-m" aria-hidden="true">J</span>
         <h3>June</h3>
-        <p class="lab">Founder, leads Gates and Gardens</p>
+        <p class="lab">Founder, leads the morning and sundown walks</p>
         <p class="gd-p">Grew up four blocks from where the morning walk starts. Spent ten years restoring ironwork before she started talking about it for a living.</p>
         <blockquote>&ldquo;Every gate on this walk was made by a person with a name. I try to say all of them.&rdquo;</blockquote>
       </article>
@@ -741,7 +755,7 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
       </article>
     </div>
     <div class="pv dk fu">
-      <div class="pv-ph"><img src="img/scrollwork/gate2-800.webp" srcset="img/scrollwork/gate2-800.webp 800w, img/scrollwork/gate2-1600.webp 1600w" sizes="(max-width:900px) 92vw, 36vw" width="1600" height="3647" alt="A tall wrought iron gate set in an ivy-covered arch, a garden path beyond" loading="lazy" style="object-position:50% 40%"></div>
+      <div class="pv-ph"><img src="img/scrollwork/friends-1100.webp" srcset="img/scrollwork/friends-640.webp 640w, img/scrollwork/friends-1100.webp 1100w, img/scrollwork/friends-1600.webp 1600w" sizes="(max-width:900px) 92vw, 36vw" width="1600" height="1200" alt="Two friends laughing as they walk arm in arm past an old stone building" loading="lazy" style="object-position:50% 30%"></div>
       <div class="pv-t">
         <p class="lab">Private walks</p>
         <h3>A walk just for your group</h3>
@@ -783,6 +797,7 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
             <div class="prow"><div><b>Adults</b><span>13 and up</span></div><div class="step"><button type="button" aria-label="Fewer adults" data-dec="a">&minus;</button><output data-n="a">2</output><button type="button" aria-label="More adults" data-inc="a">+</button></div></div>
             <div class="prow"><div><b>Kids 6 to 12</b><span>Half price</span></div><div class="step"><button type="button" aria-label="Fewer kids 6 to 12" data-dec="k">&minus;</button><output data-n="k">0</output><button type="button" aria-label="More kids 6 to 12" data-inc="k">+</button></div></div>
             <div class="prow"><div><b>Under 6</b><span>Free</span></div><div class="step"><button type="button" aria-label="Fewer kids under 6" data-dec="t">&minus;</button><output data-n="t">0</output><button type="button" aria-label="More kids under 6" data-inc="t">+</button></div></div>
+            <p class="who-note" data-who-note hidden>That is every spot left at this time.</p>
           </div>
         </fieldset>
       </div>
@@ -812,7 +827,7 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
         <p class="qa-more">Something else? Call or text <a href="tel:+18435550167">(843) 555-0167</a>.</p>
       </div>
       <div class="qs fu">
-        <details><summary>How far do we actually walk? <i aria-hidden="true"></i></summary><p>Between one and one and a half miles, spread over about ninety minutes, with a sit-down stop halfway. Most of the time is spent standing still and looking up.</p></details>
+        <details><summary>How far do we actually walk? <i aria-hidden="true"></i></summary><p>Between one and one and a half miles, spread over 75 to 90 minutes, with a sit-down stop along the way. Most of the time is spent standing still and looking up.</p></details>
         <details><summary>Is the Lantern Walk scary? <i aria-hidden="true"></i></summary><p>No. It is about the city at night and the stories that stuck to certain houses. Kids who like a spooky story love it; nobody jumps out at you.</p></details>
         <details><summary>Can I book for today? <i aria-hidden="true"></i></summary><p>Yes, until an hour before the start, as long as spots are left. After that, call or text and we will tell you honestly if there is room.</p></details>
         <details><summary>What if I'm running late? <i aria-hidden="true"></i></summary><p>Text the number on your confirmation. We wait five minutes, then send you a pin for where the group is so you can catch up.</p></details>
@@ -825,11 +840,14 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
 <section class="vs dk" id="visit" aria-labelledby="v-h">
   <div class="wrap">
     <div class="visit-g">
+      <div class="vs-ph fu"><img src="img/scrollwork/roofs-1100.webp" srcset="img/scrollwork/roofs-640.webp 640w, img/scrollwork/roofs-1100.webp 1100w, img/scrollwork/roofs-1600.webp 1600w" sizes="(max-width:900px) 92vw, 40vw" width="1600" height="900" alt="Rooftops and tree-lined streets of the old city, seen from above" loading="lazy"></div>
+      <div class="vs-r">
       <div class="fu">
         <p class="lab">Meeting point</p>
         <h2 class="cap" id="v-h">Where we meet</h2>
         <p class="vs-p">Every walk starts at the same spot downtown, a short walk from the harbor, beside a bench with a small blue Scrollwork sign. The exact pin comes with your confirmation.</p>
       </div>
+      <div class="vs-2">
       <div class="fu">
         <h3>Schedule</h3>
         <ul class="sched">
@@ -844,6 +862,8 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
         <a href="tel:+18435550167">(843) 555-0167</a>
         <a href="mailto:walks@scrollwork.example">walks@scrollwork.example</a>
         <p>Texts are answered between walks, usually within the hour.</p>
+      </div>
+      </div>
       </div>
     </div>
   </div>
@@ -873,7 +893,7 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
     <svg class="ftr-orn" viewBox="0 0 1200 70" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path d="M0 35h220c26 0 32-26 10-26-16 0-16 20 0 20 40 0 56-22 98-22s36 40 72 40 34-36 70-36 50 22 90 22c16 0 16-20 0-20-22 0-16 26 10 26h260c26 0 32-26 10-26-16 0-16 20 0 20 40 0 56-22 98-22s36 40 72 40 34-36 70-36 50 22 90 22"/></svg>
     <div class="ftr-note">
       <p>Scrollwork Walks is an example site, designed and built by <a href="../index.html">Site Seen Studio</a>.</p>
-      <p>Photos from Unsplash and Pexels: John Hill, Alonso Angulo, Tanner Kohler, Arthur, Lyubov Rogozina.</p>
+      <p>Photos from Unsplash and Pexels: John Hill, Tanner Kohler, Arthur, Lyubov Rogozina, Omri D. Cohen, Trent Palmer, Vitaly Gariev, Leo Heisenberg, Cody Silver.</p>
     </div>
   </div>
 </footer>
@@ -911,19 +931,19 @@ var state={walk:'gates',date:null,time:null,a:2,k:0,t:0};
 var DN=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'],MN=['January','February','March','April','May','June','July','August','September','October','November','December'];
 function atOf(dt,t){var m=t.match(/(\d+):(\d+) (AM|PM)/),h=+m[1]%12+(m[3]==='PM'?12:0);return new Date(dt.getFullYear(),dt.getMonth(),dt.getDate(),h,+m[2])}
 function open(dt,t){return atOf(dt,t)-new Date()>3600000}
-function left(dt,t){var s=dt.getDate()*7+dt.getMonth()*3+t.length+state.walk.length;return [12,9,4,7,2,11,6,0,8,5][s%10]}
+function left(dt,t){var s=dt.getDate()*7+dt.getMonth()*3+t.length+state.walk.length;return [12,9,6,7,5,11,6,0,8,5][s%10]}
 function renderDates(){var box=$('[data-dates]'),w=W[state.walk],h='',now=new Date();box.innerHTML='';var first=null;
  for(var i=0;i<14;i++){var dt=new Date(now.getFullYear(),now.getMonth(),now.getDate()+i),ok=w.days.indexOf(dt.getDay())>-1&&w.times.some(function(t){return open(dt,t)});
   var b=d.createElement('button');b.type='button';b.className='date';b.disabled=!ok;b.setAttribute('aria-pressed','false');b._d=dt;
   b.setAttribute('aria-label',DN[dt.getDay()]+' '+MN[dt.getMonth()]+' '+dt.getDate()+(ok?'':', no walk'));
-  b.innerHTML='<small>'+(i===0?'Today':DN[dt.getDay()])+'</small><b>'+dt.getDate()+'</b><i>'+(ok?MN[dt.getMonth()].slice(0,3):(w.days.indexOf(dt.getDay())>-1?'Closed':'No walk'))+'</i>';
+  b.innerHTML='<small>'+(i===0?'Today':DN[dt.getDay()])+'</small><b>'+dt.getDate()+'</b><i>'+(ok?MN[dt.getMonth()].slice(0,3):(w.days.indexOf(dt.getDay())>-1?'Too late':'No walk'))+'</i>';
   b.addEventListener('click',function(){state.date=this._d;state.time=null;$$('.date',box).forEach(function(x){x.setAttribute('aria-pressed',x===this?'true':'false')},this);renderTimes();sum()});
   box.appendChild(b);if(ok&&!first)first=b}
  if(first){state.date=first._d;first.setAttribute('aria-pressed','true')}
  $('[data-month]').textContent=MN[(state.date||now).getMonth()];renderTimes()}
 function renderTimes(){var box=$('[data-times]'),w=W[state.walk];box.innerHTML='';if(!state.date)return;
  w.times.forEach(function(t,i){var op=open(state.date,t),n=op?left(state.date,t):0,b=d.createElement('button');b.type='button';b.className='time';b.disabled=n===0;b.setAttribute('aria-pressed','false');
-  var lab=!op?'Closed':(n===0?'Full':n+' spots left');b.setAttribute('aria-label',t+', '+lab);b.innerHTML=t+'<small>'+lab+'</small>';b._t=t;b._n=n;
+  var lab=!op?'Booking closed':(n===0?'Full':n+' spots left');b.setAttribute('aria-label',t+', '+lab);b.innerHTML=t+'<small>'+lab+'</small>';b._t=t;b._n=n;
   b.addEventListener('click',function(){state.time=this._t;state.left=this._n;$$('.time',box).forEach(function(x){x.setAttribute('aria-pressed',x===this?'true':'false')},this);sum()});box.appendChild(b)});
  var firstOk=$$('.time:not(:disabled)',box)[0];if(firstOk)firstOk.click();else{state.time=null;sum()}}
 function sum(){var w=W[state.walk],ppl=state.a+state.k+state.t,tot=state.a*w.price+state.k*w.price/2;
@@ -933,6 +953,7 @@ function sum(){var w=W[state.walk],ppl=state.a+state.k+state.t,tot=state.a*w.pri
  var lf=state.time?state.left:0;$('[data-s-left]').textContent=state.time?lf:'-';
  $('[data-s-tot]').textContent='$'+(tot%1?tot.toFixed(2):tot);
  ['a','k','t'].forEach(function(k){$('[data-n="'+k+'"]').textContent=state[k];$('[data-dec="'+k+'"]').disabled=state[k]===(k==='a'?1:0);$('[data-inc="'+k+'"]').disabled=ppl>=Math.min(12,lf||12)});
+ var nt=$('[data-who-note]');if(nt)nt.hidden=!(state.time&&ppl>=lf&&lf<12);
  $('[data-status]').textContent=$('[data-s-who]').textContent+', total '+$('[data-s-tot]').textContent+(state.time?', '+lf+' spots left':'');
  var r=$('[data-reserve]');r.disabled=!(state.time&&ppl<=lf);r.innerHTML=(ppl>lf&&state.time?'Only '+lf+' spots left':'Reserve '+(ppl===1?'1 spot':ppl+' spots'))+' <svg aria-hidden="true"><use href="#arr"/></svg>'}
 $$('input[name=walk]').forEach(function(r){r.addEventListener('change',function(){state.walk=r.value;renderDates();sum()})});
@@ -947,9 +968,9 @@ renderDates();sum();
  var mp=$('[data-map]'),view=$('.mp-view',mp),stage=$('.mp-stage',mp),svg=$('[data-svg]'),city=$('[data-city]'),rt=$('[data-rt]'),rtg=$('[data-rt-g]'),stopsEl=$('[data-stops]'),move=$('[data-move]'),panel=$('[data-panel]'),tabs=$$('[data-tab]');
  var R={};$$('[data-walk]').forEach(function(s){R[s.getAttribute('data-walk')]={d:s.getAttribute('data-d'),stops:$$('li',s).map(function(li){var xy=li.getAttribute('data-xy').split(',');return{x:+xy[0],y:+xy[1],h:$('b',li).textContent,p:$('span',li).textContent,img:li.getAttribute('data-img'),set:li.getAttribute('data-set'),alt:li.getAttribute('data-alt')||''}})}});
  var cur='gates',si=-1,btns=[],seen=false,lastStop=null,mq=window.matchMedia('(max-width:900px)');
- function setVB(){var vb='0 0 1600 1000';if(mq.matches){var a=stage.clientWidth/(stage.clientHeight||1);if(a<=1)vb='280 110 740 920';else{var w=Math.round(700*a);vb=Math.round(655-w/2)+' 225 '+w+' 700'}}svg.setAttribute('viewBox',vb)}
+ function setVB(){var vb='0 0 1600 1000';if(mq.matches){var a=stage.clientWidth/(stage.clientHeight||1);if(a<=1){var h=Math.round(680/a);vb='317 '+Math.round(572-h/2)+' 680 '+h}else{var w=Math.round(700*a);vb=Math.round(655-w/2)+' 225 '+w+' 700'}}svg.setAttribute('viewBox',vb)}
  function place(){var m=city.getScreenCTM(),o=move.getBoundingClientRect();if(!m)return;R[cur].stops.forEach(function(s,i){if(!btns[i])return;var p=svg.createSVGPoint();p.x=s.x;p.y=s.y;p=p.matrixTransform(m);btns[i]._y=p.y-o.top;btns[i].style.left=(p.x-o.left).toFixed(1)+'px';btns[i].style.top=btns[i]._y.toFixed(1)+'px'})}
- function build(){var st=R[cur].stops;stopsEl.innerHTML='';btns=st.map(function(s,i){var b=d.createElement('button');b.type='button';b.className='mp-stop';b.setAttribute('aria-label','Stop '+(i+1)+': '+s.h);b.setAttribute('aria-pressed','false');b.innerHTML='<i></i>'+(i===0?'<b>Start</b>':'');if(!reduce)b.style.transitionDelay=(.2+i/(st.length-1)*1.3).toFixed(2)+'s';b.addEventListener('click',function(){openStop(i,true)});stopsEl.appendChild(b);return b});place()}
+ function build(){var st=R[cur].stops;stopsEl.innerHTML='';btns=st.map(function(s,i){var b=d.createElement('button');b.type='button';b.className='mp-stop';b.setAttribute('aria-label','Stop '+(i+1)+': '+s.h);b.setAttribute('aria-pressed','false');b.innerHTML='<i>'+(i+1)+'</i>'+(i===0?'<b>Start</b>':i===st.length-1?'<b>End</b>':'');if(!reduce)b.style.transitionDelay=(.2+i/(st.length-1)*1.3).toFixed(2)+'s';b.addEventListener('click',function(){openStop(i,true)});stopsEl.appendChild(b);return b});var ol=$('[data-sp-list]');ol.innerHTML='';st.forEach(function(s,i){var li=d.createElement('li'),bt=d.createElement('button');bt.type='button';bt.innerHTML='<i>'+(i+1)+'</i><span></span>';bt.lastChild.textContent=s.h;bt.addEventListener('click',function(){openStop(i)});li.appendChild(bt);ol.appendChild(li)});place()}
  function draw(){var w=R[cur];rt.setAttribute('d',w.d);rtg.setAttribute('d',w.d);build();
   $('[data-facts]').innerHTML=[W[cur].len,W[cur].mi,w.stops.length+' stops','$'+W[cur].price].map(function(t){return '<span>'+t+'</span>'}).join('');
   if(!seen)return;
@@ -964,6 +985,7 @@ renderDates();sum();
   btns.forEach(function(b,i){b.setAttribute('aria-pressed',i===n?'true':'false')});
   var img=$('[data-sp-img]'),box=img.parentNode;box.hidden=!s.img;if(s.img){var b='img/scrollwork/'+s.set;if(s.set){img.sizes='(max-width:900px) 108px, 430px';img.srcset=b+'-640.webp 640w, '+b+'-1100.webp 1100w, '+b+'-1600.webp 1600w'}else{img.removeAttribute('srcset');img.removeAttribute('sizes')}img.src='img/scrollwork/'+s.img+'.webp';img.alt=s.alt}
   $('[data-sp-n]').textContent='Stop '+(n+1)+' of '+st.length;$('[data-sp-w]').textContent=W[cur].name;$('[data-sp-h]').textContent=s.h;$('[data-sp-p]').textContent=s.p;
+  $$('[data-sp-list] button').forEach(function(x,i){if(i===n)x.setAttribute('aria-current','true');else x.removeAttribute('aria-current')});
   mp.classList.add('open');panel.removeAttribute('inert');pan();
   if(focus)setTimeout(function(){try{$('[data-sp-h]').focus({preventScroll:true})}catch(e){}},90)}
  function closeStop(back){if(!mp.classList.contains('open'))return;mp.classList.remove('open');panel.setAttribute('inert','');btns.forEach(function(b){b.setAttribute('aria-pressed','false')});si=-1;pan();

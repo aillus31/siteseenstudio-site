@@ -26,7 +26,7 @@
   --ink:#14201f;--soft:#56605d;--teal:#1d3734;--teal-2:#264743;--on-teal:#f1ebe1;--on-teal-soft:#b9c7c2;
   --sun:#e07a34;--sun-ink:#a74a14;--rose:#c4473d;
   --name:"Oswald","Arial Narrow","Helvetica Neue",Impact,sans-serif;--disp:"Familjen Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;--sans:"Familjen Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --pad:clamp(20px,4vw,60px);--max:1480px;
+  --pad:clamp(20px,4vw,60px);--max:1480px;--sec:clamp(72px,8.6vw,128px);
   --arrive:cubic-bezier(.16,1,.3,1);
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -45,25 +45,13 @@ button{cursor:pointer}
 :focus-visible{outline:2px solid var(--sun);outline-offset:3px}
 .wrap{max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
 .tn{font-variant-numeric:tabular-nums}
-.kick{font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:500}
-.disp{font-family:var(--disp);font-weight:400}
+.kick{font-size:15px;font-weight:500;color:var(--soft);text-transform:lowercase}
 h2{font-family:var(--sans);font-weight:500;font-size:clamp(36px,4.7vw,70px);line-height:1;letter-spacing:-.035em;text-transform:lowercase;text-wrap:balance}
-h2 em{font-style:normal;color:var(--sun-ink)}
-.ondark h2 em{color:var(--sun)}
-.sec-head{display:flex;justify-content:space-between;align-items:baseline;gap:20px;border-top:1px solid var(--line-2);padding-top:16px;margin-bottom:clamp(36px,5vw,72px)}
-.ondark .sec-head{border-color:rgba(241,235,225,.3)}
-.sec-head .n{font-family:var(--disp);font-size:20px;letter-spacing:.04em}
 
 /* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 26px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);text-decoration:none;font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;border-radius:0;transition:background .3s,color .3s,border-color .3s}
-.btn:hover{background:transparent;color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 28px;border:1px solid var(--ink);background:var(--ink);color:var(--paper);text-decoration:none;font-size:16px;font-weight:500;line-height:1.2;border-radius:0;white-space:nowrap;transition:background .3s,color .3s,border-color .3s}
 .btn.sun{background:var(--sun);border-color:var(--sun);color:var(--ink)}
-.btn.sun:hover{background:#ec8b47;border-color:#ec8b47;color:var(--ink)}
-.btn.ghost{background:transparent;color:var(--ink)}
-.btn.ghost:hover{background:var(--ink);color:var(--paper)}
-.btn.line{background:transparent;color:var(--paper);border-color:rgba(241,235,225,.75)}
-.btn.line:hover{background:var(--paper);color:var(--ink)}
-.txt{display:inline-flex;align-items:center;min-height:44px;font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;text-decoration:none;border-bottom:1px solid currentColor;padding-top:2px}
+.txt{display:inline-flex;align-items:center;min-height:44px;background:none;border:0;padding:0;font-size:16px;font-weight:500;color:inherit;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:5px;transition:color .25s}
 
 /* example strip */
 .bar{background:#0f1716;color:#b9c2bf;font-size:13px;line-height:1.25;position:relative;z-index:60}
@@ -81,7 +69,7 @@ h2 em{font-style:normal;color:var(--sun-ink)}
 .nav a::after{content:"";position:absolute;left:12px;right:12px;bottom:9px;height:2px;background:var(--sun);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--arrive)}
 .nav a[aria-current]::after{transform:scaleX(1)}
 .logo{font-family:var(--name);font-weight:400;font-size:31px;line-height:1;letter-spacing:.01em;text-transform:uppercase;text-decoration:none;display:inline-flex;align-items:center;min-height:44px}
-.menu-b{display:none;align-items:center;min-height:44px;padding:0;background:none;border:0;font-size:16px;font-weight:500;pointer-events:auto}
+.menu-b{display:none;align-items:center;min-height:44px;min-width:44px;padding:0;background:none;border:0;font-size:16px;font-weight:500;pointer-events:auto}
 .menu-b span{border-bottom:2px solid currentColor;padding-bottom:2px}
 html:not(.js) .menu-b{display:none!important}
 
@@ -116,10 +104,17 @@ html:not(.js) .menu-b{display:none!important}
 @media (hover:hover) and (pointer:fine){
   .nav a:hover::after{transform:scaleX(1)}
   .hero-nav a:hover span{border-color:var(--paper)}
-  .piece:hover figure img{transform:scale(1.035)}
-  .hold-l:hover{color:var(--sun-ink)}
+  .signoff nav a:hover span{border-color:var(--ink)}
+  .piece:hover figure img,.look:hover figure img,.person:hover figure img{transform:scale(1.035)}
+  .hold-l:hover,.txt:hover{color:var(--sun-ink)}
+  .tag .txt:hover{color:var(--ink);text-decoration-thickness:2px}
+  .btn:hover{background:transparent;color:var(--ink)}
+  .btn.sun:hover{background:#ec8b47;border-color:#ec8b47;color:var(--ink)}
+  .lb-ctl button:hover{background:var(--paper);color:var(--ink)}
+  .tile-bar button:hover{background:var(--ink);color:var(--paper)}
+  .ft-col a:hover{color:var(--sun)}
 }
-@media (pointer:coarse){.hero-nav a{padding:12px 0}}
+@media (pointer:coarse){.hero-nav a{padding:12px 0}.signoff nav a{padding:11px 0}}
 
 /* intro */
 .intro{padding:clamp(84px,12.5vw,184px) 0 clamp(72px,10vw,150px);text-align:center}
@@ -140,186 +135,197 @@ html:not(.js) .menu-b{display:none!important}
 .piece-cap .pr{font-size:17px;font-weight:500}
 .hold-l{display:inline-flex;align-items:center;min-height:44px;background:none;border:0;padding:0;font-size:15px;color:var(--soft);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px;transition:color .25s}
 
-/* lookbook */
-.lb{background:var(--teal);color:var(--on-teal);padding:clamp(72px,10vw,140px) 0 clamp(64px,8vw,110px);overflow:hidden}
-.lb-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:40px;align-items:end;margin-bottom:clamp(36px,5vw,64px)}
-.lb-head p{max-width:440px;color:var(--on-teal-soft);justify-self:end}
-.lb-track{display:flex;gap:clamp(16px,2vw,28px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:max(var(--pad),calc((100vw - var(--max))/2 + var(--pad)));padding:0 max(var(--pad),calc((100vw - var(--max))/2 + var(--pad)));scrollbar-width:none;overscroll-behavior-x:contain}
+/* the edit: five looks on a rail that slides sideways */
+.lb{background:var(--teal);color:var(--on-teal)}
+.lb-pin{padding:clamp(76px,9.5vw,140px) 0 clamp(60px,7.5vw,110px);overflow:hidden}
+.lb-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:clamp(26px,3.4vw,52px)}
+.lb-head p{max-width:38ch;color:var(--on-teal-soft);font-size:16px;line-height:1.45;text-align:right}
+.lb-track{--side:max(var(--pad),calc((100vw - var(--max))/2 + var(--pad)));display:flex;gap:clamp(14px,1.8vw,26px);overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--side);padding:0 var(--side);scrollbar-width:none;overscroll-behavior-x:contain}
 .lb-track::-webkit-scrollbar{display:none}
 .lb-track:focus-visible{outline-offset:-3px}
-.look{flex:0 0 clamp(270px,30vw,440px);scroll-snap-align:start}
-.look:nth-child(even){margin-top:clamp(28px,5vw,80px)}
+.look{flex:0 0 var(--lw,clamp(260px,29vw,430px));scroll-snap-align:start}
 .look figure{position:relative;aspect-ratio:4/5;overflow:hidden;background:var(--teal-2)}
 .look figure img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--arrive)}
-.look:hover figure img{transform:scale(1.035)}
-.look .no{position:absolute;left:0;top:0;font-family:var(--disp);font-size:26px;line-height:1;padding:10px 14px 8px;background:var(--teal);color:var(--paper)}
-.look-cap{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding-top:16px;border-bottom:1px solid rgba(241,235,225,.22);padding-bottom:16px}
-.look-cap h3{font-family:var(--disp);font-weight:400;font-size:26px;line-height:1.1}
-.look-cap .pr{font-size:15px;font-weight:500;align-self:baseline}
-.look-cap p{grid-column:1/-1;font-size:15px;color:var(--on-teal-soft)}
-.lb-ctl{display:flex;align-items:center;gap:22px;margin-top:clamp(28px,4vw,48px)}
-.lb-ctl button{width:52px;height:52px;display:grid;place-items:center;border:1px solid rgba(241,235,225,.5);background:none;color:var(--on-teal);transition:background .3s,color .3s,opacity .3s}
-.lb-ctl button:hover{background:var(--paper);color:var(--ink)}
+.look .no{position:absolute;left:0;top:0;font-size:15px;font-weight:500;line-height:1;padding:9px 11px;background:var(--teal);color:var(--paper)}
+.look-cap{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding-top:14px}
+.look-cap h3{font-size:19px;font-weight:500;line-height:1.25;letter-spacing:-.01em}
+.look-cap .pr{font-size:17px;font-weight:500}
+.look-cap p{grid-column:1/-1;font-size:15px;line-height:1.4;color:var(--on-teal-soft)}
+.lb-ctl{display:flex;align-items:center;gap:18px;margin-top:clamp(22px,3vw,40px)}
+.lb-ctl button{width:44px;height:44px;display:grid;place-items:center;border:1px solid rgba(241,235,225,.5);background:none;color:var(--on-teal);transition:background .3s,color .3s,opacity .3s}
 .lb-ctl button:disabled{opacity:.3;pointer-events:none}
 .lb-ctl svg{width:16px;height:16px}
 .lb-bar{flex:1;height:1px;background:rgba(241,235,225,.25);position:relative}
-.lb-bar i{position:absolute;left:0;top:-1px;height:3px;background:var(--sun);width:20%;transform-origin:left;transition:left .4s var(--arrive),width .4s}
-.lb-count{font-family:var(--disp);font-size:22px;min-width:70px;text-align:right}
+.lb-bar i{position:absolute;left:0;top:-1px;height:3px;background:var(--sun);width:20%}
+.lb-count{font-size:16px;font-weight:500;min-width:62px;text-align:right}
+html:not(.js) .lb-ctl{display:none}
+/* scroll moment two, on wide screens: the section holds still while the rail slides past */
+.lb.pin{height:calc(var(--vu,1vh)*100 + var(--travel,0px))}
+.lb.pin .lb-pin{position:sticky;top:0;height:calc(var(--vu,1vh)*100);padding:calc(64px + var(--vu,1vh)*3) 0 calc(var(--vu,1vh)*4);display:flex;flex-direction:column;justify-content:center}
+.lb.pin .lb-pin>.wrap{width:100%}
+.lb.pin .lb-head{margin-bottom:calc(var(--vu,1vh)*3.6)}
+.lb.pin .look{--lw:clamp(210px,calc((var(--vu,1vh)*100 - 398px)*.8),30vw)}
+.lb.pin .lb-track{overflow:visible;scroll-snap-type:none;transform:translate3d(var(--tx,0px),0,0);will-change:transform}
+.lb.pin .lb-ctl{margin-top:calc(var(--vu,1vh)*3.4)}
+.lb.pin .lb-ctl button{display:none}
 
-/* the edit */
-.edit{padding:clamp(80px,10vw,150px) 0}
-.ed-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,5vw,80px);align-items:start}
-.ed-intro{margin-top:22px;max-width:460px;color:var(--soft)}
-.rails{margin-top:36px;border-top:1px solid var(--line-2)}
-.rails button{width:100%;display:grid;grid-template-columns:44px 1fr auto;align-items:center;gap:12px;text-align:left;padding:18px 0;background:none;border:0;border-bottom:1px solid var(--line-2);min-height:64px;transition:padding .4s var(--arrive)}
-.rails button::before{content:attr(data-n);font-family:var(--disp);font-size:20px;color:var(--soft)}
-.rails b{font-family:var(--disp);font-weight:400;font-size:30px;line-height:1.1}
-.rails span{font-size:14px;color:var(--soft);text-align:right}
+/* small on purpose: four rails and the floor plan */
+.edit{padding:var(--sec) 0}
+.ed-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,5vw,84px);align-items:center}
+.ed-intro{margin-top:22px;max-width:34ch;color:var(--soft);font-size:18px;line-height:1.5}
+.rails{margin-top:clamp(26px,3vw,40px);border-top:1px solid var(--line-2)}
+.rails button{width:100%;display:grid;grid-template-columns:36px 1fr auto;align-items:baseline;gap:12px;text-align:left;padding:15px 0;background:none;border:0;border-bottom:1px solid var(--line-2);min-height:58px;transition:padding .4s var(--arrive)}
+.rails button::before{content:attr(data-n);font-size:14px;color:var(--soft)}
+.rails b{font-weight:500;font-size:23px;line-height:1.15;letter-spacing:-.02em;text-transform:lowercase}
+.rails span{font-size:15px;color:var(--soft);text-align:right}
 .rails button[aria-selected=true]{padding-left:12px}
-.rails button[aria-selected=true]::before{color:var(--sun-ink)}
-.rails button[aria-selected=true] b{color:var(--sun-ink)}
-.ed-view{position:sticky;top:96px}
+.rails button[aria-selected=true]::before,.rails button[aria-selected=true] b{color:var(--sun-ink)}
 .ed-ph{position:relative;aspect-ratio:3/2;overflow:hidden;background:var(--paper-2)}
 .ed-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .7s,transform 1.2s var(--arrive)}
 .ed-ph img.on{opacity:1;transform:none}
-.ed-plan{display:grid;grid-template-columns:150px 1fr;gap:28px;align-items:start;margin-top:24px}
+.ed-plan{display:grid;grid-template-columns:136px 1fr;gap:28px;align-items:center;margin-top:24px}
 .ed-plan svg{width:100%;height:auto}
 .ed-plan .r{fill:rgba(20,32,31,.14);transition:fill .4s}
 .ed-plan .r.on{fill:var(--sun)}
-.ed-note .where{font-family:var(--disp);font-size:28px;line-height:1.15;margin-bottom:8px}
-.ed-note p{color:var(--soft)}
-.ed-note small{display:block;margin-top:12px;font-size:14px;color:var(--sun-ink);font-weight:500}
+.ed-note .where{font-size:22px;font-weight:500;line-height:1.2;letter-spacing:-.015em;margin-bottom:6px}
+.ed-note p{color:var(--soft);max-width:46ch}
+.ed-note p.where{color:var(--ink)}
+.ed-note small{display:block;margin-top:10px;font-size:15px;color:var(--sun-ink);font-weight:500}
 
 /* fitting room */
-.fit{background:var(--paper-2);padding:clamp(80px,10vw,150px) 0}
-.fit-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,5vw,80px);align-items:start}
-.board{display:grid;grid-template-columns:1fr 1fr;gap:clamp(10px,1.4vw,18px)}
+.fit{background:var(--paper-2);padding:var(--sec) 0}
+.fit-head{margin-bottom:clamp(26px,3.4vw,52px)}
+.fit-head p{margin-top:18px;max-width:54ch;color:var(--soft);font-size:18px;line-height:1.5}
+.fit-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,.44fr);grid-template-areas:"board tag" "hold tag";gap:clamp(22px,2.6vw,36px) clamp(24px,3.4vw,56px);align-items:start}
+.board{grid-area:board;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(8px,1.2vw,18px)}
+.board-nojs{grid-column:1/-1;color:var(--soft)}
+.tag{grid-area:tag}
+.hold{grid-area:hold}
+html:not(.js) .tag,html:not(.js) .hold{display:none}
 .tile{background:var(--card);display:flex;flex-direction:column}
-.tile-ph{position:relative;aspect-ratio:4/5;overflow:hidden;background:#ddd4c5;touch-action:pan-y}
+.tile-ph{position:relative;aspect-ratio:3/4;overflow:hidden;background:#ddd4c5;touch-action:pan-y}
 .tile-ph img,.tile-none{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.tile-kind{position:absolute;z-index:2;left:12px;top:10px;font-size:11px;font-weight:600;letter-spacing:.18em;text-transform:uppercase;background:var(--paper);padding:5px 9px}
-.tile-none{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:20px;text-align:center;color:var(--soft);font-family:var(--disp);font-size:22px;line-height:1.2;background:repeating-linear-gradient(135deg,#e2d9ca 0 1px,transparent 1px 12px)}
-.tile-none svg{width:56px;height:34px}
+.tile-kind{position:absolute;z-index:2;left:0;top:0;font-size:13px;font-weight:500;line-height:1;text-transform:lowercase;background:var(--card);padding:8px 10px}
+.tile-none{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:16px;text-align:center;color:var(--soft);font-size:17px;font-weight:500;line-height:1.25;background:repeating-linear-gradient(135deg,#e2d9ca 0 1px,transparent 1px 12px)}
+.tile-none svg{width:50px;height:30px}
 .out-l{animation:outL .38s var(--arrive) forwards}.out-r{animation:outR .38s var(--arrive) forwards}
 .in-r{animation:inR .5s var(--arrive)}.in-l{animation:inL .5s var(--arrive)}
 @keyframes outL{to{transform:translateX(-30%);opacity:0}}@keyframes outR{to{transform:translateX(30%);opacity:0}}
 @keyframes inR{from{transform:translateX(40%);opacity:0}}@keyframes inL{from{transform:translateX(-40%);opacity:0}}
-.tile-bar{display:grid;grid-template-columns:44px 1fr 44px;align-items:center;gap:4px;padding:6px}
-.tile-bar button{width:44px;height:44px;display:grid;place-items:center;background:none;border:1px solid var(--line);transition:background .25s,color .25s}
-.tile-bar button:hover{background:var(--ink);color:var(--paper)}
+.tile-bar{display:grid;grid-template-columns:40px 1fr 40px;align-items:center;gap:2px;padding:4px}
+.tile-bar button{width:40px;height:44px;display:grid;place-items:center;background:none;border:0;transition:background .25s,color .25s}
 .tile-bar svg{width:14px;height:14px}
-.tile-name{text-align:center;min-width:0}
-.tile-name b{display:block;font-weight:500;font-size:15px;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tile-name span{font-size:13px;color:var(--soft)}
-.tile-dots{display:flex;justify-content:center;gap:5px;margin-top:4px}
+.tile-name{text-align:center;min-width:0;padding:4px 0}
+.tile-name b{display:flex;align-items:center;justify-content:center;min-height:2.4em;font-weight:500;font-size:15px;line-height:1.2}
+.tile-name span{font-size:14px;color:var(--soft)}
+.tile-dots{display:flex;justify-content:center;gap:5px;margin-top:5px}
 .tile-dots i{width:5px;height:5px;border-radius:50%;background:var(--line-2)}
 .tile-dots i.on{background:var(--sun-ink)}
-.fit-intro{margin-top:20px;color:var(--soft);max-width:480px}
-.tag{position:relative;margin-top:32px;background:var(--teal);color:var(--on-teal);padding:26px 26px 22px;clip-path:polygon(0 0,calc(100% - 22px) 0,100% 22px,100% 100%,0 100%)}
-.tag::before{content:"";position:absolute;right:30px;top:12px;width:9px;height:9px;border-radius:50%;background:var(--paper-2)}
-.tag h3{font-family:var(--disp);font-weight:400;font-size:28px;margin-bottom:12px}
-.tag-list li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed rgba(241,235,225,.28);font-size:15px}
-.tag-list li.no{color:var(--on-teal-soft)}
-.tag-tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:14px}
-.tag-tot span{font-size:14px;color:var(--on-teal-soft)}
-.tag-tot b{font-family:var(--disp);font-weight:400;font-size:40px;line-height:1;color:var(--sun)}
-.tag-note{margin-top:12px;font-size:14px;color:var(--on-teal-soft);min-height:2.6em}
-.shuf{margin-top:8px;min-height:44px;background:none;border:0;padding:0;color:var(--on-teal);font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;border-bottom:1px solid currentColor}
-.hold{margin-top:28px;display:grid;gap:22px}
+.tag{position:relative;background:var(--sun);color:var(--ink);padding:34px 26px 20px;clip-path:polygon(0 0,calc(100% - 28px) 0,100% 28px,100% 100%,0 100%)}
+.tag::before{content:"";position:absolute;right:36px;top:15px;width:10px;height:10px;border-radius:50%;background:var(--paper-2)}
+.tag h3{font-size:26px;font-weight:500;letter-spacing:-.02em;line-height:1.1;margin-bottom:12px;text-transform:lowercase}
+.tag-list li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed rgba(20,32,31,.4);font-size:15px;line-height:1.35}
+.tag-tot{display:flex;justify-content:space-between;align-items:baseline;margin-top:16px}
+.tag-tot span{font-size:15px}
+.tag-tot b{font-family:var(--name);font-weight:400;font-size:54px;line-height:1}
+.tag-note{margin-top:12px;font-size:15px;line-height:1.4;min-height:2.8em}
+.tag .txt{margin-top:4px}
+.hold{display:flex;flex-wrap:wrap;gap:20px 28px;align-items:flex-start}
 .hold fieldset,.card fieldset{border:0;padding:0;margin:0;min-width:0}
-legend,.l{display:block;font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--soft);margin-bottom:10px;padding:0}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
+.hold .field{flex:1 1 170px}
+.hold-go{flex:1 1 100%;display:flex;flex-wrap:wrap;align-items:center;gap:10px 22px}
+legend,.l{display:block;font-size:15px;font-weight:500;color:var(--soft);margin-bottom:8px;padding:0}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
 .chips label{position:relative}
 .chips input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
-.chips span{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:52px;min-height:48px;padding:6px 12px;border:1px solid var(--line-2);font-size:15px;font-weight:500;line-height:1.15;background:transparent;transition:background .2s,color .2s,border-color .2s}
-.chips small{font-size:11px;font-weight:500;letter-spacing:.1em;text-transform:uppercase;color:var(--soft)}
+.chips span{display:flex;flex-direction:column;align-items:center;justify-content:center;min-width:50px;min-height:50px;padding:5px 11px;border:1px solid var(--line-2);font-size:16px;font-weight:500;line-height:1.15;background:transparent;transition:background .2s,color .2s,border-color .2s}
+.chips small{font-size:12px;font-weight:500;color:var(--soft)}
 .chips input:checked+span{background:var(--ink);color:var(--paper);border-color:var(--ink)}
 .chips input:checked+span small{color:#c9cfcc}
 .chips input:focus-visible+span{outline:2px solid var(--sun);outline-offset:2px}
-.field input{width:100%;min-height:52px;padding:0 14px;border:1px solid var(--line-2);background:var(--card);border-radius:0;font-size:17px}
+.field input{width:100%;min-height:50px;padding:0 14px;border:1px solid var(--line-2);background:var(--card);border-radius:0;font-size:17px}
 .field input:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
 .field input[aria-invalid=true]{border-color:var(--rose);box-shadow:0 0 0 1px var(--rose)}
 .err{margin-top:6px;font-size:14px;color:#a3322a;font-weight:500}
-.fine{font-size:14px;color:var(--soft);margin-top:-8px}
+.fine{font-size:15px;color:var(--soft)}
 
-/* styling */
-.sty{background:var(--teal);color:var(--on-teal);padding:clamp(80px,10vw,150px) 0}
-.sty-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(32px,5vw,80px);align-items:start}
-.sty-l>p{margin-top:20px;max-width:520px;color:var(--on-teal-soft)}
-.sty-ph{margin-top:36px;aspect-ratio:3/2;overflow:hidden}
-.sty-ph img{width:100%;height:100%;object-fit:cover}
-.steps{margin-top:32px;display:grid;grid-template-columns:repeat(3,1fr);gap:20px;counter-reset:s}
-.steps li{border-top:1px solid rgba(241,235,225,.3);padding-top:14px;counter-increment:s}
-.steps li::before{content:"0" counter(s);display:block;font-family:var(--disp);font-size:24px;color:var(--sun);margin-bottom:6px}
-.steps b{font-weight:600;font-size:16px}
-.steps p{font-size:15px;color:var(--on-teal-soft);margin-top:4px}
-.card{background:var(--paper);color:var(--ink);padding:clamp(22px,3vw,40px);display:grid;gap:22px;position:sticky;top:96px}
-.card h3{font-family:var(--disp);font-weight:400;font-size:36px;line-height:1.1}
-.kind{display:grid;gap:10px}
+/* nora and teddy */
+.team{padding:var(--sec) 0}
+.team-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr) minmax(0,.8fr);gap:clamp(20px,2.6vw,44px);align-items:start}
+.team-l>p{margin-top:22px;max-width:32ch;color:var(--soft);font-size:18px;line-height:1.5}
+.fees{margin-top:clamp(24px,3vw,40px);border-top:1px solid var(--line-2);max-width:380px}
+.fees div{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid var(--line-2);font-size:16px}
+.fees dd{font-weight:500}
+.person figure{aspect-ratio:4/5;overflow:hidden;background:var(--paper-2)}
+.person img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--arrive)}
+.person h3{margin-top:16px;font-size:26px;font-weight:500;letter-spacing:-.02em;line-height:1.1}
+.person .role{margin-top:4px;font-size:15px;color:var(--soft)}
+.person .bio{margin-top:10px;max-width:36ch}
+.person .txt{margin-top:6px}
+
+/* book a fitting */
+.bookd{border:0;padding:0;width:min(560px,calc(100% - 24px));max-width:none;max-height:calc(var(--vu,1vh)*100 - 24px);background:var(--paper);color:var(--ink);overflow:auto;overscroll-behavior:contain}
+.bookd::backdrop{background:rgba(15,23,22,.6)}
+.card{padding:clamp(20px,3vw,36px);display:grid;gap:20px}
+.card-top{display:flex;justify-content:space-between;align-items:center;gap:16px}
+.card h3{font-size:30px;font-weight:500;letter-spacing:-.025em;line-height:1.1;text-transform:lowercase}
+.kind{display:grid;gap:8px}
 .kind label{position:relative;display:block;cursor:pointer}
 .kind input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
-.k{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:16px 18px;border:1px solid var(--line-2);transition:border-color .2s,background .2s}
+.k{display:grid;grid-template-columns:1fr auto;gap:2px 16px;padding:14px 16px;border:1px solid var(--line-2);transition:border-color .2s,background .2s}
 .k b{font-weight:600}
-.k small{grid-column:1/-1;font-size:14px;color:var(--soft)}
+.k small{grid-column:1/-1;font-size:15px;color:var(--soft)}
 .kind input:checked+.k{border-color:var(--ink);background:var(--card);box-shadow:inset 3px 0 0 var(--sun)}
 .kind input:focus-visible+.k{outline:2px solid var(--sun);outline-offset:2px}
 .two{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .sum-line{font-size:15px;color:var(--soft);border-top:1px solid var(--line);padding-top:14px}
 
 /* visit */
-.visit{padding:clamp(80px,10vw,150px) 0}
-.vi-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,5vw,80px);align-items:start}
-.vi-ph{aspect-ratio:3/4;overflow:hidden}
-.vi-ph img{width:100%;height:100%;object-fit:cover}
-.vi-addr{font-style:normal;font-family:var(--disp);font-size:clamp(26px,2.6vw,36px);line-height:1.2;margin-top:22px}
-.vi-act{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
-.vi-act .btn{white-space:nowrap}
-.vi-cols{display:grid;grid-template-columns:1fr 1.2fr;gap:40px;margin-top:48px}
-.vi-cols h3{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--soft);margin-bottom:12px}
-.hrs div,.know div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line);font-size:16px}
+.visit{padding:var(--sec) 0 clamp(44px,5vw,72px)}
+.vi-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:clamp(32px,4.4vw,64px)}
+.vi-where{text-align:right}
+.vi-where address{font-style:normal;font-size:18px;font-weight:500;line-height:1.4}
+.vi-open{font-size:16px;color:var(--soft)}
+.vi-act{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-end;gap:10px 24px;margin-top:14px}
+.vi-cols{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1fr) minmax(0,1.25fr);gap:clamp(28px,4vw,64px);align-items:start}
+.vi-cols h3{font-size:15px;font-weight:500;color:var(--soft);margin-bottom:8px}
+.hrs,.know,.qa{border-top:1px solid var(--line-2)}
+.hrs div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line);font-size:16px}
 .hrs div.today{font-weight:600}
-.hrs div.today dt::after{content:"Today";margin-left:10px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;background:var(--sun);color:var(--ink);padding:3px 6px;vertical-align:2px}
-.know div{display:block}
+.hrs div.today dt::after{content:"today";margin-left:10px;font-size:13px;font-weight:500;background:var(--sun);color:var(--ink);padding:2px 7px}
+.know div{padding:10px 0;border-bottom:1px solid var(--line);font-size:16px}
 .know dt{font-weight:600}
 .know dd{color:var(--soft);font-size:15px}
-
-/* questions */
-.qs{padding:0 0 clamp(80px,10vw,150px)}
-.qs-grid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,5vw,80px)}
-.qs-l p{margin-top:18px;color:var(--soft);max-width:400px}
-.qs-l a{white-space:nowrap}
-.qa{border-top:1px solid var(--line-2)}
-.qa details{border-bottom:1px solid var(--line-2)}
-.qa summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:68px;padding:14px 0;cursor:pointer;font-family:var(--disp);font-size:clamp(22px,2vw,28px);line-height:1.2}
+.qa details{border-bottom:1px solid var(--line)}
+.qa summary{list-style:none;display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:54px;padding:10px 0;cursor:pointer;font-size:17px;font-weight:500;line-height:1.3}
 .qa summary::-webkit-details-marker{display:none}
-.qa summary i{flex:0 0 18px;height:18px;position:relative}
+.qa summary i{flex:0 0 16px;height:16px;position:relative}
 .qa summary i::before,.qa summary i::after{content:"";position:absolute;left:0;right:0;top:50%;height:1px;background:currentColor;transition:transform .3s}
 .qa summary i::after{transform:rotate(90deg)}
 .qa details[open] summary i::after{transform:rotate(0)}
-.qa details p{padding:0 0 22px;color:var(--soft);max-width:620px}
+.qa details p{padding:0 0 18px;color:var(--soft);font-size:16px;max-width:56ch}
+.signoff{margin-top:clamp(64px,8vw,120px);padding-top:clamp(24px,2.8vw,40px);border-top:1px solid var(--line-2);display:flex;justify-content:space-between;align-items:flex-end;gap:24px}
+.signoff nav{text-align:right}
+.signoff nav a{display:block;padding:5px 0;font-size:16px;font-weight:500;line-height:1.25;text-decoration:none}
+.signoff nav a span{border-bottom:2px solid transparent;padding-bottom:1px;transition:border-color .25s}
+.signoff .name{font-size:clamp(64px,8.5vw,128px)}
+.signoff .name+p{margin-top:.6em;font-size:16px;font-weight:500}
 
 /* footer */
-.ft{background:#0f1716;color:#c6ceca;padding:clamp(64px,8vw,110px) 0 40px}
-.ft-word{font-family:var(--disp);font-size:clamp(64px,15vw,240px);line-height:.9;letter-spacing:.12em;color:var(--paper);text-transform:uppercase;white-space:nowrap;margin-bottom:clamp(36px,5vw,64px);padding-left:.12em}
-.ft-top{display:grid;grid-template-columns:1.4fr 1fr 1fr 1fr;gap:32px}
-.ft-line{font-family:var(--disp);font-size:26px;line-height:1.2;color:var(--paper);max-width:320px}
-.ft-col h3{font-size:12px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:#8d9894;margin-bottom:12px}
+.ft{background:#0f1716;color:#c6ceca;padding:clamp(56px,7vw,96px) 0 40px}
+.ft-top{display:grid;grid-template-columns:1.6fr 1fr 1fr;gap:32px}
+.ft-line{font-size:22px;font-weight:500;line-height:1.3;letter-spacing:-.015em;color:var(--paper);max-width:300px}
+.ft-col h3{font-size:15px;font-weight:500;color:#8d9894;margin-bottom:8px;text-transform:lowercase}
 .ft-col p,.ft-col address{font-style:normal;font-size:15px;line-height:1.7}
 .ft-col a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;font-size:15px}
-.ft-col a:hover{color:var(--sun)}
-.ft-bot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;margin-top:56px;padding-top:20px;border-top:1px solid rgba(241,235,225,.15);font-size:14px;color:#8d9894}
+.ft-bot{display:flex;justify-content:space-between;gap:20px 40px;flex-wrap:wrap;margin-top:56px;padding-top:20px;border-top:1px solid rgba(241,235,225,.15);font-size:14px;color:#8d9894}
+.ft-bot p:last-child{max-width:56ch}
 
-/* dock + dialog */
-.dock{position:fixed;left:0;right:0;bottom:0;z-index:70;display:none;align-items:center;justify-content:space-between;gap:12px;padding:10px 14px calc(10px + env(safe-area-inset-bottom,0px));background:var(--teal);color:var(--on-teal);transform:translateY(110%);transition:transform .4s var(--arrive)}
-.dock.on{transform:none}
-.dock p{display:grid;min-width:0;font-size:13px;line-height:1.3;color:var(--on-teal-soft)}
-.dock b{font-size:15px;color:var(--on-teal);font-weight:600}
-.dock .btn{flex:none;min-height:46px;padding:0 16px;font-size:12px}
+/* closing message */
 .demo{border:0;padding:0;max-width:min(520px,calc(100% - 32px));background:var(--paper);color:var(--ink)}
 .demo::backdrop{background:rgba(15,23,22,.6)}
 .demo-in{padding:clamp(24px,4vw,40px)}
-.demo h2{font-size:clamp(34px,4vw,46px);margin:8px 0 18px}
-.demo .kick{color:var(--sun-ink)}
+.demo h2{font-size:clamp(32px,4vw,44px);margin:6px 0 18px}
 .sum{border-top:1px solid var(--line);margin-bottom:18px}
 .sum div{display:flex;justify-content:space-between;gap:16px;padding:9px 0;border-bottom:1px solid var(--line);font-size:15px}
 .sum dt{color:var(--soft)}
@@ -334,49 +340,54 @@ legend,.l{display:block;font-size:12px;font-weight:600;letter-spacing:.16em;text
 
 /* tablet */
 @media (max-width:1100px){
-  .ed-grid,.fit-grid,.sty-grid,.vi-grid,.qs-grid{grid-template-columns:1fr}
-  .ed-view,.card{position:static}
-  .vi-ph{aspect-ratio:16/10}
-  .ft-top{grid-template-columns:1fr 1fr}
+  .ed-grid{grid-template-columns:1fr;align-items:start}
+  .fit-grid{grid-template-columns:1fr;grid-template-areas:"board" "tag" "hold"}
+  .team-grid{grid-template-columns:1fr 1fr}
+  .team-l{grid-column:1/-1}
+  .vi-cols{grid-template-columns:1fr 1fr}
+  .vi-cols>div:last-child{grid-column:1/-1}
 }
 /* phone */
 @media (max-width:760px){
   body{font-size:16px}
   .bar-in{font-size:12px}
-  .intro p{font-size:17px}
-  .truck-head{display:block}
-  .truck-head p{text-align:left;margin-top:14px}
+  .intro p,.ed-intro,.fit-head p,.team-l>p{font-size:17px}
+  .truck-head,.lb-head,.vi-head{display:block}
+  .truck-head p,.lb-head p{text-align:left;margin-top:14px}
   .truck-row{grid-template-columns:1fr 1fr;gap:22px 12px}
   .piece-cap{display:block;padding-top:10px}
   .piece-cap h3,.piece-cap .pr{font-size:16px}
   .piece-cap .pr{display:block;color:var(--soft);font-weight:400}
-  .lb-head{grid-template-columns:1fr;gap:16px}
-  .lb-head p{justify-self:start}
-  .look{flex-basis:78vw}
-  .look:nth-child(even){margin-top:0}
-  .lb-ctl{gap:14px}
-  .rails b{font-size:25px}
+  .look{--lw:78vw}
   .rails span{display:none}
-  .rails button{grid-template-columns:36px 1fr}
-  .ed-plan{grid-template-columns:110px 1fr;gap:18px}
-  .ed-note .where{font-size:23px}
-  .board{gap:8px}
-  .tile-bar{grid-template-columns:44px 1fr 44px;padding:4px;gap:2px}
-  .tile-bar button{border:0}
-  .tile-name b{font-size:13px;white-space:normal;line-height:1.2}
-  .tile-name span{font-size:12px}
-  .tile-kind{font-size:11px;letter-spacing:.14em;left:8px;top:8px}
-  .tile-none{font-size:17px;gap:10px;padding:12px}
-  .tile-none svg{width:42px;height:26px}
-  .steps{grid-template-columns:1fr}
+  .rails button{grid-template-columns:32px 1fr}
+  .ed-plan{grid-template-columns:104px 1fr;gap:18px}
+  .ed-note .where{font-size:20px}
+  .board{grid-template-columns:1fr 1fr;gap:8px}
+  .tile-bar{grid-template-columns:44px 1fr 44px}
+  .tile-bar button{width:44px}
+  .tile-none{font-size:16px}
+  .hold{display:grid;gap:20px}
+  .hold-go{display:grid;gap:8px}
+  .hold-go .btn{width:100%}
+  .team-grid{grid-template-columns:1fr;gap:30px}
+  .person{display:grid;grid-template-columns:40% 1fr;column-gap:16px;align-content:start}
+  .person figure{grid-column:1;grid-row:1/span 4}
+  .person h3,.person p,.person .txt{grid-column:2}
+  .person h3{margin-top:0;font-size:24px}
+  .person .txt{justify-self:start}
   .two{grid-template-columns:1fr}
-  .vi-cols{grid-template-columns:1fr;gap:32px;margin-top:36px}
-  .vi-act .btn{flex:1 1 auto}
+  .bookd{width:100%;max-height:calc(var(--vu,1vh)*100);margin-bottom:0}
+  .vi-where{text-align:left;margin-top:18px}
+  .vi-act{flex-direction:column-reverse;align-items:stretch;gap:4px}
+  .vi-act .btn{width:100%}
+  .vi-act .txt{justify-content:center}
+  .vi-cols{grid-template-columns:1fr;gap:34px}
+  .vi-cols>div:last-child{grid-column:auto}
   .ft-top{grid-template-columns:1fr;gap:28px}
-  .ft-word{font-size:15.5vw;letter-spacing:.08em;padding-left:0}
 }
 @media (max-width:380px){
-  .chips span{min-width:48px;padding:6px 9px}
+  .chips span{min-width:46px;padding:5px 8px}
 }
 /* phones and upright tablets: the photo fills the screen and the name sits on the wall above the rail */
 @media (max-width:900px),(max-aspect-ratio:1/1){
@@ -392,6 +403,7 @@ legend,.l{display:block;font-size:12px;font-weight:600;letter-spacing:.16em;text
   .name{font-size:min(29vw,200px)}
   .hero-sub{font-size:16px;margin-top:10px}
   .hero-nav{display:none}
+  .signoff nav a{padding:12px 0}
 }
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
@@ -526,37 +538,37 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
 </section>
 
 <section class="lb ondark" id="edit" aria-labelledby="lb-h">
-  <div class="wrap">
-    <div class="sec-head kick rv"><span>The edit</span><span>Five looks</span></div>
-    <div class="lb-head">
-      <h2 class="rv" id="lb-h">the edit</h2>
-      <p class="rv">Five things we liked enough to order. We buy two or three of each size, so when a piece is gone it is usually gone. Ask us and we will tell you honestly whether it is coming back.</p>
+  <div class="lb-pin">
+    <div class="wrap">
+      <div class="lb-head">
+        <h2 class="rv" id="lb-h">the edit</h2>
+        <p class="rv">Five things we liked enough to order. We buy two or three of each size, so when a piece is gone it is usually gone.</p>
+      </div>
     </div>
-  </div>
-  <ul class="lb-track" data-lb tabindex="0" aria-label="This week's lookbook, scroll sideways">
-    <li class="look"><figure><img src="img/fennick/new-blazers-600.webp" srcset="img/fennick/new-blazers-600.webp 600w, img/fennick/new-blazers-1000.webp 1000w" sizes="(max-width:760px) 78vw, 30vw" width="1000" height="1250" alt="Five unlined linen blazers on white hangers, from stone to navy" loading="lazy"><span class="no" aria-hidden="true">01</span></figure><div class="look-cap"><h3>Unlined linen blazer</h3><span class="pr tn">$228</span><p>Men's, in five colors. Soft shoulder, no padding.</p></div></li>
-    <li class="look"><figure><img src="img/fennick/new-crochet-600.webp" srcset="img/fennick/new-crochet-600.webp 600w, img/fennick/new-crochet-1000.webp 1000w" sizes="(max-width:760px) 78vw, 30vw" width="1000" height="1250" alt="A hand-crocheted granny-square jacket in rust, cream and mustard on a wooden hanger" loading="lazy"><span class="no" aria-hidden="true">02</span></figure><div class="look-cap"><h3>Granny-square jacket</h3><span class="pr tn">$310</span><p>Crocheted by hand. There is one. It is a medium.</p></div></li>
-    <li class="look"><figure><img src="img/fennick/new-fairisle-600.webp" srcset="img/fennick/new-fairisle-600.webp 600w, img/fennick/new-fairisle-1000.webp 1000w" sizes="(max-width:760px) 78vw, 30vw" width="1000" height="1250" alt="A plum Fair Isle cardigan with a cream yoke pattern, hung on an iron gate" loading="lazy"><span class="no" aria-hidden="true">03</span></figure><div class="look-cap"><h3>Fair Isle cardigan, plum</h3><span class="pr tn">$186</span><p>Women's. Shetland wool, horn buttons.</p></div></li>
-    <li class="look"><figure><img src="img/fennick/new-rust-600.webp" srcset="img/fennick/new-rust-600.webp 600w, img/fennick/new-rust-1000.webp 1000w" sizes="(max-width:760px) 78vw, 30vw" width="1000" height="1250" alt="A rail of rust and oat knits next to cream wide trousers and a small plant" loading="lazy"><span class="no" aria-hidden="true">04</span></figure><div class="look-cap"><h3>Brushed wool crew, rust</h3><span class="pr tn">$142</span><p>Cut for both. Size down if you like it close.</p></div></li>
-    <li class="look"><figure><img src="img/fennick/new-pampas-600.webp" srcset="img/fennick/new-pampas-600.webp 600w, img/fennick/new-pampas-1000.webp 1000w" sizes="(max-width:760px) 78vw, 30vw" width="1000" height="1250" alt="Chunky knit sweaters in oat, sand and bark hanging in a row" loading="lazy" style="object-position:50% 40%"><span class="no" aria-hidden="true">05</span></figure><div class="look-cap"><h3>Chunky knits, oat to bark</h3><span class="pr tn">from $128</span><p>Six weights of wool. Try the heavy one on in July at your own risk.</p></div></li>
-  </ul>
-  <div class="wrap">
-    <div class="lb-ctl">
-      <button type="button" data-lb-step="-1" aria-label="Previous look"><svg aria-hidden="true"><use href="#la"/></svg></button>
-      <button type="button" data-lb-step="1" aria-label="Next look"><svg aria-hidden="true"><use href="#ra"/></svg></button>
-      <div class="lb-bar" aria-hidden="true"><i data-lb-bar></i></div>
-      <p class="lb-count tn" data-lb-count aria-live="polite">01 / 05</p>
+    <ul class="lb-track" data-lb tabindex="0" aria-label="The edit, five looks. Scroll sideways.">
+      <li class="look"><figure><img src="img/fennick/new-blazers-600.webp" srcset="img/fennick/new-blazers-600.webp 600w, img/fennick/new-blazers-1000.webp 1000w" sizes="(max-width:760px) 78vw, 30vw" width="1000" height="1250" alt="Five unlined linen blazers on white hangers, from stone to navy" loading="lazy"><span class="no" aria-hidden="true">01</span></figure><div class="look-cap"><h3>Unlined linen blazer</h3><span class="pr tn">$228</span><p>Men's, in five colors. Soft shoulder, no padding.</p></div></li>
+      <li class="look"><figure><img src="img/fennick/new-crochet-600.webp" srcset="img/fennick/new-crochet-600.webp 600w, img/fennick/new-crochet-1000.webp 1000w" sizes="(max-width:760px) 78vw, 30vw" width="1000" height="1250" alt="A hand-crocheted granny-square jacket in rust, cream and mustard on a wooden hanger" loading="lazy"><span class="no" aria-hidden="true">02</span></figure><div class="look-cap"><h3>Granny-square jacket</h3><span class="pr tn">$310</span><p>Crocheted by hand. There is one. It is a medium.</p></div></li>
+      <li class="look"><figure><img src="img/fennick/new-fairisle-600.webp" srcset="img/fennick/new-fairisle-600.webp 600w, img/fennick/new-fairisle-1000.webp 1000w" sizes="(max-width:760px) 78vw, 30vw" width="1000" height="1250" alt="A plum Fair Isle cardigan with a cream yoke pattern, hung on an iron gate" loading="lazy"><span class="no" aria-hidden="true">03</span></figure><div class="look-cap"><h3>Fair Isle cardigan, plum</h3><span class="pr tn">$186</span><p>Women's. Shetland wool, horn buttons.</p></div></li>
+      <li class="look"><figure><img src="img/fennick/new-rust-600.webp" srcset="img/fennick/new-rust-600.webp 600w, img/fennick/new-rust-1000.webp 1000w" sizes="(max-width:760px) 78vw, 30vw" width="1000" height="1250" alt="A rail of rust and oat knits next to cream wide trousers and a small plant" loading="lazy"><span class="no" aria-hidden="true">04</span></figure><div class="look-cap"><h3>Brushed wool crew, rust</h3><span class="pr tn">$142</span><p>Cut for both. Size down if you like it close.</p></div></li>
+      <li class="look"><figure><img src="img/fennick/new-pampas-600.webp" srcset="img/fennick/new-pampas-600.webp 600w, img/fennick/new-pampas-1000.webp 1000w" sizes="(max-width:760px) 78vw, 30vw" width="1000" height="1250" alt="Chunky knit sweaters in oat, sand and bark hanging in a row" loading="lazy" style="object-position:50% 40%"><span class="no" aria-hidden="true">05</span></figure><div class="look-cap"><h3>Chunky knits, oat to bark</h3><span class="pr tn">from $128</span><p>Six weights of wool. Try the heavy one in July at your own risk.</p></div></li>
+    </ul>
+    <div class="wrap">
+      <div class="lb-ctl">
+        <button type="button" data-lb-step="-1" aria-label="Previous look"><svg aria-hidden="true"><use href="#la"/></svg></button>
+        <button type="button" data-lb-step="1" aria-label="Next look"><svg aria-hidden="true"><use href="#ra"/></svg></button>
+        <div class="lb-bar" aria-hidden="true"><i data-lb-bar></i></div>
+        <p class="lb-count tn" data-lb-count aria-live="polite">01 / 05</p>
+      </div>
     </div>
   </div>
 </section>
 
 <section class="edit" id="rails" aria-labelledby="ed-h">
   <div class="wrap">
-    <div class="sec-head kick rv"><span>The edit</span><span>Four rails, one room</span></div>
     <div class="ed-grid">
       <div>
-        <h2 class="rv" id="ed-h">Small on purpose</h2>
-        <p class="ed-intro">We could fit more in here. We would rather you see everything in ten minutes and still have a favorite. The shop is split into four rails.</p>
+        <h2 class="rv" id="ed-h">small on purpose</h2>
+        <p class="ed-intro rv">We could fit more in here. We would rather you see everything in ten minutes and still have a favorite.</p>
         <ul class="rails" role="tablist" aria-label="The four rails" data-rails>
           <li><button type="button" role="tab" aria-selected="true" aria-controls="ed-panel" id="rail-0" data-i="0" data-n="01"><b>Women's</b><span>Linen, silk, wide trousers</span></button></li>
           <li><button type="button" role="tab" aria-selected="false" aria-controls="ed-panel" id="rail-1" data-i="1" data-n="02" tabindex="-1"><b>Men's</b><span>Shirts, jackets, chore coats</span></button></li>
@@ -564,12 +576,12 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
           <li><button type="button" role="tab" aria-selected="false" aria-controls="ed-panel" id="rail-3" data-i="3" data-n="04" tabindex="-1"><b>Denim and loafers</b><span>Three jeans, three shoes</span></button></li>
         </ul>
       </div>
-      <div class="ed-view" id="ed-panel" role="tabpanel" aria-labelledby="rail-0" data-edview>
+      <div class="ed-view rv" id="ed-panel" role="tabpanel" aria-labelledby="rail-0" data-edview>
         <div class="ed-ph">
-          <img class="on" src="img/fennick/edit-women-700.webp" srcset="img/fennick/edit-women-700.webp 700w, img/fennick/edit-women-1400.webp 1400w" sizes="(max-width:900px) 100vw, 42vw" width="1400" height="933" alt="A rail of patterned blouses and soft tops on wooden hangers by a window" loading="lazy">
-          <img src="img/fennick/edit-men-700.webp" srcset="img/fennick/edit-men-700.webp 700w, img/fennick/edit-men-1400.webp 1400w" sizes="(max-width:900px) 100vw, 42vw" width="1400" height="933" alt="Five men's jackets on a black rail: olive, camel, black leather, cream and denim, with a felt hat" loading="lazy">
+          <img class="on" src="img/fennick/edit-women-700.webp" srcset="img/fennick/edit-women-700.webp 700w, img/fennick/edit-women-1400.webp 1400w" sizes="(max-width:1100px) 100vw, 52vw" width="1400" height="933" alt="A rail of patterned blouses and soft tops on wooden hangers by a window" loading="lazy">
+          <img src="img/fennick/edit-men-700.webp" srcset="img/fennick/edit-men-700.webp 700w, img/fennick/edit-men-1400.webp 1400w" sizes="(max-width:1100px) 100vw, 52vw" width="1400" height="933" alt="Five men's jackets on a black rail: olive, camel, black leather, cream and denim, with a felt hat" loading="lazy">
           <img src="img/fennick/l-mohair-900.webp" width="900" height="1125" alt="A cream mohair cardigan on a hanger beside a lace curtain" loading="lazy">
-          <img src="img/fennick/edit-denim-700.webp" srcset="img/fennick/edit-denim-700.webp 700w, img/fennick/edit-denim-1400.webp 1400w" sizes="(max-width:900px) 100vw, 42vw" width="1400" height="1051" alt="A neat stack of folded jeans from dark indigo to light wash" loading="lazy">
+          <img src="img/fennick/edit-denim-700.webp" srcset="img/fennick/edit-denim-700.webp 700w, img/fennick/edit-denim-1400.webp 1400w" sizes="(max-width:1100px) 100vw, 52vw" width="1400" height="1051" alt="A neat stack of folded jeans from dark indigo to light wash" loading="lazy">
         </div>
         <div class="ed-plan">
           <svg viewBox="0 0 120 150" role="img" aria-label="Floor plan of the shop with the selected rail marked">
@@ -597,120 +609,117 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
 
 <section class="fit" id="fitting" aria-labelledby="fit-h">
   <div class="wrap">
-    <div class="sec-head kick rv"><span>Build a look</span><span>Held for try-on, free</span></div>
+    <div class="fit-head">
+      <h2 class="rv" id="fit-h">put one together, we'll hang it up.</h2>
+      <p class="rv">Flip through each rail. We pull your look in your size and hang it in the fitting room for the day you choose.</p>
+    </div>
     <div class="fit-grid">
-      <div class="board" data-board aria-label="Your look"></div>
-      <div class="fit-side">
-        <h2 class="rv" id="fit-h">Put one together, <em>we'll hang it up.</em></h2>
-        <p class="fit-intro">Flip through each rail. We pull your look in your size and hang it in the fitting room for the day you choose. Try it on, buy what you love, leave the rest.</p>
-        <div class="tag" aria-live="polite">
-          <h3>Your look</h3>
-          <ul class="tag-list" data-taglist></ul>
-          <div class="tag-tot"><span data-count>4 pieces</span><b class="tn" data-total>$0</b></div>
-          <p class="tag-note" data-note></p>
-          <button class="shuf" type="button" data-shuffle>Surprise me with a look</button>
-        </div>
-        <form class="hold" data-hold novalidate>
-          <fieldset><legend>Your usual size</legend><div class="chips" data-sizes></div></fieldset>
-          <fieldset><legend>Try it on</legend><div class="chips" data-holddays></div></fieldset>
-          <div class="field"><label class="l" for="hold-name">Name for the hold</label><input id="hold-name" name="name" autocomplete="name" aria-describedby="hold-err"><p class="err" id="hold-err" hidden>Add a name so we know whose rail it is.</p></div>
-          <button class="btn sun" type="submit" data-demo>Hold for try-on</button>
-          <p class="fine">No card, no deposit. We hold it until closing.</p>
-        </form>
+      <div class="board" data-board aria-label="Your look"><p class="board-nojs">Call or text (843) 555-0148 and we will pull a look in your size.</p></div>
+      <div class="tag" aria-live="polite">
+        <h3>Your look</h3>
+        <ul class="tag-list" data-taglist></ul>
+        <div class="tag-tot"><span data-count>4 pieces</span><b class="tn" data-total>$0</b></div>
+        <p class="tag-note" data-note></p>
+        <button class="txt" type="button" data-shuffle>Surprise me with a look</button>
       </div>
+      <form class="hold" data-hold novalidate>
+        <fieldset><legend>Your usual size</legend><div class="chips" data-sizes></div></fieldset>
+        <fieldset><legend>Try it on</legend><div class="chips" data-holddays></div></fieldset>
+        <div class="field"><label class="l" for="hold-name">Name for the hold</label><input id="hold-name" name="name" autocomplete="name" aria-describedby="hold-err"><p class="err" id="hold-err" hidden>Add a name so we know whose rail it is.</p></div>
+        <div class="hold-go"><button class="btn sun" type="submit" data-demo>Hold for try-on</button><p class="fine">No card, no deposit. We hold it until closing.</p></div>
+      </form>
     </div>
   </div>
 </section>
 
-<section class="sty ondark" id="styling" aria-labelledby="sty-h">
+<section class="team" id="styling" aria-labelledby="sty-h">
   <div class="wrap">
-    <div class="sec-head kick rv"><span>Personal styling</span><span>By appointment</span></div>
-    <div class="sty-grid">
-      <div class="sty-l">
-        <h2 class="rv" id="sty-h">An hour with <em>Nora or Teddy</em></h2>
-        <p>Tell us what it is for: a wedding, a new job, a closet that stopped working. We pull a rail in your size before you arrive, so you spend the hour trying things on, not searching.</p>
-        <figure class="sty-ph"><img src="img/fennick/styling-700.webp" srcset="img/fennick/styling-700.webp 700w, img/fennick/styling-1400.webp 1400w" sizes="(max-width:900px) 100vw, 48vw" width="1400" height="933" alt="A white rail of cream and grey tops on wooden hangers against a pale wall" loading="lazy"></figure>
-        <ol class="steps">
-          <li><b>You tell us</b><p>What it is for, your sizes, and what you never wear.</p></li>
-          <li><b>We pull a rail</b><p>Ten to fifteen pieces, waiting in the big fitting room.</p></li>
-          <li><b>You try, we pin</b><p>Anything that needs a hem gets pinned right there.</p></li>
-        </ol>
+    <div class="team-grid">
+      <div class="team-l">
+        <h2 class="rv" id="sty-h">an hour with nora or teddy</h2>
+        <p class="rv">Tell us what it is for: a wedding, a new job, a closet that stopped working. We pull a rail in your size before you arrive.</p>
+        <dl class="fees rv">
+          <div><dt>In the shop, one hour</dt><dd>Free</dd></div>
+          <div><dt>Closet edit at your place</dt><dd class="tn">$75</dd></div>
+        </dl>
       </div>
-      <form class="card" data-fitform novalidate>
-        <h3>Book a fitting</h3>
-        <fieldset class="kind"><legend class="vh">What kind</legend>
-          <label><input type="radio" name="kind" value="shop" checked><span class="k"><b>In the shop</b><b class="tn">Free</b><small>One hour, the big fitting room, coffee if you want it.</small></span></label>
-          <label><input type="radio" name="kind" value="home"><span class="k"><b>Closet edit at your place</b><b class="tn">$75</b><small>Ninety minutes. We help you sort what stays. Taken off anything you buy after.</small></span></label>
-        </fieldset>
-        <fieldset class="grp" style="border:0;padding:0;margin-left:0;margin-right:0"><legend class="kick" style="color:var(--soft);margin-bottom:8px">Day</legend><div class="chips" data-fitdays></div></fieldset>
-        <fieldset class="grp" style="border:0;padding:0;margin-left:0;margin-right:0"><legend class="kick" style="color:var(--soft);margin-bottom:8px">Time</legend><div class="chips" data-fittimes></div></fieldset>
-        <div class="two">
-          <div class="field"><label class="kick" style="display:block;color:var(--soft);margin-bottom:8px" for="fit-name">Name</label><input id="fit-name" name="name" autocomplete="name" aria-describedby="fit-name-err"><p class="err" id="fit-name-err" hidden>Add your name.</p></div>
-          <div class="field"><label class="kick" style="display:block;color:var(--soft);margin-bottom:8px" for="fit-phone">Phone</label><input id="fit-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="fit-phone-err"><p class="err" id="fit-phone-err" hidden>Use a 10-digit number, like 843 555 0148.</p></div>
-        </div>
-        <p class="sum-line" data-fitsum>In the shop</p>
-        <button class="btn" type="submit" data-demo>Request this fitting</button>
-      </form>
+      <article class="person rv">
+        <figure><img src="img/fennick/nora-640.webp" srcset="img/fennick/nora-640.webp 640w, img/fennick/nora-1100.webp 1100w" sizes="(max-width:760px) 40vw, (max-width:1100px) 46vw, 28vw" width="1100" height="1375" alt="Nora, smiling in a cream linen blazer, leaning on a rail of jackets" loading="lazy"></figure>
+        <h3>Nora</h3>
+        <p class="role">Women's rail and knitwear</p>
+        <p class="bio">Buys most of what you see. Will tell you when to size down.</p>
+        <a class="txt" href="sms:+18435550148" data-book="Nora" aria-label="Book a fitting with Nora">Book a fitting</a>
+      </article>
+      <article class="person rv">
+        <figure><img src="img/fennick/teddy-640.webp" srcset="img/fennick/teddy-640.webp 640w, img/fennick/teddy-1100.webp 1100w" sizes="(max-width:760px) 40vw, (max-width:1100px) 46vw, 28vw" width="1100" height="1375" alt="Teddy, smiling in round glasses, a white shirt and a work apron" loading="lazy"></figure>
+        <h3>Teddy</h3>
+        <p class="role">Men's rail and alterations</p>
+        <p class="bio">Does the pinning. Most hems are done while you wait.</p>
+        <a class="txt" href="sms:+18435550148" data-book="Teddy" aria-label="Book a fitting with Teddy">Book a fitting</a>
+      </article>
     </div>
   </div>
 </section>
 
 <section class="visit" id="visit" aria-labelledby="vi-h">
   <div class="wrap">
-    <div class="sec-head kick rv"><span>Visit</span><span>Charleston, SC</span></div>
-    <div class="vi-grid">
-      <figure class="vi-ph"><img src="img/fennick/visit-700.webp" srcset="img/fennick/visit-700.webp 700w, img/fennick/visit-1400.webp 1400w" sizes="(max-width:900px) 100vw, 38vw" width="1400" height="1867" alt="A wooden garment rack by a sunlit curtain holding a linen scarf and a grey shirt, with sneakers and a straw hat below" loading="lazy"></figure>
-      <div>
-        <h2 class="rv" id="vi-h">Come and try things on</h2>
-        <address class="vi-addr">Downtown<br>Charleston, SC</address>
+    <div class="vi-head">
+      <h2 class="rv" id="vi-h">come and try things on</h2>
+      <div class="vi-where rv">
+        <address>Downtown Charleston, SC</address>
+        <p class="vi-open" data-open></p>
         <div class="vi-act">
-          <a class="btn" href="tel:+18435550148">Call (843) 555-0148</a>
-          <a class="btn ghost" href="sms:+18435550148">Text the shop</a>
-        </div>
-        <div class="vi-cols">
-          <div>
-            <h3>Hours</h3>
-            <dl class="hrs" data-hours>
-              <div data-d="2"><dt>Tuesday</dt><dd>10 to 6</dd></div>
-              <div data-d="3"><dt>Wednesday</dt><dd>10 to 6</dd></div>
-              <div data-d="4"><dt>Thursday</dt><dd>10 to 7</dd></div>
-              <div data-d="5"><dt>Friday</dt><dd>10 to 6</dd></div>
-              <div data-d="6"><dt>Saturday</dt><dd>10 to 6</dd></div>
-              <div data-d="0"><dt>Sunday</dt><dd>12 to 5</dd></div>
-              <div data-d="1"><dt>Monday</dt><dd>Closed</dd></div>
-            </dl>
-          </div>
-          <div>
-            <h3>Good to know</h3>
-            <dl class="know">
-              <div><dt>Parking</dt><dd>Two free spots behind the shop, off the alley.</dd></div>
-              <div><dt>Alterations</dt><dd>Hems while you wait on most days. Anything bigger takes about a week.</dd></div>
-              <div><dt>Dogs</dt><dd>Welcome. There is a water bowl by the door.</dd></div>
-              <div><dt>Gift cards</dt><dd>Any amount, in a small envelope with a hand-written note.</dd></div>
-            </dl>
-          </div>
+          <a class="txt" href="sms:+18435550148">Text the shop</a>
+          <a class="btn sun" href="tel:+18435550148">Call (843) 555-0148</a>
         </div>
       </div>
     </div>
-  </div>
-</section>
-
-<section class="qs" id="questions" aria-labelledby="q-h">
-  <div class="wrap">
-    <div class="sec-head kick rv"><span>Questions</span><span>The ones we get most</span></div>
-    <div class="qs-grid">
-      <div class="qs-l">
-        <h2 class="rv" id="q-h">Before you come in</h2>
-        <p>Anything else, text us at <a href="sms:+18435550148">(843) 555-0148</a>. Someone in the shop answers, usually within the hour.</p>
+    <div class="vi-cols">
+      <div>
+        <h3>hours</h3>
+        <dl class="hrs" data-hours>
+          <div data-d="2"><dt>Tuesday</dt><dd>10 to 6</dd></div>
+          <div data-d="3"><dt>Wednesday</dt><dd>10 to 6</dd></div>
+          <div data-d="4"><dt>Thursday</dt><dd>10 to 7</dd></div>
+          <div data-d="5"><dt>Friday</dt><dd>10 to 6</dd></div>
+          <div data-d="6"><dt>Saturday</dt><dd>10 to 6</dd></div>
+          <div data-d="0"><dt>Sunday</dt><dd>12 to 5</dd></div>
+          <div data-d="1"><dt>Monday</dt><dd>Closed</dd></div>
+        </dl>
       </div>
-      <div class="qa">
-        <details><summary>Can I return something?<i aria-hidden="true"></i></summary><p>Yes, within 14 days with the tags on, for a refund to your card. After that we are happy to give store credit for another month.</p></details>
-        <details><summary>Do you hem trousers?<i aria-hidden="true"></i></summary><p>Free on anything bought here. Most hems are done while you wait, or the next day if it is a Saturday.</p></details>
-        <details><summary>How do the held looks work?<i aria-hidden="true"></i></summary><p>Build a look on this page and pick a day. We pull each piece in your size and hang it in the fitting room with your name on it. You owe nothing until you decide to buy.</p></details>
-        <details><summary>What sizes do you carry?<i aria-hidden="true"></i></summary><p>Women's 0 to 16 and XS to XL, men's S to XXL with long sizes in shirts and jackets. If something runs small or large we will say so before you try it.</p></details>
-        <details><summary>Is the styling hour really free?<i aria-hidden="true"></i></summary><p>The hour in the shop is. You do not have to buy anything. The closet edit at your place is $75, and that comes off anything you buy afterward.</p></details>
-        <details><summary>Do you sell gift cards?<i aria-hidden="true"></i></summary><p>Yes, any amount, in the shop or by phone. They come in a small envelope with a hand-written note, which you can dictate or leave to us.</p></details>
+      <div>
+        <h3>good to know</h3>
+        <dl class="know">
+          <div><dt>Parking</dt><dd>Two free spots behind the shop, off the alley.</dd></div>
+          <div><dt>Alterations</dt><dd>Hems while you wait on most days. Anything bigger takes about a week.</dd></div>
+          <div><dt>Dogs</dt><dd>Welcome. There is a water bowl by the door.</dd></div>
+          <div><dt>Gift cards</dt><dd>Any amount, in a small envelope with a hand-written note.</dd></div>
+        </dl>
       </div>
+      <div id="questions">
+        <h3>questions</h3>
+        <div class="qa">
+          <details><summary>Can I return something?<i aria-hidden="true"></i></summary><p>Yes, within 14 days with the tags on, for a refund to your card. After that we are happy to give store credit for another month.</p></details>
+          <details><summary>Do you hem trousers?<i aria-hidden="true"></i></summary><p>Free on anything bought here. Most hems are done while you wait, or the next day if it is a Saturday.</p></details>
+          <details><summary>How do the held looks work?<i aria-hidden="true"></i></summary><p>Build a look on this page and pick a day. We pull each piece in your size and hang it in the fitting room with your name on it. You owe nothing until you decide to buy.</p></details>
+          <details><summary>What sizes do you carry?<i aria-hidden="true"></i></summary><p>Women's 0 to 16 and XS to XL, men's S to XXL with long sizes in shirts and jackets. If something runs small or large we will say so before you try it.</p></details>
+          <details><summary>Is the styling hour really free?<i aria-hidden="true"></i></summary><p>The hour in the shop is. You do not have to buy anything. The closet edit at your place is $75, and that comes off anything you buy afterward.</p></details>
+          <details><summary>Do you sell gift cards?<i aria-hidden="true"></i></summary><p>Yes, any amount, in the shop or by phone. They come in a small envelope with a hand-written note, which you can dictate or leave to us.</p></details>
+        </div>
+      </div>
+    </div>
+    <div class="signoff">
+      <div>
+        <p class="name" aria-hidden="true">Fennick</p>
+        <p>clothing for women and men</p>
+      </div>
+      <nav aria-label="Back up the page">
+        <a href="#top"><span>home</span></a>
+        <a href="#new"><span>off the truck</span></a>
+        <a href="#edit"><span>the edit</span></a>
+        <a href="#fitting"><span>fitting room</span></a>
+        <a href="#styling"><span>book a fitting</span></a>
+      </nav>
     </div>
   </div>
 </section>
@@ -729,26 +738,47 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
 </section>
 <footer class="ft">
   <div class="wrap">
-    <p class="ft-word" aria-hidden="true">Fennick</p>
     <div class="ft-top">
       <div>
-        <p class="ft-line">Clothing for women and men, a few of each thing, chosen slowly.</p>
+        <p class="ft-line">A few of each thing, chosen slowly.</p>
       </div>
       <div class="ft-col"><h3>Hours</h3><p>Tue to Sat, 10 to 6<br>Thursday until 7<br>Sunday, 12 to 5</p></div>
       <div class="ft-col"><h3>Shop</h3><address>Downtown<br>Charleston, SC</address><a href="tel:+18435550148">(843) 555-0148</a></div>
-      <div class="ft-col"><h3>This page</h3><ul><li><a href="#new">Off the truck</a></li><li><a href="#edit">The edit</a></li><li><a href="#fitting">Fitting room</a></li><li><a href="#styling">Book a fitting</a></li><li><a href="#questions">Questions</a></li></ul></div>
     </div>
     <div class="ft-bot">
       <p>Fennick is an example site, designed and built by <a href="../index.html">Site Seen Studio</a>.</p>
-      <p>Photos: Unsplash</p>
+      <p>Photos from Unsplash by Marcus Loke, Ihor Rapita, Milada Vigerova, Junior REIS, Petr Sevcovic and others.</p>
     </div>
   </div>
 </footer>
 
+<dialog class="bookd" id="bookd" aria-labelledby="book-h">
+  <form class="card" data-fitform novalidate>
+    <div class="card-top"><h3 id="book-h">Book a fitting</h3><button class="navd-x" type="button" data-book-close><span>close</span></button></div>
+    <fieldset><legend>With</legend><div class="chips">
+      <label><input type="radio" name="who" value="Nora"><span>Nora</span></label>
+      <label><input type="radio" name="who" value="Teddy"><span>Teddy</span></label>
+      <label><input type="radio" name="who" value="Either" checked><span>Either</span></label>
+    </div></fieldset>
+    <fieldset class="kind"><legend class="vh">What kind</legend>
+      <label><input type="radio" name="kind" value="shop" checked><span class="k"><b>In the shop</b><b class="tn">Free</b><small>One hour, the big fitting room, coffee if you want it.</small></span></label>
+      <label><input type="radio" name="kind" value="home"><span class="k"><b>Closet edit at your place</b><b class="tn">$75</b><small>Ninety minutes. Taken off anything you buy after.</small></span></label>
+    </fieldset>
+    <fieldset><legend>Day</legend><div class="chips" data-fitdays></div></fieldset>
+    <fieldset><legend>Time</legend><div class="chips" data-fittimes></div></fieldset>
+    <div class="two">
+      <div class="field"><label class="l" for="fit-name">Name</label><input id="fit-name" name="name" autocomplete="name" aria-describedby="fit-name-err"><p class="err" id="fit-name-err" hidden>Add your name.</p></div>
+      <div class="field"><label class="l" for="fit-phone">Phone</label><input id="fit-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" aria-describedby="fit-phone-err"><p class="err" id="fit-phone-err" hidden>Use a 10-digit number, like 843 555 0148.</p></div>
+    </div>
+    <p class="sum-line" data-fitsum aria-live="polite">In the shop</p>
+    <button class="btn sun" type="submit" data-demo>Request this fitting</button>
+  </form>
+</dialog>
+
 <dialog class="demo" id="demo" aria-labelledby="demo-h">
   <div class="demo-in">
     <p class="kick" data-d-kind>Your look</p>
-    <h2 class="rv" id="demo-h" data-d-title>Hung up. Almost.</h2>
+    <h2 id="demo-h" data-d-title>Hung up. Almost.</h2>
     <dl class="sum" data-d-sum></dl>
     <p><b data-d-off>This is an example site, so holds are turned off.</b> <span data-d-line>Nothing was set aside, but on the real thing your look would be waiting by the fitting room with your name on the hanger.</span></p>
     <div class="demo-act">
@@ -760,7 +790,7 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
 
 <script>
 (function(){
-var D=document,H=D.documentElement,ph=matchMedia('(max-width:700px)'),rm=matchMedia('(prefers-reduced-motion:reduce)');
+var D=document,H=D.documentElement,rm=matchMedia('(prefers-reduced-motion:reduce)');
 requestAnimationFrame(function(){requestAnimationFrame(function(){H.classList.add('in')})});
 function go(sel){var t=D.querySelector(sel);if(t)t.scrollIntoView({behavior:rm.matches?'auto':'smooth'})}
 function money(n){return '$'+n}
@@ -804,31 +834,43 @@ function heroUp(){
   hph.style.setProperty('--py',(-Math.min(y*.14,h*.12)).toFixed(1)+'px');
 }
 
-/* lookbook rail */
-(function(){
-  var tr=D.querySelector('[data-lb]'),looks=tr.querySelectorAll('.look'),bar=D.querySelector('[data-lb-bar]'),cnt=D.querySelector('[data-lb-count]'),
-      prev=D.querySelector('[data-lb-step="-1"]'),next=D.querySelector('[data-lb-step="1"]'),n=looks.length,cur=-1,q=0;
+/* the edit, scroll moment two: on wide screens the section holds still while the rail slides past. On phones, and with reduced motion, it is a rail you swipe. */
+var lbUp=(function(){
+  var lb=D.querySelector('.lb'),tr=D.querySelector('[data-lb]'),looks=tr.querySelectorAll('.look'),bar=D.querySelector('[data-lb-bar]'),cnt=D.querySelector('[data-lb-count]'),
+      prev=D.querySelector('[data-lb-step="-1"]'),next=D.querySelector('[data-lb-step="1"]'),n=looks.length,cur=-1,q=0,
+      wide=matchMedia('(min-width:901px) and (min-aspect-ratio:1/1)'),pinned=false,travel=0;
   function pad(i){return (i<10?'0':'')+i}
+  function show(i,p){bar.style.width=(100/n)+'%';bar.style.left=(p*(100-100/n)).toFixed(2)+'%';if(i!==cur){cur=i;cnt.textContent=pad(i+1)+' / '+pad(n)}}
   function idx(){var pl=parseFloat(getComputedStyle(tr).scrollPaddingLeft)||0,x=tr.scrollLeft+pl,best=0,bd=1e9;
     looks.forEach(function(l,i){var d=Math.abs(l.offsetLeft-x);if(d<bd){bd=d;best=i}});
     if(tr.scrollLeft+tr.clientWidth>=tr.scrollWidth-4)best=n-1;return best}
-  function up(){q=0;var i=idx(),max=tr.scrollWidth-tr.clientWidth,p=max>0?tr.scrollLeft/max:0;
-    bar.style.width=(100/n)+'%';bar.style.left=(p*(100-100/n)).toFixed(2)+'%';
-    prev.disabled=tr.scrollLeft<4;next.disabled=tr.scrollLeft>=max-4;
-    if(i!==cur){cur=i;cnt.textContent=pad(i+1)+' / '+pad(n)}}
+  function up(){q=0;if(pinned)return;var max=tr.scrollWidth-tr.clientWidth,p=max>0?tr.scrollLeft/max:0;
+    show(idx(),p);prev.disabled=tr.scrollLeft<4;next.disabled=tr.scrollLeft>=max-4}
+  function slide(){if(!pinned)return;var p=travel>0?Math.max(0,Math.min(1,-lb.getBoundingClientRect().top/travel)):0;
+    tr.style.setProperty('--tx',(-p*travel).toFixed(1)+'px');show(Math.round(p*(n-1)),p)}
+  function fit(){
+    var want=wide.matches&&!rm.matches;
+    if(want!==pinned){pinned=want;lb.classList.toggle('pin',want);if(want)tr.scrollLeft=0;else{tr.style.removeProperty('--tx');lb.style.removeProperty('--travel')}}
+    if(pinned){var a=looks[0].getBoundingClientRect(),b=looks[n-1].getBoundingClientRect(),side=a.left-tr.getBoundingClientRect().left;
+      travel=Math.max(0,Math.round(b.right-a.left+side*2-lb.clientWidth));lb.style.setProperty('--travel',travel+'px');slide()}
+    else up();
+  }
   function go2(dir){var i=Math.max(0,Math.min(n-1,idx()+dir)),pl=parseFloat(getComputedStyle(tr).scrollPaddingLeft)||0;
     tr.scrollTo({left:looks[i].offsetLeft-pl,behavior:rm.matches?'auto':'smooth'})}
   prev.addEventListener('click',function(){go2(-1)});next.addEventListener('click',function(){go2(1)});
   tr.addEventListener('scroll',function(){if(!q)q=requestAnimationFrame(up)},{passive:true});
-  addEventListener('resize',up);
-  /* mouse drag on desktop */
+  /* mouse drag where the rail scrolls by itself */
   var dx=null,sl=0,moved=false;
-  tr.addEventListener('pointerdown',function(e){if(e.pointerType!=='mouse'||e.button!==0)return;dx=e.clientX;sl=tr.scrollLeft;moved=false;tr.style.scrollSnapType='none'});
+  tr.addEventListener('pointerdown',function(e){if(pinned||e.pointerType!=='mouse'||e.button!==0)return;dx=e.clientX;sl=tr.scrollLeft;moved=false;tr.style.scrollSnapType='none'});
   addEventListener('pointermove',function(e){if(dx===null)return;var d=e.clientX-dx;if(Math.abs(d)>4)moved=true;tr.scrollLeft=sl-d});
   addEventListener('pointerup',function(){if(dx===null)return;dx=null;var keep=tr.scrollLeft;tr.style.scrollSnapType='';tr.scrollLeft=keep;if(moved)go2(0)});
   tr.addEventListener('click',function(e){if(moved){e.preventDefault();moved=false}},true);
   tr.addEventListener('dragstart',function(e){e.preventDefault()});
-  up();
+  addEventListener('resize',fit);addEventListener('load',fit);
+  if(wide.addEventListener){wide.addEventListener('change',fit);rm.addEventListener('change',fit)}
+  if(D.fonts&&D.fonts.ready)D.fonts.ready.then(fit);
+  fit();
+  return slide;
 })();
 
 /* reveal on scroll */
@@ -880,7 +922,7 @@ var ROWS=[
   {id:'bit',img:'s-bit',w:900,h:675,name:'Horsebit loafer, tan suede',short:'Suede loafer',price:240,note:'The suede loafers get a rain spray before they leave the shop.',alt:'Tan suede loafers with a brass horsebit, seen from above',pos:'50% 50%'},
   {id:'driver',img:'s-driver',w:900,h:675,name:'Driving moc, tan',short:'Driving moc',price:185,note:'The driving mocs have rubber nubs on the sole, made for driving and not much else.',alt:'Tan leather driving moccasins on white marble',pos:'45% 50%'}]}
 ];
-var pickI=[0,0,0,0],lastRow=0,board=D.querySelector('[data-board]'),tiles=[];
+var pickI=[0,0,0,0],lastRow=0,board=D.querySelector('[data-board]'),tiles=[];board.textContent='';
 ROWS.forEach(function(row,r){
   var t=D.createElement('div');t.className='tile';t.setAttribute('role','group');t.setAttribute('aria-label',row.label);
   t.innerHTML='<div class="tile-ph"><span class="tile-kind">'+row.label+'</span></div>'+
@@ -903,7 +945,7 @@ function draw(r,dir,first){
   var old=ph_.querySelectorAll('img,.tile-none');
   old.forEach(function(o){if(first||rm.matches||!dir){o.remove();return}o.classList.add(dir>0?'out-l':'out-r');setTimeout(function(){o.remove()},380)});
   var el;
-  if(it){el=D.createElement('img');el.src='img/fennick/'+it.img+'-900.webp';el.srcset='img/fennick/'+it.img+'-500.webp 500w, img/fennick/'+it.img+'-900.webp 900w';el.sizes='(max-width:700px) 46vw, 26vw';el.width=it.w;el.height=it.h;el.alt=it.alt;el.style.objectPosition=it.pos;if(first)el.loading='lazy'}
+  if(it){el=D.createElement('img');el.src='img/fennick/'+it.img+'-900.webp';el.srcset='img/fennick/'+it.img+'-500.webp 500w, img/fennick/'+it.img+'-900.webp 900w';el.sizes='(max-width:760px) 46vw, (max-width:1100px) 23vw, 15vw';el.width=it.w;el.height=it.h;el.alt=it.alt;el.style.objectPosition=it.pos;if(first)el.loading='lazy'}
   else{el=D.createElement('div');el.className='tile-none';el.innerHTML='<svg aria-hidden="true"><use href="#hanger"/></svg><span>'+row.none+'</span>'}
   if(!first&&!rm.matches&&dir)el.classList.add(dir>0?'in-r':'in-l');
   ph_.appendChild(el);
@@ -958,35 +1000,43 @@ D.querySelectorAll('[data-ask]').forEach(function(a){a.addEventListener('click',
 })});
 D.getElementById('hold-name').addEventListener('input',function(){if(this.value.trim())bad(this,D.getElementById('hold-err'),false)});
 
-/* fitting form */
+/* book a fitting */
+var bookd=D.getElementById('bookd'),fitform=D.querySelector('[data-fitform]'),bookFrom=null;
 var fd=openDays(6),fdEl=D.querySelector('[data-fitdays]'),ftEl=D.querySelector('[data-fittimes]');
 fd.forEach(function(o,i){fdEl.insertAdjacentHTML('beforeend','<label><input type="radio" name="fday" value="'+i+'"'+(i===0?' checked':'')+'><span><small>'+(o.d===0?'Today':o.d===1?'Tmrw':DS[o.w])+'</small>'+o.dt.getDate()+' '+MN[o.dt.getMonth()]+'</span></label>')});
+function who(){var w=fitform.querySelector('[name=who]:checked');return w?w.value:'Either'}
 function times(){
   var o=fd[+D.querySelector('[name=fday]:checked').value],t=HRS[o.w],home=D.querySelector('[name=kind]:checked').value==='home',len=home?90:60,out=[];
   for(var m=t[0];m+len<=t[1];m+=90){if(o.d===0&&m<mins+60)continue;out.push(m)}
   var prev=D.querySelector('[name=ftime]:checked');prev=prev?+prev.value:null;
-  ftEl.innerHTML='';out.forEach(function(m,i){ftEl.insertAdjacentHTML('beforeend','<label><input type="radio" name="ftime" value="'+m+'"'+((prev===m||(prev===null||out.indexOf(prev)<0)&&i===0)?' checked':'')+'><span>'+hh(m).replace(' ',' ')+'</span></label>')});
+  ftEl.innerHTML='';out.forEach(function(m,i){ftEl.insertAdjacentHTML('beforeend','<label><input type="radio" name="ftime" value="'+m+'"'+((prev===m||(prev===null||out.indexOf(prev)<0)&&i===0)?' checked':'')+'><span>'+hh(m)+'</span></label>')});
   fsum();
 }
 function fsum(){
-  var o=fd[+D.querySelector('[name=fday]:checked').value],tm=D.querySelector('[name=ftime]:checked'),home=D.querySelector('[name=kind]:checked').value==='home';
-  D.querySelector('[data-fitsum]').textContent=(home?'Closet edit at your place, ninety minutes, ':'In the shop, one hour, ')+(o.d===0?'today':o.d===1?'tomorrow':DN[o.w])+(tm?' at '+hh(+tm.value):'');
+  var o=fd[+D.querySelector('[name=fday]:checked').value],tm=D.querySelector('[name=ftime]:checked'),home=D.querySelector('[name=kind]:checked').value==='home',w=who();
+  D.querySelector('[data-fitsum]').textContent=(w==='Either'?'':'With '+w+'. ')+(home?'Closet edit at your place, ninety minutes, ':'In the shop, one hour, ')+(o.d===0?'today':o.d===1?'tomorrow':DN[o.w])+(tm?' at '+hh(+tm.value):'');
 }
-D.querySelector('[data-fitform]').addEventListener('change',function(e){if(e.target.name==='fday'||e.target.name==='kind')times();else fsum()});
+fitform.addEventListener('change',function(e){if(e.target.name==='fday'||e.target.name==='kind')times();else fsum()});
 times();
+D.querySelectorAll('[data-book]').forEach(function(a){a.addEventListener('click',function(e){
+  e.preventDefault();bookFrom=a;var r=fitform.querySelector('[name=who][value="'+a.getAttribute('data-book')+'"]');if(r)r.checked=true;fsum();
+  bookd.showModal();bookd.scrollTop=0;
+})});
+bookd.addEventListener('click',function(e){if(e.target===bookd||e.target.closest('[data-book-close]'))bookd.close()});
 function cleanPhone(v){var d=v.replace(/\D/g,'');if(d.length===11&&d[0]==='1')d=d.slice(1);return d}
 var fp=D.getElementById('fit-phone');
 fp.addEventListener('blur',function(){var d=cleanPhone(fp.value);if(d.length===10)fp.value=d.slice(0,3)+' '+d.slice(3,6)+' '+d.slice(6)});
-D.querySelector('[data-fitform]').addEventListener('submit',function(e){
+fitform.addEventListener('submit',function(e){
   e.preventDefault();var nm=D.getElementById('fit-name'),ne=D.getElementById('fit-name-err'),pe=D.getElementById('fit-phone-err'),ok=true;
   if(!nm.value.trim()){bad(nm,ne,true);ok=false}else bad(nm,ne,false);
   var d=cleanPhone(fp.value);if(d.length!==10){bad(fp,pe,true);ok=false}else{bad(fp,pe,false);fp.value=d.slice(0,3)+' '+d.slice(3,6)+' '+d.slice(6)}
   if(!ok){(nm.value.trim()?fp:nm).focus();return}
-  var o=fd[+D.querySelector('[name=fday]:checked').value],tm=D.querySelector('[name=ftime]:checked'),home=D.querySelector('[name=kind]:checked').value==='home';
-  openDemo('Styling','See you then. Almost.',[['Fitting',home?'Closet edit, $75':'In the shop, free'],['When',DN[o.w]+' '+MN[o.dt.getMonth()]+' '+o.dt.getDate()+(tm?', '+hh(+tm.value):'')],['Name',nm.value.trim()],['Phone',fp.value]],'This is an example site, so booking is turned off.','On the real thing Nora or Teddy would text you the day before to ask what the hour is for.',e.submitter||D.querySelector('[data-fitform] [type=submit]'));
+  var o=fd[+D.querySelector('[name=fday]:checked').value],tm=D.querySelector('[name=ftime]:checked'),home=D.querySelector('[name=kind]:checked').value==='home',w=who()==='Either'?'Nora or Teddy':who(),from=bookFrom;
+  bookd.close();
+  openDemo('Book a fitting','See you then. Almost.',[['With',w],['Fitting',home?'Closet edit, $75':'In the shop, free'],['When',DN[o.w]+' '+MN[o.dt.getMonth()]+' '+o.dt.getDate()+(tm?', '+hh(+tm.value):'')],['Name',nm.value.trim()],['Phone',fp.value]],'This is an example site, so booking is turned off.','On the real thing '+w+' would text you the day before to ask what the hour is for.',from);
 });
 
-var rq=0;function tick(){rq=0;onS();heroUp()}
+var rq=0;function tick(){rq=0;onS();heroUp();lbUp()}
 addEventListener('scroll',function(){if(!rq)rq=requestAnimationFrame(tick)},{passive:true});
 addEventListener('resize',tick);tick();
 })();

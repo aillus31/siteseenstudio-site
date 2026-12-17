@@ -24,11 +24,9 @@
 @font-face{font-family:"Schibsted Grotesk";src:url(img/keel/schibsted-var.woff2) format("woff2");font-weight:400 700;font-display:swap}
 :root{
   --stone:#ece6dd;--stone-2:#e5ddd1;--putty:#d9cfc2;--paper:#f5f1ea;--white:#fff;
-  --ink:#26302b;--soft:#59625c;--sage:#b3c2a4;--line:rgba(38,48,43,.16);
-  /* old tokens, still used by the sections below until they are redone */
-  --stone-3:#cfcabf;--pine:#1c2a24;--pine-2:#24352d;--deep:#131c18;--sage-2:#cfd9c4;--sage-d:#56684c;--line-d:rgba(233,230,223,.16);--on-dark:#e9e6df;--on-dark-soft:#b3bdb5;
+  --ink:#26302b;--soft:#59625c;--soft-p:#48514b;--sage:#b3c2a4;--line:rgba(38,48,43,.16);--line-2:rgba(38,48,43,.3);
   --serif:"Newsreader",Georgia,serif;--sans:"Schibsted Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --pad:clamp(20px,3.2vw,52px);--max:1480px;
+  --pad:clamp(20px,3.2vw,52px);--max:1480px;--gut:max(var(--pad),calc((100% - var(--max))/2 + var(--pad)));
   --arrive:cubic-bezier(.16,1,.3,1);--leave:cubic-bezier(.7,0,.84,0);
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -48,12 +46,12 @@ a[href^="tel"]{white-space:nowrap}
 .skip{position:absolute;left:12px;top:-60px;z-index:200;background:var(--ink);color:var(--stone);padding:12px 16px;text-decoration:none}
 .skip:focus{top:12px}
 :focus-visible{outline:2px solid var(--ink);outline-offset:3px}
-.dk :focus-visible,.dk:focus-visible{outline-color:var(--sage)}
+.hero :focus-visible,.close :focus-visible,.hdr:not(.solid) :focus-visible{outline-color:var(--white)}
 h1,h2,h3{font-family:var(--serif);font-weight:300;letter-spacing:-.02em;text-wrap:balance;text-rendering:optimizeLegibility;font-kerning:normal}
 p{text-wrap:pretty}
 h1 em,h2 em,h3 em{font-style:italic;font-weight:300}
 .lede{font-size:17px;line-height:1.55;color:var(--soft)}
-.lab{font-size:12.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+.lab{font-size:14px;font-weight:500;color:var(--soft)}
 
 /* buttons */
 .pill{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border:0;border-radius:999px;background:var(--white);color:var(--ink);font-size:15px;font-weight:500;line-height:1;text-decoration:none;white-space:nowrap;transition:transform .2s var(--arrive),background-color .25s,color .25s}
@@ -62,20 +60,10 @@ h1 em,h2 em,h3 em{font-style:italic;font-weight:300}
 @media (hover:hover) and (pointer:fine){.pill:hover{background:var(--ink);color:var(--white)}.pill.ink:hover{background:#3a4640;color:var(--white)}}
 .fu{transition:opacity .9s var(--arrive),transform .9s var(--arrive)}
 .js .fu:not(.on){opacity:0;transform:translateY(18px)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:14px;min-height:52px;padding:0 24px 0 26px;border:0;border-radius:2px;background:var(--ink);color:var(--stone);font-size:15px;font-weight:600;text-decoration:none;transition:background-color .25s var(--arrive),transform .15s var(--arrive)}
-.btn svg{width:18px;height:10px;transition:transform .3s var(--arrive)}
-.btn:active{transform:scale(.97)}
-.btn.sg{background:var(--sage);color:var(--deep)}
-.txt{display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:500;text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 11px)/100% 1px no-repeat;transition:background-size .35s var(--arrive)}
-@media (hover:hover) and (pointer:fine){
-  .btn:hover{background:var(--pine-2)}.btn:hover svg{transform:translateX(4px)}
-  .btn.sg:hover{background:var(--sage-2)}
-  .txt:hover{background-size:0 1px;background-position:100% calc(100% - 11px)}
-}
 
 /* example strip */
 .bar{background:var(--ink);color:#c5cac3;font-size:13px;line-height:1.25;position:relative;z-index:72}
-.bar-in{min-height:40px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 var(--pad)}
+.bar-in{min-height:40px;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:0 var(--gut)}
 .bar a{display:inline-flex;align-items:center;min-height:44px;color:var(--stone);font-weight:600;text-decoration:none;white-space:nowrap}
 .bar .s{display:none}
 
@@ -83,7 +71,7 @@ h1 em,h2 em,h3 em{font-style:italic;font-weight:300}
 .hdr{position:relative;z-index:70;height:72px;margin-bottom:-72px;color:var(--white);transition:background-color .35s,color .35s,box-shadow .35s}
 .js .hdr{position:sticky;top:0}
 .hdr.solid{background:rgba(236,230,221,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
-.hdr-in{height:72px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;padding:0 var(--pad)}
+.hdr-in{height:72px;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:20px;padding:0 var(--gut)}
 .mark{justify-self:start;display:inline-flex;align-items:center;min-height:48px;padding-bottom:5px;font-family:var(--serif);font-weight:400;font-size:36px;line-height:1;letter-spacing:-.025em;text-decoration:none}
 .nav{display:flex;gap:clamp(20px,2.8vw,42px);font-size:15px}
 .nav a{position:relative;display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
@@ -119,7 +107,7 @@ h1 em,h2 em,h3 em{font-style:italic;font-weight:300}
 .hero-ph{position:absolute;inset:0}
 .hero-ph img{width:100%;height:100%;object-fit:cover;object-position:40% 38%}
 .hero-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(58,44,32,.36),rgba(58,44,32,0) 24%),linear-gradient(24deg,rgba(58,44,32,.74) 0%,rgba(58,44,32,.4) 32%,rgba(58,44,32,0) 60%)}
-.hero-in{position:relative;z-index:2;width:100%;display:flex;align-items:flex-end;justify-content:space-between;gap:32px;padding:0 var(--pad) clamp(40px,5.4vw,80px)}
+.hero-in{position:relative;z-index:2;width:100%;display:flex;align-items:flex-end;justify-content:space-between;gap:32px;padding:0 var(--gut) clamp(40px,5.4vw,80px)}
 .hero h1{font-size:clamp(46px,7vw,124px);line-height:.98;letter-spacing:-.028em}
 .hero h1 span{display:block}
 .hero .pill{margin-top:clamp(22px,2.4vw,36px)}
@@ -135,11 +123,11 @@ h1 em,h2 em,h3 em{font-style:italic;font-weight:300}
 .sm-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:24px clamp(32px,6vw,110px);align-items:end}
 .small h2{font-size:clamp(46px,5.6vw,92px);line-height:.96}
 .reel{margin-top:clamp(32px,3.6vw,52px)}
-.reel-track{display:flex;gap:14px;height:clamp(300px,calc(var(--vu,1vh)*48),540px);padding:0 var(--pad);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-left:var(--pad);scrollbar-width:none}
+.reel-track{display:flex;gap:14px;height:clamp(300px,calc(var(--vu,1vh)*48),540px);padding:0 var(--gut);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;scroll-padding-left:var(--gut);scrollbar-width:none}
 .reel-track::-webkit-scrollbar{display:none}
 .reel-track li{flex:none;height:100%;scroll-snap-align:start;background:var(--putty)}
 .reel-track img{width:auto;height:100%;max-width:none}
-.reel-track img.wm{filter:sepia(.16) saturate(.92) brightness(1.01)}
+.reel-track img.wm{filter:sepia(.2) saturate(.92) brightness(1.01)}
 .reel-ctl{display:flex;align-items:center;justify-content:flex-end;gap:10px;margin-top:22px}
 .reel-n{margin-right:8px;font-size:14px;color:var(--soft)}
 .arw{display:grid;place-items:center;width:62px;height:44px;border:1px solid rgba(38,48,43,.5);border-radius:999px;background:transparent;color:var(--ink);transition:background-color .25s,color .25s,opacity .25s}
@@ -150,7 +138,7 @@ html:not(.js) .reel-ctl{display:none}
 
 /* method: pinned fifty minutes */
 .method{position:relative;background:var(--stone-2);color:var(--ink)}
-.m-scroll{height:calc(var(--vu,1vh)*420)}
+.m-scroll{height:calc(var(--vu,1vh)*340)}
 .m-stick{position:sticky;top:72px;height:calc(calc(var(--vu,1vh)*100) - 72px);min-height:600px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);overflow:hidden}
 .m-photo{position:relative;background:var(--putty);overflow:hidden}
 .m-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.05);transition:opacity .9s ease,transform 1.6s var(--arrive)}
@@ -171,226 +159,234 @@ html:not(.js) .reel-ctl{display:none}
 .m-ph p{margin-top:8px;max-width:50ch;color:var(--soft)}
 .m-list{display:none}
 
-/* classes */
-.classes{padding:clamp(96px,11vw,170px) 0;background:var(--stone)}
-.cl-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(40px,6vw,110px);align-items:start}
-.cl-side{position:sticky;top:150px}
-.cl-side h2{font-size:clamp(40px,4.6vw,72px);line-height:.98}
-.cl-side>p{margin-top:20px;color:var(--soft);max-width:36ch}
-.price{margin-top:40px;border-top:1px solid var(--ink)}
-.price div{display:grid;grid-template-columns:1fr auto;align-items:baseline;gap:4px 16px;padding:16px 0;border-bottom:1px solid var(--line)}
-.price dt{font-weight:600;font-size:15px}
-.price dd{font-family:var(--serif);font-size:34px;line-height:1;letter-spacing:-.02em}
-.price dd small{font-family:var(--sans);font-size:14px;color:var(--soft);letter-spacing:0;margin-left:4px}
-.price p{grid-column:1/-1;font-size:14.5px;color:var(--soft)}
-.cl-list{border-top:1px solid var(--ink)}
-.cl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 28px;padding:30px 0 28px;border-bottom:1px solid var(--line);position:relative}
-.cl h3{font-size:clamp(30px,2.9vw,44px);line-height:1.02}
-.cl .pr{font-family:var(--serif);font-size:30px;line-height:1.1;align-self:start}
-.cl p{grid-column:1;color:var(--soft);max-width:52ch}
-.cl-meta{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 18px;margin-top:6px;font-size:14px;color:var(--soft)}
-.cl-meta .lvl{padding:3px 9px;border:1px solid var(--line);border-radius:2px;font-weight:500;color:var(--ink)}
-.cl-meta .see{margin-left:auto;display:inline-flex;align-items:center;gap:10px;min-height:44px;border:0;background:none;padding:0;font-weight:600;color:var(--ink);font-size:14.5px}
+/* shared section pieces */
+.sec{padding:clamp(76px,7.4vw,112px) 0}
+.sec-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:24px clamp(32px,6vw,110px);align-items:end}
+.sec-top h2{font-size:clamp(46px,5.6vw,92px);line-height:.96}
+.tag{display:inline-flex;align-items:center;min-height:26px;padding:0 11px;border-radius:999px;font-size:13px;font-weight:500;line-height:1;white-space:nowrap}
+.tag.sg{background:var(--sage);color:var(--ink)}
+.tag.ol{border:1px solid rgba(38,48,43,.4);color:var(--ink)}
+.ql{display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:500;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:6px}
+@media (hover:hover) and (pointer:fine){.ql:hover{text-decoration-thickness:2px}}
+.card{background:var(--putty);padding:clamp(26px,3vw,44px)}
+
+/* classes: two calm columns */
+.classes{background:var(--stone)}
+.cl-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:clamp(40px,6vw,110px);margin-top:clamp(36px,4vw,56px)}
+.cl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 24px;align-items:baseline;padding:24px 0 16px;border-top:1px solid var(--line-2)}
+.cl h3{font-size:clamp(28px,2.5vw,36px);line-height:1.05}
+.cl .pr,.packs .pr{font-family:var(--serif);font-size:24px;line-height:1}
+.cl>p{grid-column:1/-1;color:var(--soft)}
+.cl-meta{grid-column:1/-1;display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:14px;color:var(--soft)}
+.cl-meta .see{margin-left:auto;display:inline-flex;align-items:center;gap:10px;min-height:44px;border:0;background:none;padding:0;font-size:14.5px;font-weight:500;color:var(--ink)}
 .cl-meta .see svg{width:18px;height:10px;transition:transform .3s var(--arrive)}
-.cl::before{content:"";position:absolute;left:0;top:-1px;height:1px;width:100%;background:var(--ink);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--arrive)}
-@media (hover:hover) and (pointer:fine){.cl:hover::before{transform:scaleX(1)}.cl-meta .see:hover svg{transform:translateX(4px)}}
+@media (hover:hover) and (pointer:fine){.cl-meta .see:hover svg{transform:translateX(4px)}}
+.packs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px clamp(40px,6vw,110px);padding-top:24px;border-top:1px solid var(--line-2)}
+.packs div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;align-items:baseline}
+.packs dt{font-weight:600}
+.packs .d{grid-column:1/-1;font-size:14.5px;color:var(--soft)}
 
 /* timetable */
-.tt{padding:clamp(96px,10vw,150px) 0;background:var(--paper);border-top:1px solid var(--line);overflow-x:clip}
-.tt-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);gap:24px 60px;align-items:end}
-.tt-head h2{font-size:clamp(44px,5.6vw,88px);line-height:.95}
-.tt-head p{color:var(--soft)}
-.filt{display:flex;flex-wrap:wrap;gap:14px 36px;margin-top:44px;padding:14px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
-.fg{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
-.fg>span{font-size:12.5px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--soft);margin-right:8px}
-.fg button{min-height:44px;padding:0 14px;border:1px solid transparent;border-radius:2px;background:transparent;font-size:14.5px;font-weight:500;transition:background-color .2s,color .2s,border-color .2s}
+.tt{background:var(--paper);overflow-x:clip}
+.filt{display:flex;flex-wrap:wrap;gap:8px 28px;margin-top:clamp(30px,3.4vw,46px)}
+.fg{display:flex;align-items:center;gap:2px;flex-wrap:wrap}
+.fg>span{margin-right:6px;font-size:14px;color:var(--soft)}
+.fg button{min-height:44px;padding:0 13px;border:1px solid transparent;border-radius:999px;background:transparent;font-size:14.5px;font-weight:500;transition:background-color .2s,color .2s,border-color .2s}
 .fg button[aria-pressed="true"]{background:var(--ink);color:var(--stone)}
-@media (hover:hover) and (pointer:fine){.fg button:not([aria-pressed="true"]):hover{border-color:var(--line)}}
-.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:28px;border-bottom:1px solid var(--line)}
+@media (hover:hover) and (pointer:fine){.fg button:not([aria-pressed="true"]):hover{border-color:rgba(38,48,43,.4)}}
+.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));margin-top:18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .days button{display:grid;justify-items:start;gap:0;min-height:76px;padding:10px 12px 12px;border:0;background:transparent;text-align:left;position:relative;border-radius:0}
-.days button span{font-size:13px;font-weight:600;color:var(--soft)}
+.days button span{font-size:13px;font-weight:500;color:var(--soft)}
 .days button b{font-family:var(--serif);font-weight:300;font-size:30px;line-height:1.05}
-.days button em{font-style:normal;font-size:12.5px;color:var(--soft)}
+.days button em{font-style:normal;font-size:13px;color:var(--soft)}
 .days button::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:2px;background:var(--ink);transform:scaleX(0);transition:transform .35s var(--arrive)}
 .days button[aria-selected="true"]::after{transform:scaleX(1)}
-.days button.none{opacity:.45}
-@media (hover:hover) and (pointer:fine){.days button:hover{background:rgba(28,42,36,.04)}}
-.tt-body{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,64px);margin-top:28px;align-items:start}
+.days button.none{opacity:.5}
+@media (hover:hover) and (pointer:fine){.days button:hover{background:rgba(38,48,43,.04)}}
+.tt-body{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,4vw,64px);margin-top:24px;align-items:start}
 .slots li+li{border-top:1px solid var(--line)}
 .slots{border-bottom:1px solid var(--line)}
-.slot{display:grid;grid-template-columns:88px minmax(0,1fr) auto;align-items:center;gap:16px;width:100%;min-height:72px;padding:12px 14px;border:0;background:transparent;text-align:left;border-radius:0;transition:background-color .2s}
+.slot{display:grid;grid-template-columns:84px minmax(0,1fr) auto;align-items:center;gap:16px;width:100%;min-height:66px;padding:10px 14px;border:0;background:transparent;text-align:left;border-radius:0;transition:background-color .2s}
 .slot .t{font-weight:600;font-size:17px}
 .slot .t small{font-size:12.5px;font-weight:500;margin-left:3px}
 .slot .n{display:block;font-family:var(--serif);font-size:22px;line-height:1.15}
 .slot .w{display:block;font-size:14px;color:var(--soft)}
-.slot .l{font-size:13.5px;font-weight:500;color:var(--soft);white-space:nowrap}
-.slot .l.low{color:var(--ink);font-weight:700}
-.slot[aria-pressed="true"]{background:var(--ink);color:var(--stone)}
-.slot[aria-pressed="true"] .w,.slot[aria-pressed="true"] .l{color:var(--sage-2)}
-.slot:disabled{opacity:.42;cursor:default}
+.slot .l{font-size:13.5px;color:var(--soft);white-space:nowrap}
+.slot .l.sp,.slot .l.full{display:inline-flex;align-items:center;min-height:26px;padding:0 11px;border-radius:999px;font-size:13px;font-weight:500;line-height:1;color:var(--ink)}
+.slot .l.sp{background:var(--sage)}
+.slot .l.sp.low{font-weight:700}
+.slot .l.full{border:1px solid rgba(38,48,43,.4)}
+.slot[aria-pressed="true"]{background:var(--putty)}
+.slot[aria-pressed="true"] .w{color:var(--soft-p)}
+.slot:disabled{opacity:.45;cursor:default}
 @media (hover:hover) and (pointer:fine){.slot:not(:disabled):not([aria-pressed="true"]):hover{background:var(--stone)}}
 .slots .empty{padding:22px 14px;color:var(--soft)}
 .slots .empty button{border:0;background:none;padding:0;min-height:44px;font-weight:600;text-decoration:underline;text-underline-offset:4px}
 .tt-note{margin-top:14px;font-size:14px;color:var(--soft)}
-.hint{display:flex;flex-direction:column;justify-content:center;min-height:420px;padding:40px;border:1px dashed var(--stone-3);color:var(--soft)}
+.tt-note a{color:var(--ink)}
+.hint{display:flex;flex-direction:column;justify-content:center;min-height:400px;padding:40px;background:var(--stone);color:var(--soft)}
 .hint b{font-family:var(--serif);font-weight:300;font-size:30px;color:var(--ink);display:block;margin-bottom:6px}
+html:not(.js) .filt,html:not(.js) .days,html:not(.js) [data-pickhome]{display:none}
+html:not(.js) .tt-body{grid-template-columns:1fr}
+.wk div{display:grid;grid-template-columns:120px minmax(0,1fr);gap:4px 20px;padding:12px 0;border-top:1px solid var(--line)}
+.wk dt{font-weight:600}
+.wk dd{color:var(--soft)}
 
-/* booking panel + room plan */
-.pick{background:var(--pine);color:var(--on-dark);padding:clamp(22px,2.6vw,36px)}
+/* booking panel + room plan, on a putty card */
+.pick{background:var(--putty);color:var(--ink);padding:clamp(22px,2.4vw,34px)}
 .pick-top{display:flex;justify-content:space-between;gap:16px;align-items:flex-start}
-.pick .lab{color:var(--sage)}
-.pick h3{font-size:clamp(30px,2.6vw,40px);line-height:1.05;margin-top:8px}
-.pick-when{margin-top:4px;color:var(--on-dark-soft)}
+.pick .lab,.pick-when,.room-say small,.pay small,.pick-fine,.room-key{color:var(--soft-p)}
+.pick h3{font-size:clamp(30px,2.6vw,40px);line-height:1.05;margin-top:6px}
+.pick-when{margin-top:4px}
 .pick-pr{font-family:var(--serif);font-size:34px;line-height:1}
-.room{margin-top:24px;border:1px solid var(--line-d);padding:0 16px 16px;position:relative}
-.room-win{display:flex;justify-content:space-between;align-items:center;margin:0 -16px;padding:9px 16px;background:repeating-linear-gradient(90deg,rgba(233,230,223,.16) 0 1px,transparent 1px 34px),rgba(179,194,164,.12);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--sage-2)}
+.room{margin-top:24px;border:1px solid rgba(38,48,43,.3);padding:0 16px 16px;position:relative}
+.room-win{display:flex;justify-content:space-between;align-items:center;min-height:44px;margin:0 -16px;padding:8px 16px;background:repeating-linear-gradient(90deg,rgba(38,48,43,.16) 0 1px,transparent 1px 34px),rgba(255,255,255,.5);font-size:13.5px;font-weight:500}
 .room-grid{display:grid;gap:10px 10px;margin-top:16px}
-.room-grid button{position:relative;display:grid;place-items:end center;min-width:0;min-height:44px;padding:0 0 6px;border:1px solid rgba(233,230,223,.4);border-radius:3px;background:transparent;color:var(--on-dark);font-size:12.5px;font-weight:600;transition:background-color .2s,border-color .2s,transform .15s var(--arrive)}
+.room-grid button{position:relative;display:grid;place-items:end center;min-width:0;min-height:44px;padding:0 0 6px;border:1px solid rgba(38,48,43,.5);border-radius:3px;background:rgba(255,255,255,.4);color:var(--ink);font-size:13.5px;font-weight:600;transition:background-color .2s,border-color .2s,color .2s,transform .15s var(--arrive)}
 .room-grid.ref button{aspect-ratio:1/1.5}
 .room-grid.ref button::before{content:"";position:absolute;left:22%;right:22%;top:12%;height:28%;border:1px solid currentColor;border-radius:2px;opacity:.45;transition:top .45s var(--arrive)}
 .room-grid.ref button::after{content:"";position:absolute;left:30%;right:30%;top:7%;height:1px;background:currentColor;opacity:.45}
 .room-grid.bench button{aspect-ratio:1.5/1}
 .room-grid.bench button::before{content:"";position:absolute;left:18%;right:18%;top:28%;height:22%;border:1px solid currentColor;border-radius:2px;opacity:.45}
 .room-grid.mat button{aspect-ratio:1/2.2}
-.room-grid button.tk{border-color:transparent;background:repeating-linear-gradient(135deg,rgba(233,230,223,.1) 0 2px,transparent 2px 7px);color:rgba(233,230,223,.42);cursor:not-allowed}
-.room-grid button[aria-checked="true"]{background:var(--sage);border-color:var(--sage);color:var(--deep)}
+.room-grid button.tk{border-color:transparent;background:repeating-linear-gradient(135deg,rgba(38,48,43,.16) 0 2px,transparent 2px 7px);color:rgba(38,48,43,.55);cursor:not-allowed}
+.room-grid button[aria-checked="true"]{background:var(--ink);border-color:var(--ink);color:var(--stone)}
 .room-grid.ref button[aria-checked="true"]::before{top:34%;opacity:.7}
 .room-grid button:active:not(.tk){transform:scale(.96)}
-@media (hover:hover) and (pointer:fine){.room-grid button:not(.tk):not([aria-checked="true"]):hover{border-color:var(--sage);background:rgba(179,194,164,.12)}}
-.room-key{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:13px;color:var(--on-dark-soft)}
-.room-key i{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px;margin-right:6px;border:1px solid rgba(233,230,223,.5)}
-.room-key i.k2{border-color:transparent;background:repeating-linear-gradient(135deg,rgba(233,230,223,.35) 0 2px,transparent 2px 5px)}
-.room-key i.k3{background:var(--sage);border-color:var(--sage)}
+@media (hover:hover) and (pointer:fine){.room-grid button:not(.tk):not([aria-checked="true"]):hover{border-color:var(--ink);background:var(--white)}}
+.room-key{display:flex;flex-wrap:wrap;gap:6px 18px;margin-top:14px;font-size:13px}
+.room-key i{display:inline-block;width:12px;height:12px;border-radius:2px;vertical-align:-1px;margin-right:6px;border:1px solid rgba(38,48,43,.5);background:rgba(255,255,255,.4)}
+.room-key i.k2{border-color:transparent;background:repeating-linear-gradient(135deg,rgba(38,48,43,.4) 0 2px,transparent 2px 5px)}
+.room-key i.k3{background:var(--ink);border-color:var(--ink)}
 .room-say{margin-top:16px;font-family:var(--serif);font-size:22px;line-height:1.25;min-height:2.5em}
-.room-say small{display:block;font-family:var(--sans);font-size:14px;color:var(--on-dark-soft)}
-.pay{margin-top:20px;border:0;padding:0}
+.room-say small{display:block;font-family:var(--sans);font-size:14px}
+.pay{margin:20px 0 0;border:0;padding:0;min-width:0}
 .pay legend{padding:0;margin-bottom:10px}
-.pay label{display:grid;grid-template-columns:22px 1fr auto;gap:12px;align-items:center;min-height:56px;padding:8px 14px;border:1px solid var(--line-d);border-radius:2px;cursor:pointer;transition:border-color .2s,background-color .2s}
+.pay label{display:grid;grid-template-columns:22px 1fr auto;gap:12px;align-items:center;min-height:56px;padding:8px 14px;border:1px solid rgba(38,48,43,.25);cursor:pointer;transition:border-color .2s,background-color .2s}
 .pay label+label{margin-top:8px}
 .pay input{position:absolute;opacity:0;width:1px;height:1px}
-.pay .r{width:18px;height:18px;border:1.5px solid var(--on-dark-soft);border-radius:50%;display:grid;place-items:center}
-.pay .r::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--sage);transform:scale(0);transition:transform .2s var(--arrive)}
-.pay input:checked+.r{border-color:var(--sage)}
+.pay .r{width:18px;height:18px;border:1.5px solid rgba(38,48,43,.6);border-radius:50%;display:grid;place-items:center}
+.pay .r::after{content:"";width:8px;height:8px;border-radius:50%;background:var(--ink);transform:scale(0);transition:transform .2s var(--arrive)}
+.pay input:checked+.r{border-color:var(--ink)}
 .pay input:checked+.r::after{transform:scale(1)}
-.pay label:has(input:checked){border-color:rgba(179,194,164,.7);background:rgba(179,194,164,.08)}
-.pay label:has(input:focus-visible){outline:2px solid var(--sage);outline-offset:2px}
-.pay small{display:block;font-size:13px;color:var(--on-dark-soft)}
+.pay label:has(input:checked){border-color:var(--ink);background:rgba(255,255,255,.5)}
+.pay label:has(input:focus-visible){outline:2px solid var(--ink);outline-offset:2px}
+.pay small{display:block;font-size:13px}
 .pay .pr{font-family:var(--serif);font-size:22px}
-.due{display:flex;justify-content:space-between;align-items:baseline;margin-top:20px;padding-top:16px;border-top:1px solid var(--line-d)}
+.due{display:flex;justify-content:space-between;align-items:baseline;margin-top:20px;padding-top:16px;border-top:1px solid rgba(38,48,43,.25)}
 .due b{font-family:var(--serif);font-weight:300;font-size:36px;line-height:1}
-.pick .btn{width:100%;margin-top:16px}
-.pick-fine{margin-top:12px;font-size:13.5px;color:var(--on-dark-soft);text-align:center}
+.pick .pill{width:100%;margin-top:16px}
+.pick .pill.todo{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.pick.wl .pay,.pick.wl .due{display:none}
+.pick-fine{margin-top:12px;font-size:13.5px;text-align:center}
+@media (min-width:1101px){.pick-cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;margin-top:24px}.pick-cols .room{padding:0 12px 12px}.pick-cols .room-win{margin:0 -12px;padding:8px 12px}.pick-cols .room-grid{gap:8px}.pick-cols .room{margin-top:0}.pick-cols .pay{margin-top:0}.pick-cols .room-say{font-size:20px}}
 
-@media (min-width:1101px){.pick-cols{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px;margin-top:24px}.pick-cols .room{padding:0 12px 12px}.pick-cols .room-win{margin:0 -12px;padding:9px 12px}.pick-cols .room-grid{gap:8px}.pick-cols .room{margin-top:0}.pick-cols .pay{margin-top:0}.pick-cols .room-say{font-size:20px}}
+/* first visit: two putty cards */
+.first{background:var(--stone)}
+.fv{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(14px,1.6vw,24px);margin-top:clamp(36px,4vw,56px)}
+.fv-offer{display:flex;flex-direction:column;align-items:flex-start}
+.fv-num{font-family:var(--serif);font-weight:300;font-size:clamp(120px,12vw,180px);line-height:1;letter-spacing:-.05em}
+.fv-num sup{font-size:.36em;vertical-align:.9em;letter-spacing:0;margin-right:.04em}
+.fv h3{font-size:clamp(28px,2.5vw,36px);line-height:1.08}
+.fv-offer h3{margin-top:auto;padding-top:32px;max-width:20ch}
+.fv-offer>p:not(.fv-num){margin-top:12px;max-width:40ch;color:var(--soft-p)}
+.fv-offer .pill{margin-top:26px}
+.fv-before{display:flex;flex-direction:column}
+.bring{display:flex;flex-direction:column;flex:1;margin-top:22px}
+.bring li{flex:1;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:6px 28px;align-items:baseline;padding:18px 0;border-top:1px solid rgba(38,48,43,.22)}
+.bring li:last-child{padding-bottom:0}
+.bring b{display:block;font-family:var(--serif);font-weight:400;font-size:22px;line-height:1.15}
+.bring p{color:var(--soft-p)}
 
-/* first visit */
-.first{background:var(--deep);color:var(--on-dark);padding:clamp(96px,10vw,160px) 0;overflow:hidden}
-.fv{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(40px,6vw,120px);align-items:start}
-.fv .lab{color:var(--sage)}
-.fv-num{font-family:var(--serif);font-weight:300;font-size:clamp(150px,22vw,330px);line-height:.78;letter-spacing:-.06em;color:var(--sage);margin-top:28px}
-.fv-num sup{font-size:.34em;vertical-align:.95em;letter-spacing:0;margin-right:.04em}
-.fv h2{font-size:clamp(34px,3.4vw,52px);line-height:1.05;margin-top:34px;max-width:15ch}
-.fv-l p{margin-top:16px;max-width:46ch;color:var(--on-dark-soft)}
-.fv-cta{display:flex;flex-wrap:wrap;gap:10px 24px;align-items:center;margin-top:30px}
-.fv-r{padding-top:8px}
-.fv-r h3{font-family:var(--sans);font-size:12.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--sage)}
-.bring{margin-top:18px;border-top:1px solid var(--line-d)}
-.bring li{display:grid;grid-template-columns:44px 1fr;gap:4px 14px;padding:22px 0;border-bottom:1px solid var(--line-d)}
-.bring b{font-family:var(--serif);font-weight:300;font-size:26px;line-height:1.1}
-.bring span.n{font-family:var(--serif);font-size:16px;color:var(--sage);padding-top:7px}
-.bring p{grid-column:2;color:var(--on-dark-soft);font-size:16px}
-
-/* studio */
-.studio{position:relative;background:var(--stone)}
-.st-ph{position:relative;height:clamp(460px,calc(var(--vu,1vh)*78),820px);overflow:hidden;background:#3b3a33}
-.st-ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 62%}
-.st-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(19,28,24,.78),rgba(19,28,24,.35) 42%,rgba(19,28,24,0) 70%)}
-.st-ph h2{position:absolute;z-index:2;left:0;right:0;top:clamp(44px,6vw,90px);color:var(--on-dark);font-size:clamp(44px,6.2vw,100px);line-height:.95;max-width:var(--max);margin:0 auto;padding:0 var(--pad)}
-.st-card{position:relative;z-index:3;margin-top:clamp(-180px,-12vw,-90px);background:var(--paper);display:grid;grid-template-columns:minmax(0,1.2fr) repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,64px);padding:clamp(28px,3.6vw,56px)}
-.st-card>p{font-size:18px;color:var(--soft)}
-.st-card h3{font-family:var(--sans);font-size:12.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--soft);padding-bottom:12px;border-bottom:1px solid var(--ink)}
-.st-card address{font-style:normal;font-family:var(--serif);font-size:26px;line-height:1.2;margin-top:16px}
-.st-card .ln{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;font-weight:600}
-.st-card .sm{font-size:14.5px;color:var(--soft)}
-.hrs div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);font-size:15.5px}
-.hrs div.today dt::after{content:"Today";margin-left:10px;padding:2px 7px;background:var(--sage);font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;vertical-align:1px}
+/* the room */
+.studio{background:var(--stone-2)}
+.st{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(32px,5.6vw,88px);align-items:center}
+.st-ph{aspect-ratio:4/3.3;overflow:hidden;background:var(--putty)}
+.st-ph img{width:100%;height:100%;object-fit:cover;object-position:42% 50%;filter:sepia(.16) saturate(.92) brightness(1.01)}
+.st h2{font-size:clamp(40px,4.4vw,70px);line-height:.98}
+.st .lede{margin-top:20px;max-width:44ch}
+.st-info{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:28px 32px;margin-top:clamp(28px,3vw,44px)}
+.st-info h3{font-family:var(--sans);font-size:14px;font-weight:500;letter-spacing:0;color:var(--soft);padding-bottom:10px;border-bottom:1px solid var(--line-2)}
+.st-info address{font-style:normal;font-family:var(--serif);font-size:24px;line-height:1.2;margin-top:14px}
+.st-info .ln{display:inline-flex;align-items:center;min-height:44px;margin-top:2px;font-weight:500}
+.st-info .sm{font-size:14px;color:var(--soft)}
+.hrs div{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);font-size:15px}
+.hrs div.today dt::after{content:"Today";margin-left:8px;padding:3px 9px;border-radius:999px;background:var(--putty);font-size:12px;font-weight:500}
 .hrs dt{font-weight:500}
 
 /* questions */
-.qs{padding:clamp(96px,10vw,160px) 0;background:var(--stone)}
-.qs-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(40px,6vw,110px)}
-.qs h2{font-size:clamp(40px,4.6vw,72px);line-height:.98}
-.qs-l p{margin-top:20px;color:var(--soft);max-width:32ch}
-.qs-l a{font-weight:600}
-.qa{border-top:1px solid var(--ink)}
+.qs{background:var(--stone)}
+.qs-grid{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(40px,6vw,110px);align-items:start}
+.qs h2{font-size:clamp(40px,4.4vw,70px);line-height:.98}
+.qs-l p{margin-top:20px;color:var(--soft);max-width:30ch}
+.qs-l a{font-weight:500;color:var(--ink)}
+.qa{border-top:1px solid var(--line-2)}
 .qa details{border-bottom:1px solid var(--line)}
-.qa summary{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:76px;padding:14px 0;cursor:pointer;list-style:none;font-family:var(--serif);font-size:clamp(21px,1.8vw,26px);line-height:1.2}
+.qa summary{display:flex;justify-content:space-between;align-items:center;gap:20px;min-height:68px;padding:12px 0;cursor:pointer;list-style:none;font-family:var(--serif);font-size:clamp(20px,1.7vw,24px);line-height:1.2}
 .qa summary::-webkit-details-marker{display:none}
 .qa summary i{flex:none;position:relative;width:20px;height:20px}
 .qa summary i::before,.qa summary i::after{content:"";position:absolute;left:3px;right:3px;top:50%;height:1.5px;background:currentColor;transition:transform .35s var(--arrive)}
 .qa summary i::after{transform:rotate(90deg)}
 .qa details[open] summary i::after{transform:rotate(0)}
-.qa details p{padding:0 48px 26px 0;color:var(--soft);max-width:62ch}
-@media (hover:hover) and (pointer:fine){.qa summary:hover{color:var(--sage-d)}}
+.qa details p{padding:0 48px 24px 0;color:var(--soft);max-width:62ch}
+@media (hover:hover) and (pointer:fine){.qa summary:hover{color:var(--soft)}}
+
+/* closing band: one photo, one line, one button */
+.close{position:relative;display:flex;align-items:flex-end;height:clamp(440px,calc(var(--vu,1vh)*66),700px);background:#cdbfae;color:var(--white)}
+.close-ph{position:absolute;inset:0;overflow:hidden}
+.close-ph img{width:100%;height:100%;object-fit:cover;object-position:50% 60%}
+.close-ph::after{content:"";position:absolute;inset:0;background:linear-gradient(24deg,rgba(58,44,32,.8) 0%,rgba(58,44,32,.46) 34%,rgba(58,44,32,.08) 64%)}
+.close-in{position:relative;z-index:2;width:100%;padding:0 var(--gut) clamp(40px,5vw,72px)}
+.close h2{font-size:clamp(46px,7vw,124px);line-height:.98;letter-spacing:-.028em}
+.close .pill{margin-top:clamp(22px,2.4vw,36px)}
 
 /* footer */
-.ft{background:var(--pine);color:var(--on-dark);padding:clamp(72px,8vw,120px) 0 36px}
+.ft{background:var(--stone);color:var(--ink);padding:clamp(64px,7vw,104px) 0 32px}
 .ft-top{display:grid;grid-template-columns:minmax(0,5fr) repeat(3,minmax(0,2fr));gap:40px}
-.ft .mark{color:var(--on-dark)}
-.ft-line{font-family:var(--serif);font-weight:300;font-size:clamp(26px,2.4vw,36px);line-height:1.15;margin-top:22px;max-width:16ch}
-.ft h3{font-family:var(--sans);font-size:12.5px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--sage)}
-.ft ul{margin-top:14px}
-.ft li a,.ft address a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none;color:var(--on-dark)}
-.ft address{font-style:normal;margin-top:14px;color:var(--on-dark-soft)}
-.ft-bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px 30px;margin-top:72px;padding-top:24px;border-top:1px solid var(--line-d);font-size:14px;color:var(--on-dark-soft)}
-.ft-bot a{color:var(--on-dark)}
-@media (hover:hover) and (pointer:fine){.ft li a:hover{color:var(--sage)}}
+.ft-line{font-family:var(--serif);font-weight:300;font-size:clamp(24px,2.2vw,32px);line-height:1.15;margin-top:10px;max-width:17ch}
+.ft h3{font-family:var(--sans);font-size:14px;font-weight:500;letter-spacing:0;color:var(--soft)}
+.ft ul{margin-top:6px}
+.ft li a,.ft address a{display:inline-flex;align-items:center;min-height:44px;text-decoration:none}
+.ft address{font-style:normal;margin-top:16px;line-height:1.6}
+.ft-bot{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 30px;margin-top:56px;padding-top:22px;border-top:1px solid var(--line);font-size:14px;color:var(--soft)}
+.ft-bot a{color:var(--ink)}
+@media (hover:hover) and (pointer:fine){.ft li a:hover{text-decoration:underline;text-underline-offset:5px}}
 
 /* phone dock */
-.dock{position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;align-items:center;justify-content:space-between;gap:14px;padding:10px 12px calc(10px + env(safe-area-inset-bottom)) 20px;background:var(--paper);color:var(--ink);box-shadow:0 -1px 0 var(--line);transform:translateY(110%);transition:transform .45s var(--arrive)}
+.dock{position:fixed;left:0;right:0;bottom:0;z-index:60;display:none;align-items:center;justify-content:space-between;gap:14px;padding:7px 10px calc(7px + env(safe-area-inset-bottom)) 20px;background:var(--paper);color:var(--ink);box-shadow:0 -1px 0 var(--line);transform:translateY(110%);transition:transform .45s var(--arrive)}
 .dock.on{transform:none}
-.dock p{font-size:13.5px;line-height:1.3;color:var(--soft)}
-.dock p b{display:block;color:var(--ink);font-family:var(--serif);font-weight:400;font-size:19px}
-.dock .pill{flex:none;min-height:46px;padding:0 22px}
+.dock p{font-size:14px;line-height:1.3;color:var(--ink)}
+.dock .pill{flex:none;min-height:40px;padding:0 20px}
 
 /* demo dialog */
 .demo{width:min(520px,calc(100% - 32px));padding:0;border:0;background:var(--paper);color:var(--ink)}
-.demo::backdrop{background:rgba(19,28,24,.6)}
+.demo::backdrop{background:rgba(38,48,43,.5)}
 .demo[open]{animation:dIn .45s var(--arrive)}
 @keyframes dIn{from{opacity:0;transform:translateY(16px)}}
 .demo-in{padding:32px}
-.demo h2{font-size:34px;line-height:1.05;margin-top:10px}
-.demo .sum{margin:22px 0;border-top:1px solid var(--ink)}
+.demo h2{font-size:34px;line-height:1.05;margin-top:8px}
+.demo .sum{margin:22px 0;border-top:1px solid var(--line-2)}
 .demo .sum div{display:flex;justify-content:space-between;gap:16px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px}
 .demo .sum dt{color:var(--soft)}
 .demo .sum dd{font-weight:600;text-align:right}
 .demo p{color:var(--soft)}
-.demo-act{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;margin-top:24px}
+.demo-act{display:flex;flex-wrap:wrap;gap:8px 22px;align-items:center;margin-top:24px}
 
 /* responsive */
 @media (max-width:1100px){
   .nav{display:none}.hdr-in{grid-template-columns:1fr auto}.menu-b{display:inline-flex}
   .hdr-r{gap:14px}
   .m-stick{grid-template-columns:minmax(0,1fr) minmax(0,1.2fr)}
+  .st{grid-template-columns:1fr 1fr}.st-info{grid-template-columns:1fr}
 }
-
 @media (max-width:900px){
-  .sm-top{grid-template-columns:1fr}
+  .sm-top,.sec-top{grid-template-columns:1fr}
   .m-scroll{height:auto}.m-stick{display:none}
   .m-list{display:block;padding:80px 0}
-  .cl-grid,.qs-grid,.fv{grid-template-columns:1fr}
-  .cl-side{position:static}
-  .tt-head{grid-template-columns:1fr}
-  .tt-body{grid-template-columns:1fr}
-  .tt-body .hint{display:none}
-  .st-card{grid-template-columns:1fr 1fr}.st-card>p{grid-column:1/-1}
-  .ft-top{grid-template-columns:1fr 1fr}.ft-top>div:first-child{grid-column:1/-1}
-}
-@media (max-width:900px){
   .m-list h2{font-size:clamp(42px,11.4vw,60px);line-height:.98}
   .m-list .m-intro{margin-top:18px}
   .m-list figure{margin-top:32px;aspect-ratio:4/4.4;overflow:hidden;background:var(--putty)}
-  .m-list figure img{width:100%;height:100%;object-fit:cover}
+  .m-list figure img{width:100%;height:100%;object-fit:cover;object-position:50% 20%}
   .m-list ol{margin-top:34px;border-left:1px solid rgba(38,48,43,.3);margin-left:58px}
   .m-list li{position:relative;padding:0 0 30px 26px}
   .m-list li:last-child{padding-bottom:0}
@@ -398,9 +394,14 @@ html:not(.js) .reel-ctl{display:none}
   .m-list li .t{position:absolute;left:-58px;top:4px;width:44px;text-align:right;font-family:var(--serif);font-size:17px;color:var(--soft)}
   .m-list h3{font-size:27px;line-height:1.15}
   .m-list p{margin-top:6px;color:var(--soft)}
+  .cl-list,.packs{grid-template-columns:1fr}
+  .tt-body{grid-template-columns:1fr}
+  .tt-body .hint{display:none}
+  .fv,.qs-grid,.st{grid-template-columns:1fr}
+  .st-info{grid-template-columns:1fr 1fr}
+  .ft-top{grid-template-columns:1fr 1fr}.ft-top>div:first-child{grid-column:1/-1}
 }
 @media (max-width:700px){
-  body{font-size:15px}
   .bar .l{display:none}.bar .s{display:inline}
   .hdr,.hdr-in{height:64px}.hdr{margin-bottom:-64px}.hdr-book{display:none}
   .mark{font-size:33px}
@@ -410,35 +411,43 @@ html:not(.js) .reel-ctl{display:none}
   .hero-in{flex-direction:column;align-items:flex-start;gap:0;padding-bottom:34px}
   .hero h1{font-size:clamp(40px,11.9vw,56px);line-height:1}
   .hero-note{max-width:none;margin-top:18px;padding:0;font-size:14px;text-align:left}
-  .small h2{font-size:clamp(44px,12.4vw,64px)}
+  .small h2,.sec-top h2,.st h2,.qs h2{font-size:clamp(44px,12.4vw,64px)}
   .reel-track{height:auto;gap:10px}
   .reel-track li{width:76vw;height:auto;aspect-ratio:4/5}
   .reel-track img{width:100%;height:100%;object-fit:cover}
   .reel-ctl{margin-top:16px}
   .m-list{padding:72px 0}
-  .cl{grid-template-columns:1fr auto;padding:24px 0}
-  .cl h3{font-size:30px}.cl .pr{font-size:26px}
-  .cl-meta .see{margin-left:0}
-  .filt{flex-direction:column;flex-wrap:nowrap;gap:10px;margin-top:30px}
-  .fg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:0 calc(var(--pad)*-1);padding:0 var(--pad)}
-  .fg::-webkit-scrollbar{display:none}
-  .fg>span{min-width:56px}
-  .fg button{flex:none}
-  .days{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin:20px calc(var(--pad)*-1) 0;padding:0 var(--pad)}
+  .sec{padding:68px 0}
+  .cl{padding:22px 0 12px}
+  .cl h3{font-size:28px}
+  .filt{flex-direction:column;flex-wrap:nowrap;gap:4px;margin-top:26px}
+  .fg{gap:0}
+  .fg>span{flex:none;min-width:42px;margin-right:2px}
+  .fg button{padding:0 11px}
+  .days{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-left:var(--pad);scrollbar-width:none;margin:16px calc(var(--pad)*-1) 0;padding:0 var(--pad)}
   .days::-webkit-scrollbar{display:none}
   .days button{flex:none;width:84px;scroll-snap-align:start}
-  .slot{grid-template-columns:70px minmax(0,1fr) auto;gap:12px;padding:12px 4px}
+  .slot{grid-template-columns:64px minmax(0,1fr) auto;gap:12px;padding:12px 4px}
   .slot .n{font-size:20px}
+  .wk div{grid-template-columns:1fr}
   .slots li .pick{margin:6px calc(var(--pad)*-1) 14px}
   .pick{padding:24px 20px}
-  .room{padding:0 12px 12px}.room-win{margin:0 -12px;padding:9px 12px}
+  .room{padding:0 12px 12px}.room-win{margin:0 -12px;padding:8px 12px}
   .room-grid{gap:8px}
-  .fv-num{font-size:clamp(150px,44vw,210px)}
-  .st-ph{height:calc(var(--vu,1vh)*72)}
-  .st-ph h2{font-size:clamp(42px,11.4vw,60px)}
-  .st-card{grid-template-columns:1fr;margin-left:calc(var(--pad)*-1);margin-right:calc(var(--pad)*-1);margin-top:-60px;padding:30px var(--pad)}
+  .card{padding:28px 22px}
+  .fv-num{font-size:clamp(120px,36vw,160px)}
+  .fv-offer h3{padding-top:30px}
+  .bring li{grid-template-columns:1fr}
+  .st{gap:32px}
+  .st-ph{aspect-ratio:4/3.5;margin:0 calc(var(--pad)*-1)}
+  .st-info{grid-template-columns:1fr}
   .qa details p{padding-right:0}
-  .ft-top{grid-template-columns:1fr}
+  .close{height:calc(var(--vu,1vh)*70);min-height:440px;max-height:none}
+  .close-ph::after{background:linear-gradient(0deg,rgba(58,44,32,.82) 0%,rgba(58,44,32,.5) 34%,rgba(58,44,32,.06) 66%)}
+  .close-ph img{object-position:90% 50%}
+  .close-in{padding-bottom:36px}
+  .close h2{font-size:clamp(40px,11.9vw,56px);line-height:1}
+  .ft-top>div:nth-child(2){grid-column:1/-1}
   .dock{display:flex}
   .demo-in{padding:26px 22px}
 }
@@ -460,6 +469,20 @@ html:not(.js) .reel-ctl{display:none}
   .m-list li .t{font-family:var(--serif);color:var(--soft)}
   .m-list h3{font-size:26px}
   .m-list p{color:var(--soft)}
+}
+html:not(.js) .m-scroll{height:auto}html:not(.js) .m-stick{display:none}html:not(.js) .m-list{display:block;padding:90px 0}
+@media (min-width:901px){
+  html:not(.js) .m-list .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:72px;align-items:start}
+  html:not(.js) .m-list h2{font-size:clamp(40px,4.6vw,74px);line-height:.98}
+  html:not(.js) .m-list .m-intro{margin-top:18px}
+  html:not(.js) .m-list figure{aspect-ratio:4/5;overflow:hidden;grid-row:1/3;grid-column:1}
+  html:not(.js) .m-list .wrap>div,html:not(.js) .m-list ol{grid-column:2}
+  html:not(.js) .m-list figure img{width:100%;height:100%;object-fit:cover}
+  html:not(.js) .m-list ol{margin-top:34px}
+  html:not(.js) .m-list li{padding:16px 0;border-top:1px solid var(--line)}
+  html:not(.js) .m-list li .t{font-family:var(--serif);color:var(--soft)}
+  html:not(.js) .m-list h3{font-size:26px}
+  html:not(.js) .m-list p{color:var(--soft)}
 }
 /* ssb: studio back button, shared by all example sites */
 .ss-back{position:fixed;left:20px;bottom:calc(20px + max(var(--ssb-lift,0px),env(safe-area-inset-bottom,0px)));z-index:75;display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 18px 0 14px;border-radius:999px;background:#a9cdea;color:#2a1d15;border:1px solid rgba(42,29,21,.28);box-shadow:0 10px 30px rgba(0,0,0,.32),0 2px 6px rgba(0,0,0,.18);font-family:inherit;font-size:14px;font-weight:600;line-height:1;font-style:normal;letter-spacing:0;text-transform:none;text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent;transition:bottom .3s cubic-bezier(.16,1,.3,1),background-color .2s,transform .15s,opacity .25s,visibility 0s}
@@ -504,7 +527,6 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
 <a class="skip" href="#main">Skip to content</a>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
   <symbol id="arr" viewBox="0 0 18 10"><path d="M0 5h16M12 1l4 4-4 4" fill="none" stroke="currentColor" stroke-width="1.5"/></symbol>
-  <symbol id="logo" viewBox="0 0 34 34"><path d="M5 13.5h24a12 9.5 0 0 1-24 0z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M17 23v7" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/><path d="M9.5 9.5h15" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity=".55"/></symbol>
 </svg>
 
 <div class="bar">
@@ -576,8 +598,8 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
     <ul class="reel-track" data-reel-track tabindex="0" aria-label="Photos of the studio, five in all">
       <li><img src="img/keel/reach-1100.webp" srcset="img/keel/reach-640.webp 640w, img/keel/reach-1100.webp 1100w" sizes="(max-width:700px) 76vw, 24vw" width="1600" height="2263" alt="A client balances on a reformer with one leg raised high, in a pale room with arches" loading="lazy"></li>
       <li><img src="img/keel/mirrors-1100.webp" srcset="img/keel/mirrors-640.webp 640w, img/keel/mirrors-1100.webp 1100w, img/keel/mirrors-1600.webp 1600w" sizes="(max-width:700px) 76vw, 46vw" width="1600" height="1067" alt="Reformers lined up in front of three tall arched mirrors with a soft glow behind them" loading="lazy" class="wm"></li>
-      <li><img src="img/keel/plank-1100.webp" srcset="img/keel/plank-640.webp 640w, img/keel/plank-1100.webp 1100w, img/keel/plank-1600.webp 1600w" sizes="(max-width:700px) 76vw, 46vw" width="1600" height="1131" alt="A long plank on the reformer, hands on the footbar" loading="lazy"></li>
-      <li><img src="img/keel/room-1400.webp" sizes="(max-width:700px) 76vw, 24vw" width="1400" height="2100" alt="Reformers with tall wooden towers in a bright white room, a large plant in the corner" loading="lazy"></li>
+      <li><img src="img/keel/hero-1400.webp" srcset="img/keel/hero-700.webp 700w, img/keel/hero-1400.webp 1400w" sizes="(max-width:700px) 76vw, 60vw" width="1400" height="788" alt="A side plank on the reformer, one hand on the footbar, shelves and clay vases behind" loading="lazy"></li>
+      <li><img src="img/keel/room-1400.webp" sizes="(max-width:700px) 76vw, 24vw" width="1400" height="2100" alt="Reformers with tall wooden towers in a bright white room, a large plant in the corner" loading="lazy" class="wm"></li>
       <li><img src="img/keel/row-1100.webp" srcset="img/keel/row-640.webp 640w, img/keel/row-1100.webp 1100w, img/keel/row-1600.webp 1600w" sizes="(max-width:700px) 76vw, 46vw" width="1600" height="1067" alt="A row of reformers with black carriages along a cream wall" loading="lazy" class="wm"></li>
     </ul>
     <div class="wrap reel-ctl">
@@ -592,11 +614,11 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
   <div class="m-scroll" data-mscroll>
     <div class="m-stick">
       <div class="m-photo">
-        <img class="on" src="img/keel/room-1400.webp" width="1400" height="2100" alt="Reformers with tall wooden towers in a bright white room" loading="lazy" data-k="0">
+        <img class="on" src="img/keel/setup-1400.webp" srcset="img/keel/setup-700.webp 700w, img/keel/setup-1400.webp 1400w" sizes="46vw" width="1400" height="1772" alt="A hand on the footbar of a cream reformer, the spring settings just below" loading="lazy" data-k="0">
         <img src="img/keel/legs-1400.webp" width="1400" height="1980" alt="Legs raised in straps on a reformer during footwork" loading="lazy" data-k="1">
         <img src="img/keel/kneel-1400.webp" width="1400" height="1980" alt="Kneeling on the carriage, pulling a strap with one arm" loading="lazy" data-k="2">
-        <img src="img/keel/weights-1400.webp" width="1400" height="934" alt="Two black hex dumbbells on a pale floor" loading="lazy" data-k="3" style="object-position:30% 50%">
-        <img src="img/keel/mat-1400.webp" width="1400" height="2098" alt="A slow hip stretch on a mat, seen from behind" loading="lazy" data-k="4">
+        <img src="img/keel/side-1400.webp" srcset="img/keel/side-700.webp 700w, img/keel/side-1400.webp 1400w" sizes="46vw" width="1400" height="1772" alt="A side plank on the reformer, one arm reaching up" loading="lazy" data-k="3">
+        <img src="img/keel/stretch-1400.webp" srcset="img/keel/stretch-700.webp 700w, img/keel/stretch-1400.webp 1400w" sizes="46vw" width="1400" height="1980" alt="A long standing stretch on the reformer, one leg raised high" loading="lazy" data-k="4">
         <p class="cap" data-mcap aria-hidden="true">Set up</p>
       </div>
       <div class="m-body">
@@ -633,7 +655,7 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
         <h2>fifty minutes, at a pace you can <em>hold</em>.</h2>
         <p class="m-intro lede">We teach fewer exercises and stay with each one longer. The springs add load, the slow tempo does the rest. You leave tired in the right places and never sore in the wrong ones.</p>
       </div>
-      <figure><img src="img/keel/kneel-1400.webp" srcset="img/keel/kneel-700.webp 700w, img/keel/kneel-1400.webp 1400w" sizes="(max-width:900px) 100vw, 40vw" width="1400" height="1980" alt="Kneeling on the carriage, pulling a strap with one arm" loading="lazy"></figure>
+      <figure><img src="img/keel/side-1400.webp" srcset="img/keel/side-700.webp 700w, img/keel/side-1400.webp 1400w" sizes="(max-width:900px) 100vw, 40vw" width="1400" height="1772" alt="A side plank on the reformer, one arm reaching up" loading="lazy"></figure>
       <ol>
         <li><span class="t tn">0</span><h3>Set up</h3><p>Your instructor helps you set the springs, the footbar and the headrest. On your first visit we do it with you.</p></li>
         <li><span class="t tn">5</span><h3>Warm up</h3><p>Footwork and breathing on the carriage. Slow enough that you can feel where each movement starts.</p></li>
@@ -645,33 +667,32 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
   </div>
 </section>
 
-<section class="classes" id="classes" aria-labelledby="cl-h">
-  <div class="wrap cl-grid">
-    <div class="cl-side">
-      <h2 id="cl-h">Six classes, taught the same steady way.</h2>
-      <p>Every class is capped at twelve, eight in Strength Lab. Prices are for a single class.</p>
-      <dl class="price">
-        <div><dt>Single class</dt><dd class="tn">$24<small>to $36</small></dd><p>Mat $24, Strength Lab $28, reformer classes $36.</p></div>
-        <div><dt>Ten classes</dt><dd class="tn">$320</dd><p>Any class on the timetable. Use them within four months.</p></div>
-        <div><dt>Unlimited</dt><dd class="tn">$229<small>a month</small></dd><p>Book up to two weeks ahead. Cancel with a month's notice.</p></div>
-      </dl>
+<section class="classes sec" id="classes" aria-labelledby="cl-h">
+  <div class="wrap">
+    <div class="sec-top">
+      <h2 id="cl-h" class="fu">six classes, taught the same steady <em>way</em>.</h2>
+      <p class="lede fu">Every class is capped at twelve, eight in Strength Lab. Prices are for a single class.</p>
     </div>
-    <ul class="cl-list">
-      <li class="cl"><h3>Reformer Foundations</h3><span class="pr tn">$36</span><p>The springs, the straps and the basic shapes, taught slowly. Start here if you have never been on a reformer.</p><div class="cl-meta"><span class="tn">50 min</span><span class="lvl">New to reformer</span><button class="see" type="button" data-see="F">See times <svg aria-hidden="true"><use href="#arr"/></svg></button></div></li>
-      <li class="cl"><h3>Reformer Flow</h3><span class="pr tn">$36</span><p>A full-body class that moves steadily from one exercise to the next. Our most popular hour.</p><div class="cl-meta"><span class="tn">50 min</span><span class="lvl">All levels</span><button class="see" type="button" data-see="R">See times <svg aria-hidden="true"><use href="#arr"/></svg></button></div></li>
-      <li class="cl"><h3>Reformer Strength</h3><span class="pr tn">$36</span><p>Heavier springs, longer holds, and light dumbbells for the last section. Best after a few Flow classes.</p><div class="cl-meta"><span class="tn">55 min</span><span class="lvl">Intermediate</span><button class="see" type="button" data-see="S">See times <svg aria-hidden="true"><use href="#arr"/></svg></button></div></li>
-      <li class="cl"><h3>Strength Lab</h3><span class="pr tn">$28</span><p>Dumbbells and kettlebells in a group of eight, off the reformer. A written plan that builds week to week.</p><div class="cl-meta"><span class="tn">45 min</span><span class="lvl">All levels</span><button class="see" type="button" data-see="L">See times <svg aria-hidden="true"><use href="#arr"/></svg></button></div></li>
-      <li class="cl"><h3>Mat and Mobility</h3><span class="pr tn">$24</span><p>Mat pilates and long stretches for hips, back and shoulders. A good choice the day after a hard session.</p><div class="cl-meta"><span class="tn">45 min</span><span class="lvl">All levels</span><button class="see" type="button" data-see="M">See times <svg aria-hidden="true"><use href="#arr"/></svg></button></div></li>
-      <li class="cl"><h3>Slow Reformer</h3><span class="pr tn">$36</span><p>Fewer exercises, longer holds, lower lights. Wednesday nights and Sunday evenings.</p><div class="cl-meta"><span class="tn">60 min</span><span class="lvl">All levels</span><button class="see" type="button" data-see="W">See times <svg aria-hidden="true"><use href="#arr"/></svg></button></div></li>
+    <ul class="cl-list fu">
+      <li class="cl"><h3>Reformer Foundations</h3><span class="pr tn">$36</span><p>The springs, the straps and the basic shapes, taught slowly.</p><div class="cl-meta"><span class="tag ol">New to reformer</span><span class="tn">50 min</span><button class="see" type="button" data-see="F">See times <svg aria-hidden="true"><use href="#arr"/></svg></button></div></li>
+      <li class="cl"><h3>Reformer Flow</h3><span class="pr tn">$36</span><p>A full-body class that moves steadily from one exercise to the next.</p><div class="cl-meta"><span class="tag ol">All levels</span><span class="tn">50 min</span><button class="see" type="button" data-see="R">See times <svg aria-hidden="true"><use href="#arr"/></svg></button></div></li>
+      <li class="cl"><h3>Reformer Strength</h3><span class="pr tn">$36</span><p>Heavier springs, longer holds and light dumbbells to finish.</p><div class="cl-meta"><span class="tag ol">Intermediate</span><span class="tn">55 min</span><button class="see" type="button" data-see="S">See times <svg aria-hidden="true"><use href="#arr"/></svg></button></div></li>
+      <li class="cl"><h3>Strength Lab</h3><span class="pr tn">$28</span><p>Dumbbells and kettlebells in a group of eight, off the reformer.</p><div class="cl-meta"><span class="tag ol">All levels</span><span class="tn">45 min</span><button class="see" type="button" data-see="L">See times <svg aria-hidden="true"><use href="#arr"/></svg></button></div></li>
+      <li class="cl"><h3>Mat and Mobility</h3><span class="pr tn">$24</span><p>Mat pilates and long stretches for hips, back and shoulders.</p><div class="cl-meta"><span class="tag ol">All levels</span><span class="tn">45 min</span><button class="see" type="button" data-see="M">See times <svg aria-hidden="true"><use href="#arr"/></svg></button></div></li>
+      <li class="cl"><h3>Slow Reformer</h3><span class="pr tn">$36</span><p>Fewer exercises, longer holds, lower lights.</p><div class="cl-meta"><span class="tag ol">All levels</span><span class="tn">60 min</span><button class="see" type="button" data-see="W">See times <svg aria-hidden="true"><use href="#arr"/></svg></button></div></li>
     </ul>
+    <dl class="packs fu">
+      <div><dt>Ten classes</dt><dd class="pr tn">$320</dd><dd class="d">Any class on the timetable. Use them within four months.</dd></div>
+      <div><dt>Unlimited</dt><dd class="pr tn">$229 a month</dd><dd class="d">Book up to two weeks ahead. Cancel with a month's notice.</dd></div>
+    </dl>
   </div>
 </section>
 
-<section class="tt" id="timetable" aria-labelledby="tt-h">
+<section class="tt sec" id="timetable" aria-labelledby="tt-h">
   <div class="wrap">
-    <div class="tt-head">
-      <h2 id="tt-h">This week at Keel</h2>
-      <p>Pick a class, then pick your reformer. The window row fills first.</p>
+    <div class="sec-top">
+      <h2 id="tt-h" class="fu">this <em>week</em> at keel.</h2>
+      <p class="lede fu">Pick a class, then pick your reformer. The window row fills first.</p>
     </div>
     <div class="filt" role="group" aria-label="Filter classes">
       <div class="fg" data-f="type" role="group" aria-label="Class"><span aria-hidden="true">Class</span><button type="button" data-v="any" aria-pressed="true">Any</button><button type="button" data-v="reformer" aria-pressed="false">Reformer</button><button type="button" data-v="strength" aria-pressed="false">Strength</button><button type="button" data-v="mat" aria-pressed="false">Mat</button></div>
@@ -682,12 +703,23 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
     <div class="tt-body">
       <div>
         <ul class="slots" data-slots></ul>
-        <p class="tt-note">Classes run Monday to Saturday from 6:30 AM and Sunday from 9 AM. Or call <a href="tel:+18435550164">(843) 555-0164</a> to book.</p>
+        <noscript>
+          <dl class="wk">
+            <div><dt>Monday</dt><dd>6:30 AM Reformer Flow, 7:45 AM Strength Lab, 9:30 AM Reformer Foundations, 12:15 PM Reformer Flow, 5:30 PM Reformer Strength, 6:45 PM Mat and Mobility</dd></div>
+            <div><dt>Tuesday</dt><dd>6:30 AM Reformer Strength, 8:00 AM Reformer Flow, 9:30 AM Mat and Mobility, 12:15 PM Strength Lab, 5:30 PM Reformer Foundations, 6:45 PM Reformer Flow</dd></div>
+            <div><dt>Wednesday</dt><dd>6:30 AM Reformer Flow, 7:45 AM Strength Lab, 9:30 AM Reformer Foundations, 12:15 PM Reformer Strength, 5:30 PM Reformer Flow, 7:00 PM Slow Reformer</dd></div>
+            <div><dt>Thursday</dt><dd>6:30 AM Reformer Strength, 8:00 AM Reformer Flow, 9:30 AM Mat and Mobility, 12:15 PM Reformer Flow, 5:30 PM Strength Lab, 6:45 PM Reformer Foundations</dd></div>
+            <div><dt>Friday</dt><dd>6:30 AM Reformer Flow, 7:45 AM Strength Lab, 9:30 AM Reformer Strength, 12:15 PM Mat and Mobility, 5:00 PM Reformer Flow</dd></div>
+            <div><dt>Saturday</dt><dd>8:00 AM Reformer Flow, 9:15 AM Reformer Strength, 10:30 AM Reformer Foundations, 11:45 AM Strength Lab</dd></div>
+            <div><dt>Sunday</dt><dd>9:00 AM Mat and Mobility, 10:15 AM Reformer Flow, 5:00 PM Slow Reformer</dd></div>
+          </dl>
+        </noscript>
+        <p class="tt-note">Classes run weekdays from 6:30 AM, Saturday from 8 AM and Sunday from 9 AM. Or call <a href="tel:+18435550164">(843) 555-0164</a> to book.</p>
         <p class="vh" aria-live="polite" data-live></p>
       </div>
       <div data-pickhome>
         <div class="hint" data-hint><b>Pick a class</b>Choose any time to see who is teaching, which reformers are free and the price.</div>
-        <div class="pick dk" data-pick hidden>
+        <div class="pick" data-pick hidden>
           <div class="pick-top">
             <div>
               <p class="lab" data-p-day>Today</p>
@@ -698,7 +730,7 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
           </div>
           <div class="pick-cols"><div class="pick-l">
           <div class="room">
-            <div class="room-win"><span data-room-top>Windows</span><span class="tn" data-p-left></span></div>
+            <div class="room-win"><span data-room-top>Windows</span><span class="tag sg tn" data-p-left></span></div>
             <div class="room-grid ref" role="radiogroup" aria-label="Choose your spot" data-room></div>
             <div class="room-key" aria-hidden="true"><span><i></i>Free</span><span><i class="k2"></i>Taken</span><span><i class="k3"></i>Yours</span></div>
           </div>
@@ -711,7 +743,7 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
             <label><input type="radio" name="pay" value="pack"><span class="r"></span><span>Class pack or membership<small>Uses one class</small></span><span class="pr tn">$0</span></label>
           </fieldset>
           <div class="due"><span>Due today</span><b class="tn" data-p-tot>$36</b></div>
-          <button class="btn sg" type="button" data-reserve data-demo>Reserve this spot <svg aria-hidden="true"><use href="#arr"/></svg></button>
+          <button class="pill ink" type="button" data-reserve data-demo>Reserve this spot</button>
           <p class="pick-fine">Cancel up to eight hours before class at no charge.</p>
           </div></div>
         </div>
@@ -720,71 +752,81 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
   </div>
 </section>
 
-<section class="first dk" id="first" aria-labelledby="fv-h">
-  <div class="wrap fv">
-    <div class="fv-l">
-      <p class="lab">First visit</p>
-      <p class="fv-num tn" aria-hidden="true"><sup>$</sup>69</p>
-      <h2 id="fv-h"><span class="vh">$69: </span>Three classes in your first two weeks.</h2>
-      <p>Use them within fourteen days. We suggest one Foundations class first, then anything on the timetable. If it isn't for you, that's fine. No membership, no follow-up calls.</p>
-      <div class="fv-cta">
-        <button class="btn sg" type="button" data-first>Choose a first class <svg aria-hidden="true"><use href="#arr"/></svg></button>
-        <a class="txt" href="#questions">Read the questions</a>
-      </div>
-    </div>
-    <div class="fv-r">
-      <h3>Before you come</h3>
-      <ol class="bring">
-        <li><span class="n tn">i.</span><b>Arrive ten minutes early</b><p>Long enough to fill in a short form and get shown your reformer.</p></li>
-        <li><span class="n tn">ii.</span><b>Bring grip socks</b><p>Or buy a pair at the desk for $14. Wear anything you can move in.</p></li>
-        <li><span class="n tn">iii.</span><b>Tell us about injuries</b><p>Back, knees, pregnancy, recent surgery. We will give you a version of each exercise that suits.</p></li>
-        <li><span class="n tn">iv.</span><b>Expect a calm room</b><p>No mirrors on the long wall and no loud music. The instructor will tell you what to do and why.</p></li>
-      </ol>
-    </div>
-  </div>
-</section>
-
-<section class="studio" id="studio" aria-labelledby="st-h">
-  <div class="st-ph">
-    <img src="img/keel/studio-1400.webp" srcset="img/keel/studio-700.webp 700w, img/keel/studio-1400.webp 1400w" sizes="100vw" width="1400" height="2100" alt="A long room of reformers under tall windows, with a brick wall and timber ceiling" loading="lazy">
-    <h2 id="st-h">One long room<br>with north light.</h2>
-  </div>
+<section class="first sec" id="first" aria-labelledby="fv-h">
   <div class="wrap">
-    <div class="st-card">
-      <p>Twelve reformers along a wall of tall windows, a strength corner with dumbbells from 2 to 40 pounds, two showers and a row of lockers. Parking is free in the lot behind the building.</p>
-      <div>
-        <h3>Find us</h3>
-        <address>Upper peninsula<br>Charleston, SC</address>
-        <a class="ln" href="tel:+18435550164">(843) 555-0164</a>
-        <p class="sm">Free parking behind the building. Bike rack by the door.</p>
+    <div class="sec-top">
+      <h2 id="fv-h" class="fu">your first <em>visit</em>.</h2>
+      <p class="lede fu">No membership and no follow-up calls. If it isn't for you, that's fine.</p>
+    </div>
+    <div class="fv">
+      <div class="card fv-offer fu">
+        <p class="fv-num tn" aria-hidden="true"><sup>$</sup>69</p>
+        <h3><span class="vh">$69: </span>Three classes in your first two weeks.</h3>
+        <p>Use them within fourteen days. We suggest one Foundations class first, then anything on the timetable.</p>
+        <a class="pill ink" href="#timetable" data-first>Choose a first class</a>
       </div>
-      <div>
-        <h3>Desk hours</h3>
-        <dl class="hrs" data-hours>
-          <div data-d="1,2,3,4,5"><dt>Weekdays</dt><dd>6 AM to 8:30 PM</dd></div>
-          <div data-d="6"><dt>Saturday</dt><dd>7:30 AM to 1 PM</dd></div>
-          <div data-d="0"><dt>Sunday</dt><dd>8:30 AM to 6:30 PM</dd></div>
-        </dl>
+      <div class="card fv-before fu">
+        <h3>Before you come</h3>
+        <ul class="bring">
+          <li><b>Arrive ten minutes early</b><p>Long enough to fill in a short form and get shown your reformer.</p></li>
+          <li><b>Bring grip socks</b><p>Or buy a pair at the desk for $14. Wear anything you can move in.</p></li>
+          <li><b>Tell us about injuries</b><p>Back, knees, pregnancy, recent surgery. We will give you a version of each exercise that suits.</p></li>
+          <li><b>Expect a calm room</b><p>No loud music and no rush. The instructor will tell you what to do and why.</p></li>
+        </ul>
       </div>
     </div>
   </div>
 </section>
 
-<section class="qs" id="questions" aria-labelledby="q-h">
+<section class="studio sec" id="studio" aria-labelledby="st-h">
+  <div class="wrap st">
+    <figure class="st-ph fu"><img src="img/keel/windows-1100.webp" srcset="img/keel/windows-640.webp 640w, img/keel/windows-1100.webp 1100w, img/keel/windows-1600.webp 1600w" sizes="(max-width:900px) 100vw, 56vw" width="1600" height="888" alt="A long bright room with a row of wooden reformers beside tall windows, plants outside the glass" loading="lazy"></figure>
+    <div>
+      <h2 id="st-h" class="fu">one long room with north <em>light</em>.</h2>
+      <p class="lede fu">Twelve reformers along a wall of tall windows, a strength corner with dumbbells from 2 to 40 pounds, two showers and a row of lockers.</p>
+      <div class="st-info fu">
+        <div>
+          <h3>Find us</h3>
+          <address>Upper peninsula<br>Charleston, SC</address>
+          <a class="ln" href="tel:+18435550164">(843) 555-0164</a>
+          <p class="sm">Free parking behind the building. Bike rack by the door.</p>
+        </div>
+        <div>
+          <h3>Desk hours</h3>
+          <dl class="hrs" data-hours>
+            <div data-d="1,2,3,4,5"><dt>Weekdays</dt><dd>6 AM to 8:30 PM</dd></div>
+            <div data-d="6"><dt>Saturday</dt><dd>7:30 AM to 1 PM</dd></div>
+            <div data-d="0"><dt>Sunday</dt><dd>8:30 AM to 6:30 PM</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="qs sec" id="questions" aria-labelledby="q-h">
   <div class="wrap qs-grid">
-    <div class="qs-l">
-      <h2 id="q-h">Before your first class</h2>
+    <div class="qs-l fu">
+      <h2 id="q-h">before your first <em>class</em>.</h2>
       <p>Anything else, call the desk at <a href="tel:+18435550164">(843) 555-0164</a> and someone will pick up.</p>
     </div>
-    <div class="qa">
+    <div class="qa fu">
       <details><summary>I have never done pilates. Is that a problem?<i aria-hidden="true"></i></summary><p>Not at all. Book Reformer Foundations first. It covers how the reformer works and the handful of positions every other class builds on.</p></details>
       <details><summary>How is this different from a regular gym?<i aria-hidden="true"></i></summary><p>Every session is a coached class with twelve people or fewer. Someone is watching your form the whole hour, and the plan changes week to week so you keep progressing.</p></details>
       <details><summary>Can I come if I'm pregnant or recovering from an injury?<i aria-hidden="true"></i></summary><p>Usually, yes. Check with your doctor first, then tell your instructor before class. Reformer work is easy to adjust, and we will give you a version of each exercise that suits.</p></details>
-      <details><summary>Can I choose my reformer?<i aria-hidden="true"></i></summary><p>Yes. Pick it when you book. If you need to be near the door or away from the windows in summer, choose that spot and it is yours for the hour.</p></details>
+      <details><summary>Can I choose my reformer?<i aria-hidden="true"></i></summary><p>Yes. Pick it when you book. If you need to be near the door or away from the windows in summer, choose that spot and it is yours for the class.</p></details>
       <details><summary>What is the cancellation policy?<i aria-hidden="true"></i></summary><p>Cancel up to eight hours before class and the credit goes straight back to your account. Later than that, or a no-show, and the class is used.</p></details>
       <details><summary>Is there a waitlist when a class is full?<i aria-hidden="true"></i></summary><p>Yes. Join it from the timetable. If a spot opens up to two hours before class, it is yours and we send a text.</p></details>
       <details><summary>Do I need to bring anything?<i aria-hidden="true"></i></summary><p>Grip socks and water. We have towels, mats, lockers and two showers with shampoo and soap.</p></details>
     </div>
+  </div>
+</section>
+
+<section class="close" aria-labelledby="cb-h">
+  <div class="close-ph"><img src="img/keel/plank-1600.webp" srcset="img/keel/plank-640.webp 640w, img/keel/plank-1100.webp 1100w, img/keel/plank-1600.webp 1600w, img/keel/plank-2400.webp 2400w" sizes="(max-width:700px) 220vw, 100vw" width="2400" height="1697" alt="A long plank on the reformer, feet on the footbar and hands on the carriage, in a warm room of lit arches" loading="lazy"></div>
+  <div class="close-in">
+    <h2 id="cb-h">begin with <em>one</em> class.</h2>
+    <a class="pill" href="#timetable" data-first>Book your first class</a>
   </div>
 </section>
 
@@ -800,11 +842,11 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
 </div>
 </div>
 </section>
-<footer class="ft dk">
+<footer class="ft">
   <div class="wrap">
     <div class="ft-top">
       <div>
-        <a class="mark" href="#top" aria-label="Keel, back to top"><svg aria-hidden="true"><use href="#logo"/></svg><span>Keel</span></a>
+        <a class="mark" href="#top" aria-label="Keel, back to top">keel</a>
         <p class="ft-line">Reformer pilates and strength, taught at a steady pace.</p>
       </div>
       <div><h3>Visit</h3><address>Upper peninsula<br>Charleston, SC<br><a href="tel:+18435550164">(843) 555-0164</a></address></div>
@@ -813,13 +855,13 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
     </div>
     <div class="ft-bot">
       <p>Keel is an example site, designed and built by <a href="../index.html">Site Seen Studio</a>.</p>
-      <p>Photos: Unsplash and Pexels</p>
+      <p>Photos: Roxana Popovici on Unsplash, Paulina Vargas and Lê Đức on Pexels, and others from Unsplash and Pexels.</p>
     </div>
   </div>
 </footer>
 
 <div class="dock" data-dock>
-  <p><b>Classes daily</b>From $24, first visit 3 for $69</p>
+  <p>From $24. First visit, 3 for $69</p>
   <a class="pill ink" href="#timetable">Book a class</a>
 </div>
 
@@ -828,10 +870,10 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
     <p class="lab" data-d-kind>Reservation</p>
     <h2 id="demo-h">This is an example site, so booking is turned off.</h2>
     <dl class="sum" data-d-sum></dl>
-    <p>At the real studio this would hold your reformer and send a reminder the evening before. Thanks for trying it out.</p>
+    <p>At the real studio this would hold your spot and send a reminder the evening before. Thanks for trying it out.</p>
     <div class="demo-act">
-      <button class="btn" type="button" data-close-demo>Back to the timetable</button>
-      <a class="txt" href="../work.html#keel">See more example sites</a>
+      <button class="pill ink" type="button" data-close-demo>Back to the timetable</button>
+      <a class="ql" href="../work.html#keel">See more example sites</a>
     </div>
   </div>
 </dialog>
@@ -843,7 +885,7 @@ function go(sel){var t=D.querySelector(sel);if(t)t.scrollIntoView({behavior:rm.m
 /* header + current section */
 var heroEl=D.querySelector('.hero'),hdr=D.querySelector('[data-hdr]'),navA=D.querySelectorAll('.nav a'),secs=[].map.call(navA,function(a){return D.querySelector(a.getAttribute('href'))});
 function onS(){
-  hdr.classList.toggle('solid',heroEl.getBoundingClientRect().bottom<hdr.offsetHeight+6);
+  hdr.classList.toggle('solid',(window.pageYOffset||0)>40);
   var cur=-1;for(var i=0;i<secs.length;i++){if(secs[i]&&secs[i].getBoundingClientRect().top<VH*.4)cur=i}
   navA.forEach(function(a,i){if(i===cur)a.setAttribute('aria-current','true');else a.removeAttribute('aria-current')});
 }
@@ -997,7 +1039,7 @@ function render(){
   list.forEach(function(s){
     var li=D.createElement('li'),b=D.createElement('button');b.type='button';b.className='slot';b.setAttribute('data-id',s.id);
     var lt=s.past?'Started':s.left===0?'Full, waitlist':s.left+' left';
-    b.innerHTML='<span class="t">'+fmtS(s.m)+'<small>'+(s.m<720?'AM':'PM')+'</small></span><span><span class="n">'+s.c.n+'</span><span class="w">'+s.who+', '+s.c.len+' min</span></span><span class="l tn'+(s.left>0&&s.left<=3&&!s.past?' low':'')+'">'+lt+'</span>';
+    b.innerHTML='<span class="t">'+fmtS(s.m)+'<small>'+(s.m<720?'AM':'PM')+'</small></span><span><span class="n">'+s.c.n+'</span><span class="w">'+s.who+', '+s.c.len+' min</span></span><span class="l'+(s.past?'':s.left===0?' full':s.left<=3?' tn sp low':' tn sp')+'">'+lt+'</span>';
     b.setAttribute('aria-pressed',sel&&sel.id===s.id?'true':'false');
     if(s.past)b.disabled=true;
     b.addEventListener('click',function(){choose(s,b)});
@@ -1031,11 +1073,12 @@ function buildRoom(s){
   }
   say.innerHTML=s.left?'Pick a free '+R.word.toLowerCase()+'.<small>'+(s.c.room==='bench'?'Benches nearest the rack go first.':'The window row goes first.')+'</small>':'Every '+R.word.toLowerCase()+' is taken.<small>Join the waitlist and we will text you if one opens.</small>';
 }
+function rbLabel(){var rb=pick.querySelector('[data-reserve]'),w=ROOM[sel.c.room].word.toLowerCase(),todo=sel.left&&spot===null;rb.firstChild.nodeValue=!sel.left?'Join the waitlist':todo?'Pick your '+w:'Reserve '+w+' '+(spot+1);rb.classList.toggle('todo',!!todo)}
 function setSpot(q,focus){
   var b=roomEl.querySelector('[data-q="'+q+'"]');if(!b||b.classList.contains('tk'))return;
   spot=q;roomEl.querySelectorAll('button').forEach(function(x){var on=x===b;x.setAttribute('aria-checked',on?'true':'false');if(!x.classList.contains('tk'))x.tabIndex=on?0:-1});
   if(focus)b.focus();
-  say.innerHTML=spotName(sel,q)+'.<small>Yours for the hour once you reserve.</small>';
+  say.innerHTML=spotName(sel,q)+'.<small>Yours for the class once you reserve.</small>';rbLabel();
 }
 roomEl.addEventListener('click',function(e){var b=e.target.closest('button');if(b)setSpot(+b.getAttribute('data-q'),false)});
 roomEl.addEventListener('keydown',function(e){
@@ -1056,7 +1099,7 @@ function choose(s,btn){
   pick.querySelector('[data-pay-single]').textContent='$'+s.c.price;
   pick.querySelector('[data-p-left]').textContent=s.left?s.left+' of '+s.c.cap+' free':'Full';
   buildRoom(s);
-  var rb=pick.querySelector('[data-reserve]');rb.firstChild.nodeValue=s.left?'Reserve this spot ':'Join the waitlist ';
+  pick.classList.toggle('wl',!s.left);rbLabel();
   tot();
   pick.hidden=false;D.querySelector('[data-hint]').hidden=true;
   if(mq.matches){btn.parentNode.appendChild(pick)}else{home.appendChild(pick)}
@@ -1072,7 +1115,14 @@ mq.addEventListener('change',function(){if(!sel)return;var b=slotEl.querySelecto
 function goTT(){go('#timetable');setTimeout(function(){dayEl.children[day].focus({preventScroll:true})},rm.matches?0:650)}
 D.querySelectorAll('[data-see]').forEach(function(b){b.addEventListener('click',function(){
   var k=b.getAttribute('data-see'),c=C[k];
-  setF('type',k==='M'?'mat':k==='L'?'strength':'reformer');setF('level',c.lvl);setF('time','any');sel=null;day=0;firstDayWith();render();goTT();
+  setF('type',k==='M'?'mat':k==='L'?'strength':'reformer');setF('level',c.lvl);setF('time','any');sel=null;day=0;firstDayWith();
+  /* open the first day that has this class, and on wide screens select it */
+  function has(s){return s.k===k&&!s.past}
+  for(var j=0;j<7;j++){if(days[j].slots.some(has)){day=j;break}}
+  render();
+  var s0=days[day].slots.filter(has)[0],b0=s0&&slotEl.querySelector('[data-id="'+s0.id+'"]');
+  if(b0&&!mq.matches)choose(s0,b0);
+  goTT();
 })});
 D.querySelectorAll('[data-first]').forEach(function(b){b.addEventListener('click',function(e){e.preventDefault();setF('type','reformer');setF('level','new');setF('time','any');sel=null;day=0;firstDayWith();render();goTT()})});
 
@@ -1088,7 +1138,7 @@ D.querySelector('[data-reserve]').addEventListener('click',function(e){
   lastF=e.currentTarget;var dd=days[day],v=pick.querySelector('input[name="pay"]:checked');
   var lab=v.parentNode.querySelector('span:not(.r):not(.pr)').firstChild.nodeValue;
   demo.querySelector('[data-d-kind]').textContent=sel.left?'Reservation':'Waitlist';
-  demo.querySelector('[data-d-sum]').innerHTML='<div><dt>Class</dt><dd>'+sel.c.n+'</dd></div><div><dt>When</dt><dd>'+DN[dd.wd].slice(0,3)+' '+MN[dd.date.getMonth()]+' '+dd.date.getDate()+', '+fmt(sel.m)+'</dd></div>'+(sel.left?'<div><dt>Spot</dt><dd>'+spotName(sel,spot)+'</dd></div>':'')+'<div><dt>Instructor</dt><dd>'+sel.who+'</dd></div><div><dt>Pay with</dt><dd>'+lab+'</dd></div><div><dt>Due today</dt><dd class="tn">'+pick.querySelector('[data-p-tot]').textContent+'</dd></div>';
+  demo.querySelector('[data-d-sum]').innerHTML='<div><dt>Class</dt><dd>'+sel.c.n+'</dd></div><div><dt>When</dt><dd>'+DN[dd.wd].slice(0,3)+' '+MN[dd.date.getMonth()]+' '+dd.date.getDate()+', '+fmt(sel.m)+'</dd></div>'+(sel.left?'<div><dt>Spot</dt><dd>'+spotName(sel,spot)+'</dd></div>':'')+'<div><dt>Instructor</dt><dd>'+sel.who+'</dd></div>'+(sel.left?'<div><dt>Pay with</dt><dd>'+lab+'</dd></div><div><dt>Due today</dt><dd class="tn">'+pick.querySelector('[data-p-tot]').textContent+'</dd></div>':'');
   demo.showModal();demo.querySelector('[data-close-demo]').focus();
 });
 demo.querySelector('[data-close-demo]').addEventListener('click',function(){demo.close()});

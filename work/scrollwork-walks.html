@@ -80,10 +80,13 @@ ul,ol{padding:0;list-style:none}
 .mnav-x{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--line-d);background:transparent;cursor:pointer;position:relative}
 .mnav-x::before,.mnav-x::after{content:"";position:absolute;left:13px;right:13px;top:22px;height:1.8px;background:var(--stone);transform:rotate(45deg)}
 .mnav-x::after{transform:rotate(-45deg)}
-.mnav ul{margin:26px 0 30px;width:100%;max-width:620px}
+.mnav ul{margin:26px 0 30px;width:100%;max-width:min(620px,46vw)}
 .mnav li a{display:flex;align-items:baseline;justify-content:space-between;gap:14px;min-height:64px;font-family:var(--serif);font-weight:500;font-size:34px;line-height:1.1;text-decoration:none;border-bottom:1px solid var(--line-d);padding-top:14px}
 .mnav li a span{font-family:var(--sans);font-size:11.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--haint)}
 .mnav .btn{margin-top:auto;align-self:flex-start}
+.mnav-ph{position:absolute;top:0;right:0;bottom:0;width:46%;background:#2c3a32}
+.mnav-ph img{width:100%;height:100%;object-fit:cover}
+.mnav-x{position:relative;z-index:1;background:var(--moss-d)}
 /* hero */
 .hr{position:relative;isolation:isolate;margin-top:calc(var(--hh)*-1);min-height:max(560px,calc(var(--vu,1vh)*100 - 40px));display:flex;flex-direction:column;align-items:center;justify-content:center;padding:calc(var(--hh) + 28px) var(--pad) 40px;text-align:center;color:var(--stone);background:var(--moss)}
 .hr picture{position:absolute;inset:0;z-index:-2}
@@ -381,6 +384,9 @@ html:not(.js) .bk-js{display:none}
   .hr h1{font-size:clamp(46px,14.6vw,64px)}
   .hr::before{background:radial-gradient(ellipse 100% 46% at 50% 40%,rgba(24,36,29,.55),rgba(24,36,29,0) 75%),linear-gradient(180deg,rgba(24,36,29,.6) 0,rgba(24,36,29,0) 22%),rgba(62,90,69,.5)}
   .next{position:static;width:100%;max-width:440px}
+  .mnav-ph{display:none}
+  .mnav ul{max-width:620px}
+  .mnav-x{background:transparent}
   .mp-view{height:auto;display:flex;flex-direction:column}
   .mp-head{position:static;width:auto;padding:40px var(--pad) 22px;text-align:center;pointer-events:auto}
   .mp.open .mp-head{opacity:1;visibility:visible}
@@ -522,6 +528,7 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
     <li><a href="#visit" data-close>Meeting point <span>And contact</span></a></li>
   </ul>
   <a class="btn" href="#book" data-close>Book a walk <svg aria-hidden="true"><use href="#arr"/></svg></a>
+  <div class="mnav-ph" aria-hidden="true"><img src="img/scrollwork/row-1000.webp" srcset="img/scrollwork/row-1000.webp 1000w, img/scrollwork/row-2400.webp 2400w" sizes="46vw" width="2400" height="1600" alt="" loading="lazy"></div>
 </div>
 
 <main id="main">

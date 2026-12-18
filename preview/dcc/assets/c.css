@@ -866,9 +866,9 @@ html[data-hero=frame] .intro{padding-top:120px}
 @media (max-width:900px){.hero{--fh:calc(10vh + var(--hp,0) * 40vh)}.intro{padding-top:72px}}
 
 /* Demo only (index.html?logo=short): his logo without the small line under it, same header height, so the mark and name show about 28% larger. Not the default: it is his logo, so Dave decides. */
-html[data-logo=short] header .lg img{aspect-ratio:1330/348;object-fit:cover;object-position:top}
-/* Dec 18 (Alex): the small line is now off the header logo on every page; the file itself is unchanged. index.html?logo=full shows his whole logo for comparison. */
-header .lg img{aspect-ratio:1330/348;object-fit:cover;object-position:top}
+html[data-logo=short] header .lg img{aspect-ratio:1330/364;object-fit:cover;object-position:top}
+/* Dec 18 (Alex): crop height 364 keeps the whole CUSTOM SPACES line (it ends at row 356 of 442). The small line is now off the header logo on every page; the file itself is unchanged. index.html?logo=full shows his whole logo for comparison. */
+header .lg img{aspect-ratio:1330/364;object-fit:cover;object-position:top}
 html[data-logo=full] header .lg img{aspect-ratio:auto;object-fit:fill}
 @media (max-width:360px){header .lg img{height:44px}}
 

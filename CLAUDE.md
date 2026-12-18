@@ -33,7 +33,7 @@
 - For: small local business owners, anywhere (based in Charleston, SC; never Charleston-only).
 - Main action: Get a quote (form, reply usually within a day).
 - Services: new website, redesign, booking and ordering, menus/prices/schedules, Google and local search, care after launch.
-- Pricing: the only price on the site is "Founding price: sites from $600". No other numbers.
+- Pricing: the only price on the site is "Founding price: sites from $800". No other numbers.
 
 ## Pages and sections
 - Home: hero, Work (example sites), About, numbers (lookout viewer), Services, Every site includes, Questions, Quote.

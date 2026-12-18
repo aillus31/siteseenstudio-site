@@ -1,0 +1,587 @@
+[
+ {
+  "id": "kitchen-and-bathroom",
+  "title": "Kitchen and Bathroom",
+  "short": "Kitchens & baths",
+  "photos": [
+   {
+    "src": "assets/g/kitchen-and-bathroom/01.jpg",
+    "w": 1600,
+    "h": 1200,
+    "from": "20230820_173546.jpg"
+   },
+   {
+    "src": "assets/g/kitchen-and-bathroom/02.jpg",
+    "w": 1200,
+    "h": 1600,
+    "from": "20230820_051249.jpg"
+   },
+   {
+    "src": "assets/g/kitchen-and-bathroom/03.jpg",
+    "w": 1200,
+    "h": 1600,
+    "from": "20250408_122452.jpg"
+   },
+   {
+    "src": "assets/g/kitchen-and-bathroom/04.jpg",
+    "w": 1200,
+    "h": 1600,
+    "from": "20200207_145751.jpg"
+   },
+   {
+    "src": "assets/g/kitchen-and-bathroom/05.jpg",
+    "w": 1600,
+    "h": 1200,
+    "from": "20240610_181307.jpg"
+   },
+   {
+    "src": "assets/g/kitchen-and-bathroom/06.jpg",
+    "w": 1200,
+    "h": 1600,
+    "from": "20241008_173034.jpg"
+   },
+   {
+    "src": "assets/g/kitchen-and-bathroom/07.jpg",
+    "w": 1200,
+    "h": 1600,
+    "from": "20230612_153712.jpg"
+   },
+   {
+    "src": "assets/g/kitchen-and-bathroom/08.jpg",
+    "w": 900,
+    "h": 1600,
+    "from": "20190110_173000.jpg"
+   },
+   {
+    "src": "assets/g/kitchen-and-bathroom/09.jpg",
+    "w": 1200,
+    "h": 1600,
+    "from": "20220201_045229.jpg"
+   },
+   {
+    "src": "assets/g/kitchen-and-bathroom/10.jpg",
+    "w": 1200,
+    "h": 1600,
+    "from": "20211003_214916.jpg"
+   },
+   {
+    "src": "assets/g/kitchen-and-bathroom/11.jpg",
+    "w": 1200,
+    "h": 1600,
+    "from": "20250813_151144.jpg"
+   },
+   {
+    "src": "assets/g/kitchen-and-bathroom/12.jpg",
+    "w": 1200,
+    "h": 1600,
+    "from": "20250404_193622.jpg"
+   }
+  ]
+ },
+ {
+  "id": "built-ins-and-cabinetry",
+  "title": "Custom Built-ins and Cabinetry",
+  "short": "Built-ins",
+  "photos": [
+   {
+    "src": "assets/g/built-ins-and-cabinetry/01.jpg",
+    "w": 1600,
+    "h": 1200,
+    "from": "20210213_144920.jpg"
+   },
+   {
+    "src": "assets/g/built-ins-and-cabinetry/02.jpg",
+    "w": 1200,
+    "h": 1600,
+    "from": "20210213_144905.jpg"
+   },
+   {
+    "src": "assets/g/built-ins-and-cabinetry/03.jpg",
+    "w": 1600,
+    "h": 900,
+    "from": "20180324_120454.jpg"
+   },
+   {
+    "src": "assets/g/built-ins-and-cabinetry/04.jpg",
+    "w": 900,
+    "h": 1600,
+    "from": "20180324_120442.jpg"
+   },
+   {
+    "src": "assets/g/built-ins-and-cabinetry/05.jpg",
+    "w": 1600,
+    "h": 900,
+    "from": "20180928_180626.jpg"
+   },
+   {
+    "src": "assets/g/built-ins-and-cabinetry/06.jpg",
+    "w": 1600,
+    "h": 900,
+    "from": "20171211_140652.jpg"
+   },
+   {
+    "src": "assets/g/built-ins-and-cabinetry/07.jpg",
+    "w": 900,
+    "h": 1600,
+    "from": "20171211_140914.jpg"
+   },
+   {
+    "src": "assets/g/built-ins-and-cabinetry/08.jpg",
+    "w": 1600,
+    "h": 1200,
+    "from": "20200220_204357.jpg"
+   },
+   {
+    "src": "assets/g/built-ins-and-cabinetry/09.jpg",
+    "w": 1200,
+    "h": 1600,
+    "from": "20250908_134732-1.jpg"
+   }
+  ]
+ },
+ {
+  "id": "renovation-and-remodeling",
+  "title": "Renovation and Remodeling",
+  "short": "Renovation",
+  "photos": [
+   {
+    "src": "assets/g/renovation-and-remodeling/01.jpg",
+    "w": 1600,
+    "h": 1200,
+    "from": "20230727_184913.jpg"
+   },
+   {
+    "src": "assets/g/renovation-and-remodeling/02.jpg",
+    "w": 1600,
+    "h": 900,
+    "from": "20180414_234047.jpg"
+   },
+   {
+    "src": "assets/g/renovation-and-remodeling/03.jpg",
+    "w": 900,
+    "h": 1600,
+    "from": "20180414_233937.jpg"
+   },
+   {
+    "src": "assets/g/renovation-and-remodeling/04.jpg",
+    "w": 1200,
+    "h": 1600,
+    "from": "20230624_142220.jpg"
+   },
+   {
+    "src": "assets/g/renovation-and-remodeling/05.jpg",
+    "w": 1200,
+    "h": 1600,
+    "from": "20230612_153636.jpg"
+   },
+   {
+    "src": "assets/g/renovation-and-remodeling/06.jpg",
+    "w": 1200,
+    "h": 1600,
+    "from": "20240519_151823.jpg"
+   },
+   {
+    "src": "assets/g/renovation-and-remodeling/07.jpg",
+    "w": 1200,
+    "h": 1600,
+    "from": "20210627_013037.jpg"
+   },
+   {
+    "src": "assets/g/renovation-and-remodeling/08.jpg",
+    "w": 1600,
+    "h": 1200,
+    "from": "20210627_012932.jpg"
+   },
+   {
+    "src": "assets/g/renovation-and-remodeling/09.jpg",
+    "w": 900,
+    "h": 1600,
+    "from": "20180313_230048.jpg"
+   }
+  ]
+ },
+ {
+  "id": "woodworking-doors-and-trim",
+  "title": "Woodworking, Doors, and Trim",
+  "short": "Woodwork & trim",
+  "photos": [
+   {
+    "src": "assets/g/woodworking-doors-and-trim/01.jpg",
+    "w": 900,
+    "h": 1600,
+    "from": "20150516_130020.jpg"
+   },
+   {
+    "src": "assets/g/woodworking-doors-and-trim/02.jpg",
+    "w": 1600,
+    "h": 900,
+    "from": "20171017_103904.jpg"
+   },
+   {
+    "src": "assets/g/woodworking-doors-and-trim/03.jpg",
+    "w": 900,
+    "h": 1600,
+    "from": "20150516_130037.jpg"
+   },
+   {
+    "src": "assets/g/woodworking-doors-and-trim/04.jpg",
+    "w": 900,
+    "h": 1600,
+    "from": "20160224_165609.jpg"
+   },
+   {
+    "src": "assets/g/woodworking-doors-and-trim/05.jpg",
+    "w": 900,
+    "h": 1600,
+    "from": "20160224_165735.jpg"
+   },
+   {
+    "src": "assets/g/woodworking-doors-and-trim/06.jpg",
+    "w": 900,
+    "h": 1600,
+    "from": "20150226_185846.jpg"
+   },
+   {
+    "src": "assets/g/woodworking-doors-and-trim/07.jpg",
+    "w": 1600,
+    "h": 900,
+    "from": "20150516_125745.jpg"
+   },
+   {
+    "src": "assets/g/woodworking-doors-and-trim/08.jpg",
+    "w": 900,
+    "h": 1600,
+    "from": "20170802_210655.jpg"
+   },
+   {
+    "src": "assets/g/woodworking-doors-and-trim/09.jpg",
+    "w": 1600,
+    "h": 900,
+    "from": "20170802_211307.jpg"
+   },
+   {
+    "src": "assets/g/woodworking-doors-and-trim/10.jpg",
+    "w": 900,
+    "h": 1600,
+    "from": "20170801_215851.jpg"
+   },
+   {
+    "src": "assets/g/woodworking-doors-and-trim/11.jpg",
+    "w": 900,
+    "h": 1600,
+    "from": "20141115_153623.jpg"
+   },
+   {
+    "src": "assets/g/woodworking-doors-and-trim/12.jpg",
+    "w": 900,
+    "h": 1600,
+    "from": "20170505_132502.jpg"
+   }
+  ]
+ },
+ {
+  "id": "hardwood-tile-and-stone",
+  "title": "Hardwood, Tile and Stone",
+  "short": "Floors & tile",
+  "photos": [
+   {
+    "src": "assets/g/hardwood-tile-and-stone/01.jpg",
+    "w": 1200,
+    "h": 1600,
+    "from": "20241204_094704.jpg"
+   },
+   {
+    "src": "assets/g/hardwood-tile-and-stone/02.jpg",
+    "w": 1600,
+    "h": 1200,
+    "from": "20220201_065531.jpg"
+   },
+   {
+    "src": "assets/g/hardwood-tile-and-stone/03.jpg",
+    "w": 1200,
+    "h": 1600,
+    "from": "20211227_192026.jpg"
+   },
+   {
+    "src": "assets/g/hardwood-tile-and-stone/04.jpg",
+    "w": 1200,
+    "h": 1600,
+    "from": "20211227_191817.jpg"
+   },
+   {
+    "src": "assets/g/hardwood-tile-and-stone/05.jpg",
+    "w": 1200,
+    "h": 1600,
+    "from": "20240717_194008.jpg"
+   },
+   {
+    "src": "assets/g/hardwood-tile-and-stone/06.jpg",
+    "w": 1200,
+    "h": 1600,
+    "from": "20200122_114841-1.jpg"
+   },
+   {
+    "src": "assets/g/hardwood-tile-and-stone/07.jpg",
+    "w": 900,
+    "h": 1600,
+    "from": "20171209_152503-1.jpg"
+   },
+   {
+    "src": "assets/g/hardwood-tile-and-stone/08.jpg",
+    "w": 1200,
+    "h": 1600,
+    "from": "20241221_143036.jpg"
+   },
+   {
+    "src": "assets/g/hardwood-tile-and-stone/09.jpg",
+    "w": 1200,
+    "h": 1600,
+    "from": "20230505_205212.jpg"
+   }
+  ]
+ },
+ {
+  "id": "painting-and-faux-finishing",
+  "title": "Custom Painting and Faux Finishing",
+  "short": "Painting",
+  "photos": [
+   {
+    "src": "assets/g/painting-and-faux-finishing/01.jpg",
+    "w": 1600,
+    "h": 746,
+    "from": "Screenshot_20260206_021033_Gallery.jpg"
+   },
+   {
+    "src": "assets/g/painting-and-faux-finishing/02.jpg",
+    "w": 1200,
+    "h": 1600,
+    "from": "20250908_130852.jpg"
+   },
+   {
+    "src": "assets/g/painting-and-faux-finishing/03.jpg",
+    "w": 1200,
+    "h": 1600,
+    "from": "20250908_132331.jpg"
+   },
+   {
+    "src": "assets/g/painting-and-faux-finishing/04.jpg",
+    "w": 1200,
+    "h": 1600,
+    "from": "20250908_132317.jpg"
+   },
+   {
+    "src": "assets/g/painting-and-faux-finishing/05.jpg",
+    "w": 1200,
+    "h": 1600,
+    "from": "20250908_132045.jpg"
+   },
+   {
+    "src": "assets/g/painting-and-faux-finishing/06.jpg",
+    "w": 1600,
+    "h": 746,
+    "from": "Screenshot_20260206_021016_Gallery.jpg"
+   },
+   {
+    "src": "assets/g/painting-and-faux-finishing/07.jpg",
+    "w": 1200,
+    "h": 1600,
+    "from": "20250908_130254.jpg"
+   },
+   {
+    "src": "assets/g/painting-and-faux-finishing/08.jpg",
+    "w": 1200,
+    "h": 1600,
+    "from": "20250813_151522.jpg"
+   },
+   {
+    "src": "assets/g/painting-and-faux-finishing/09.jpg",
+    "w": 1600,
+    "h": 1200,
+    "from": "20250813_151545.jpg"
+   },
+   {
+    "src": "assets/g/painting-and-faux-finishing/10.jpg",
+    "w": 1200,
+    "h": 1600,
+    "from": "20250731_190611.jpg"
+   },
+   {
+    "src": "assets/g/painting-and-faux-finishing/11.jpg",
+    "w": 900,
+    "h": 1600,
+    "from": "20171211_135928.jpg"
+   },
+   {
+    "src": "assets/g/painting-and-faux-finishing/12.jpg",
+    "w": 1600,
+    "h": 746,
+    "from": "Screenshot_20260206_021048_Gallery.jpg"
+   }
+  ]
+ },
+ {
+  "id": "window-treatments",
+  "title": "Window Treatments, Solar Shades, Blinds and Shutters",
+  "short": "Window treatments",
+  "photos": [
+   {
+    "src": "assets/g/window-treatments/01.jpg",
+    "w": 1200,
+    "h": 1600,
+    "from": "20241221_143036-2.jpg"
+   },
+   {
+    "src": "assets/g/window-treatments/02.jpg",
+    "w": 1200,
+    "h": 1600,
+    "from": "20241221_143038-2.jpg"
+   },
+   {
+    "src": "assets/g/window-treatments/03.jpg",
+    "w": 1200,
+    "h": 1600,
+    "from": "20241221_142631-2.jpg"
+   }
+  ]
+ },
+ {
+  "id": "landscaping",
+  "title": "Landscaping, Patios, and Perennial Gardens",
+  "short": "Landscaping",
+  "photos": [
+   {
+    "src": "assets/g/landscaping/01.jpg",
+    "w": 1600,
+    "h": 1200,
+    "from": "20200827_143441.jpg"
+   },
+   {
+    "src": "assets/g/landscaping/02.jpg",
+    "w": 1600,
+    "h": 1200,
+    "from": "20210606_200727.jpg"
+   },
+   {
+    "src": "assets/g/landscaping/03.jpg",
+    "w": 1600,
+    "h": 900,
+    "from": "20170828_174120-3.jpg"
+   },
+   {
+    "src": "assets/g/landscaping/04.jpg",
+    "w": 1600,
+    "h": 900,
+    "from": "20161004_173947-1.jpg"
+   },
+   {
+    "src": "assets/g/landscaping/05.jpg",
+    "w": 1600,
+    "h": 1200,
+    "from": "20200518_173655.jpg"
+   },
+   {
+    "src": "assets/g/landscaping/06.jpg",
+    "w": 1600,
+    "h": 900,
+    "from": "20180722_081918.jpg"
+   },
+   {
+    "src": "assets/g/landscaping/07.jpg",
+    "w": 1200,
+    "h": 1600,
+    "from": "20210606_200355.jpg"
+   },
+   {
+    "src": "assets/g/landscaping/08.jpg",
+    "w": 1200,
+    "h": 1600,
+    "from": "20210606_200754.jpg"
+   },
+   {
+    "src": "assets/g/landscaping/09.jpg",
+    "w": 1600,
+    "h": 1200,
+    "from": "PICT1217.jpg"
+   },
+   {
+    "src": "assets/g/landscaping/10.jpg",
+    "w": 1600,
+    "h": 1200,
+    "from": "PICT1199.jpg"
+   },
+   {
+    "src": "assets/g/landscaping/11.jpg",
+    "w": 1600,
+    "h": 1200,
+    "from": "IMG_20251117_022109.jpg"
+   },
+   {
+    "src": "assets/g/landscaping/12.jpg",
+    "w": 1600,
+    "h": 758,
+    "from": "Screenshot_20231003-200405_Gallery.jpg"
+   }
+  ]
+ },
+ {
+  "id": "christmas-decorating",
+  "title": "Commercial and Residential Christmas Decorating",
+  "short": "Holiday decorating",
+  "photos": [
+   {
+    "src": "assets/g/christmas-decorating/01.jpg",
+    "w": 1600,
+    "h": 1200,
+    "from": "20241216_212113.jpg"
+   },
+   {
+    "src": "assets/g/christmas-decorating/02.jpg",
+    "w": 900,
+    "h": 1600,
+    "from": "20181130_045837.jpg"
+   },
+   {
+    "src": "assets/g/christmas-decorating/03.jpg",
+    "w": 900,
+    "h": 1600,
+    "from": "20191202_085246.jpg"
+   },
+   {
+    "src": "assets/g/christmas-decorating/04.jpg",
+    "w": 1600,
+    "h": 1200,
+    "from": "20241218_002848.jpg"
+   },
+   {
+    "src": "assets/g/christmas-decorating/05.jpg",
+    "w": 1600,
+    "h": 900,
+    "from": "20181130_050012.jpg"
+   },
+   {
+    "src": "assets/g/christmas-decorating/06.jpg",
+    "w": 1600,
+    "h": 900,
+    "from": "20191202_085136.jpg"
+   },
+   {
+    "src": "assets/g/christmas-decorating/07.jpg",
+    "w": 900,
+    "h": 1600,
+    "from": "20181214_070339.jpg"
+   },
+   {
+    "src": "assets/g/christmas-decorating/08.jpg",
+    "w": 1200,
+    "h": 1600,
+    "from": "20201210_061828.jpg"
+   },
+   {
+    "src": "assets/g/christmas-decorating/09.jpg",
+    "w": 900,
+    "h": 1600,
+    "from": "20191127_230801.jpg"
+   }
+  ]
+ }
+]

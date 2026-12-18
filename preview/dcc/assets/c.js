@@ -1,0 +1,166 @@
+/* Design Concepts Custom Spaces — mockup C. Header, scroll reveal, before/after slider, phone menu, demo forms. */
+(function () {
+  var hd = document.getElementById('hd'), nav = document.getElementById('nav'), mb = document.querySelector('.menu-btn');
+  var hero = document.querySelector('.hero');
+  function solid() {
+    var open = nav && nav.classList.contains('open');
+    hd.classList.toggle('solid', !hero || open || window.scrollY > hero.offsetHeight * 0.75);
+  }
+  var bar = document.querySelector('.mbar');
+  function showBar() { if (bar) bar.classList.toggle('show', !hero || window.scrollY > hero.offsetHeight - 220); }
+  window.addEventListener('scroll', showBar, { passive: true });
+  window.addEventListener('resize', showBar);
+  showBar();
+  window.addEventListener('scroll', solid, { passive: true });
+  window.addEventListener('resize', solid);
+  solid();
+
+  if (mb && nav) {
+    mb.addEventListener('click', function () {
+      var o = nav.classList.toggle('open');
+      mb.setAttribute('aria-expanded', o ? 'true' : 'false');
+      solid();
+    });
+    nav.querySelectorAll('a').forEach(function (a) {
+      a.addEventListener('click', function () { nav.classList.remove('open'); mb.setAttribute('aria-expanded', 'false'); solid(); });
+    });
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape' && nav.classList.contains('open')) { nav.classList.remove('open'); mb.setAttribute('aria-expanded', 'false'); solid(); mb.focus(); }
+    });
+  }
+
+  var els = document.querySelectorAll('.rv');
+  var still = location.search.indexOf('shot') > -1 || !('IntersectionObserver' in window);
+  if (still) { els.forEach(function (el) { el.classList.add('in'); }); }
+  else {
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } });
+    }, { rootMargin: '0px 0px -8% 0px' });
+    els.forEach(function (el) { io.observe(el); });
+  }
+
+  document.querySelectorAll('.ba').forEach(function (b) {
+    var r = b.querySelector('input');
+    function set() { b.style.setProperty('--x', r.value + '%'); }
+    r.addEventListener('input', set); r.addEventListener('change', set); set();
+  });
+
+  document.querySelectorAll('form.est').forEach(function (f) {
+    f.addEventListener('submit', function (ev) {
+      ev.preventDefault();
+      f.querySelector('.fn').textContent = 'Thanks. This is a mockup, so nothing was sent. On the live site this goes straight to Dave.';
+    });
+  });
+
+  var full = document.getElementById('estimate-form');
+  if (full) {
+    var loc = document.getElementById('f-loc'), job = document.getElementById('job-address');
+    if (loc && job) loc.addEventListener('change', function () { job.hidden = loc.value !== 'different'; });
+    full.querySelectorAll('.grp').forEach(function (d) {
+      var c = d.querySelector('.count');
+      d.addEventListener('change', function () { var n = d.querySelectorAll('input:checked').length; c.textContent = n ? n + ' selected' : ''; });
+    });
+    // One fieldset at a time, with Back and Next. Without this script every fieldset simply shows.
+    var sets = [].slice.call(full.querySelectorAll('fieldset')), foot = full.querySelector('.form-foot'), nav = document.createElement('ol'), at = 0;
+    function firstBad(root) { return [].filter.call(root.querySelectorAll('input,select,textarea'), function (el) { return !el.checkValidity(); })[0]; }
+    function go(i, move) {
+      at = i;
+      sets.forEach(function (fs, n) { fs.hidden = n !== i; });
+      [].forEach.call(nav.children, function (li, n) {
+        li.className = n === i ? 'on' : (n < i ? 'done' : '');
+        if (n === i) li.setAttribute('aria-current', 'step'); else li.removeAttribute('aria-current');
+      });
+      foot.hidden = i !== sets.length - 1;
+      if (move) { full.scrollIntoView({ block: 'start' }); var f = sets[i].querySelector('input,select,textarea,summary'); if (f) f.focus({ preventScroll: true }); }
+    }
+    function btn(cls, text, fn) { var x = document.createElement('button'); x.type = 'button'; x.className = cls; x.textContent = text; x.addEventListener('click', fn); return x; }
+    nav.className = 'stepnav'; nav.setAttribute('aria-label', 'Steps');
+    sets.forEach(function (fs, i) {
+      var li = document.createElement('li'), sp = document.createElement('span');
+      sp.textContent = fs.querySelector('legend').textContent.replace(/^\s*\d+/, ''); li.appendChild(sp); nav.appendChild(li);
+      if (i < sets.length - 1) {
+        var row = document.createElement('div'); row.className = 'step-row';
+        if (i) row.appendChild(btn('back', 'Back', function () { go(i - 1, true); }));
+        row.appendChild(btn('btn m', 'Next', function () { var bad = firstBad(fs); if (bad) { bad.reportValidity(); return; } go(i + 1, true); }));
+        fs.appendChild(row);
+      }
+    });
+    foot.insertBefore(btn('back', 'Back', function () { go(sets.length - 2, true); }), foot.firstChild);
+    full.insertBefore(nav, sets[0]); full.classList.add('stepped'); go(0, false);
+    full.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var bad = firstBad(full);
+      if (bad) { go(sets.indexOf(bad.closest('fieldset')), true); bad.reportValidity(); return; }
+      var s = document.getElementById('sent'); s.classList.add('on'); s.focus(); s.scrollIntoView({ block: 'center' });
+    });
+  }
+})();
+
+/* Work page: gallery categories and a larger view of each photo */
+(function () {
+  var gal = document.querySelector('.gal'); if (!gal) return;
+  var pills = [].slice.call(gal.querySelectorAll('.pills a')), cats = [].slice.call(gal.querySelectorAll('.gcat'));
+  gal.classList.add('js-gal');
+  function show(id, fromClick) {
+    if (!cats.some(function (c) { return c.id === id; })) id = cats[0].id;
+    cats.forEach(function (c) { c.hidden = c.id !== id; });
+    pills.forEach(function (p) {
+      var on = p.getAttribute('href') === '#' + id;
+      p.classList.toggle('on', on);
+      if (on) { p.setAttribute('aria-current', 'true'); var nv = p.parentNode; if (nv.scrollWidth > nv.clientWidth) nv.scrollLeft = Math.max(0, p.offsetLeft - nv.offsetLeft - 22); } else p.removeAttribute('aria-current');
+    });
+    if (fromClick && history.replaceState) history.replaceState(null, '', '#' + id);
+  }
+  pills.forEach(function (p) { p.addEventListener('click', function (e) { e.preventDefault(); show(p.getAttribute('href').slice(1), true); if (gal.getBoundingClientRect().top < 0) gal.scrollIntoView(); }); });
+  var start = (location.hash || '').slice(1);
+  show(start, false);
+  if (start && cats.some(function (c) { return c.id === start; })) setTimeout(function () { gal.scrollIntoView(); }, 60);
+  window.addEventListener('hashchange', function () { show((location.hash || '').slice(1), false); });
+
+  var lb = document.createElement('div'); lb.className = 'lbx'; lb.hidden = true; lb.setAttribute('role', 'dialog'); lb.setAttribute('aria-modal', 'true'); lb.setAttribute('aria-label', 'Photo');
+  lb.innerHTML = '<button class="x" type="button" aria-label="Close">&times;</button><button class="pv" type="button" aria-label="Previous photo">&#8592;</button><button class="nx" type="button" aria-label="Next photo">&#8594;</button><p class="cap"></p>';
+  document.body.appendChild(lb);
+  var big = document.createElement('img'), cap = lb.querySelector('.cap'), set = [], at = 0, last = null;
+  function draw() { var a = set[at]; if (!big.parentNode) lb.insertBefore(big, lb.querySelector('.nx')); big.src = a.getAttribute('href'); big.alt = a.querySelector('img').alt; cap.textContent = a.closest('.gcat').getAttribute('data-name') + ' · ' + (at + 1) + ' of ' + set.length; }
+  function open(a) { set = [].slice.call(a.closest('.gg').querySelectorAll('.gi')); at = set.indexOf(a); last = a; draw(); lb.hidden = false; document.documentElement.style.overflow = 'hidden'; lb.querySelector('.x').focus(); }
+  function close() { lb.hidden = true; document.documentElement.style.overflow = ''; if (last) last.focus(); }
+  function step(d) { at = (at + d + set.length) % set.length; draw(); }
+  gal.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('.gi'); if (a) { e.preventDefault(); open(a); } });
+  lb.querySelector('.x').addEventListener('click', close);
+  lb.querySelector('.pv').addEventListener('click', function () { step(-1); });
+  lb.querySelector('.nx').addEventListener('click', function () { step(1); });
+  lb.addEventListener('click', function (e) { if (e.target === lb) close(); });
+  document.addEventListener('keydown', function (e) { if (lb.hidden) return; if (e.key === 'Escape') close(); else if (e.key === 'ArrowLeft') step(-1); else if (e.key === 'ArrowRight') step(1); });
+  var x0 = null;
+  lb.addEventListener('touchstart', function (e) { x0 = e.touches[0].clientX; }, { passive: true });
+  lb.addEventListener('touchend', function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; x0 = null; if (Math.abs(dx) > 50) step(dx < 0 ? 1 : -1); }, { passive: true });
+})();
+
+/* Home: the hero eases away as the page scrolls up over it */
+(function () {
+  var h = document.querySelector('.hero');
+  if (!h || location.search.indexOf('shot') > -1 || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+  var busy = false;
+  function up() { busy = false; h.style.setProperty('--hp', Math.min(1, Math.max(0, window.scrollY / h.offsetHeight)).toFixed(3)); }
+  window.addEventListener('scroll', function () { if (!busy) { busy = true; requestAnimationFrame(up); } }, { passive: true });
+  up();
+})();
+
+/* Demo only: index.html?try=hero shows a small switcher to compare hero transitions. ?hero=sand (etc.) sets one directly. */
+(function () {
+  var h = document.querySelector('.hero'); if (!h) return;
+  var q = location.search, pick = (q.match(/[?&]hero=([a-z]+)/) || [])[1], root = document.documentElement;
+  if (pick) root.setAttribute('data-hero', pick);
+  if (/[?&]logo=full/.test(location.search)) root.setAttribute('data-logo', 'full');
+  if (!/[?&]try=hero/.test(q)) return;
+  var opts = [['white', 'White fade'], ['arch', 'Arch'], ['frost', 'Frost'], ['frame', 'Frame'], ['curtain', 'Curtain'], ['card', 'Card'], ['sand', 'Sand fade']];  // maroon and dark still work with ?hero=, but Alex wants the page light
+  var bar = document.createElement('div'); bar.className = 'htry'; bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Hero transition options');
+  bar.innerHTML = '<span>Transition</span>' + opts.map(function (o) { return '<button type="button" data-v="' + o[0] + '">' + o[1] + '</button>'; }).join('');
+  document.body.appendChild(bar);
+  function set(v) {
+    if (v === 'white') root.removeAttribute('data-hero'); else root.setAttribute('data-hero', v);
+    [].forEach.call(bar.querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-v') === v ? 'true' : 'false'); });
+  }
+  bar.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { set(b.getAttribute('data-v')); window.scrollTo({ top: 0, behavior: 'smooth' }); } });
+  set(pick || 'white');
+})();

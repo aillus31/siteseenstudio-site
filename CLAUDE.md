@@ -32,8 +32,8 @@
 ## Site goals
 - For: small local business owners, anywhere (based in Charleston, SC; never Charleston-only).
 - Main action: Get a quote (form, reply usually within a day).
-- Services: new website, redesign, booking and ordering, menus/prices/schedules, Google and local search, care after launch (care plans: month to month, first 30 days after launch free).
-- Pricing: the only prices on the site are "Founding price: sites from $800" and the care plans on Services (#plans): Care $49/mo, Growth $99/mo, Growth + Follow-up $149/mo. No other numbers, and never hours or an hourly rate.
+- Services: new website, redesign, booking and ordering, menus/prices/schedules, Google and local search, care after launch (care plans: month to month, start the day they sign up; fixes free for 30 days after launch).
+- Pricing: the only prices on the site are "Founding price: sites from $800" and the care plans on Services (#plans): Care $49/mo, Growth $99/mo, Growth + Follow-up $149/mo (setup free, 3-month minimum). No other numbers, and never hours or an hourly rate.
 
 ## Pages and sections
 - Home: hero, Work (example sites), About, numbers (lookout viewer), Services, Every site includes, Questions, Quote.

@@ -1,4 +1,4 @@
-/* Design Concepts Custom Spaces — mockup C. Header, scroll reveal, before/after slider, phone menu, demo forms. */
+/* Design Concepts Custom Spaces — mockup C. Header, scroll reveal, before/after slider, phone menu, forms (Web3Forms). */
 (function () {
   var hd = document.getElementById('hd'), nav = document.getElementById('nav'), mb = document.querySelector('.menu-btn');
   var hero = document.querySelector('.hero');
@@ -45,10 +45,33 @@
     r.addEventListener('input', set); r.addEventListener('change', set); set();
   });
 
+
+  /* Forms send through Web3Forms. For now they go to Site Seen Studio's inbox; switch the key to Dave's when he says yes. */
+  var W3F_KEY = 'e842d193-0e8c-4f1a-9d2d-fc0c11f3e5be';
+  function sendForm(form, subject) {
+    var data = { access_key: W3F_KEY, subject: subject, from_name: 'DCC Spaces website', botcheck: false };
+    new FormData(form).forEach(function (v, k) {
+      if (typeof v !== 'string' || !v.trim()) return;
+      data[k] = data[k] ? data[k] + ', ' + v : v;
+    });
+    if (data.email) data.replyto = data.email;
+    if (data.name) data.subject = subject + ': ' + data.name;
+    data.page = location.pathname.split('/').pop() || 'index.html';
+    return fetch('https://api.web3forms.com/submit', { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify(data) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) { if (!j.success) throw new Error(j.message || 'send failed'); return j; });
+  }
+  var FAIL = 'Sorry, that didn\u2019t send. Please call Dave at (708) 293-1700 or email Dave@DCCSpaces.com.';
+
   document.querySelectorAll('form.est').forEach(function (f) {
     f.addEventListener('submit', function (ev) {
       ev.preventDefault();
-      f.querySelector('.fn').textContent = 'Thanks. This is a mockup, so nothing was sent. On the live site this goes straight to Dave.';
+      var note = f.querySelector('.fn'), b = f.querySelector('[type=submit]');
+      if (!f.checkValidity()) { f.reportValidity(); return; }
+      if (b) b.disabled = true; note.textContent = 'Sending\u2026';
+      sendForm(f, 'New note from the website').then(function () {
+        note.textContent = 'Thanks. Your note is on its way to Dave, and he\u2019ll be in touch soon.'; f.reset();
+      }).catch(function () { note.textContent = FAIL; }).then(function () { if (b) b.disabled = false; });
     });
   });
 
@@ -91,7 +114,12 @@
       e.preventDefault();
       var bad = firstBad(full);
       if (bad) { go(sets.indexOf(bad.closest('fieldset')), true); bad.reportValidity(); return; }
-      var s = document.getElementById('sent'); s.classList.add('on'); s.focus(); s.scrollIntoView({ block: 'center' });
+      var s = document.getElementById('sent'), b = full.querySelector('[type=submit]');
+      if (b) b.disabled = true;
+      sendForm(full, 'New estimate request').then(function () {
+        s.innerHTML = '<b>Thank you. Your request is on its way to Dave.</b> He\u2019ll call you back to set up your free estimate.';
+      }).catch(function () { s.innerHTML = '<b>Sorry, that didn\u2019t send.</b> ' + FAIL.replace('Sorry, that didn\u2019t send. ', ''); if (b) b.disabled = false; })
+        .then(function () { s.classList.add('on'); s.focus(); s.scrollIntoView({ block: 'center' }); });
     });
   }
 })();

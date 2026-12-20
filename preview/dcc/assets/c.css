@@ -1762,3 +1762,8 @@ form.full .fields{row-gap:26px}
   .gal .pills a,.gal .pills a.on{flex:none;min-height:44px;padding:0 16px;white-space:nowrap;font-size:14.5px}
 }
 @media (min-width:768px) and (max-width:1100px){.gal .pills{margin-left:-36px;margin-right:-36px;padding-left:36px;padding-right:36px}}
+
+/* Before/after: the whole photo takes the drag (c.js); the hidden range input is only for the keyboard now. */
+.ba{cursor:ew-resize}
+.ba input{pointer-events:none}
+.ba:has(input:focus-visible) .hd::after{outline:3px solid #63251F;outline-offset:3px}

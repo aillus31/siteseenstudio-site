@@ -43,6 +43,27 @@
     var r = b.querySelector('input');
     function set() { b.style.setProperty('--x', r.value + '%'); }
     r.addEventListener('input', set); r.addEventListener('change', set); set();
+    /* Drag from anywhere on the photo, not only the handle (Alex, Dec 20). A sideways drag moves the line with the
+       finger, a tap jumps it there, and an up-and-down swipe still scrolls the page (touch-action: pan-y). The range
+       input stays for the keyboard. */
+    if (!window.PointerEvent) return;
+    var id = null, x0 = 0, y0 = 0, drag = false;
+    function to(cx) { var q = b.getBoundingClientRect(); r.value = Math.max(0, Math.min(100, (cx - q.left) / q.width * 100)).toFixed(1); set(); }
+    b.addEventListener('pointerdown', function (e) {
+      if (e.button > 0) return;
+      id = e.pointerId; x0 = e.clientX; y0 = e.clientY; drag = e.pointerType === 'mouse';
+      if (drag) { to(e.clientX); try { b.setPointerCapture(id); } catch (_) {} e.preventDefault(); }
+    });
+    b.addEventListener('pointermove', function (e) {
+      if (e.pointerId !== id) return;
+      if (!drag) {
+        var dx = Math.abs(e.clientX - x0), dy = Math.abs(e.clientY - y0);
+        if (dx > 6 && dx > dy) { drag = true; try { b.setPointerCapture(id); } catch (_) {} } else if (dy > 10) { id = null; return; } else return;
+      }
+      to(e.clientX);
+    });
+    function end(e) { if (e.pointerId !== id) return; if (!drag && e.type === 'pointerup') to(e.clientX); id = null; drag = false; }
+    b.addEventListener('pointerup', end); b.addEventListener('pointercancel', function (e) { if (e.pointerId === id) { id = null; drag = false; } });
   });
 
 

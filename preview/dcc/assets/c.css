@@ -1747,3 +1747,18 @@ form.full .fields{row-gap:26px}
   .tag{position:static;display:block;border-radius:0;text-align:center;background:#282828;padding:12px 10px calc(12px + 56px + env(safe-area-inset-bottom,0px))}
 }
 @media (min-width:761px) and (max-width:1024px) and (orientation:portrait) and (prefers-reduced-motion:reduce){.mbar{transition:none}}
+
+/* Where we work (Dec 20): no town cards. Region text, then the call row, on every width. */
+.towns .tw2{grid-template-columns:minmax(0,1fr);grid-template-areas:"l" "c";row-gap:8px;max-width:860px}
+.towns .tw-l .tl{margin-bottom:0}
+
+/* Work categories stick under the header on phones and tablets (Alex, Dec 20): one slim row you can swipe sideways,
+   the open category in maroon, every chip at least 44px tall. Same colour as the page band behind it. Desktop keeps
+   its sticky numbered list. --hdh is the header height, set by c.js. */
+@media (max-width:1100px){
+  .gal .pills{position:sticky;top:var(--hdh,78px);z-index:20;display:flex;flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;
+    gap:8px;margin:0 -22px 32px;padding:8px 22px;background:#F4D8B4;border-bottom:1px solid rgba(99,37,31,.2);scroll-padding-inline:22px}
+  .gal .pills::-webkit-scrollbar{display:none}
+  .gal .pills a,.gal .pills a.on{flex:none;min-height:44px;padding:0 16px;white-space:nowrap;font-size:14.5px}
+}
+@media (min-width:768px) and (max-width:1100px){.gal .pills{margin-left:-36px;margin-right:-36px;padding-left:36px;padding-right:36px}}

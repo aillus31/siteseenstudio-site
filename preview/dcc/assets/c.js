@@ -139,7 +139,18 @@
     });
     if (fromClick && history.replaceState) history.replaceState(null, '', '#' + id);
   }
-  pills.forEach(function (p) { p.addEventListener('click', function (e) { e.preventDefault(); show(p.getAttribute('href').slice(1), true); if (gal.getBoundingClientRect().top < 0) gal.scrollIntoView(); }); });
+  /* the category row sticks under the header on phones and tablets: keep its offset in step with the header height,
+     and after a tap bring the new category's title up just under the row */
+  var hd = document.getElementById('hd'), nav = gal.querySelector('.pills'), list = gal.querySelector('.gcats');
+  function hdh() { if (hd) document.documentElement.style.setProperty('--hdh', hd.offsetHeight + 'px'); }
+  hdh(); window.addEventListener('resize', hdh);
+  function toTop() {
+    var stuck = getComputedStyle(nav).position === 'sticky' && getComputedStyle(nav).display === 'flex';
+    var off = (hd ? hd.offsetHeight : 0) + (stuck ? nav.offsetHeight : 0) + 12;
+    var y = list.getBoundingClientRect().top + window.pageYOffset - off;
+    if (window.pageYOffset > y) window.scrollTo(0, y);
+  }
+  pills.forEach(function (p) { p.addEventListener('click', function (e) { e.preventDefault(); show(p.getAttribute('href').slice(1), true); toTop(); }); });
   var start = (location.hash || '').slice(1);
   show(start, false);
   if (start && cats.some(function (c) { return c.id === start; })) setTimeout(function () { gal.scrollIntoView(); }, 60);

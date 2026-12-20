@@ -11,10 +11,13 @@ Folder `built-ins-and-cabinetry/`, 43 photos.
 
 - **Library wall**: `20210213_144920.jpg` (on the site as `builtin-library-wide.jpg`)
   - Why: Whole wall in frame, taken straight on, track lights on so the shelves are evenly lit. The strongest single photo in his portfolio after the kitchen.
-  - Used: Home (Our best work)
+  - Used: Not used now (was the Home built-ins tile until Dec 18)
 - **Stone media wall with white cabinets**: `20171211_140652.jpg` (on the site as `review-media-wall.jpg`)
   - Why: The photo his site shows with the Scotts' review.
   - Used: Home (review card)
+- **Wall of white built-in bookshelves**: `Woodworking-Built-ins (his home page tile).jpg` (on the site as `tile-builtins.jpg`)
+  - Why: The photo his home page shows on its Built-Ins & Woodworking tile. The featured (large) tile: the sharpest and brightest of the six, and a different room from the hero.
+  - Used: Home (category tile, featured)
 
 ## Hardwood, Tile and Stone
 
@@ -23,6 +26,9 @@ Folder `hardwood-tile-and-stone/`, 59 photos.
 - **Hardwood plank floor**: `20211227_192026.jpg` (on the site as `floor-hardwood-planks.jpg`)
   - Why: A warm, sharp hardwood floor; cropped to the floor itself.
   - Used: Services
+- **Sunroom with a plank floor**: `Flooring (his home page tile).jpg` (on the site as `tile-flooring.jpg`)
+  - Why: The photo his home page shows on its Custom Flooring tile.
+  - Used: Home (category tile)
 
 ## Kitchen and Bathroom
 
@@ -40,6 +46,9 @@ Folder `kitchen-and-bathroom/`, 159 photos.
 - **Dark cabinet kitchen**: `20190110_173000.jpg` (on the site as `review-dark-kitchen.jpg`)
   - Why: The kitchen his site shows with the Wensels' review.
   - Used: Home (review card)
+- **Kitchen island and pendants**: `kitchen-and-bath (his home page tile).jpg` (on the site as `tile-kitchen.jpg`)
+  - Why: The photo his home page shows on its Kitchen & Baths tile.
+  - Used: Home (category tile)
 
 ## Renovation and Remodeling
 
@@ -65,6 +74,9 @@ Folder `painting-and-faux-finishing/`, 53 photos.
 - **Dining room**: `20250908_130852.jpg` (on the site as `paint-dining-chandelier.jpg`)
   - Why: Bright and level, with the finished walls, the chandelier and the whole table in frame.
   - Used: Services
+- **Living room with painted walls and wood blinds**: `painting (his home page tile).jpg` (on the site as `tile-painting.jpg`)
+  - Why: The photo his home page shows on its Interior Painting tile.
+  - Used: Home (category tile)
 
 ## Woodworking, Doors, and Trim
 
@@ -81,6 +93,9 @@ Folder `window-treatments/`, 77 photos.
 - **Roller shades on two walls of windows**: `20241221_143036-2.jpg` (on the site as `window-shades-wall.jpg`)
   - Why: Shows five shades across two window walls, where the earlier pick showed one. Cropped to leave out the empty floor.
   - Used: Services
+- **Living room with shades on three windows**: `window-treatments (his home page tile).jpg` (on the site as `tile-windows.jpg`)
+  - Why: The photo his home page shows on its Window Treatments tile. It looks like a manufacturer's image, so it is on the list to confirm with Dave.
+  - Used: Home (category tile)
 
 ## Landscaping, Patios, and Perennial Gardens
 
@@ -89,6 +104,9 @@ Folder `landscaping-patios-and-gardens/`, 59 photos.
 - **Flower bed in bloom**: `20210606_200805.jpg` (on the site as `outdoor-flower-bed.jpg`)
   - Why: The same kind of bed a season later, in full colour and evenly lit.
   - Used: Services
+- **Flower boxes along a patio railing**: `landscaping1 (his home page tile).jpg` (on the site as `tile-landscaping.jpg`)
+  - Why: The photo his home page shows on its Landscaping tile.
+  - Used: Home (category tile)
 
 ## Commercial and Residential Christmas Decorating
 

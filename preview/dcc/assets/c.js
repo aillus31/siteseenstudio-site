@@ -61,7 +61,7 @@
       .then(function (r) { return r.json(); })
       .then(function (j) { if (!j.success) throw new Error(j.message || 'send failed'); return j; });
   }
-  var FAIL = 'Sorry, that didn\u2019t send. Please call Dave at (708) 293-1700 or email Dave@DCCSpaces.com.';
+  var FAIL = 'Sorry, that didn\u2019t send. Please call us at (708) 293-1700 or email Dave@DCCSpaces.com.';
 
   document.querySelectorAll('form.est').forEach(function (f) {
     f.addEventListener('submit', function (ev) {
@@ -70,7 +70,7 @@
       if (!f.checkValidity()) { f.reportValidity(); return; }
       if (b) b.disabled = true; note.textContent = 'Sending\u2026';
       sendForm(f, 'New note from the website').then(function () {
-        note.textContent = 'Thanks. Your note is on its way to Dave, and he\u2019ll be in touch soon.'; f.reset();
+        note.textContent = 'Thanks. Your note is on its way to us, and we\u2019ll be in touch soon.'; f.reset();
       }).catch(function () { note.textContent = FAIL; }).then(function () { if (b) b.disabled = false; });
     });
   });
@@ -117,7 +117,7 @@
       var s = document.getElementById('sent'), b = full.querySelector('[type=submit]');
       if (b) b.disabled = true;
       sendForm(full, 'New estimate request').then(function () {
-        s.innerHTML = '<b>Thank you. Your request is on its way to Dave.</b> He\u2019ll call you back to set up your free estimate.';
+        s.innerHTML = '<b>Thank you. Your request is on its way to us.</b> We\u2019ll call you back to set up your free estimate.';
       }).catch(function () { s.innerHTML = '<b>Sorry, that didn\u2019t send.</b> ' + FAIL.replace('Sorry, that didn\u2019t send. ', ''); if (b) b.disabled = false; })
         .then(function () { s.classList.add('on'); s.focus(); s.scrollIntoView({ block: 'center' }); });
     });
@@ -174,21 +174,85 @@
   up();
 })();
 
-/* Demo only: index.html?try=hero shows a small switcher to compare hero transitions. ?hero=sand (etc.) sets one directly. */
+/* Demo only: index.html?logo=full shows his whole logo, with the small line under it. */
 (function () {
-  var h = document.querySelector('.hero'); if (!h) return;
-  var q = location.search, pick = (q.match(/[?&]hero=([a-z]+)/) || [])[1], root = document.documentElement;
-  if (pick) root.setAttribute('data-hero', pick);
-  if (/[?&]logo=full/.test(location.search)) root.setAttribute('data-logo', 'full');
-  if (!/[?&]try=hero/.test(q)) return;
-  var opts = [['white', 'White fade'], ['arch', 'Arch'], ['frost', 'Frost'], ['frame', 'Frame'], ['curtain', 'Curtain'], ['card', 'Card'], ['sand', 'Sand fade']];  // maroon and dark still work with ?hero=, but Alex wants the page light
-  var bar = document.createElement('div'); bar.className = 'htry'; bar.setAttribute('role', 'group'); bar.setAttribute('aria-label', 'Hero transition options');
-  bar.innerHTML = '<span>Transition</span>' + opts.map(function (o) { return '<button type="button" data-v="' + o[0] + '">' + o[1] + '</button>'; }).join('');
-  document.body.appendChild(bar);
-  function set(v) {
-    if (v === 'white') root.removeAttribute('data-hero'); else root.setAttribute('data-hero', v);
-    [].forEach.call(bar.querySelectorAll('button'), function (b) { b.setAttribute('aria-pressed', b.getAttribute('data-v') === v ? 'true' : 'false'); });
+  if (/[?&]logo=full/.test(location.search)) document.documentElement.setAttribute('data-logo', 'full');
+})();
+
+
+/* Headings arrive word by word. Each word is wrapped in a span; spaces stay as they were, so the text reads the same. Skipped under reduced motion. */
+(function () {
+  if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var hs = document.querySelectorAll('main h1, main h2, main .pj h3');
+  if (!hs.length) return;
+  function split(el) {
+    var n = 0;
+    (function walk(node) {
+      [].slice.call(node.childNodes).forEach(function (c) {
+        if (c.nodeType === 3) {
+          if (!c.nodeValue.replace(/[ \n\t]+/g, '')) return;
+          var f = document.createDocumentFragment();
+          c.nodeValue.split(/([ \n\t]+)/).forEach(function (p) {
+            if (!p) return;
+            if (/^[ \n\t]+$/.test(p)) { f.appendChild(document.createTextNode(' ')); return; }
+            var s = document.createElement('span'); s.className = 'w'; s.style.setProperty('--w', n++); s.textContent = p; f.appendChild(s);
+          });
+          node.replaceChild(f, c);
+        } else if (c.nodeType === 1 && c.tagName !== 'BR') walk(c);
+      });
+    })(el);
+    el.classList.add('ws');
   }
-  bar.addEventListener('click', function (e) { var b = e.target.closest('button'); if (b) { set(b.getAttribute('data-v')); window.scrollTo({ top: 0, behavior: 'smooth' }); } });
-  set(pick || 'white');
+  var still = location.search.indexOf('shot') > -1 || !('IntersectionObserver' in window);
+  var io = still ? null : new IntersectionObserver(function (es) {
+    es.forEach(function (x) { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } });
+  }, { rootMargin: '0px 0px -6% 0px' });
+  hs.forEach(function (h) {
+    if (h.closest('form, .lbx')) return;
+    split(h);
+    if (still) h.classList.add('in'); else io.observe(h);
+  });
+})();
+
+/* Work page, phones first: photos load a little before they reach the screen (about a screen and a half ahead),
+   and the first photos of a category load as soon as it is opened, so no empty boxes show while scrolling. */
+(function () {
+  var gal = document.querySelector('.gal'); if (!gal) return;
+  var imgs = [].slice.call(gal.querySelectorAll('.gg img'));
+  function eager(i) { if (i.loading !== 'eager') i.loading = 'eager'; }
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { eager(e.target); io.unobserve(e.target); } }); }, { rootMargin: '1200px 0px 1200px 0px' });
+    imgs.forEach(function (i) { io.observe(i); });
+  } else imgs.forEach(eager);
+  function firstOf(cat) { [].slice.call(cat.querySelectorAll('.gg img')).slice(0, 6).forEach(eager); }
+  [].slice.call(gal.querySelectorAll('.gcat')).forEach(function (c) {
+    if (!c.hidden) firstOf(c);
+    new MutationObserver(function () { if (!c.hidden) firstOf(c); }).observe(c, { attributes: true, attributeFilter: ['hidden'] });
+  });
+})();
+
+/* Photo reveal: quick fade (Alex, Dec 20). Each framed photo (and the text beside it, 0.1s later) fades in and rises
+   once, when about 15% of the photo is on screen. ?shot and reduced motion show everything at once. */
+(function () {
+  var root = document.documentElement, q = location.search;
+  var still = q.indexOf('shot') > -1 || !('IntersectionObserver' in window) ||
+              (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches);
+  if (still) root.classList.add('fx-still');
+  var units = [];
+  document.querySelectorAll('main .pj, main .sg, main .th').forEach(function (el) {
+    var p = el.querySelector('.im'); if (!p) return;
+    var t = el.classList.contains('th') ? el.querySelector('.g > div:not(.im)') : el.querySelector(':scope > div:not(.im)');
+    p.classList.add('fxp'); if (t) t.classList.add('fxt');
+    var u = { p: p, t: t }; p._fx = u; units.push(u);
+  });
+  function on(u) { u.p.classList.add('fx-on'); if (u.t) u.t.classList.add('fx-on'); }
+  if (still) { units.forEach(on); return; }
+  var io = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      var u = e.target._fx; io.unobserve(e.target);
+      requestAnimationFrame(function () { on(u); });
+    });
+  }, { threshold: 0.15 });
+  units.forEach(function (u) { io.observe(u.p); });
 })();

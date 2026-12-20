@@ -1621,3 +1621,129 @@ html:root footer .flg img{height:calc(var(--fh) * 442 / 348);width:auto;max-widt
    6px on phones, with the review cards' soft shadow. The photos, divider, handle and labels sit inside it. */
 .ba{border:10px solid #fff;background:#fff;box-shadow:0 34px 60px -34px rgba(40,40,40,.45)}
 @media (max-width:900px){.ba{border-width:6px}}
+
+/* =====================================================================================================
+   Reviews (Alex, Dec 20): his own section's staggered layout. Three cards of the same width at different
+   heights (middle highest, right lowest). Each card is a white mat holding ONE unbroken photo at 4:3; the white
+   quote box overlaps only the photo's bottom edge (floor or counter), so the room itself stays in view.
+   "100+ Happy Clients" sits top right. Phones: one card per row, no offsets.
+   ===================================================================================================== */
+.rvw .rh{display:flex;justify-content:space-between;align-items:flex-start;gap:40px;margin-bottom:-24px}
+.rvw .rh h2{margin:0;max-width:440px}
+.rvw .rh .num{align-self:auto;border:0;border-left:1px solid rgba(99,37,31,.3);padding:6px 0 10px 56px;margin:14px 0 0;text-align:center;display:block}
+.rcs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:54px;align-items:start}
+.rcs .rq:nth-child(1){margin-top:130px}
+.rcs .rq:nth-child(3){margin-top:220px}
+.rq{position:relative;margin:0;background:#fff;padding:10px;box-shadow:0 34px 60px -34px rgba(40,40,40,.45)}
+.rq .pic{position:relative;display:block;aspect-ratio:4/3;overflow:hidden;background:#fff}
+.rq .pic img{display:block;width:100%;height:100%;object-fit:cover;filter:brightness(1.08) contrast(1.03)}
+.rq blockquote{position:relative;margin:-46px 16px 16px;padding:28px 26px 24px;background:#fff;font:400 18.5px/1.5 var(--serif);color:var(--ink);box-shadow:0 18px 40px -24px rgba(40,40,40,.35)}
+.rq blockquote::before{content:"\201C";display:block;height:40px;margin:-4px 0 0 -3px;font:400 92px/1 var(--serif);color:var(--m)}
+.rq cite{display:block;padding-top:18px;font:600 12.5px/1.5 var(--ui);letter-spacing:.1em;text-transform:uppercase;color:var(--gray);font-style:normal}
+.rq cite span{display:block;font-weight:500}
+.rcs .rq:nth-child(2){transition-delay:.1s}
+.rcs .rq:nth-child(3){transition-delay:.2s}
+@media (max-width:1100px) and (min-width:901px){.rq blockquote{padding:24px 20px 20px;font-size:17px}}
+@media (max-width:900px){
+  .rvw .rh{flex-direction:column;align-items:stretch;gap:24px;margin-bottom:32px}
+  .rvw .rh h2{max-width:none}
+  .rvw .rh .num{margin:0;border-left:0;border-top:1px solid rgba(99,37,31,.3);border-bottom:1px solid rgba(99,37,31,.3);padding:18px 0;display:flex;gap:14px;align-items:baseline;justify-content:center}
+  .rcs{grid-template-columns:1fr;gap:28px}
+  .rcs .rq:nth-child(n){margin-top:0;transition-delay:0s}
+  .rq{padding:6px}
+  .rq blockquote{margin:-34px 10px 10px;padding:22px 18px 18px;font-size:17px}
+  .rq blockquote::before{height:34px;font-size:80px}
+  .rq cite{font-size:13px}
+}
+
+/* Contour pattern a touch more visible (Alex, Dec 20: "just a little more visible, but not by much at all"): 1.4% to 2%. */
+main::before{opacity:.02}
+
+/* =====================================================================================================
+   Where we work (Alex, Dec 20): service area on the left, town page cards on the right, call row under the
+   left column. Phone: stacked, cards after the 35-years line, call row last. No town list on the page.
+   ===================================================================================================== */
+.towns .tw2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"l r" "c r";column-gap:72px;row-gap:40px;align-items:start}
+.towns .tw-l{grid-area:l}
+.towns .tw-r{grid-area:r;align-self:center}
+.towns .tw-c{grid-area:c;display:flex;align-items:center;justify-content:space-between;gap:24px;padding-top:28px;border-top:1px solid rgba(99,37,31,.25)}
+.towns .tw-c p{margin:0;font-size:18px;color:var(--ink)}
+.towns .tcall{min-height:48px;display:inline-flex;align-items:center;justify-content:center;white-space:nowrap}
+.towns p.k.k3{margin:0 0 16px}
+.tcards{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.tcards li{margin:0;padding:0;border:0}
+.tcard{display:flex;align-items:center;justify-content:space-between;gap:14px;min-height:64px;height:100%;box-sizing:border-box;padding:14px 18px;
+  background:rgba(246,242,239,.7);border:1px solid #B6B6B6;border-radius:10px;text-decoration:none;color:var(--ink);
+  transition:border-color .3s var(--fe),background-color .3s var(--fe)}
+.tcard .tc-t{display:flex;flex-direction:column;gap:3px;min-width:0}
+.tcard b{font:600 16.5px/1.3 var(--sans);color:#282828}
+.tcard small{font:500 14px/1.3 var(--sans);color:#994F49}
+.tcard .tc-a{flex:none;color:#63251F;font:500 20px/1 var(--ui);transition:transform .3s var(--fe)}
+.tcard:hover,.tcard:focus-visible,.tcard:active{border-color:#63251F}
+.tcard:hover .tc-a,.tcard:focus-visible .tc-a,.tcard:active .tc-a{transform:translateX(4px)}
+@media (max-width:900px){
+  main .towns.towns,main .also+.towns.towns{padding-top:80px;padding-bottom:80px}
+  .towns .tw2{grid-template-columns:1fr;grid-template-areas:"l" "r" "c";row-gap:32px}
+  .tcards{grid-template-columns:1fr;gap:10px}
+  .towns .tw-c{flex-direction:column;align-items:stretch;gap:16px;padding-top:24px}
+  .towns .tw-c p{font-size:17px}
+  .towns .tcall{width:100%;min-height:52px}
+}
+@media (prefers-reduced-motion:reduce){.tcard,.tcard .tc-a{transition:none}}
+
+/* =====================================================================================================
+   Tablet pass (Alex, Dec 20): checked at 768x1024, 834x1194 and 1024x768.
+   ===================================================================================================== */
+/* Phone, email and "full project form" links are real tap targets at every width: 44px tall without moving the
+   text around them (the padding is cancelled by an equal negative margin). */
+main a[href^="tel:"]:not(.btn):not(.ph):not(.tcard),main a[href^="mailto:"]:not(.btn),main p a[href="estimate.html"]{display:inline-block;padding-top:13px;padding-bottom:13px;margin-top:-13px;margin-bottom:-13px}
+main .ph{display:inline-block;padding-top:16px;margin-top:-16px}
+footer .fw div>a:not(.flg){display:flex;align-items:center;min-height:44px;padding-top:0;padding-bottom:0}
+.towns .tcall{font-size:16px}
+/* estimate form: group labels at least 15px, a little more room above each group */
+form.full .field>label,form.full .field>.lbl,form.full .field.btc .or{font-size:15.5px}
+form.full summary{font-size:15px;padding:20px 0}
+form.full .fields{row-gap:26px}
+@media (min-width:768px) and (max-width:1024px){
+  .wrap{padding-left:36px;padding-right:36px}
+  footer .fw{padding-left:36px;padding-right:36px}
+  /* reviews: two columns, the third card centred under them */
+  .rcs{grid-template-columns:repeat(2,minmax(0,1fr));gap:28px}
+  .rcs .rq:nth-child(1){margin-top:0}
+  .rcs .rq:nth-child(2){margin-top:90px}
+  .rcs .rq:nth-child(3){grid-column:1 / -1;justify-self:center;width:calc(50% - 14px);margin-top:0}
+  /* where we work: stacked, the town cards 2 x 2 at full width, the call row on one line */
+  .towns .tw2{grid-template-columns:1fr;grid-template-areas:"l" "r" "c";row-gap:36px}
+  .tcards{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  .towns .tw-c{flex-direction:row;align-items:center;justify-content:space-between}
+  .towns .tcall{width:auto;padding-left:28px;padding-right:28px}
+}
+/* 901-1024: the layouts that were 3 across use the tablet two-column versions */
+@media (min-width:901px) and (max-width:1024px){
+  .tiles{grid-template-columns:repeat(2,1fr);gap:8px}
+  .tile.big{grid-column:1 / -1;grid-row:auto;aspect-ratio:16/10}
+  .tile:last-child{grid-column:1 / -1;aspect-ratio:16/9}
+  .tile b{font-size:20px}
+  .tile.big b,.tile:last-child b{font-size:34px}
+  .gg{display:block;columns:2;column-gap:12px}
+  .gr{display:contents}
+  .gr.lead{display:block;column-span:all;margin:0 0 12px;max-width:none}
+  .gg .gi{display:block;margin:0 0 12px;break-inside:avoid;aspect-ratio:auto}
+  .gr.lead .gi{aspect-ratio:var(--r)}
+  .gg img{height:auto}
+  .gr.lead img{height:100%}
+}
+/* text lines capped near 70 characters */
+.qs details p{max-width:66ch}
+.abq p.sm{max-width:60ch;margin-left:auto;margin-right:auto}
+/* The Call / Free estimate bar also shows on tablets held upright (it was phones only, up to 760px). The page
+   ends with room for it, as on phones. */
+@media (min-width:761px) and (max-width:1024px) and (orientation:portrait){
+  .mbar{display:grid;grid-template-columns:1fr 1fr;position:fixed;left:0;right:0;bottom:0;z-index:80;box-shadow:0 -6px 20px rgba(40,40,40,.15);
+    padding-bottom:env(safe-area-inset-bottom,0px);background:var(--m);transform:translateY(110%);transition:transform .4s cubic-bezier(.2,.7,.2,1)}
+  .mbar.show{transform:none}
+  .mbar a{min-height:56px;display:flex;align-items:center;justify-content:center;padding:0 10px;text-decoration:none;font-size:16px;background:var(--tan);color:var(--m)}
+  .mbar a+a{background:var(--m);color:#fff}
+  .tag{position:static;display:block;border-radius:0;text-align:center;background:#282828;padding:12px 10px calc(12px + 56px + env(safe-area-inset-bottom,0px))}
+}
+@media (min-width:761px) and (max-width:1024px) and (orientation:portrait) and (prefers-reduced-motion:reduce){.mbar{transition:none}}

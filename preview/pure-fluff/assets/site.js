@@ -33,9 +33,9 @@ var S={date:'',town:'',guests:'',pkg:''};
 function query(){var q=new URLSearchParams();Object.keys(S).forEach(function(k){if(S[k])q.set(k,S[k])});var t=q.toString();return t?'?'+t:''}
 function bookHref(){return ($('#book')?'':EVENTS+query())+'#book'}
 
-/* SAMPLE towns: the owners confirm. ZIP codes are for those towns. */
-var TOWNS={'Downtown Charleston':['29401','29403'],'Mount Pleasant':['29464','29466'],'West Ashley':['29407','29414'],'James Island':['29412'],'Johns Island':['29455'],'Daniel Island':['29492'],'Folly Beach':['29439'],'North Charleston':['29405','29406','29418','29420'],'Summerville':['29483','29485','29486']};
-var ALIAS={'charleston':'Downtown Charleston','downtown':'Downtown Charleston','mt pleasant':'Mount Pleasant','mt. pleasant':'Mount Pleasant','n charleston':'North Charleston','folly':'Folly Beach'};
+/* Their site names only Charleston. Add towns once the owners confirm them. */
+var TOWNS={'Charleston':[]};
+var ALIAS={'charleston':'Charleston'};
 if(CFG.towns&&CFG.towns.length){TOWNS={};ALIAS={};CFG.towns.forEach(function(t){TOWNS[t.name]=t.zips;t.aliases.forEach(function(a){if(a)ALIAS[a.toLowerCase()]=t.name})})}
 function findTown(v){v=v.trim().toLowerCase().replace(/,?\s*(sc|south carolina)$/,'').trim();
   if(ALIAS[v])return ALIAS[v];var hit=null;
@@ -106,7 +106,7 @@ function drawStep(){
   b.className='sheet__b';void b.offsetWidth;b.classList.add('in');
   if(step==='date'){b.innerHTML='<div class="cal"></div>';cal=new Calendar(b.firstChild,next)}
   else if(step==='answer'){b.innerHTML='<div class="ans">'+answer()+'</div>'}
-  else b.innerHTML='<div class="opts opts--'+step+'">'+(step==='town'?Object.keys(TOWNS).concat('Somewhere else'):GUESTS).map(function(o){return '<button type="button" data-opt="'+o+'" aria-pressed="'+(S[step]===o)+'">'+o+'</button>'}).join('')+'</div>'+(step==='town'&&!CFG.live?'<p class="small">Sample towns</p>':'');
+  else b.innerHTML='<div class="opts opts--'+step+'">'+(step==='town'?Object.keys(TOWNS).concat('Somewhere else'):GUESTS).map(function(o){return '<button type="button" data-opt="'+o+'" aria-pressed="'+(S[step]===o)+'">'+o+'</button>'}).join('')+'</div>';
 }
 function next(){
   paint();
@@ -175,7 +175,7 @@ var map=$('#map');
 if(map){
   var out=$('#map-out'),pins=$$('[data-pin]',map),inp=$('#map-in');
   var pick=function(t,q){pins.forEach(function(p){p.setAttribute('aria-pressed',String(p.getAttribute('data-pin')===t))});
-    if(t){S.town=t;paint();out.innerHTML='<b>Yes, we come to '+(t==='Downtown Charleston'?'downtown Charleston':esc(t))+'.</b> <button type="button" class="txt" data-ck-open="">'+(S.date?'See your date':'Book Your Event')+'</button>'}
+    if(t){S.town=t;paint();out.innerHTML='<b>Yes, we come to '+esc(t)+'.</b> <button type="button" class="txt" data-ck-open="">'+(S.date?'See your date':'Book Your Event')+'</button>'}
     else out.innerHTML=q?'<b>Ask us about travel.</b> <a class="txt" href="'+bookHref()+'" data-request>Send your town</a>':''};
   map.addEventListener('click',function(e){var p=e.target.closest('[data-pin]');if(p){inp.value=p.getAttribute('data-pin');pick(p.getAttribute('data-pin'))}});
   if(S.town&&TOWNS[S.town])pins.forEach(function(p){p.setAttribute('aria-pressed',String(p.getAttribute('data-pin')===S.town))});

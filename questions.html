@@ -996,6 +996,9 @@ html.fw .fword.in .ch{transform:none}
 </div><span class="fword" aria-hidden="true">SITE SEEN</span></footer>
 <script>
 var WEB3FORMS_KEY = "e842d193-0e8c-4f1a-9d2d-fc0c11f3e5be";
+/* Auto reply + follow-ups: after a request goes through, a copy goes to our Google Apps Script,
+   which sends the instant reply and the follow-ups from alex@siteseenstudio.com. Empty = off. */
+var FOLLOWUP_URL = "";
 (function(){
   var EMAIL='alex@siteseenstudio.com';
   var y=document.getElementById('yr');if(y)y.textContent=new Date().getFullYear();
@@ -1187,7 +1190,9 @@ var WEB3FORMS_KEY = "e842d193-0e8c-4f1a-9d2d-fc0c11f3e5be";
     fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)})
       .then(function(r){return r.json().catch(function(){return{success:false}})})
       .then(function(j){
-        if(j&&j.success){f.reset();tried=false;show('<b>Thanks. Your request is in.</b>A reply comes by email.')}
+        if(j&&j.success){
+          if(FOLLOWUP_URL){try{fetch(FOLLOWUP_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d),keepalive:true})}catch(e){}}
+          f.reset();tried=false;show(FOLLOWUP_URL?'<b>Thanks. Your request is in.</b>Check your inbox in a minute for a note from us.':'<b>Thanks. Your request is in.</b>A reply comes by email.')}
         else throw new Error('fail');
       })
       .catch(function(){show('<b>That did not go through.</b>Your answers are still here, so try again in a moment. '+fallback,'bad')})

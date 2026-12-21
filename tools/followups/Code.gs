@@ -1,3 +1,4 @@
+/** @OnlyCurrentDoc */
 /**
  * Site Seen Studio: quote form auto-reply + follow-ups
  * Lives in Apps Script, bound to the Google Sheet "Quote requests (auto follow-up)".
@@ -11,8 +12,8 @@
  *       - 2 days of quiet            -> follow-up 1
  *       - 5 more days of quiet       -> follow-up 2, then Done
  *     Follow-ups only go out Monday to Friday, 9 AM to 6 PM Eastern.
- *  3. Every email has a stop link (doGet ?stop=...). Replying "stop" also stops it,
- *     because any reply stops it.
+ *  3. Every email says "reply stop": any reply stops it. (An optional stop link,
+ *     doGet ?stop=..., is off: STOP_LINK.)
  *  4. Alex can stop any lead by changing its Status cell to anything other than Active.
  *
  * Safety switch: LIVE in the Settings tab. While it is not TRUE, emails only go to
@@ -30,6 +31,7 @@ var ZOHO_MAIL = 'https://mail.zoho.com';
 var FIRST_GAP_DAYS = 2;   // quiet days before follow-up 1
 var SECOND_GAP_DAYS = 5;  // quiet days after follow-up 1 before follow-up 2 (day 7 in total)
 var SEND_FROM_HOUR = 9, SEND_TO_HOUR = 18;
+var STOP_LINK = false;  // Gmail sent the version with a script.google.com stop link to spam; 'reply stop' alone landed in the inbox
 
 var COLS = ['Received', 'Business', 'Name', 'Email', 'Phone', 'What they do', 'Needs',
             'Timeline', 'Current site', 'Message', 'Status', 'Instant reply sent',
@@ -43,38 +45,42 @@ function messages_(lead) {
   var biz = String(lead.business || '').trim() || 'your business';
   return {
     instant: {
-      subject: 'Got your request, ' + first,
+      subject: 'Got it, ' + first + '!',
       body: [
-        'Hi ' + first + ',',
-        'Thanks for reaching out about ' + biz + '. Your request came through, and we will reply within one business day with next steps.',
-        'To help us get started, you can reply with your current website or Instagram, and one or two websites you like the look of.',
-        'Rather talk? Reply with a good time and number for a quick 10-minute call.'
+        'Hey ' + first + ',',
+        'Thanks for reaching out! We got your message about ' + biz + ", and we'll get back to you within one business day.",
+        "Quick question while you wait: what's the main thing you want your website to do for you? More calls, more bookings, or something else? Just hit reply, one line is plenty.",
+        'Talk soon,'
       ]
     },
     follow1: {
-      subject: 'Re: Got your request, ' + first,
+      subject: 'Still thinking about it?',
       body: [
-        'Hi ' + first + ',',
-        'Checking that our last note reached you. If you are still thinking about a website for ' + biz + ', reply with a good time for a quick 10-minute call, or send your current site and we will take a look.'
+        'Hey ' + first + ',',
+        'Just checking in about the website for ' + biz + ". Want to hop on a quick 10-minute call this week? Send us a time that works and we'll call you."
       ]
     },
     follow2: {
-      subject: 'Re: Got your request, ' + first,
+      subject: "We'll leave it here",
       body: [
-        'Hi ' + first + ',',
-        'This is our last note so we do not fill your inbox. If the timing is not right, no problem. Whenever you are ready, just reply here and we will pick it up.'
+        'Hey ' + first + ',',
+        "We don't want to crowd your inbox, so this is our last note. If now's not a good time, no worries at all. Whenever you're ready, just reply here and we'll pick it back up."
       ]
     }
   };
 }
 
-var SIGNATURE = ['Alex', 'Site Seen Studio', 'siteseenstudio.com'];
+// Subjects of our own automatic emails, so Alex's personal emails can be told apart.
+var OUR_SUBJECTS = /^(Got it, .*!|Still thinking about it\?|We'll leave it here)$/;
+
+var SIGNATURE = ['Alex', 'Site Seen Studio'];
 
 function html_(paragraphs, stopUrl) {
   var p = paragraphs.map(function (t) { return '<p style="margin:0 0 14px">' + esc_(t) + '</p>'; }).join('');
   var sig = '<p style="margin:18px 0 0">' + SIGNATURE.map(esc_).join('<br>') + '</p>';
-  var foot = '<p style="margin:26px 0 0;font-size:12px;color:#8a7a6a">Not looking anymore? Reply stop, or <a href="' +
-    esc_(stopUrl) + '" style="color:#8a7a6a">click here</a> and we will not email again.</p>';
+  var foot = stopUrl
+    ? '<p style="margin:26px 0 0;font-size:12px;color:#8a7a6a">Not looking anymore? Reply stop, or <a href="' + esc_(stopUrl) + '" style="color:#8a7a6a">click here</a> and we will not email again.</p>'
+    : '<p style="margin:26px 0 0;font-size:12px;color:#8a7a6a">Not looking anymore? Reply stop and we will not email again.</p>';
   return '<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#2a1d15">' + p + sig + foot + '</div>';
 }
 
@@ -199,7 +205,7 @@ function tick() {
 function send_(lead, which, code) {
   if (!isAllowed_(lead.email)) return 'Waiting (not live)';
   var m = messages_(lead)[which];
-  var url = ScriptApp.getService().getUrl() + '?stop=' + encodeURIComponent(code);
+  var url = STOP_LINK ? ScriptApp.getService().getUrl() + '?stop=' + encodeURIComponent(code) : '';
   var res = zoho_('post', '/api/accounts/' + prop_('ZOHO_ACCOUNT_ID') + '/messages', {
     fromAddress: FROM, toAddress: lead.email, subject: m.subject,
     content: html_(m.body, url), mailFormat: 'html'
@@ -227,7 +233,7 @@ function mailWith_(email, since) {
       }
       if (q[1] === 'to' && from.indexOf(FROM) !== -1) {
         var subj = String(m.subject || '');
-        var isOurs = /^(Re: )?Got your request, /.test(subj);
+        var isOurs = OUR_SUBJECTS.test(subj.trim());
         if (!isOurs && (!out.alexWrote || t > out.alexWrote)) out.alexWrote = t;
       }
     });
@@ -366,3 +372,9 @@ function esc_(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
 function stamp_(d) { return Utilities.formatDate(d, TZ, 'MMM d h:mm a'); }
 function appendNote_(old, add) { return old ? old + ' | ' + add : add; }
 function json_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
+
+// Sends all three emails, then only the instant one is needed for a quick check.
+function testInstantOnly() {
+  var to = testAddresses_()[0];
+  console.log(send_({ name: 'Alex Test', business: 'Test Bakery', email: to }, 'instant', 'preview'));
+}

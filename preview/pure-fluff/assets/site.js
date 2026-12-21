@@ -230,7 +230,7 @@ if(fl&&wall){
     stage.classList.remove('go');void stage.offsetWidth;if(!instant)stage.classList.add('go');
     var tub=f.img||(f.photo?f.photo.replace('img/','img/v2/'):'');
     cap.innerHTML='<b>'+f.name+'</b><a class="txt" href="'+(f.url||SHOP+'#'+f.handle)+'">'+(tub?'<img src="'+tub+'" alt="" width="64" height="80">':'')+'<span>Get a tub, '+(f.money||'$'+f.price)+'</span></a>'};
-  list.addEventListener('click',function(e){var b=e.target.closest('[data-f]');if(b)spin(+b.getAttribute('data-f'))});
+  list.addEventListener('click',function(e){var b=e.target.closest('[data-f]');if(b)spin(+b.getAttribute('data-f'),true)});
   var first=fl.flavors.map(function(f){return f.name}).indexOf('Watermelon');
   if('IntersectionObserver' in window&&!reduce)new IntersectionObserver(function(es,o){if(es[0].isIntersecting){o.disconnect();if(!started)spin(first)}},{threshold:.35}).observe(stage);
   else spin(first,true);

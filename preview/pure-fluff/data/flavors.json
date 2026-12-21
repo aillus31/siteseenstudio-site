@@ -1,0 +1,160 @@
+{
+ "_note": "Flavor names are the 16 flavors on purefluffco.com's shop (Dec 20, 2026). 'star' = the name carries a * on their site (meaning to confirm with the owners). Slot 17 is empty on purpose: the owners fill it in. Candy Cane and Cranberry Orange have no tub photo yet (photo: null): the owners add one. 'group' = menu grouping chosen by us for the mockup (owners can rename or regroup). 'color' = the floss colour in their own tub photo, brightened (Candy Cane and Cranberry Orange have no tub photo, so those two colours are ours).",
+ "flavors": [
+  {
+   "name": "Blackberry",
+   "handle": "blackberry-cotton-candy",
+   "star": true,
+   "photo": "img/flavors/blackberry.jpg",
+   "price": 7,
+   "group": "Fruity",
+   "color": "#A99CCB"
+  },
+  {
+   "name": "Blueberry",
+   "handle": "blueberry-cotton-candy",
+   "star": true,
+   "photo": "img/flavors/blueberry.jpg",
+   "price": 7,
+   "group": "Fruity",
+   "color": "#8ED3C0"
+  },
+  {
+   "name": "Candy Cane",
+   "handle": "candy-cane-cotton-candy",
+   "star": true,
+   "photo": null,
+   "price": 7,
+   "group": "Party & holiday",
+   "color": "#F9BFC9",
+   "drawn": "img/flavors/candy-cane-drawn.jpg"
+  },
+  {
+   "name": "Champagne",
+   "handle": "champagne-cotton-candy",
+   "star": true,
+   "photo": "img/flavors/champs.jpg",
+   "price": 7,
+   "group": "Party & holiday",
+   "color": "#F0CBB6"
+  },
+  {
+   "name": "Classic Carnival Vanilla",
+   "handle": "classic-carnival-vanilla-cotton-candy",
+   "star": true,
+   "photo": "img/flavors/classic-carnival-vanilla.jpg",
+   "price": 7,
+   "group": "Sweet shop & café",
+   "color": "#8FD2E8"
+  },
+  {
+   "name": "Coffee",
+   "handle": "coffee-cotton-candy",
+   "star": false,
+   "photo": "img/flavors/coffee.jpg",
+   "price": 7,
+   "group": "Sweet shop & café",
+   "color": "#D9B48A"
+  },
+  {
+   "name": "Confetti Cookie",
+   "handle": "confetti-cookie-cotton-candy",
+   "star": false,
+   "photo": "img/flavors/confetti-cookie.jpg",
+   "price": 7,
+   "group": "Sweet shop & café",
+   "color": "#EDE7C4"
+  },
+  {
+   "name": "Cranberry Orange",
+   "handle": "cranberry-orange-cotton-candy",
+   "star": true,
+   "photo": null,
+   "price": 7,
+   "group": "Fruity",
+   "color": "#F39A72",
+   "drawn": "img/flavors/cranberry-orange-drawn.jpg"
+  },
+  {
+   "name": "Lemonade",
+   "handle": "lemonade-cotton-candy",
+   "star": false,
+   "photo": "img/flavors/lemonade.jpg",
+   "price": 7,
+   "group": "Fruity",
+   "color": "#EFE67C"
+  },
+  {
+   "name": "Marshmallow",
+   "handle": "marshmallow-cotton-candy",
+   "star": false,
+   "photo": "img/flavors/marshmallow.jpg",
+   "price": 7,
+   "group": "Sweet shop & café",
+   "color": "#EFE8DC"
+  },
+  {
+   "name": "Pumpkin Pie",
+   "handle": "pumpkin-pie-cotton-candy",
+   "star": true,
+   "photo": "img/flavors/pumpkin.jpg",
+   "price": 7,
+   "group": "Party & holiday",
+   "color": "#F4B269"
+  },
+  {
+   "name": "Salted Caramel",
+   "handle": "salted-caramel-cotton-candy",
+   "star": false,
+   "photo": "img/flavors/caramel.jpg",
+   "price": 7,
+   "group": "Sweet shop & café",
+   "color": "#E8B482"
+  },
+  {
+   "name": "Soda Pop",
+   "handle": "soda-pop-cotton-candy",
+   "star": false,
+   "photo": "img/flavors/soda-pop.jpg",
+   "price": 7,
+   "group": "Sweet shop & café",
+   "color": "#D6AC7C"
+  },
+  {
+   "name": "Spiced Chai",
+   "handle": "spiced-chai-cotton-candy",
+   "star": false,
+   "photo": "img/flavors/chai.jpg",
+   "price": 7,
+   "group": "Sweet shop & café",
+   "color": "#DEC9A8"
+  },
+  {
+   "name": "Sweet Strawberry",
+   "handle": "sweet-strawberry-cotton-candy",
+   "star": true,
+   "photo": "img/flavors/sweet-strawberry.jpg",
+   "price": 7,
+   "group": "Fruity",
+   "color": "#F5B2C2"
+  },
+  {
+   "name": "Watermelon",
+   "handle": "watermelon-cotton-candy",
+   "star": true,
+   "photo": "img/flavors/watermelon.jpg",
+   "price": 7,
+   "group": "Fruity",
+   "color": "#F79E90"
+  },
+  {
+   "name": null,
+   "handle": null,
+   "star": false,
+   "photo": null,
+   "price": null,
+   "empty": true,
+   "group": "Party & holiday"
+  }
+ ]
+}

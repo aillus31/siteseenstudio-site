@@ -914,6 +914,7 @@ html.fw .fword.in .ch{transform:none}
 @media (max-width:899px){.quote .side .fp-x{order:1}.fp-x+.after-send{margin-top:18px}}
 .faq{padding-bottom:calc(var(--sec)*.42)}
 .more-in .f-wide{grid-column:1/-1}
+form>.f-wide{grid-column:1/-1}
 
 body:not(.sub) .includes .specs span.d{display:none}
 body:not(.sub) .includes .specs li{flex-direction:row;align-items:center;gap:14px;padding:20px 0}
@@ -1068,14 +1069,14 @@ body:not(.sub) .includes .specs b{font-size:17px}
 <form id="qf" novalidate action="mailto:alex@siteseenstudio.com" method="post" enctype="text/plain">
 <div class="f"><label class="lb" for="q-biz">Business name</label><input type="text" id="q-biz" name="business" autocomplete="organization" required aria-describedby="e-biz"><p class="err" id="e-biz"></p></div>
 <div class="f"><label class="lb" for="q-name">Your name</label><input type="text" id="q-name" name="name" autocomplete="name" required aria-describedby="e-name"><p class="err" id="e-name"></p></div>
-<div class="f"><label class="lb" for="q-email">Email</label><input type="email" id="q-email" name="email" autocomplete="email" inputmode="email" required aria-describedby="e-email"><p class="err" id="e-email"></p></div>
-<div class="f"><label class="lb" for="q-what">What you do <span class="opt">(optional)</span></label><input type="text" id="q-what" name="what_you_do" placeholder="For example, a bakery" maxlength="120" aria-describedby="e-what"><p class="err" id="e-what"></p></div>
+<div class="f"><label class="lb" for="q-email">Email</label><input type="email" id="q-email" name="email" autocomplete="email" inputmode="email" required aria-describedby="e-email"><p class="err" id="e-email"></p></div> <div class="f"><label class="lb" for="q-phone">Phone <span class="opt">(optional)</span></label><input type="text" id="q-phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="For a call or text"></div>
+<div class="f f-wide"><label class="lb" for="q-what">What you do <span class="opt">(optional)</span></label><input type="text" id="q-what" name="what_you_do" placeholder="For example, a bakery" maxlength="120" aria-describedby="e-what"><p class="err" id="e-what"></p></div>
 
 <details class="more" id="q-more"><summary class="more-s"><span>Add details <span class="opt">(optional)</span><small>Your current site, timeline, what you need, anything else</small></span><i aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></i></summary>
 <div class="more-in">
 <div class="f"><label class="lb" for="q-site">Site or Instagram <span class="opt">(optional)</span></label><input type="text" id="q-site" name="current_site" autocomplete="url" placeholder="yoursite.com or @handle"></div>
 <div class="f"><label class="lb" for="q-when">Timeline <span class="opt">(optional)</span></label><select id="q-when" name="timeline" aria-describedby="e-when"><option value="">Choose one</option><option>As soon as possible</option><option>Within a month</option><option>In the next few months</option><option>No set date yet</option></select><p class="err" id="e-when"></p></div>
-<div class="f f-wide"><label class="lb" for="q-phone">Phone <span class="opt">(optional)</span></label><input type="text" id="q-phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="If you would rather get a call or text"></div>
+
 <fieldset class="f" id="q-needs" aria-describedby="e-needs"><legend class="lb">What you need <span class="opt">(optional)</span></legend>
 <div class="tiles"><label class="tile"><input type="checkbox" name="needs" value="New website"><span class="tile-t">New website</span><svg class="tick" aria-hidden="true"><use href="#i-check"/></svg></label><label class="tile"><input type="checkbox" name="needs" value="Redesign"><span class="tile-t">Redesign</span><svg class="tick" aria-hidden="true"><use href="#i-check"/></svg></label><label class="tile"><input type="checkbox" name="needs" value="Booking or ordering"><span class="tile-t">Booking or ordering</span><svg class="tick" aria-hidden="true"><use href="#i-check"/></svg></label><label class="tile"><input type="checkbox" name="needs" value="Menus and schedules"><span class="tile-t">Menus and schedules</span><svg class="tick" aria-hidden="true"><use href="#i-check"/></svg></label><label class="tile"><input type="checkbox" name="needs" value="Google and local search"><span class="tile-t">Google and local search</span><svg class="tick" aria-hidden="true"><use href="#i-check"/></svg></label><label class="tile"><input type="checkbox" name="needs" value="Not sure yet"><span class="tile-t">Not sure yet</span><svg class="tick" aria-hidden="true"><use href="#i-check"/></svg></label></div><p class="err" id="e-needs"></p></fieldset>
 

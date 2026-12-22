@@ -135,6 +135,7 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
 .tour:last-child{border-bottom:1px solid var(--paper-3)}
 .tour summary{display:grid;grid-template-columns:minmax(0,1fr) auto 44px;align-items:center;gap:8px 28px;padding:26px 0;cursor:pointer;list-style:none}
 .tour summary::-webkit-details-marker{display:none}
+.tours-list{overflow-anchor:none}
 .tour-name{font-family:var(--serif);font-weight:300;font-size:var(--fs-5);line-height:1.08;letter-spacing:-.02em;text-wrap:balance}
 .tour-name em{font-style:normal;font-family:var(--sans);font-size:.6875rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;vertical-align:.5em;margin-left:.7em;padding:.35em .7em;border-radius:var(--r-pill);background:var(--paper-ink);color:var(--glow);white-space:nowrap}
 .tour-meta{font-size:var(--fs-2);color:var(--paper-2);text-align:right;white-space:nowrap}
@@ -628,7 +629,7 @@ body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opa
   <div class="mirror" aria-hidden="true"><span class="up">Charleston Kayak</span><span class="down">Charleston Kayak</span></div>
   <div class="wrap fine">
     <span>Tripadvisor Travelers' Choice. Home of the Youth to Ocean non-profit.</span>
-    <span>Website preview by Site Seen Studio for Charleston Kayak Co. Photos by Charleston Kayak Co.</span>
+    <span>Website preview by Site Seen Studio for Charleston Kayak Co. Photos by Charleston Kayak Co., except the cover photo, a stand-in from Unsplash.</span>
   </div>
 </footer>
 
@@ -681,6 +682,13 @@ const SITE = {
     const openIndex = () => { const t = tours.find(t => t.open); return t ? +t.dataset.i : 0; };
     tours.forEach(t => {
       t.addEventListener('toggle', () => show(openIndex()));
+      // opening a tour closes the one above it; keep the tapped title where it was so nobody lands past it
+      t.querySelector('summary').addEventListener('click', e => {
+        e.preventDefault();
+        const row = e.currentTarget, y = row.getBoundingClientRect().top;
+        t.open = !t.open;
+        scrollBy({top: row.getBoundingClientRect().top - y, behavior: 'instant'});
+      });
       t.querySelector('summary').addEventListener('mouseenter', () => show(+t.dataset.i));
       t.querySelector('summary').addEventListener('mouseleave', () => show(openIndex()));
     });

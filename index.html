@@ -1002,8 +1002,8 @@ body:not(.sub) .includes .specs b{font-size:17px}
 <ol class="stats">
 <li class="stat"><p class="num"><span class="n" data-to="50">50</span><span class="u2">ms</span></p><div class="lab"><p class="st">to form a first impression of a web page.</p><span class="src">Lindgaard et al., 2006, via Nature</span></div></li>
 <li class="stat"><p class="num"><span class="n" data-to="54">54</span><span class="u2">%</span></p><div class="lab"><p class="st">visit a business&rsquo;s website after reading good reviews.</p><span class="src">BrightLocal, 2026</span></div></li>
-<li class="stat"><p class="num"><span class="n" data-to="76">76</span><span class="u2">%</span></p><div class="lab"><p class="st">who search nearby on a phone visit a business within a day.</p><span class="src">Google, 2016</span></div></li>
-<li class="stat"><p class="num"><span class="n" data-to="53">53</span><span class="u2">%</span></p><div class="lab"><p class="st">of mobile visits are abandoned if a page takes over 3 seconds to load.</p><span class="src">Google, 2016</span></div></li>
+<li class="stat"><p class="num"><span class="n" data-to="75">75</span><span class="u2">%</span></p><div class="lab"><p class="st">pick a local business in under 30 minutes of searching.</p><span class="src">BrightLocal, 2026</span></div></li>
+<li class="stat"><p class="num"><span class="n" data-to="8.4">8.4</span><span class="u2">%</span></p><div class="lab"><p class="st">more orders when a store<p class="st">more sales when a phone site loads a tenth of a second faster.</p>rsquo;s phone site loads a tenth of a second faster.</p><span class="src">Deloitte for Google, 2020</span></div></li>
 </ol>
 </div></section>
 
@@ -1095,7 +1095,7 @@ body:not(.sub) .includes .specs b{font-size:17px}
 <div class="fcols"><ul class="fnav" id="fnav"><li><a href="index.html">Home</a></li><li><a href="work.html">Work</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="story.html">Story</a></li><li><a href="services.html">Services</a></li><li><a href="questions.html">Questions</a></li><li><a href="quote.html">Get a quote</a></li></ul>
 <ul><li><a href="mailto:alex@siteseenstudio.com">alex@siteseenstudio.com</a></li><li><a href="https://www.instagram.com/siteseenstudio/" rel="noopener">Instagram</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li><li><span>&copy;&nbsp;<span id="yr">2026</span>&nbsp;Site Seen Studio</span></li></ul></div>
 </div>
-<!--SRC--><div class="fsrc" id="sources"><span>Sources for the figures above</span><ol><li><a href="https://www.nature.com/news/2006/060109/full/news060109-13.html" rel="noopener">First impressions form in about 50 ms: Lindgaard et al., 2006, via Nature</a></li><li><a href="https://www.brightlocal.com/research/local-consumer-review-survey/" rel="noopener">54% visit the website after good reviews: BrightLocal, 2026</a></li><li><a href="https://www.thinkwithgoogle.com/_qs/documents/620/mobile-search-trends-consumers-to-stores.pdf" rel="noopener">76% of people who search nearby on a phone visit within a day: Google, 2016</a></li><li><a href="https://blog.google/products/admanager/the-need-for-mobile-speed/" rel="noopener">53% of mobile visits are abandoned if a page takes over 3 seconds to load: Google, 2016</a></li></ol></div><!--/SRC-->
+<!--SRC--><div class="fsrc" id="sources"><span>Sources for the figures above</span><ol><li><a href="https://www.nature.com/news/2006/060109/full/news060109-13.html" rel="noopener">First impressions form in about 50 ms: Lindgaard et al., 2006, via Nature</a></li><li><a href="https://www.brightlocal.com/research/local-consumer-review-survey/" rel="noopener">54% visit the website after good reviews: BrightLocal, 2026</a></li><li><a href="https://www.brightlocal.com/research/consumer-search-behavior-speed/" rel="noopener">75% pick a local business in under 30 minutes: BrightLocal, 2026</a></li><li><a href="https://web.dev/case-studies/milliseconds-make-millions" rel="noopener">8.4% more retail conversions from a 0.1 second faster phone site: Deloitte for Google, 2020</a></li></ol></div><!--/SRC-->
 </div><span class="fword" aria-hidden="true">SITE SEEN</span></footer>
 <!--
   Quote form delivery: WEB3FORMS_KEY below sends each request to alex@siteseenstudio.com
@@ -1179,8 +1179,8 @@ var FOLLOWUP_URL = "https://script.google.com/macros/s/AKfycbx6dJ8zUZIk3_mG-dyZq
   (function(){
     var ns=[].slice.call(document.querySelectorAll('.stat .n'));if(!ns.length||still.matches||!('IntersectionObserver' in window))return;
     var io=new IntersectionObserver(function(es){es.forEach(function(e){if(!e.isIntersecting)return;io.unobserve(e.target);
-      var el=e.target,to=+el.getAttribute('data-to'),t0=null,D=900;
-      function step(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/D),v=1-Math.pow(1-k,3);el.textContent=Math.round(to*v);if(k<1)requestAnimationFrame(step)}
+      var el=e.target,to=+el.getAttribute('data-to'),dp=(el.getAttribute('data-to').split('.')[1]||'').length,t0=null,D=900;
+      function step(t){if(!t0)t0=t;var k=Math.min(1,(t-t0)/D),v=1-Math.pow(1-k,3);el.textContent=(to*v).toFixed(dp);if(k<1)requestAnimationFrame(step)}
       el.textContent='0';requestAnimationFrame(step)})},{threshold:.6});
     ns.forEach(function(n){io.observe(n)});
   })();

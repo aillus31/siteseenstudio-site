@@ -832,7 +832,6 @@ html.fx .why h2{font-size:clamp(30px,3.5vw,54px);line-height:1;transform-origin:
 .fx-ct{white-space:nowrap;font-size:13px;letter-spacing:.08em;font-variant-numeric:tabular-nums;color:var(--night-soft)}
 .fx-stage{position:absolute;left:0;right:0;top:max(calc(max(100px,calc(var(--vu,1vh)*13)) + clamp(30px,3.5vw,54px) + 26px),calc(50% - (var(--bh) + 112px)/2 + 18px));height:var(--bh)}
 .fx-view{position:absolute;left:50%;top:0;width:calc(var(--bh)*2.6);height:var(--bh);margin-left:calc(var(--bh)*-1.3);overflow:hidden;opacity:0;will-change:opacity,transform;
-  background:radial-gradient(ellipse 46% 62% at 50% 50%,rgba(8,5,3,0) 58%,rgba(8,5,3,.5) 100%),linear-gradient(rgba(60,24,20,.1),rgba(60,24,20,.1)),#5a3b3c url("assets/why/viewer-view.webp") 50% 50%/cover no-repeat;
   -webkit-mask:radial-gradient(circle calc(var(--bh)/2) at calc(50% - var(--bh)*var(--sep)) 50%,#000 97.4%,transparent 100%),radial-gradient(circle calc(var(--bh)/2) at calc(50% + var(--bh)*var(--sep)) 50%,#000 97.4%,transparent 100%);
   mask:radial-gradient(circle calc(var(--bh)/2) at calc(50% - var(--bh)*var(--sep)) 50%,#000 97.4%,transparent 100%),radial-gradient(circle calc(var(--bh)/2) at calc(50% + var(--bh)*var(--sep)) 50%,#000 97.4%,transparent 100%)}
 .fx-n{position:absolute;left:0;right:0;top:50%;height:0;visibility:hidden;will-change:transform}
@@ -852,6 +851,29 @@ html.fx .why h2{font-size:clamp(30px,3.5vw,54px);line-height:1;transform-origin:
   .fx-caps{top:calc(var(--bh) + 24px);width:min(88vw,30em);margin-left:calc(min(88vw,30em)/-2)}
   .fx-caps .st{font-size:20px;line-height:1.34}
 }
+
+/* ---- the lens look and "Show me 50 ms" (from the Lookout draft) ---- */
+/* the photograph stays behind the lenses, out of focus, in place of a black ground */
+.fx-soft{opacity:0}
+/* the view in the lenses is drawn: sky, the last light and the far hills, in tones sampled from the photograph */
+.fx-view{background:radial-gradient(ellipse 50% 66% at 50% 46%,rgba(28,18,13,0) 46%,rgba(28,18,13,.3) 100%),linear-gradient(to bottom,#8b625f 0%,#96696a 30%,#a2706b 56%,#bd7a70 70%,#c67b6d 77%,#94605a 81%,#574548 85%,#5a4547 93%,#664b48 100%)}
+/* the 50 ms shutter, then the glass: a shadow at the rim of each lens, a faint highlight, fine grain */
+.fx-shut{position:absolute;inset:0;opacity:0}
+.fx-shut img{width:100%;height:100%;max-width:none;object-fit:cover}
+.fx-shut.open{opacity:1}
+.fx-view.flash .fx-n{display:none}
+.fx-glass{position:absolute;inset:0;mix-blend-mode:multiply;background:radial-gradient(circle calc(var(--bh)/2) at calc(50% - var(--bh)*var(--sep)) 50%,#fff 58%,#cdbcb5 84%,#4a3731 100%),radial-gradient(circle calc(var(--bh)/2) at calc(50% + var(--bh)*var(--sep)) 50%,#fff 58%,#cdbcb5 84%,#4a3731 100%);background-blend-mode:lighten}
+.fx-shine{position:absolute;inset:0;background:radial-gradient(ellipse 26% 34% at 27% 21%,rgba(255,246,236,.17),rgba(255,246,236,0) 70%),radial-gradient(ellipse 26% 34% at 58% 21%,rgba(255,246,236,.17),rgba(255,246,236,0) 70%)}
+.fx-shine::after{content:"";position:absolute;inset:0;opacity:.5;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .16 0 0 0 0 .11 0 0 0 0 .08 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
+.fx-n b{text-shadow:0 2px 30px rgba(28,18,13,.3)}
+.fx-n b.bl,.fx-n b.bl .u2{text-shadow:0 0 .13em rgba(239,230,214,.6)}
+.fx-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px 18px;margin-top:10px}
+.fx-caps .fx-row .src{margin-top:0}
+.fx-ms{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid rgba(239,230,214,.55);background:rgba(28,18,13,.3);color:var(--cream);font-size:14px;font-weight:600;line-height:1;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .25s var(--arrive),color .25s var(--arrive),border-color .25s var(--arrive)}
+.fx-ms:active{background:var(--cream);color:var(--deep);border-color:var(--cream)}
+/* the captions share one spot: only the one showing takes the pointer, so the button under it can be pressed */
+.fx-caps li:not(.on){pointer-events:none}
+@media (hover:hover) and (pointer:fine){.fx-ms:hover{background:var(--cream);color:var(--deep);border-color:var(--cream)}}
 
 /* ---- round 6: headings fill in once as they arrive ---- */
 @supports ((-webkit-background-clip:text) or (background-clip:text)) and (color:color-mix(in srgb,red 50%,blue)){
@@ -1419,16 +1441,24 @@ var FOLLOWUP_URL = "https://script.google.com/macros/s/AKfycbx6dJ8zUZIk3_mG-dyZq
     function el(t,c,h){var e=d.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
     /* the photo: 2400 x 3600, the two lens centres and the radius of a lens ring, as fractions of its width */
     var PH={asp:1.5,ax:.378,bx:.586,y:.43,ring:.072},SRC=['assets/why/viewer-900.webp','assets/why/viewer-1600.webp','assets/why/viewer-2400.webp'],INTRO=1.3,SEP=.34,SEP0=(PH.bx-PH.ax)/(4*PH.ring);
-    var pin=el('div','fx-pin'),stage=el('div','fx-stage'),view=el('div','fx-view'),caps=el('ol','fx-caps'),ct=el('span','fx-ct'),ph=el('img','fx-ph'),sh=el('div','fx-sh'),h2=head.querySelector('h2'),ns=[];
+    var pin=el('div','fx-pin'),stage=el('div','fx-stage'),view=el('div','fx-view'),caps=el('ol','fx-caps'),ct=el('span','fx-ct'),ph=el('img','fx-ph'),sf=el('img','fx-ph fx-soft'),sh=el('div','fx-sh'),h2=head.querySelector('h2'),ns=[];
+    /* the lens: a shutter that can open on one example site, then the glass over it. SOFT is how much of the out-of-focus photo stays behind the lenses */
+    var shut=el('div','fx-shut'),shot=el('img'),SHOT='assets/shots/fennick-desktop-hd-960.webp',SOFT=.52,ms=null,msLine=null,msBusy=false;
+    shot.alt='';shot.width=960;shot.height=600;shot.decoding='async';shut.appendChild(shot);view.appendChild(shut);view.appendChild(el('div','fx-glass'));view.appendChild(el('div','fx-shine'));
+    sf.alt='';sf.setAttribute('aria-hidden','true');sf.loading='lazy';sf.decoding='async';sf.width=480;sf.height=720;sf.src='assets/why/viewer-soft.webp';
     view.setAttribute('aria-hidden','true');ct.setAttribute('aria-hidden','true');ct.textContent='01 / '+(n<10?'0':'')+n;
     ph.alt='';ph.setAttribute('aria-hidden','true');ph.loading='lazy';ph.decoding='async';ph.width=2400;ph.height=3600;
     ph.sizes='(max-width:760px) 180vw, 108vw';ph.srcset=SRC[0]+' 900w, '+SRC[1]+' 1600w, '+SRC[2]+' 2400w';ph.src=SRC[1];
-    stats.forEach(function(s){var nn=s.querySelector('.n'),u=s.querySelector('.u2'),st=s.querySelector('.st'),src=s.querySelector('.src'),
+    stats.forEach(function(s,si){var nn=s.querySelector('.n'),u=s.querySelector('.u2'),st=s.querySelector('.st'),src=s.querySelector('.src'),
         v=nn.getAttribute('data-to')||nn.textContent,t=v+'<span class="u2">'+(u?u.textContent:'')+'</span>',it=el('div','fx-n','<b class="bl">'+t+'</b><b class="sh">'+t+'</b>');
       view.appendChild(it);ns.push({it:it,bl:it.firstChild,sh:it.lastChild});
-      caps.appendChild(el('li','','<span class="fx-vh">'+v+(u?' '+u.textContent:'')+' </span><p class="st">'+(st?st.innerHTML:'')+'</p>'+(src?'<span class="src">'+src.innerHTML+'</span>':'')))});
+      var srcH=src?'<span class="src">'+src.innerHTML+'</span>':'';
+      /* the first figure is 50 ms: its caption gets the button, and its line is announced when it changes */
+      if(si===0)caps.appendChild(el('li','','<span class="fx-vh">'+v+(u?' '+u.textContent:'')+' </span><p class="st" aria-live="polite">'+(st?st.innerHTML:'')+'</p><span class="fx-row">'+srcH+'<button type="button" class="fx-ms">Show me 50 ms</button></span>'));
+      else caps.appendChild(el('li','','<span class="fx-vh">'+v+(u?' '+u.textContent:'')+' </span><p class="st">'+(st?st.innerHTML:'')+'</p>'+srcH))});
+    ms=caps.querySelector('.fx-ms');msLine=caps.querySelector('.st[aria-live]');
     stage.appendChild(view);stage.appendChild(caps);
-    wrap.insertBefore(pin,wrap.firstChild);head.appendChild(ct);pin.appendChild(ph);pin.appendChild(sh);pin.appendChild(head);pin.appendChild(stage);
+    wrap.insertBefore(pin,wrap.firstChild);head.appendChild(ct);pin.appendChild(ph);pin.appendChild(sf);pin.appendChild(sh);pin.appendChild(head);pin.appendChild(stage);
     wrap.style.setProperty('--fxn',n);root.classList.add('fx');
     var cl=[].slice.call(caps.children),cur=-2,shown=-1,sepv='',S=1,q0=1,hs=1,mode=-1,key='';
     function ss(t){t=t<0?0:t>1?1:t;return t*t*(3-2*t)}
@@ -1440,6 +1470,7 @@ var FOLLOWUP_URL = "https://script.google.com/macros/s/AKfycbx6dJ8zUZIk3_mG-dyZq
       var W=Math.max(pw*1.08,phh*1.3/PH.asp),H=W*PH.asp,mx=(PH.ax+PH.bx)/2,cy=stage.offsetTop+bh/2;
       ph.style.width=W.toFixed(1)+'px';ph.style.left=(pw/2-mx*W).toFixed(1)+'px';ph.style.top=(cy-PH.y*H).toFixed(1)+'px';
       ph.style.transformOrigin=(mx*W).toFixed(1)+'px '+(PH.y*H).toFixed(1)+'px';
+      sf.style.width=ph.style.width;sf.style.left=ph.style.left;sf.style.top=ph.style.top;sf.style.transformOrigin=ph.style.transformOrigin;
       q0=Math.min(1,(pw/2-8)/((SEP0+.5)*bh));S=q0*bh/(2*PH.ring*W);
       hs=Math.max(1,Math.min(2.1,(head.clientWidth*.9)/Math.max(1,h2.offsetWidth)));mode=-1;
     }
@@ -1449,12 +1480,12 @@ var FOLLOWUP_URL = "https://script.google.com/macros/s/AKfycbx6dJ8zUZIk3_mG-dyZq
       if(X<INTRO){
         var t=X/INTRO,z=ss(t/.6),a=ss((t-.5)/.28),j=ss((t-.74)/.26);
         if(mode!==0){mode=0;ph.style.visibility='visible';if(shown>-1){ns[shown].it.style.visibility='hidden';shown=-1}if(cur>-1)cl[cur].classList.remove('on');cur=-1}
-        ph.style.transform='scale('+(1+(S-1)*z).toFixed(4)+')';ph.style.opacity=(1-a).toFixed(3);sh.style.opacity=(1-ss(t/.5)).toFixed(3);
+        ph.style.transform=sf.style.transform='scale('+(1+(S-1)*z).toFixed(4)+')';ph.style.opacity=(1-a).toFixed(3);sf.style.opacity=(ss((t-.34)/.3)*SOFT).toFixed(3);sh.style.opacity=(1-ss(t/.5)).toFixed(3);
         view.style.opacity=a.toFixed(3);view.style.transform='scale('+(q0+(1-q0)*j).toFixed(4)+')';sep(SEP0+(SEP-SEP0)*j);
         h2.style.transform='scale('+(1+(hs-1)*(1-ss(t/.45))).toFixed(4)+')';ct.style.opacity=j.toFixed(3);
         return;
       }
-      if(mode!==1){mode=1;ph.style.opacity='0';ph.style.visibility='hidden';sh.style.opacity='0';view.style.opacity='1';view.style.transform='';sep(SEP);h2.style.transform='';ct.style.opacity='1'}
+      if(mode!==1){mode=1;ph.style.opacity='0';ph.style.visibility='hidden';sf.style.transform='scale('+S.toFixed(4)+')';sf.style.opacity=SOFT;if(!shot.src)shot.src=SHOT;sh.style.opacity='0';view.style.opacity='1';view.style.transform='';sep(SEP);h2.style.transform='';ct.style.opacity='1'}
       var x=Math.min(n-.26,X-INTRO),k=Math.floor(x),u=x-k,last=k===n-1;
       var f=u<.42?ss(u/.42):(u>.78&&!last)?1-ss((u-.78)/.22):1,inn=u<.6;
       var sc=inn?1.55-.55*f:.82+.18*f,edge=Math.min(1,u/.06,last?1:(1-u)/.06),o=ns[k];
@@ -1463,6 +1494,24 @@ var FOLLOWUP_URL = "https://script.google.com/macros/s/AKfycbx6dJ8zUZIk3_mG-dyZq
       var a2=f>.7?k:-1;
       if(a2!==cur){if(cur>-1)cl[cur].classList.remove('on');if(a2>-1){cl[a2].classList.add('on');ct.textContent=two(a2+1)+' / '+two(n)}cur=a2}
     });
+    /* "Show me 50 ms": the shutter opens on one example site for 50 ms, once per press, and only on a press */
+    if(ms){
+      ms.addEventListener('click',function(){
+        if(msBusy)return;msBusy=true;
+        function open(){requestAnimationFrame(function(){var t0=performance.now();shut.classList.add('open');view.classList.add('flash');
+          (function wait(){requestAnimationFrame(function(){if(performance.now()-t0<46){wait();return}
+            shut.classList.remove('open');view.classList.remove('flash');
+            msLine.textContent='That was 50 ms. A first impression of a web page forms in about that long.';msBusy=false})})()})}
+        if(!shot.src)shot.src=SHOT;
+        if(shot.decode)shot.decode().then(open,open);else open();
+      });
+      /* reached with the Tab key while another figure is showing: bring the 50 ms figure into the lenses first */
+      ms.addEventListener('focus',function(){
+        if(!ms.matches(':focus-visible')||cur===0)return;
+        var top=wrap.getBoundingClientRect().top+scrollY,tot=wrap.offsetHeight-VH;
+        scrollTo({top:Math.round(top+tot*Math.min(1,(INTRO+.6)/(INTRO+n-.2))),left:0,behavior:'instant'});
+      });
+    }
     /* fx-swipe: on touch screens one swipe moves one step (start, each number, end) instead of a long free scroll */
     if(matchMedia('(pointer:coarse)').matches){
       var anim=0,busy=false,y0=0,ty=0,on=false,lastY=scrollY;

@@ -7,6 +7,9 @@ function $(s,c){return (c||d).querySelector(s)}
 function $$(s,c){return Array.prototype.slice.call((c||d).querySelectorAll(s))}
 function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
 function go(el){if(el)el.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})}
+/* side by side: laptops, and a phone turned sideways (the same rule as in site.css) */
+var sideways=matchMedia('(min-width:560px) and (max-width:899px) and (max-height:500px) and (orientation:landscape)');
+function side(){return innerWidth>=900||sideways.matches}
 function clamp(v,a,b){return v<a?a:v>b?b:v}
 function ease(t){return t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2}
 
@@ -151,7 +154,7 @@ if(stage&&FL.length)(function(){
   var N=0,cx=0,cy=0,W=0,H=0,far=0,at=home?'hero':'flavors',cur=-1,touched=false,seen=true,cloud=null,live=false,t0=performance.now(),grow=reduce?1:0,land=reduce?1:0;
   var FROM=1.18,EACH=.38,SHOW=4,END=FROM+EACH*SHOW,PULL=.95; /* on Home: flavors start after 1.18 screens of scrolling, one every .38, four in all; then the camera pulls back over .95 of a screen (the stage height in site.css adds up to the same) */
   function measure(){W=pin.offsetWidth;H=pin.offsetHeight;N=cone.offsetWidth;cx=cone.offsetLeft+N*.49;cy=cone.offsetTop+N*.47;far=Math.hypot(Math.max(cx,W-cx),Math.max(cy,H-cy))+4;if(cloud)cloud.resize(N*(home&&W<900?1.18:1));if(cur>=0)fit();
-    if(shot){var big=W>=900,vw=big?W*.58:W,ps=big?Math.max(vw/(PH.w*.74),H/PH.h):W/(PH.w*(H/W>1.95?.7:.76)),w=PH.w*ps,top=big?Math.min(0,(H-PH.h*ps)*.4):0;
+    if(shot){var big=side(),vw=big?W*.58:W,ps=big?Math.max(vw/(PH.w*.74),H/PH.h):W/(PH.w*(H/W>1.95?.7:.76)),w=PH.w*ps,top=big?Math.min(0,(H-PH.h*ps)*.4):0;
       PH.b=ps;PH.x=clamp(vw/2-.468*w,vw-w,0)+PH.cx*ps;PH.y=top+PH.cy*ps;PH.a=.67*N/PH.cw;PH.far=Math.hypot(Math.max(PH.x,W-PH.x),Math.max(PH.y,H-PH.y))+20;stage.style.setProperty('--ph',Math.round(PH.h*ps+top)+'px');pulled=-1}}
   /* their photo of a cone being handed over: its size, the middle of that cone and how wide it is */
   var PH={w:1402,h:1122,cx:680,cy:505,cw:172},lt=0,lz=0,pulled=-1;
@@ -165,7 +168,7 @@ if(stage&&FL.length)(function(){
   function shrink(){if(lz<=0)return '';var e=lz*lz*(3-2*lz),k=Math.exp((Math.log(PH.b)-Math.log(PH.a))*e),x=cx+(PH.x-cx)*e,y=cy+(PH.y-cy)*e;return 'translate('+(x-cone.offsetLeft-(.2+k*.29)*N).toFixed(2)+'px,'+(y-cone.offsetTop-(1.1-k*.63)*N).toFixed(2)+'px) scale('+k.toFixed(5)+') '}
   /* real fruit (or little puffs) around the cone. Every flavor has its own way in: burst out, rain down, slide in from the sides, rise up, swing round.
      A piece is [in front?, which picture, soft and close?, x, y, size, tilt, drift]; places and sizes are parts of the cone's box */
-  var back=$('.bits--b',pin),front=$('.bits--f',pin),flat={lemon:1},wide=function(){return innerWidth>=900};
+  var back=$('.bits--b',pin),front=$('.bits--f',pin),flat={lemon:1},wide=side;
   var WAYS=['burst','rain','slide','swing','rise'],LAY={
     burst:[[1,0,1,1.05,.98,.5,24,150],[1,1,0,.03,.55,.29,-18,90],[0,2,0,1,.27,.27,28,46],[0,3,0,.05,.2,.17,46,30],[1,4,0,.96,.6,.17,-34,80],[0,5,1,-.06,.36,.15,12,16]],
     rain:[[1,0,0,.02,.3,.27,-14,120],[1,1,0,1.01,.4,.3,20,150],[0,2,0,.1,.2,.18,30,40],[0,0,0,.95,.2,.2,-22,60],[1,2,0,.9,.79,.24,8,130],[1,0,1,-.03,.9,.6,0,190],[1,1,0,.17,.66,.15,40,90],[0,2,0,1.1,.65,.2,-8,50],[1,0,0,.75,.97,.18,16,160]],
@@ -193,7 +196,7 @@ if(stage&&FL.length)(function(){
   /* flavor buttons */
   rail.innerHTML=FL.map(function(f,i){return '<button type="button" data-f="'+i+'" aria-pressed="false"><i class="puff" style="--i:'+f.i+'"></i>'+f.n+'</button>'}).join('');
   function fit(){ /* the name fills the width: one line, or two for the long ones */
-    var s=big.firstChild,w=big.clientWidth,max=matchMedia('(min-width:900px)').matches?Math.min(170,innerHeight*.2):Math.min(76,H*.105);if(!s)return;
+    var s=big.firstChild,w=big.clientWidth,max=side()?Math.min(170,innerHeight*.2):Math.min(76,H*.105);if(!s)return;
     s.style.whiteSpace='nowrap';s.style.display='inline-block';big.style.fontSize='100px';
     var one=100*w/s.offsetWidth;
     if(one<max*.62&&s.textContent.indexOf(' ')>0){var p=s.textContent.split(' '),l=p.pop();s.innerHTML=esc(p.join(' '))+'<br>'+esc(l);one=Math.min(100*w/s.offsetWidth,max*.66)}
@@ -253,7 +256,7 @@ if(stage&&FL.length)(function(){
   function ease(a,b,x){x=clamp((x-a)/(b-a),0,1);return x*x*(3-2*x)}
   /* near = how close we are to the sugar, 0 to 1: closer while the page says what it is made of, back for the flavors */
   function pose(){return shrink()+hang()}
-  function hang(){var big=W<900,s=1+(big?.36:.07)*near,ax=big?.5:.93,ay=big?.035:.62; /* grows from this point of the cone, which stays put */
+  function hang(){var big=!side(),s=1+(big?.36:.07)*near,ax=big?.5:.93,ay=big?.035:.62; /* grows from this point of the cone, which stays put */
     return (Math.abs(hold[2])+Math.abs(hold[3])+Math.abs(hold[1]-1)>.0008?'translate('+(hold[2]*N).toFixed(2)+'px,'+(hold[3]*N).toFixed(2)+'px) scale('+hold[1].toFixed(4)+') ':'')+(near>.002?'translate('+((ax-.2)*(1-s)*N).toFixed(2)+'px,'+((ay-1.1)*(1-s)*N).toFixed(2)+'px) scale('+s.toFixed(4)+') ':'')+(Math.abs(lean+hold[0])+Math.abs(lv)<.01?'':'rotate('+(lean+hold[0]).toFixed(3)+'deg)')}
   function frame(now){requestAnimationFrame(frame);var dt=clamp((now-was)/16.7,0,9);was=now;if(!seen||d.hidden||!N)return;var sec=(now-t0)/1000,st=cloud&&cloud.state;
     if(live&&st){
@@ -271,7 +274,7 @@ if(stage&&FL.length)(function(){
     if((cur>=0||at==='say')&&home&&!reduce){var dq=at==='say'?clamp((p-.52)/(FROM-.52),0,1):clamp((p-FROM)/EACH-cur,-.2,1.2);if(cur>=0&&(touched||cur>=SHOW))dq=.5;drift+=(dq-drift)*(1-Math.pow(.86,dt));if(Math.abs(drift-dset)>.002){dset=drift;back.style.setProperty('--q',(.5-drift).toFixed(3));front.style.setProperty('--q',(.5-drift).toFixed(3))}}
     if(!reduce){var y=scrollY,to=clamp((y-ly)/Math.max(.5,dt)*.34,-6,6)*(home?ease(.12,.3,p):1);ly=y;for(var j=0;j<Math.min(6,Math.max(1,Math.round(dt)));j++){lv+=(to-lean)*.05-lv*.2;lean+=lv}
       var want=home?ease(.28,.72,p)*(1-ease(.94,1.22,p)):0;near+=(want-near)*(1-Math.pow(.84,dt));
-      var T=cur>=0?HOLD[cur%5]:HOLD[0],soft2=W<900?1:.6;for(j=0;j<4;j++){var g2=j===1?1+(T[1]-1)*soft2:T[j]*soft2;for(var m=0;m<Math.min(6,Math.max(1,Math.round(dt)));m++){hv[j]+=(g2-hold[j])*.022-hv[j]*.2;hold[j]+=hv[j]}}
+      var T=cur>=0?HOLD[cur%5]:HOLD[0],soft2=side()?.6:1;for(j=0;j<4;j++){var g2=j===1?1+(T[1]-1)*soft2:T[j]*soft2;for(var m=0;m<Math.min(6,Math.max(1,Math.round(dt)));m++){hv[j]+=(g2-hold[j])*.022-hv[j]*.2;hold[j]+=hv[j]}}
       if(lz!==lt){lz+=(lt-lz)*(1-Math.pow(.8,dt));if(Math.abs(lt-lz)<.0008)lz=lt}pull();cone.style.transform=pose()}} /* the hand leans a little with the scroll */
   function still(){live=false;cone.classList.add('still')}
   measure();

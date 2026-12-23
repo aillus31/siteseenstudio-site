@@ -174,3 +174,5 @@ html:not(.js) .voy{height:auto}html:not(.js) .pin{position:relative;height:auto;
 
 /* short phones (Instagram's browser): the whole form and its button fit on one screen */
 @media(max-width:899px) and (max-height:740px){.book h2{font-size:clamp(38px,11vw,46px);max-width:6.6em;text-wrap:wrap}.book .bk{margin-top:14px}.bk legend,.bk__l{margin-bottom:6px}.bk__trips span{min-height:48px}.bk__two{margin:12px 0 12px}.bk__two input[type=date],.bk__d,.bk__n,.bk__n button{min-height:52px;height:52px}.bubble{padding-block:14px}.bk .btn{margin-top:10px;min-height:58px}}
+/* the narrowest phones (320px): keeps "Call" and the booking button on the screen */
+@media (max-width:343px){.hdr .brand{font-size:17px;padding-inline:0}.mbar .btn{padding:0 14px;text-align:center}}

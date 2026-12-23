@@ -251,3 +251,17 @@ html:not(.js) .p-index .st-hero{bottom:auto;top:calc(var(--Y) + var(--N)*.045);t
 @media(min-width:900px){.stage .st-buy{top:calc(43svh + 38px)}}@media(min-width:900px) and (max-height:820px){.stage .st-buy{top:calc(38svh + 34px)}}
 /* short laptops: the whole booking panel fits next to the photo */
 @media(min-width:900px) and (max-height:820px){.st-ev__in{padding-top:calc(var(--h) + 6px);padding-bottom:18px}.st-ev h2{font-size:min(5vw,9.4svh)}.st-ev__p{font-size:17px;line-height:1.42;margin-top:12px}.st-ev__c{font-size:min(3vw,5.8svh);margin-top:20px;padding-top:18px}.st-ev__b{margin-top:18px}.st-ev__b .btn{min-height:56px}}
+/* phone turned sideways: the cone on the left and the words on the right, like on a laptop */
+@media(min-width:560px) and (max-width:899px) and (max-height:500px) and (orientation:landscape){
+ .stage{--N:min(46vw,96svh);--X:calc(25vw - var(--N)/2);--Y:calc(57svh - var(--N)*.47)}
+ .st-hero,.st-say,.st-name,.stage--one .st-name,.st-ck,.st-buy{left:51vw;right:var(--pad);text-align:left}
+ .st-hero{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 136px)}.st-hero h1{font-size:min(5.5vw,12.4svh)}.st-hero h1 span+span{font-size:1em;line-height:.95}.st-hero p{font-size:15px;margin-top:6px}
+ .st-say{bottom:auto;top:56%;translate:0 -50%;font-size:min(3.6vw,8svh)}
+ .st-name,.stage--one .st-name{bottom:calc(max(12px,env(safe-area-inset-bottom)) + 146px)}
+ .stage:has(.is-answered) .st-hero{visibility:hidden}
+ .is-answered .ck__ans{padding:14px 18px 4px;border-radius:24px}.ans__h{font-size:20px;line-height:1.08}.ans__p{margin:4px 0 8px;font-size:15px;line-height:1.35}
+ .buy{padding-left:76px}.buy__tub{width:52px}
+ .st-ev{left:58%;top:0;border-radius:0;transform:translateX(104%)}.st-ev__in{padding:calc(var(--h) + 8px) var(--pad) 12px 28px}.st-ev h2{font-size:min(4.6vw,10svh)}.st-ev__c{font-size:18px;margin-top:10px}.st-ev__b .txt{display:none}
+}
+/* small phones (iPhone SE): the garden photo reaches both edges and the headline clears the logo */
+@media(max-width:559px) and (max-height:600px){.stage{--N:max(56vw,calc(100svh - 376px));--Y:calc(var(--tag) + var(--h) + 110px)}}

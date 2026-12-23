@@ -993,7 +993,7 @@ body:not(.sub) .includes .specs b{font-size:17px}
 <div class="mscrim" id="mscrim" hidden></div>
 <main id="main" tabindex="-1">
 <div class="hero" id="hero">
-  <div class="sky" aria-hidden="true"><img src="assets/hero/sky-1920.webp" srcset="assets/hero/sky-1920.webp 1920w, assets/hero/sky-3840.webp 3840w" sizes="(max-width:999px) 300vw, 150vw" alt="" width="1920" height="902" decoding="async"></div>
+  <div class="sky" aria-hidden="true"><img src="assets/hero/sky-1920.webp" srcset="assets/hero/sky-1920.webp 1920w, assets/hero/sky-3840.webp 3840w" sizes="150vw" alt="" width="1920" height="902" decoding="async"></div>
   <h1 class="word" aria-label="Make your site seen. Custom web design for small businesses"><span class="w w1"><em class="pre">make your</em>SITE</span> <span class="w w2">SEEN</span></h1>
   <div class="vw"><picture>
     <source media="(max-width:999px)" type="image/webp" srcset="assets/hero/viewer-p-780.webp 780w, assets/hero/viewer-p-960.webp 960w, assets/hero/viewer-p-1280.webp 1280w" sizes="min(124vw,60vh)" width="1280" height="1109">
@@ -1445,7 +1445,7 @@ var FOLLOWUP_URL = "https://script.google.com/macros/s/AKfycbx6dJ8zUZIk3_mG-dyZq
     var pin=el('div','fx-pin'),stage=el('div','fx-stage'),view=el('div','fx-view'),caps=el('ol','fx-caps'),ct=el('span','fx-ct'),ph=el('img','fx-ph'),sf=el('img','fx-ph fx-soft'),sh=el('div','fx-sh'),h2=head.querySelector('h2'),ns=[];
     /* the lens: a shutter that can open on one example site, then the glass over it. SOFT is how much of the out-of-focus photo stays behind the lenses */
     var shut=el('div','fx-shut'),shot=el('img'),SHOT='assets/shots/fennick-desktop-hd-960.webp',SOFT=.52,ms=null,msLine=null,msBusy=false;
-    shot.alt='';shot.width=960;shot.height=600;shot.decoding='async';shut.appendChild(shot);view.appendChild(shut);view.appendChild(el('div','fx-glass'));view.appendChild(el('div','fx-shine'));
+    shot.alt='';shot.width=960;shot.height=600;shot.decoding='async';view.appendChild(shut);view.appendChild(el('div','fx-glass'));view.appendChild(el('div','fx-shine'));
     sf.alt='';sf.setAttribute('aria-hidden','true');sf.loading='lazy';sf.decoding='async';sf.width=480;sf.height=720;sf.src='assets/why/viewer-soft.webp';
     view.setAttribute('aria-hidden','true');ct.setAttribute('aria-hidden','true');ct.textContent='01 / '+(n<10?'0':'')+n;
     ph.alt='';ph.setAttribute('aria-hidden','true');ph.loading='lazy';ph.decoding='async';ph.width=2400;ph.height=3600;
@@ -1486,7 +1486,7 @@ var FOLLOWUP_URL = "https://script.google.com/macros/s/AKfycbx6dJ8zUZIk3_mG-dyZq
         h2.style.transform='scale('+(1+(hs-1)*(1-ss(t/.45))).toFixed(4)+')';ct.style.opacity=j.toFixed(3);
         return;
       }
-      if(mode!==1){mode=1;ph.style.opacity='0';ph.style.visibility='hidden';sf.style.transform='scale('+S.toFixed(4)+')';sf.style.opacity=SOFT;if(!shot.src)shot.src=SHOT;sh.style.opacity='0';view.style.opacity='1';view.style.transform='';sep(SEP);h2.style.transform='';ct.style.opacity='1'}
+      if(mode!==1){mode=1;ph.style.opacity='0';ph.style.visibility='hidden';sf.style.transform='scale('+S.toFixed(4)+')';sf.style.opacity=SOFT;if(!shot.parentNode){shot.src=SHOT;shut.appendChild(shot)}sh.style.opacity='0';view.style.opacity='1';view.style.transform='';sep(SEP);h2.style.transform='';ct.style.opacity='1'}
       var x=Math.min(n-.26,X-INTRO),k=Math.floor(x),u=x-k,last=k===n-1;
       var f=u<.42?ss(u/.42):(u>.78&&!last)?1-ss((u-.78)/.22):1,inn=u<.6;
       var sc=inn?1.55-.55*f:.82+.18*f,edge=Math.min(1,u/.06,last?1:(1-u)/.06),o=ns[k];
@@ -1503,7 +1503,7 @@ var FOLLOWUP_URL = "https://script.google.com/macros/s/AKfycbx6dJ8zUZIk3_mG-dyZq
           (function wait(){requestAnimationFrame(function(){if(performance.now()-t0<46){wait();return}
             shut.classList.remove('open');view.classList.remove('flash');
             msLine.textContent='That was 50 ms. A first impression of a web page forms in about that long.';msBusy=false})})()})}
-        if(!shot.src)shot.src=SHOT;
+        if(!shot.parentNode){shot.src=SHOT;shut.appendChild(shot)}
         if(shot.decode)shot.decode().then(open,open);else open();
       });
       /* reached with the Tab key while another figure is showing: bring the 50 ms figure into the lenses first */

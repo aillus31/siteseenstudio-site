@@ -27,6 +27,8 @@
 <link rel="icon" href="assets/favicon-32.png" type="image/png" sizes="32x32">
 <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
+<link rel="preload" as="image" type="image/webp" href="assets/hero/viewer-p-780.webp" imagesrcset="assets/hero/viewer-p-780.webp 780w, assets/hero/viewer-p-960.webp 960w, assets/hero/viewer-p-1280.webp 1280w" imagesizes="min(124vw,60vh)" media="(max-width:999px)" fetchpriority="high">
+<link rel="preload" as="image" type="image/webp" href="assets/hero/viewer-1920.webp" imagesrcset="assets/hero/viewer-1920.webp 1920w, assets/hero/viewer-3840.webp 3840w" imagesizes="max(min(150vw,270vh),213vh)" media="(min-width:1000px)" fetchpriority="high">
 <link rel="preload" href="assets/fonts/anton-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="assets/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
 <script data-vu>(function(){var d=document.documentElement,c=matchMedia("(pointer:coarse)").matches,w=-1,h=0;function s(){if(!c||innerWidth!==w||!h){w=innerWidth;h=innerHeight;d.style.setProperty("--vu",(h/100)+"px")}}s();addEventListener("resize",s);addEventListener("orientationchange",function(){setTimeout(function(){w=-1;s()},350)});try{Object.defineProperty(window,"VH",{configurable:true,get:function(){s();return h}})}catch(e){window.VH=h}})()</script>
@@ -131,41 +133,73 @@ button{font:inherit;color:inherit}
 .mscrim.on{opacity:1;transition:opacity .3s var(--arrive)}
 .top nav a[aria-current] span::after{transform:scaleX(1)}
 
-/* ROOM 0: the first room. A real coin lookout viewer in the mist, the name top left */
-.hero{position:relative;height:calc(var(--vu,1vh)*100);height:calc(var(--vu,1vh)*100);min-height:600px;overflow:hidden;background:#eae5d9;--fs:min(16.2vw,calc(var(--vu,1vh)*29));--wt:max(calc(var(--vu,1vh)*15.5),112px)}
-.hero .room{position:absolute;right:0;bottom:0;width:100%;height:100%;object-fit:cover;object-position:100% 100%;transform-origin:66% 62%;animation:focus 1.6s var(--arrive) both}
-/* the photo starts soft and pulls into focus once, like the viewer finding its subject */
-@keyframes focus{from{filter:blur(16px);transform:scale(1.06)}to{filter:blur(0);transform:none}}
-.hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(130% 100% at 40% 40%,transparent 55%,rgba(42,29,21,.14) 100%)}
-.word{position:absolute;left:var(--pad);top:var(--wt);text-align:left;font-family:var(--display);font-weight:400;color:#3f2b1f;line-height:.88;letter-spacing:-.005em;white-space:nowrap;font-size:var(--fs);user-select:none}
-.wi{position:relative;display:inline-block}
-.word .w{display:block;mix-blend-mode:multiply;opacity:0;transform:translateY(28px);animation:rise .9s var(--arrive) forwards}
-.word .w2{animation-delay:.12s}
-@keyframes rise{to{opacity:1;transform:none}}
-/* "make your", small, pinned to the top corner of the S like a label stuck on the piece */
-.pre{position:absolute;left:.02em;top:.05em;z-index:2;font-family:"Bricolage Grotesque","BG Fallback",sans-serif;font-style:normal;font-weight:600;font-size:max(15px,.074em);line-height:1;letter-spacing:-.01em;color:var(--deep);background:var(--blue);padding:.5em .82em .56em;border-radius:999px;transform:translate(-6%,-78%) rotate(-7deg);transform-origin:50% 50%;opacity:0;animation:stick .7s var(--arrive) .75s forwards;box-shadow:0 .5em 1.1em -.5em rgba(42,29,21,.5)}
-@keyframes stick{from{opacity:0;transform:translate(-6%,-110%) rotate(-16deg) scale(.92)}to{opacity:1;transform:translate(-6%,-78%) rotate(-7deg)}}
-.fl .word .w,.fl .pre{animation-play-state:paused}
-.hcopy p,.hcopy .btns{position:absolute;left:var(--pad);z-index:3}
-.hcopy p{top:calc(var(--wt) + var(--fs)*1.76 + 26px);width:min(380px,max(34vw,340px));margin:0;font-size:18px;line-height:1.5;color:#33241b;text-wrap:pretty}
-.hcopy .btns{bottom:calc(calc(var(--vu,1vh)*5) + 54px);display:flex;gap:10px;flex-wrap:wrap}
-.hcopy .hnote{position:absolute;left:var(--pad);bottom:calc(var(--vu,1vh)*5);z-index:3;width:min(400px,36vw);min-height:41px;font-size:14px;line-height:1.45;color:#4a392d;text-wrap:pretty}
-@media (min-width:900px){.hcopy p{font-size:clamp(18px,1.39vw,23px);width:min(19em,max(34vw,340px))}}
-/* short laptop windows: the shorter line and the buttons alone, so nothing touches */
-@media (min-width:900px) and (max-height:760px){.hcopy p .wk,.hcopy .hnote{display:none}.hcopy .btns{bottom:calc(var(--vu,1vh)*7)}}
-.hcopy .pill.line{background:rgba(248,243,234,.86);border-color:transparent}
-.hcopy p,.hcopy .btns,.hcopy .hnote,.hmeta{opacity:0;transform:translateY(16px);animation:rise .8s var(--arrive) .45s forwards}
-.hcopy .btns,.hcopy .hnote{animation-delay:.55s}
-.hmeta{position:absolute;right:var(--pad);bottom:calc(var(--vu,1vh)*7);text-align:right;font-size:15px;line-height:1.5;color:var(--soft);z-index:3;animation-delay:.6s}
-.hmeta b{display:block;font-weight:600;color:var(--deep)}
-.hloc{display:none}
-/* a short wide window: smaller name so the line under it clears the buttons */
-@media (min-width:761px) and (max-height:700px){.hero{--fs:min(16.2vw,calc(var(--vu,1vh)*24))}.hcopy p{top:calc(var(--wt) + var(--fs)*1.76 + 20px)}}
-/* a squarer window: the photo sits lower and fades into the wall colour, so the viewer stays clear of the name */
-@media (min-width:761px) and (max-aspect-ratio:3/2){.hero .room{height:82%;-webkit-mask-image:linear-gradient(transparent 0,#000 26%);mask-image:linear-gradient(transparent 0,#000 26%)}}
 
-/* everything after the first room slides over it */
+/* ROOM 0: the first room. The lookout photograph in two layers, a sky plate and the cut-out viewer, with the
+   name set between them: SITE, the viewer, SEEN. On phones the name is one line and the whole viewer stands under it. */
+.hero{position:relative;height:calc(var(--vu,1vh)*100);min-height:560px;overflow:hidden;background:#e9e4d8;color:var(--brown);
+  --m:var(--pad);
+  /* the photograph is sized so the viewer stands between the two words; on wide, short windows it follows the height, so the name clears the top bar */
+  --dw:max(min(150vw,calc(var(--vu,1vh)*270)),calc(var(--vu,1vh)*213));--dh:calc(var(--dw)/2.1298);--gap:calc(var(--dw)*.2135);
+  --fs:min(calc((100vw - var(--m)*2 - var(--gap))/3.2778),calc(var(--vu,1vh)*36.5))}
+.hero .sky,.hero .vw{position:absolute;inset:0;pointer-events:none}
+.hero .sky img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 100%}
+.hero .vw img{position:absolute;bottom:-12px;left:calc(50% - var(--fs)*.1438 - var(--dw)*.648);width:var(--dw);height:auto;max-width:none;transform-origin:64.81% 50.27%;animation:settle 1.5s var(--arrive) both}
+@keyframes settle{from{transform:scale(1.05)}to{transform:none}}
+.word{position:absolute;left:0;right:0;bottom:calc(var(--dh)*.4973 - var(--fs)*.5 - 12px);display:flex;justify-content:center;gap:var(--gap);font-family:var(--display);font-weight:400;font-size:var(--fs);line-height:1;letter-spacing:0;white-space:nowrap;color:var(--brown);user-select:none}
+/* each word rises out of a mask; "make your" sets above SITE a moment later */
+.word .w{position:relative;display:block;animation:wrise .95s var(--arrive) both}
+.word .w2{animation-delay:.12s}
+@keyframes wrise{from{clip-path:inset(-60% -5% 100% -5%);transform:translateY(.16em)}to{clip-path:inset(-60% -5% -12% -5%);transform:none}}
+.pre{position:absolute;left:.06em;bottom:calc(100% - .02em);font-family:"Bricolage Grotesque","BG Fallback",sans-serif;font-style:normal;font-weight:600;font-size:clamp(15px,1.45vw,24px);letter-spacing:.01em;line-height:1;white-space:nowrap;color:var(--brown);opacity:0;animation:rise .7s var(--arrive) .7s forwards}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.fl .word .w,.fl .pre{animation-play-state:paused}
+/* the copy stops short of the viewer's left arm at every laptop size */
+.hcopy{position:absolute;z-index:4;left:var(--m);bottom:clamp(26px,calc(var(--vu,1vh)*5.2),60px);width:max(300px,min(430px,calc(50vw - var(--fs)*.1438 - var(--dw)*.112 - var(--m) - 20px)))}
+.hcopy p{font-size:clamp(17px,1.32vw,21px);line-height:1.42;font-weight:500;color:#3a281d;text-wrap:pretty}
+.hcopy .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.hcopy .pill.line{background:rgba(248,243,234,.86);border-color:transparent}
+.hcopy .hnote{margin-top:18px;font-size:15px;line-height:1.4;color:#4a392d;text-wrap:pretty}
+.hnote .hprice{display:block;margin-bottom:2px;font-weight:650;color:var(--deep)}
+.hloc{display:none}
+.hmeta{position:absolute;z-index:4;right:var(--m);bottom:clamp(26px,calc(var(--vu,1vh)*5.2),60px);text-align:right;font-size:14px;line-height:1.45;font-weight:500;color:var(--soft)}
+.hmeta b{display:block;font-weight:600;color:var(--deep)}
+.hcopy p,.hcopy .btns,.hcopy .hnote,.hmeta{opacity:0;animation:rise .8s var(--arrive) .5s forwards}
+.hcopy .btns,.hcopy .hnote{animation-delay:.6s}
+.hmeta{animation-delay:.7s}
+/* small laptops, tablets on their side and short laptop windows: a tighter copy block with both buttons on one row, so it clears the name and the viewer */
+@media (min-width:1000px) and (max-width:1099px),(min-width:1100px) and (max-height:720px){
+  .hcopy p{font-size:16px;line-height:1.38;text-wrap:balance}
+  .hcopy .btns{margin-top:14px;gap:8px;flex-wrap:nowrap}
+  .hcopy .pill{font-size:15px;padding-left:16px;gap:8px}
+  .hcopy .pill.line{padding:0 16px}
+  .hcopy .pill i{width:34px;height:34px}
+  .hcopy .hnote{margin-top:12px;font-size:14px}
+}
+@media (min-width:1000px) and (max-width:1099px){.hcopy{width:282px;bottom:22px}.hcopy p{font-size:15px;line-height:1.36}.hmeta{bottom:22px}}
+@media (min-width:1000px) and (max-height:640px){.hmeta{display:none}}
 @media (min-width:900px) and (min-height:600px) and (prefers-reduced-motion:no-preference){.hero{position:sticky;top:0}}
+/* phones, tablets and narrow windows: a column. The name on one line, the viewer in the room that is left, then the pitch, buttons and price.
+   On a short screen the viewer hangs from the name and the copy covers its post. On a tall one it stands on the copy block, with sky above it. */
+@media (max-width:999px){
+  .hero{--m:20px;--fs:min(calc((100vw - 40px)/3.5122),calc(var(--vu,1vh)*24));--pw:min(124vw,calc(var(--vu,1vh)*60));min-height:600px;display:flex;flex-direction:column}
+  .word{position:relative;z-index:1;flex:none;bottom:auto;margin-top:96px;display:block;text-align:center}
+  .word .w{display:inline-block}
+  .pre{left:.04em;bottom:calc(100% - .06em);font-size:15px}
+  .hero .vw{position:relative;inset:auto;z-index:2;flex:1 1 0;min-height:0}
+  .hero .vw img{bottom:auto;top:max(calc(5px - var(--fs)*.0765 - var(--pw)*.0813),calc(100% + 70px - var(--pw)*.8664));left:calc(50% - var(--fs)*.1438 - var(--pw)*.4988);width:var(--pw);transform-origin:50.18% 24.52%}
+  .hcopy{position:relative;flex:none;left:auto;bottom:auto;width:auto;padding:70px 20px 22px;background:linear-gradient(to bottom,rgba(222,219,209,0) 0,rgba(222,219,209,.9) 52px,#dedbd1 84px)}
+  .hcopy p{font-size:16.5px;line-height:1.4;max-width:30em}
+  .hcopy .btns{margin-top:14px;flex-wrap:nowrap;gap:8px}
+  .hcopy .pill.line{background:var(--paper);border-color:rgba(42,29,21,.16)}
+  .hcopy .hnote{margin-top:12px;font-size:14px}
+  .hmeta{display:none}
+  .hloc{display:inline}
+}
+@media (max-width:350px){.hcopy .btns{gap:6px}.hcopy .pill{font-size:15px;padding-left:14px;gap:8px}.hcopy .pill.line{padding:0 14px}.hcopy .pill i{width:34px;height:34px}}
+@media (prefers-reduced-motion:reduce){
+  .hero .vw img,.word .w,.pre,.hcopy p,.hcopy .btns,.hcopy .hnote,.hmeta{animation:none;opacity:1;transform:none;clip-path:none}
+}
+/* everything after the first room slides over it */
 .after{position:relative;z-index:1}
 .lip{height:44px;background:var(--cream);border-radius:44px 44px 0 0;box-shadow:0 -26px 60px -22px rgba(42,29,21,.38);position:relative}
 .after>section{position:relative}
@@ -614,33 +648,10 @@ footer .fsrc li a{color:var(--night-soft);text-decoration-color:rgba(239,230,214
   .top{padding:8px}
   .bar{height:56px;padding:0 6px 0 12px}
   .logo svg{width:32px;height:32px}
-  /* phone: name, line and buttons stack at the top; the viewer rises from the bottom edge below them */
-  .hero{--fs:min(31vw,calc(var(--vu,1vh)*26));--wt:max(96px,calc(64px + var(--fs)*.2));min-height:520px;display:flex;flex-direction:column}
-  .word{position:static;margin:var(--wt) 0 0 20px;line-height:.98;align-self:flex-start}
-  .pre{font-size:max(15px,.085em);transform:translate(-10%,-78%) rotate(-7deg)}
-  @keyframes stick{from{opacity:0;transform:translate(-10%,-110%) rotate(-16deg) scale(.92)}to{opacity:1;transform:translate(-10%,-78%) rotate(-7deg)}}
-  .hcopy{padding:18px 20px 0}
-  .hcopy p,.hcopy .btns,.hcopy .hnote{position:static}
-  .hcopy .hnote{width:auto;min-height:0;max-width:34ch;margin-top:14px}
-  .hcopy p{width:auto;max-width:19em;font-size:16px}
-  .hcopy .btns{margin-top:18px;flex-wrap:nowrap;gap:8px}
-  .hcopy .pill{padding-left:clamp(14px,5vw,24px)}
-  .hcopy .pill.line{padding-right:clamp(14px,5vw,24px);background:var(--paper);border-color:rgba(42,29,21,.16)}
-  .hero picture{display:block;order:3;flex:1 1 0;min-height:0;position:relative;margin-top:6px}
-  .hero .room{inset:0;height:100%;object-position:50% 0;transform-origin:50% 30%;-webkit-mask-image:linear-gradient(transparent 0,#000 36px);mask-image:linear-gradient(transparent 0,#000 36px)}
-  .hero::after{background:none}
-  .hmeta{display:none}
-  .hloc{display:inline}
 }
 @media (max-width:1090px){.fgrid{flex-direction:column;align-items:flex-start}.fcols{align-items:flex-start}}
 /* a phone on its side: the name on one line so the buttons stay on the first screen */
 @media (max-height:560px) and (min-width:600px) and (max-width:1000px){
-  .hero{--fs:min(15vw,calc(var(--vu,1vh)*27));--wt:84px;min-height:480px}
-  .word .w{display:inline-block}
-  .word .w2{margin-left:.2em}
-  .hcopy{padding-top:12px}
-  .hcopy p{max-width:30em}
-  .hcopy .btns{margin-top:14px}
 }
 @media (max-width:640px){
   :root{--pad:20px;--sec:80px}
@@ -676,10 +687,6 @@ footer .fsrc li a{color:var(--night-soft);text-decoration-color:rgba(239,230,214
 }
 @media (max-width:430px){.top .bar .pill.sm{padding:0 14px}}
 @media (max-width:374px){
-  .hcopy .btns{gap:6px}
-  .hcopy .pill{font-size:15px;padding-left:14px;gap:8px}
-  .hcopy .pill.line{padding:0 14px}
-  .hcopy .pill i{width:34px;height:34px}
   .logo span{display:none}
   .logo{min-width:44px;justify-content:center}
 }
@@ -691,13 +698,9 @@ footer .fsrc li a{color:var(--night-soft);text-decoration-color:rgba(239,230,214
 @media (min-width:900px){.mnav,.mscrim{display:none}}
 /* a narrow laptop: the form column is tight, so the choices stack and the gap closes a little */
 @media (min-width:900px) and (max-width:1150px){.tiles{grid-template-columns:1fr}.split{gap:40px 44px}label.lb,legend.lb{font-size:14px}}
-/* a wide screen that is very short keeps the first room readable */
-@media (min-width:761px) and (max-height:640px){.hmeta{display:none}}
 @media (prefers-reduced-motion:reduce){
   html,html.sm{scroll-behavior:auto}
   *,*::before,*::after{animation:none!important;transition:none!important}
-  .word .w,.pre,.hcopy p,.hcopy .btns,.hcopy .hnote,.hmeta{opacity:1!important}
-  .word .w,.hcopy p,.hcopy .btns,.hcopy .hnote,.hmeta{transform:none!important}
   .pill:active,.frame:active,.tile:active,.door:active,.mbtn:active{transform:none}
   .mnav,.top.open .mnav{transform:none}
 }
@@ -918,9 +921,6 @@ html.fw .fword.in .ch{transform:none}
 .who b{font-weight:600;color:var(--deep)}
 .cta-n{margin-top:16px;font-size:14px!important;line-height:1.45;color:var(--soft)}
 
-.hnote .hprice{display:block;margin-bottom:5px;font-weight:600;font-size:15px;color:var(--deep)}
-@media (min-width:761px){.hcopy .btns{bottom:calc(calc(var(--vu,1vh)*5) + 58px)}}
-@media (min-width:900px) and (max-height:760px){.hcopy .btns{bottom:calc(var(--vu,1vh)*7)}}
 
 .side-fp{margin-top:22px}
 .side-fp+.after-send{margin-top:30px}
@@ -993,11 +993,12 @@ body:not(.sub) .includes .specs b{font-size:17px}
 <div class="mscrim" id="mscrim" hidden></div>
 <main id="main" tabindex="-1">
 <div class="hero" id="hero">
-  <picture>
-    <source media="(max-width:760px),(orientation:portrait) and (max-width:1100px)" type="image/webp" srcset="assets/hero/lookout-phone-780.webp 780w, assets/hero/lookout-phone-1280.webp 1280w" sizes="100vw" width="1280" height="1109">
-    <img class="room" src="assets/hero/lookout-1600.webp" srcset="assets/hero/lookout-1600.webp 1600w, assets/hero/lookout-2800.webp 2800w, assets/hero/lookout-3840.webp 3840w" sizes="(min-aspect-ratio:21/10) 100vw, 213vh" alt="A coin-operated viewer looking out over the water" width="2800" height="1315" fetchpriority="high" decoding="async">
-  </picture>
-  <h1 class="word" aria-label="Make your site seen. Custom web design for small businesses"><span class="wi"><em class="pre">make your</em><span class="w w1">SITE</span> <span class="w w2">SEEN</span></span></h1>
+  <div class="sky" aria-hidden="true"><img src="assets/hero/sky-1920.webp" srcset="assets/hero/sky-1920.webp 1920w, assets/hero/sky-3840.webp 3840w" sizes="(max-width:999px) 300vw, 150vw" alt="" width="1920" height="902" decoding="async"></div>
+  <h1 class="word" aria-label="Make your site seen. Custom web design for small businesses"><span class="w w1"><em class="pre">make your</em>SITE</span> <span class="w w2">SEEN</span></h1>
+  <div class="vw"><picture>
+    <source media="(max-width:999px)" type="image/webp" srcset="assets/hero/viewer-p-780.webp 780w, assets/hero/viewer-p-960.webp 960w, assets/hero/viewer-p-1280.webp 1280w" sizes="min(124vw,60vh)" width="1280" height="1109">
+    <img src="assets/hero/viewer-1920.webp" srcset="assets/hero/viewer-1920.webp 1920w, assets/hero/viewer-3840.webp 3840w" sizes="max(min(150vw,270vh),213vh)" alt="A coin-operated viewer looking out over the water" width="1920" height="902" fetchpriority="high" decoding="async">
+  </picture></div>
   <div class="hcopy">
     <p>Custom web design for small businesses, built to look like the business and to bring in calls, bookings and walk-ins.</p>
     <div class="btns"><a class="pill dark go" href="#quote">Get a quote <i><svg viewBox="0 0 14 14" fill="none" stroke="#2a1d15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></i></a><a class="pill line" href="#work">See the work</a></div>

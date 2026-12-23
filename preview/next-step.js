@@ -24,12 +24,14 @@
   /* The visit count. It waits for a real scroll, tap or key press, so link previews, scanners and automated checks
      aren't counted. When one of us opens a live preview, add ?mine to the link and that visit is left out.
      Nothing is saved on the visitor's phone. */
-  var COUNTER = 'https://static.cloudflareinsights.com/beacon.min.js?token=06e93a301a7948e6877346062781d6a1&spa=false',
+  var COUNTER = 'https://static.cloudflareinsights.com/beacon.min.js',
+      SETTINGS = '{"token": "06e93a301a7948e6877346062781d6a1", "spa": false}',
       SIGNS = ['pointerdown', 'touchstart', 'wheel', 'keydown'];
   function count(e) {
     if (!e.isTrusted) return;
     SIGNS.forEach(function (k) { removeEventListener(k, count, true); });
-    var s = d.createElement('script'); s.type = 'module'; s.src = COUNTER; d.head.appendChild(s);
+    /* a plain script with this attribute: Cloudflare's file looks for its settings there, and a module without it counts nothing */
+    var s = d.createElement('script'); s.setAttribute('data-cf-beacon', SETTINGS); s.src = COUNTER; d.head.appendChild(s);
   }
   if (/(^|\.)siteseenstudio\.com$/.test(location.hostname) && !navigator.webdriver && !/[?&]mine\b/.test(location.search) &&
       !d.querySelector('script[src*="cloudflareinsights.com/beacon"]')) {

@@ -1,0 +1,520 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Tidewheel Tacos | Taco truck in Charleston, SC</title>
+<meta name="claude:search" content="Tidewheel Tacos website: a taco truck site showing where the truck is today, this week's stops, the menu and an event booking form. Bold colors, big type, phone first.">
+<meta name="description" content="Tidewheel Tacos is a Charleston taco truck. See where the truck is today, the full menu, and book us for weddings, office lunches and private events."><meta name="robots" content="noindex">
+<meta property="og:title" content="Tidewheel Tacos | Taco truck in Charleston, SC"><meta property="og:description" content="Tidewheel Tacos is a Charleston taco truck. See where the truck is today, the full menu, and book us for weddings, office lunches and private events."><meta property="og:type" content="website">
+<meta name="theme-color" content="#e3412b">
+<style>:root{--bg:#fff8f1;--ink:#22140f;--main:#e3412b;--main-ink:#ffffff;--accent:#ffcf3a;--accent-ink:#22140f;--soft:#ffeadb;--dark:#22140f;--dark-ink:#fff8f1;--display:'Bowlby One',Impact,system-ui,sans-serif;--body:'Instrument Sans',system-ui,-apple-system,sans-serif;--dw:400;--dls:0}
+/* Food truck starter. Colors and fonts come from business.json (look). Don't hard-code them here. */
+:root{color-scheme:light;--r:22px;--gut:max(18px,5vw);--max:1200px;--hdr:64px}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--hdr) + 12px);scroll-padding-bottom:96px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--body);overflow-x:clip}
+img{max-width:100%;display:block}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);font-weight:var(--dw);line-height:1.02;margin:0;letter-spacing:var(--dls)}
+h2{font-size:clamp(36px,8vw,64px)}
+p{margin:0}
+.wrap{max-width:var(--max);margin-inline:auto;padding-inline:var(--gut)}
+.band{padding-block:clamp(56px,9vw,112px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;min-height:50px;padding:0 22px;border-radius:999px;font:600 16px/1 var(--body);text-decoration:none;border:2px solid transparent;cursor:pointer;transition:transform .25s cubic-bezier(.2,.8,.2,1),background .2s,color .2s}
+.btn:active{transform:scale(.97)}
+.btn-accent{background:var(--accent);color:var(--accent-ink)}
+.btn-main{background:var(--main);color:var(--main-ink)}
+.btn-dark{background:var(--dark);color:var(--dark-ink)}
+.btn-line{border-color:currentColor;background:transparent}
+.btn svg{width:18px;height:18px;flex:none}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+
+/* top note */
+.note{background:var(--dark);color:var(--dark-ink);font-size:13px;text-align:center;padding:6px 12px}
+
+/* header */
+header{position:sticky;top:0;z-index:30;background:var(--hero-bg,var(--main));color:var(--hero-ink,var(--main-ink))}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;height:var(--hdr)}
+.brand{font-family:var(--display);font-weight:var(--dw);font-size:clamp(19px,5vw,24px);white-space:nowrap;letter-spacing:var(--dls);text-decoration:none;line-height:1;display:flex;align-items:center;gap:10px;min-height:44px}
+.brand img{height:40px;width:auto}
+header nav{display:flex;align-items:center;gap:6px}
+header nav a.lk{display:none;text-decoration:none;font-weight:600;padding:10px 12px;border-radius:999px}
+header nav a.lk:hover{background:color-mix(in srgb,var(--main-ink) 14%,transparent)}
+header .btn{min-height:44px;padding:0 18px;font-size:15px;background:var(--hero-btn,var(--dark));color:var(--hero-btn-ink,var(--dark-ink))}
+.wide{display:none}
+@media(min-width:760px){header nav a.lk{display:inline-block}.wide{display:inline}}
+.awning{height:16px;background:radial-gradient(circle at 50% 0,var(--hero-bg,var(--main)) 11px,transparent 11.5px) 0 0/26px 16px repeat-x;position:relative;z-index:2;margin-bottom:-16px}
+
+/* hero */
+.hero{background:var(--hero-bg,var(--main));color:var(--hero-ink,var(--main-ink));padding-top:clamp(22px,5vw,72px);position:relative;overflow:clip}
+.hero .wrap{display:grid;gap:26px;padding-bottom:clamp(40px,6vw,80px);grid-template-areas:"copy" "shot" "more"}
+.hero .copy{grid-area:copy}.hero .shot{grid-area:shot}.hero .more{grid-area:more}
+.kicker{display:block;font:600 15px/1.3 var(--body);letter-spacing:0;margin-bottom:14px;opacity:.9}
+.hero h1{font-size:clamp(40px,10.6vw,96px)}
+.hero h1 .ln{display:inline-block}
+.hero .intro{font-size:18px;max-width:36ch}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.cta .btn{flex:1 1 auto}
+.shot{position:relative}
+.shot .frame{border-radius:calc(var(--r) * 1.6);overflow:hidden;aspect-ratio:4/3.4;background:var(--soft)}
+.shot .frame img{width:100%;height:100%;object-fit:cover;transform-origin:50% 60%}
+.sticker{position:absolute;top:-34px;right:-6px;width:100px;height:100px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;z-index:3;box-shadow:0 10px 30px rgb(0 0 0/.18)}
+.sticker svg{width:100%;height:100%;position:absolute;inset:0}
+.sticker text{font:700 12.5px var(--body);fill:currentColor;letter-spacing:.06em}
+.sticker .dot{width:30px;height:30px;border-radius:50%;background:var(--hero-bg,var(--main))}
+/* hero without a photo */
+.hero.nophoto .wrap{padding-bottom:clamp(70px,10vw,120px)}
+.hero.nophoto .shot{margin-top:46px}
+.hero.nophoto .sticker{top:-58px;right:6px}
+
+/* today card */
+.today{position:relative;z-index:4;margin:-84px 14px 0;background:var(--card,var(--bg));color:var(--ink);border-radius:var(--r);padding:18px 18px 16px;box-shadow:0 18px 50px rgb(0 0 0/.22)}
+.hero.nophoto .today{margin:0}
+.today .top{display:flex;align-items:center;gap:8px;font-weight:600;font-size:15px}
+.today .pip{width:10px;height:10px;border-radius:50%;background:#9a9a9a;flex:none}
+.today.open .pip{background:#1fae5b;box-shadow:0 0 0 0 rgb(31 174 91/.6);animation:pulse 2s infinite}
+.today h3{font-size:clamp(26px,6vw,34px);margin:10px 0 4px}
+.today .where{opacity:.8}
+.today .acts{display:flex;gap:8px;margin-top:14px;flex-wrap:wrap}
+.today .acts .btn{flex:1 1 130px;min-height:46px;font-size:15px}
+@keyframes pulse{70%{box-shadow:0 0 0 10px rgb(31 174 91/0)}100%{box-shadow:0 0 0 0 rgb(31 174 91/0)}}
+
+/* marquee */
+.ticker{background:var(--accent);color:var(--accent-ink);overflow:hidden;white-space:nowrap;padding:14px 0;font-family:var(--display);font-weight:var(--dw);font-size:clamp(20px,4vw,28px);letter-spacing:var(--dls)}
+.ticker .track{display:inline-flex;gap:28px;animation:slide 38s linear infinite;padding-left:28px}
+.ticker span{display:inline-flex;align-items:center;gap:28px}
+.ticker span::after{content:"";width:12px;height:12px;border-radius:50%;background:currentColor;opacity:.6}
+@keyframes slide{to{transform:translateX(-50%)}}
+
+/* this week */
+.week h2{margin-bottom:10px}
+.week .sub{opacity:.75;margin-bottom:28px;max-width:52ch}
+.days{list-style:none;margin:0;padding:0;border-top:2px solid var(--ink)}
+.day{display:grid;grid-template-columns:62px minmax(0,1fr) auto;gap:4px 14px;align-items:center;padding:16px 4px;border-bottom:1px solid color-mix(in srgb,var(--ink) 18%,transparent);transition:background .3s}
+.day .d{font-family:var(--display);font-weight:var(--dw);font-size:24px;letter-spacing:var(--dls)}
+.day .p{font-weight:700;font-size:17px;line-height:1.25}
+.day .a{font-size:15px;opacity:.75}
+.day .t{font-size:15px;font-weight:600;white-space:nowrap}
+.day .m{align-self:center}
+.day .m a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:64px;padding:0 14px;border-radius:999px;border:2px solid currentColor;text-decoration:none;font-weight:600;font-size:14px}
+.day.is-today{background:var(--main);color:var(--main-ink);border-radius:16px;border-bottom-color:transparent;padding-inline:14px}
+.day .badge{display:none;font:700 12px/1 var(--body);background:var(--accent);color:var(--accent-ink);border-radius:999px;padding:5px 8px;margin-left:6px;vertical-align:3px}
+.day.is-today .badge{display:inline-block}
+.week .fine{margin-top:18px;font-size:15px;opacity:.75}
+
+/* menu */
+.menu{background:var(--soft)}
+.menu .head{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:16px;margin-bottom:22px}
+.tabs{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px;margin:0 calc(var(--gut) * -1) 26px;padding-inline:var(--gut)}
+.tabs::-webkit-scrollbar{display:none}
+.tabs button{flex:none;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--ink);background:transparent;color:var(--ink);font:600 15px var(--body);cursor:pointer;transition:background .2s,color .2s}
+.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.group{display:grid;gap:12px}
+.js .group[hidden]{display:none}
+.group h3{font-size:28px;margin:6px 0 4px}
+.js .tabs~.group h3{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.items{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr))}
+.item{display:flex;gap:14px;align-items:center;background:var(--bg);border-radius:18px;padding:12px;min-height:84px}
+.item img{width:84px;height:84px;border-radius:12px;object-fit:cover;flex:none}
+.item .tx{flex:1}
+.item .nm{display:flex;justify-content:space-between;gap:10px;align-items:baseline;font-weight:700;font-size:17px;line-height:1.25}
+.item .pr{font-family:var(--display);font-weight:var(--dw);font-size:19px;color:var(--main);white-space:nowrap}
+.item .ds{font-size:15px;opacity:.78;margin-top:3px;line-height:1.4}
+.item .tg{display:inline-block;font-size:12px;font-weight:700;background:var(--accent);color:var(--accent-ink);border-radius:999px;padding:3px 8px;margin-top:6px}
+.item:not(:has(img)){padding-left:18px}
+.menu .fine{margin-top:22px;font-size:15px;opacity:.75}
+.menu .order{margin-top:22px}
+
+/* events */
+.events{background:var(--dark);color:var(--dark-ink)}
+.events .grid{display:grid;gap:34px}
+.events .intro{font-size:18px;margin-top:16px;max-width:44ch;opacity:.9}
+.points{list-style:none;padding:0;margin:24px 0 0;display:grid;gap:12px}
+.points li{display:flex;gap:12px;align-items:flex-start}
+.points li::before{content:"";flex:none;width:22px;height:22px;margin-top:2px;border-radius:50%;background:var(--accent) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 12.5l4 4 8-9' fill='none' stroke='%23000' stroke-opacity='.75' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.events .pic{border-radius:calc(var(--r) * 1.4);overflow:hidden;aspect-ratio:16/11;margin-top:28px}
+.events .pic img{width:100%;height:100%;object-fit:cover}
+form.book{background:var(--bg);color:var(--ink);border-radius:calc(var(--r) * 1.2);padding:clamp(20px,4vw,34px);display:grid;gap:14px;align-self:start}
+form.book h3{font-size:28px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;border:0;padding:0;margin:0}
+.chips legend{font-weight:600;font-size:15px;margin-bottom:8px;padding:0}
+.chips label{position:relative}
+.chips input{position:absolute;opacity:0;inset:0;cursor:pointer}
+.chips span{display:inline-flex;align-items:center;min-height:44px;padding:0 16px;border-radius:999px;border:2px solid color-mix(in srgb,var(--ink) 25%,transparent);font-weight:600;font-size:15px;transition:background .2s,border-color .2s,color .2s}
+.chips input:checked+span{background:var(--main);border-color:var(--main);color:var(--main-ink)}
+.chips input:focus-visible+span{outline:3px solid var(--accent);outline-offset:2px}
+.f2{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+.fl label{display:block;font-weight:600;font-size:15px;margin-bottom:6px}
+.fl input,.fl textarea{width:100%;font:16px var(--body);color:var(--ink);background:var(--soft);border:2px solid transparent;border-radius:14px;padding:13px 14px;min-height:50px}
+.fl textarea{min-height:96px;resize:vertical}
+.fl input:focus,.fl textarea:focus{outline:none;border-color:var(--main)}
+.fl .opt{font-weight:400;opacity:.65}
+form.book .btn{width:100%;min-height:54px;font-size:17px}
+.err{color:#c62828;font-weight:600;font-size:15px;min-height:0}
+.done{display:none;gap:12px}
+form.book.sent .done{display:grid}
+form.book.sent .fields{display:none}
+.done h3{font-size:30px}
+.done .row{display:flex;flex-wrap:wrap;gap:8px}
+.done .row .btn{flex:1 1 150px;width:auto}
+.done .small{font-size:15px;opacity:.75}
+
+/* gallery */
+.gallery .head{display:flex;justify-content:space-between;align-items:end;gap:16px;margin-bottom:22px}
+.arrows{display:flex;gap:8px;flex:none}
+.arrows button{width:48px;height:48px;border-radius:50%;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;display:grid;place-items:center}
+.arrows svg{width:20px;height:20px}
+.strip{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-inline:var(--gut);scroll-padding-inline:var(--gut)}
+.strip::-webkit-scrollbar{display:none}
+.strip figure{flex:0 0 min(78vw,420px);margin:0;scroll-snap-align:start;border-radius:var(--r);overflow:hidden;aspect-ratio:4/5}
+.strip img{width:100%;height:100%;object-fit:cover}
+
+/* reviews */
+.reviews .list{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));margin-top:26px}
+.reviews blockquote{margin:0;background:var(--soft);border-radius:var(--r);padding:22px;font-size:18px}
+.reviews cite{display:block;margin-top:12px;font-style:normal;font-weight:700;font-size:15px}
+
+/* footer */
+footer{background:var(--hero-bg,var(--main));color:var(--hero-ink,var(--main-ink));padding-block:60px 120px}
+footer .big{font-family:var(--display);font-weight:var(--dw);letter-spacing:var(--dls);font-size:clamp(44px,13vw,140px);line-height:.95}
+footer .cols{display:grid;gap:26px;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));margin-top:36px}
+footer .lab{font-size:14px;opacity:.75;margin-bottom:6px}
+footer a{text-decoration:none;font-weight:600}
+footer a:hover{text-decoration:underline}
+footer .links{display:grid;gap:6px}
+footer .fine{margin-top:42px;font-size:13px;opacity:.75;display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:space-between}
+@media(min-width:900px){footer{padding-bottom:60px}}
+
+/* phone action bar */
+.bar{position:fixed;left:10px;right:10px;bottom:calc(10px + env(safe-area-inset-bottom,0px));z-index:40;display:flex;gap:6px;padding:6px;border-radius:999px;background:var(--dark);color:var(--dark-ink);box-shadow:0 14px 40px rgb(0 0 0/.3);animation:barin .7s .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes barin{from{transform:translateY(140%)}}
+.bar.show{transform:none}
+.bar a{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;min-height:48px;border-radius:999px;text-decoration:none;font-weight:700;font-size:15px}
+.bar a.hot{background:var(--accent);color:var(--accent-ink)}
+.bar svg{width:18px;height:18px}
+@media(min-width:900px){.bar{display:none}}
+
+/* desktop layout */
+@media(min-width:900px){
+  .hero .wrap{grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"copy shot" "more shot";grid-template-rows:auto 1fr;column-gap:56px;row-gap:22px}
+  .hero .copy{align-self:end}
+  .hero h1{font-size:clamp(56px,5.4vw,84px)}
+  .shot .frame{aspect-ratio:5/6}
+  .today{margin:-110px 28px 0 -60px}
+  .sticker{width:140px;height:140px;top:-40px;right:-30px}
+  .events .grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:60px;align-items:start}
+  .week .wrap{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:60px}
+  .day{grid-template-columns:90px minmax(0,1fr) auto}
+}
+
+/* motion */
+.js .rv{transform:translateY(28px);opacity:.35;transition:transform .9s cubic-bezier(.2,.8,.2,1),opacity .9s}
+.js .rv.in{transform:none;opacity:1}
+.hero .ln,.hero .kicker,.hero .intro,.hero .cta,.hero .more{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
+.hero .ln{animation-delay:calc(var(--i) * 45ms + 80ms)}
+.hero .more{animation-delay:.4s}.hero .intro,.hero .cta{animation:none}
+.more .cta{margin-top:22px}
+.shot .frame img{animation:settle 1.8s cubic-bezier(.2,.8,.2,1) both}
+.today{animation:rise 1s .45s cubic-bezier(.2,.8,.2,1) both}
+@keyframes rise{from{transform:translateY(30px);opacity:0}}
+@keyframes settle{from{transform:scale(1.12)}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.js .rv{transform:none;opacity:1}html{scroll-behavior:auto}}
+html.still *,html.still *::before,html.still *::after{animation:none!important;transition:none!important}
+</style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "FoodEstablishment", "name": "Tidewheel Tacos", "description": "Tidewheel Tacos is a Charleston taco truck. See where the truck is today, the full menu, and book us for weddings, office lunches and private events.", "servesCuisine": "Mexican street tacos", "telephone": "(843) 555-0142", "email": "hello@tidewheeltacos.example", "areaServed": [{"@type": "City", "name": "Charleston"}, {"@type": "City", "name": "Mount Pleasant"}, {"@type": "City", "name": "West Ashley"}, {"@type": "City", "name": "James Island"}, {"@type": "City", "name": "North Charleston"}, {"@type": "City", "name": "Summerville"}], "sameAs": ["https://www.instagram.com/"], "hasMenu": {"@type": "Menu", "hasMenuSection": [{"@type": "MenuSection", "name": "Tacos", "hasMenuItem": [{"@type": "MenuItem", "name": "Birria", "description": "Slow-braised beef, onion, cilantro, consommé for dipping", "offers": {"@type": "Offer", "price": "4.50", "priceCurrency": "USD"}}, {"@type": "MenuItem", "name": "Carnitas", "description": "Crispy pork, salsa verde, pickled onion, lime", "offers": {"@type": "Offer", "price": "4", "priceCurrency": "USD"}}, {"@type": "MenuItem", "name": "Chipotle chicken", "description": "Charred chicken, crema, cotija, chipotle sauce", "offers": {"@type": "Offer", "price": "4", "priceCurrency": "USD"}}, {"@type": "MenuItem", "name": "Shrimp", "description": "Blackened shrimp, mango slaw, jalapeño", "offers": {"@type": "Offer", "price": "5", "priceCurrency": "USD"}}, {"@type": "MenuItem", "name": "Crispy cauliflower", "description": "Chile-roasted cauliflower, avocado crema", "offers": {"@type": "Offer", "price": "4", "priceCurrency": "USD"}}]}, {"@type": "MenuSection", "name": "Bigger plates", "hasMenuItem": [{"@type": "MenuItem", "name": "Loaded nachos", "description": "Fresh chips, queso, your pick of filling, pico", "offers": {"@type": "Offer", "price": "11", "priceCurrency": "USD"}}, {"@type": "MenuItem", "name": "Three-taco plate", "description": "Mix any three tacos, rice and beans", "offers": {"@type": "Offer", "price": "14", "priceCurrency": "USD"}}, {"@type": "MenuItem", "name": "Burrito bowl", "description": "Rice, black beans, filling, salsa, crema", "offers": {"@type": "Offer", "price": "12", "priceCurrency": "USD"}}]}, {"@type": "MenuSection", "name": "Sides & drinks", "hasMenuItem": [{"@type": "MenuItem", "name": "Chips & salsa", "description": "Roja or verde", "offers": {"@type": "Offer", "price": "4", "priceCurrency": "USD"}}, {"@type": "MenuItem", "name": "Street corn", "description": "Mayo, cotija, chile, lime", "offers": {"@type": "Offer", "price": "5", "priceCurrency": "USD"}}, {"@type": "MenuItem", "name": "Agua fresca", "description": "Flavor changes daily", "offers": {"@type": "Offer", "price": "4", "priceCurrency": "USD"}}]}]}}</script>
+<style>.ssx{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:6px 14px;background:#2a1d15;color:#efe6d6;font:600 12px/1.2 system-ui,sans-serif;position:relative;z-index:5}.ssx b{font-weight:700}
+/* ssb: studio back button, shared by all example sites */
+.ss-back{position:fixed;left:20px;bottom:calc(20px + max(var(--ssb-lift,0px),env(safe-area-inset-bottom,0px)));z-index:37;display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 18px 0 14px;border-radius:999px;background:#a9cdea;color:#2a1d15;border:1px solid rgba(42,29,21,.28);box-shadow:0 10px 30px rgba(0,0,0,.32),0 2px 6px rgba(0,0,0,.18);font-family:inherit;font-size:14px;font-weight:600;line-height:1;font-style:normal;letter-spacing:0;text-transform:none;text-decoration:none;white-space:nowrap;-webkit-tap-highlight-color:transparent;transition:bottom .3s cubic-bezier(.16,1,.3,1),background-color .2s,transform .15s,opacity .25s,visibility 0s}
+.ss-back.ssb-off{opacity:0;visibility:hidden;pointer-events:none;transition:bottom .3s cubic-bezier(.16,1,.3,1),opacity .2s,visibility 0s .2s}
+/* the same way back, as a small chip in the strip at the top of the page */
+a.ssb-top{position:relative;display:inline-flex!important;align-items:center;min-height:26px;padding:0 12px!important;border-radius:999px;background:#a9cdea!important;color:#2a1d15!important;border:0!important;text-decoration:none!important;font-weight:600;font-style:normal;white-space:nowrap;opacity:1!important;transition:background-color .2s}
+a.ssb-top *{color:inherit!important;border:0!important;text-decoration:none!important;font-style:normal!important;font-weight:inherit!important}
+a.ssb-top::after{content:"";position:absolute;left:-6px;right:-6px;top:50%;height:44px;transform:translateY(-50%)}
+a.ssb-top svg{display:none!important}
+a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
+@media (hover:hover) and (pointer:fine){a.ssb-top:hover{background:#c3ddf2!important}}
+.ss-back svg{flex:none;width:18px;height:18px;transition:transform .25s cubic-bezier(.16,1,.3,1)}
+.ss-back .ssb-s{display:none}
+.ss-back:active{transform:scale(.97)}
+.ss-back:focus-visible{outline:2px solid #2a1d15;outline-offset:3px;box-shadow:0 0 0 3px #f8f3ea,0 10px 30px rgba(0,0,0,.32)}
+@media (hover:hover) and (pointer:fine){.ss-back:hover{background:#c3ddf2}.ss-back:hover svg{transform:translateX(-4px)}}
+@media (max-width:600px){.ss-back{left:12px;bottom:calc(12px + max(var(--ssb-lift,0px),env(safe-area-inset-bottom,0px)));min-height:44px;padding:0 15px 0 12px;font-size:13.5px}.ss-back .ssb-l{display:none}.ss-back .ssb-s{display:inline}}
+@media (prefers-reduced-motion:reduce){.ss-back,.ss-back svg{transition:none}}
+@media print{.ss-back{display:none}}
+
+@font-face{font-family:"SSQ Anton";src:url(../assets/fonts/anton-latin.woff2) format("woff2");font-display:swap}
+.ssq{position:relative;z-index:5;background:#2a1d15;color:#efe6d6;padding:clamp(56px,9vw,104px) 0;font-family:"Bricolage Grotesque",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left}
+.ssq *{box-sizing:border-box;margin:0}
+.ssq-in{max-width:1120px;margin:0 auto;padding:0 clamp(20px,5vw,56px);display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:24px 56px;align-items:end}
+.ssq-k{grid-column:1/-1;display:flex;align-items:center;gap:10px;font-size:13px;font-weight:600;letter-spacing:.02em;color:#c8b9a3;text-transform:none}
+.ssq-k i{display:block;width:22px;height:22px;flex:none;border-radius:6px;background:#4a3426;box-shadow:inset 0 0 0 1.5px #a9cdea}
+.ssq-h{font-family:"SSQ Anton",Impact,"Arial Narrow Bold",sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(38px,6.2vw,76px);line-height:.98;letter-spacing:.005em;color:#efe6d6;text-wrap:balance}
+.ssq-p{font-size:17px;line-height:1.55;color:#d9cdbb;max-width:30em;text-wrap:pretty}
+.ssq-a{display:flex;flex-wrap:wrap;align-items:center;gap:12px 24px;margin-top:22px}
+.ssq-b{display:inline-flex;align-items:center;gap:14px;min-height:52px;padding:0 8px 0 22px;border-radius:999px;background:#efe6d6;color:#2a1d15;font-weight:600;font-size:16px;text-decoration:none;transition:transform .2s cubic-bezier(.16,1,.3,1)}
+.ssq-b span{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:#a9cdea;font-size:18px;line-height:1}
+.ssq-b:active{transform:scale(.97)}
+.ssq-l{display:inline-flex;align-items:center;min-height:44px;color:#efe6d6;font-weight:500;font-size:15px;text-decoration:underline;text-underline-offset:4px;text-decoration-color:rgba(239,230,214,.45)}
+.ssq a:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
+@media (hover:hover) and (pointer:fine){.ssq-b:hover{transform:translateY(-2px)}.ssq-l:hover{text-decoration-color:#efe6d6}}
+@media (max-width:760px){.ssq-in{grid-template-columns:1fr;gap:18px}.ssq-a{margin-top:6px}}
+
+@view-transition{navigation:auto}
+::view-transition-old(root){animation:vt-out .2s cubic-bezier(.5,0,.8,.3) both}
+::view-transition-new(root){animation:vt-in .34s cubic-bezier(.16,1,.3,1) both}
+.top{view-transition-name:site-bar}
+::view-transition-group(site-bar){animation-duration:.34s;animation-timing-function:cubic-bezier(.16,1,.3,1)}
+@keyframes vt-out{to{opacity:0;transform:translateY(-10px)}}
+@keyframes vt-in{from{opacity:0;transform:translateY(14px)}}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+</style>
+<script>addEventListener("submit",function(e){e.preventDefault();e.stopImmediatePropagation();var f=e.target,m=f.querySelector(".ex-sent");if(!m){m=document.createElement("p");m.className="ex-sent";m.setAttribute("role","status");m.style.cssText="margin:12px 0 0;padding:12px 14px;border-radius:12px;background:#efe6d6;color:#2a1d15;font:600 14px/1.4 system-ui,sans-serif;text-align:center";m.textContent="This is an example site, so nothing was sent.";f.appendChild(m)}},true)</script>
+<style>@font-face {
+  font-family: 'Bowlby One';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url(img/tidewheel/taiPGmVuC4y96PFeqp8sqomI_A.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}@font-face {
+  font-family: 'Instrument Sans';
+  font-style: normal;
+  font-weight: 400;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(img/tidewheel/pxiTypc9vsFDm051Uf6KVwgkfoSxQ0GsQv8ToedPibnr0SZe1Q.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}@font-face {
+  font-family: 'Instrument Sans';
+  font-style: normal;
+  font-weight: 600;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(img/tidewheel/pxiTypc9vsFDm051Uf6KVwgkfoSxQ0GsQv8ToedPibnr0SZe1Q.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}@font-face {
+  font-family: 'Instrument Sans';
+  font-style: normal;
+  font-weight: 700;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url(img/tidewheel/pxiTypc9vsFDm051Uf6KVwgkfoSxQ0GsQv8ToedPibnr0SZe1Q.woff2) format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}</style>
+</head><body>
+<div class="ssx"><span>Example site by Site Seen Studio</span><a class="ssb-top" href="../work.html#tidewheel"><b class="bk-s">Back to studio</b></a></div><header><div class="wrap"><a class="brand" href="#top">Tidewheel Tacos</a><nav aria-label="Main"><a class="lk" href="#week">This week</a><a class="lk" href="#menu">Menu</a><a class="btn btn-dark" href="#book">Book<span class="wide"> the truck</span></a></nav></div></header><div class="awning" aria-hidden="true"></div><main><section class="hero" id="top"><div class="wrap"><div class="copy"><h1><span class="kicker">Tidewheel Tacos, taco truck in Charleston, SC</span><span class="ln" style="--i:0">Street</span> <span class="ln" style="--i:1">tacos,</span> <span class="ln" style="--i:2">wherever</span> <span class="ln" style="--i:3">the</span> <span class="ln" style="--i:4">tide</span> <span class="ln" style="--i:5">takes</span> <span class="ln" style="--i:6">us.</span></h1></div><div class="more"><p class="intro">Corn tortillas pressed on the truck, slow-cooked fillings and salsas made every morning. Find us around Charleston this week, or bring the truck to your event.</p><div class="cta"><a class="btn btn-accent" href="#week"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Find the truck</a><a class="btn btn-line" href="#book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Book an event</a></div></div><div class="shot"><div class="sticker" aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="ring" d="M60 60m-44 0a44 44 0 1 1 88 0a44 44 0 1 1-88 0"/></defs><text><textPath href="#ring" textLength="272" lengthAdjust="spacing">Pressed fresh · Made today · Pressed fresh · Made today · </textPath></text></svg><span class="dot"></span></div><div class="frame"><img src="img/tidewheel/hero-tacos-overhead-1400.jpg" alt="Taco truck from Tidewheel Tacos" fetchpriority="high"></div><div class="today" id="today" aria-live="polite"><div class="top"><span class="pip"></span><span class="lbl">Tuesday · 4 PM to 8 PM</span></div><h3>Marshgrass Brewing</h3><p class="where">Mount Pleasant, SC</p><div class="acts"><a class="btn btn-main dir" href="https://www.google.com/maps/search/?api=1&amp;query=Marshgrass%20Brewing%2C%20Mount%20Pleasant%2C%20SC" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Directions</a><a class="btn btn-line" href="tel:+18435550142"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Call</a></div></div></div></div></section><div class="ticker" aria-hidden="true"><div class="track"><span>Birria</span><span>Carnitas</span><span>Chipotle chicken</span><span>Shrimp</span><span>Crispy cauliflower</span><span>Loaded nachos</span><span>Three-taco plate</span><span>Burrito bowl</span><span>Chips &amp; salsa</span><span>Street corn</span><span>Birria</span><span>Carnitas</span><span>Chipotle chicken</span><span>Shrimp</span><span>Crispy cauliflower</span><span>Loaded nachos</span><span>Three-taco plate</span><span>Burrito bowl</span><span>Chips &amp; salsa</span><span>Street corn</span></div></div><section class="week band" id="week"><div class="wrap"><div class="rv"><h2>This week</h2><p class="sub">Where to find the truck, day by day. <a href="https://www.instagram.com/" target="_blank" rel="noopener">Follow on Instagram</a> for same-day updates.</p></div><div class="rv"><ul class="days"><li class="day" data-day="Tue"><span class="d">Tue</span><span><span class="p">Marshgrass Brewing<span class="badge">Today</span></span><br><span class="a">Mount Pleasant, SC · 4 PM to 8 PM</span></span><span class="m"><a href="https://www.google.com/maps/search/?api=1&amp;query=Marshgrass%20Brewing%2C%20Mount%20Pleasant%2C%20SC" target="_blank" rel="noopener" aria-label="Map to Marshgrass Brewing">Map</a></span></li><li class="day" data-day="Wed"><span class="d">Wed</span><span><span class="p">Lunch at the Tech Park<span class="badge">Today</span></span><br><span class="a">North Charleston, SC · 11 AM to 2 PM</span></span><span class="m"><a href="https://www.google.com/maps/search/?api=1&amp;query=Lunch%20at%20the%20Tech%20Park%2C%20North%20Charleston%2C%20SC" target="_blank" rel="noopener" aria-label="Map to Lunch at the Tech Park">Map</a></span></li><li class="day" data-day="Thu"><span class="d">Thu</span><span><span class="p">Folly Road Night Market<span class="badge">Today</span></span><br><span class="a">James Island, SC · 5 PM to 9 PM</span></span><span class="m"><a href="https://www.google.com/maps/search/?api=1&amp;query=Folly%20Road%20Night%20Market%2C%20James%20Island%2C%20SC" target="_blank" rel="noopener" aria-label="Map to Folly Road Night Market">Map</a></span></li><li class="day" data-day="Fri"><span class="d">Fri</span><span><span class="p">Riverbend Taproom<span class="badge">Today</span></span><br><span class="a">West Ashley, SC · 5 PM to 10 PM</span></span><span class="m"><a href="https://www.google.com/maps/search/?api=1&amp;query=Riverbend%20Taproom%2C%20West%20Ashley%2C%20SC" target="_blank" rel="noopener" aria-label="Map to Riverbend Taproom">Map</a></span></li><li class="day" data-day="Sat"><span class="d">Sat</span><span><span class="p">Saturday Market<span class="badge">Today</span></span><br><span class="a">Summerville, SC · 9 AM to 2 PM</span></span><span class="m"><a href="https://www.google.com/maps/search/?api=1&amp;query=Saturday%20Market%2C%20Summerville%2C%20SC" target="_blank" rel="noopener" aria-label="Map to Saturday Market">Map</a></span></li><li class="day" data-day="Sun"><span class="d">Sun</span><span><span class="p">Private events<span class="badge">Today</span></span></span><span class="m"><a href="#book">Book</a></span></li></ul><p class="fine">Plans change with the weather. We post any change on Instagram first.</p></div></div></section><section class="menu band" id="menu"><div class="wrap"><div class="head rv"><h2>The menu</h2></div><div class="tabs" role="tablist" aria-label="Menu sections" hidden><button type="button" role="tab" aria-selected="true">Tacos</button><button type="button" role="tab" aria-selected="false">Bigger plates</button><button type="button" role="tab" aria-selected="false">Sides &amp; drinks</button></div><div class="group" role="tabpanel"><h3>Tacos</h3><div class="items"><div class="item"><img src="img/tidewheel/birria-tacos-400.jpg" alt="Birria" loading="lazy"><div class="tx"><div class="nm"><span>Birria</span><span class="pr">$4.50</span></div><p class="ds">Slow-braised beef, onion, cilantro, consommé for dipping</p></div></div><div class="item"><img src="img/tidewheel/carnitas-tacos-400.jpg" alt="Carnitas" loading="lazy"><div class="tx"><div class="nm"><span>Carnitas</span><span class="pr">$4</span></div><p class="ds">Crispy pork, salsa verde, pickled onion, lime</p></div></div><div class="item"><img src="img/tidewheel/chicken-tacos-sauce-400.jpg" alt="Chipotle chicken" loading="lazy"><div class="tx"><div class="nm"><span>Chipotle chicken</span><span class="pr">$4</span></div><p class="ds">Charred chicken, crema, cotija, chipotle sauce</p></div></div><div class="item"><div class="tx"><div class="nm"><span>Shrimp</span><span class="pr">$5</span></div><p class="ds">Blackened shrimp, mango slaw, jalapeño</p></div></div><div class="item"><div class="tx"><div class="nm"><span>Crispy cauliflower</span><span class="pr">$4</span></div><p class="ds">Chile-roasted cauliflower, avocado crema</p><span class="tg">Vegan</span></div></div></div></div><div class="group" role="tabpanel"><h3>Bigger plates</h3><div class="items"><div class="item"><img src="img/tidewheel/loaded-nachos-400.jpg" alt="Loaded nachos" loading="lazy"><div class="tx"><div class="nm"><span>Loaded nachos</span><span class="pr">$11</span></div><p class="ds">Fresh chips, queso, your pick of filling, pico</p></div></div><div class="item"><img src="img/tidewheel/street-tacos-plate-400.jpg" alt="Three-taco plate" loading="lazy"><div class="tx"><div class="nm"><span>Three-taco plate</span><span class="pr">$14</span></div><p class="ds">Mix any three tacos, rice and beans</p></div></div><div class="item"><div class="tx"><div class="nm"><span>Burrito bowl</span><span class="pr">$12</span></div><p class="ds">Rice, black beans, filling, salsa, crema</p></div></div></div></div><div class="group" role="tabpanel"><h3>Sides &amp; drinks</h3><div class="items"><div class="item"><div class="tx"><div class="nm"><span>Chips &amp; salsa</span><span class="pr">$4</span></div><p class="ds">Roja or verde</p></div></div><div class="item"><div class="tx"><div class="nm"><span>Street corn</span><span class="pr">$5</span></div><p class="ds">Mayo, cotija, chile, lime</p></div></div><div class="item"><div class="tx"><div class="nm"><span>Agua fresca</span><span class="pr">$4</span></div><p class="ds">Flavor changes daily</p></div></div></div></div><p class="fine">Corn tortillas are gluten free. Ask at the window about allergies.</p></div></section><section class="gallery band"><div class="wrap head rv"><h2>Fresh from the window</h2><div class="arrows"><button class="prev" type="button" aria-label="Previous photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><button class="next" type="button" aria-label="Next photo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div><div class="strip" aria-label="Photos"><figure><img src="img/tidewheel/taco-board-1000.jpg" alt="Food from Tidewheel Tacos" loading="lazy"></figure><figure><img src="img/tidewheel/tacos-to-go-1000.jpg" alt="Food from Tidewheel Tacos" loading="lazy"></figure><figure><img src="img/tidewheel/street-tacos-plate-1000.jpg" alt="Food from Tidewheel Tacos" loading="lazy"></figure><figure><img src="img/tidewheel/loaded-nachos-1000.jpg" alt="Food from Tidewheel Tacos" loading="lazy"></figure></div></section><section class="events band" id="book"><div class="wrap grid"><div class="rv"><h2>Bring the truck to your event</h2><p class="intro">Weddings, office lunches, birthdays and block parties. Tell us the date and we&#x27;ll reply with availability and a quote.</p><ul class="points"><li>We bring the truck, the crew and do the cleanup</li><li>Menus built around your guests</li><li>Serving the Charleston area</li></ul><div class="pic"><img src="img/tidewheel/truck-under-trees-1300.jpg" alt="The Tidewheel Tacos truck at an event" loading="lazy"></div></div><form class="book rv" novalidate aria-labelledby="book-h">
+<div class="fields" style="display:grid;gap:14px"><h3 id="book-h">Check your date</h3><fieldset class="chips"><legend>What kind of event?</legend><label><input type="radio" name="type" id="t-0" value="Wedding"><span>Wedding</span></label><label><input type="radio" name="type" id="t-1" value="Office lunch"><span>Office lunch</span></label><label><input type="radio" name="type" id="t-2" value="Birthday"><span>Birthday</span></label><label><input type="radio" name="type" id="t-3" value="Brewery or venue"><span>Brewery or venue</span></label><label><input type="radio" name="type" id="t-4" value="School or church"><span>School or church</span></label><label><input type="radio" name="type" id="t-5" value="Something else"><span>Something else</span></label></fieldset>
+<div class="f2"><div class="fl"><label for="f-date">Event date</label><input id="f-date" name="date" type="date" required></div>
+<div class="fl"><label for="f-guests">Guests <span class="opt">(about)</span></label><input id="f-guests" name="guests" type="number" min="1" inputmode="numeric"></div></div>
+<div class="fl"><label for="f-place">Where is it? <span class="opt">(town or venue)</span></label><input id="f-place" name="place" type="text" autocomplete="address-level2"></div>
+<div class="fl"><label for="f-name">Your name</label><input id="f-name" name="name" type="text" autocomplete="name" required></div>
+<div class="f2"><div class="fl"><label for="f-phone">Phone</label><input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel"></div>
+<div class="fl"><label for="f-email">Email</label><input id="f-email" name="email" type="email" autocomplete="email"></div></div>
+<div class="fl"><label for="f-note">Anything else? <span class="opt">(optional)</span></label><textarea id="f-note" name="note"></textarea></div>
+<p class="err" role="alert"></p><button class="btn btn-main" type="submit">Send my request</button></div>
+<div class="done"><h3 tabindex="-1">Almost there</h3><p class="how">Your request is ready. Send it with one tap:</p><div class="row"><a class="btn btn-main send-sms" href="sms:+18435550142">Send as a text</a><a class="btn btn-dark send-mail" href="mailto:hello@tidewheeltacos.example">Send as an email</a></div>
+<pre style="white-space:pre-wrap;font:15px/1.5 var(--body);background:var(--soft);border-radius:14px;padding:14px;margin:0"></pre>
+<div class="row"><button class="btn btn-line copy" type="button">Copy the details</button><button class="btn btn-line again" type="button">Start over</button></div>
+<p class="small">Or reach us at (843) 555-0142 or hello@tidewheeltacos.example.</p></div></form></div></section></main><section class="ssq" aria-labelledby="ssq-h">
+<div class="ssq-in">
+<p class="ssq-k"><i aria-hidden="true"></i>Example site by Site Seen Studio</p>
+<h2 class="ssq-h" id="ssq-h">Want a site like this for your business?</h2>
+<div>
+<p class="ssq-p">Each site is built around one business: what it sells, how it talks, who walks in. Free quote, usually within a day.</p>
+<div class="ssq-a"><a class="ssq-b" href="../quote.html">Get a quote <span aria-hidden="true">&rarr;</span></a><a class="ssq-l" href="../work.html">See the other examples</a></div>
+</div>
+</div>
+</section>
+<footer><div class="wrap"><p class="big">Tidewheel Tacos</p><div class="cols"><div><p class="lab">Call or text</p><div class="links"><a href="tel:+18435550142">(843) 555-0142</a><a href="mailto:hello@tidewheeltacos.example">hello@tidewheeltacos.example</a></div></div><div><p class="lab">Follow the truck</p><div class="links"><a href="https://www.instagram.com/" target="_blank" rel="noopener">Instagram</a></div></div><div><p class="lab">Serving</p><p>Charleston, Mount Pleasant, West Ashley, James Island, North Charleston, Summerville</p></div><div><p class="lab">Planning an event?</p><a class="btn btn-accent" href="#book">Book the truck</a></div></div><p class="fine"><span>© 2026 Tidewheel Tacos</span><span>Example site · a made-up business</span><a href="#top">Back to top</a></p></div></footer><nav data-dock class="bar" aria-label="Quick actions"><a href="#week"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg>Find us</a><a href="tel:+18435550142"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2"/></svg>Call</a><a class="hot" href="#book"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Book</a></nav>
+<script>window.SITE={"name": "Tidewheel Tacos", "vehicle": "truck", "tz": "America/New_York", "phoneDigits": "+18435550142", "email": "hello@tidewheeltacos.example", "endpoint": "", "schedule": [{"day": "Tue", "place": "Marshgrass Brewing", "area": "Mount Pleasant, SC", "start": "16:00", "end": "20:00", "map": "https://www.google.com/maps/search/?api=1&query=Marshgrass%20Brewing%2C%20Mount%20Pleasant%2C%20SC"}, {"day": "Wed", "place": "Lunch at the Tech Park", "area": "North Charleston, SC", "start": "11:00", "end": "14:00", "map": "https://www.google.com/maps/search/?api=1&query=Lunch%20at%20the%20Tech%20Park%2C%20North%20Charleston%2C%20SC"}, {"day": "Thu", "place": "Folly Road Night Market", "area": "James Island, SC", "start": "17:00", "end": "21:00", "map": "https://www.google.com/maps/search/?api=1&query=Folly%20Road%20Night%20Market%2C%20James%20Island%2C%20SC"}, {"day": "Fri", "place": "Riverbend Taproom", "area": "West Ashley, SC", "start": "17:00", "end": "22:00", "map": "https://www.google.com/maps/search/?api=1&query=Riverbend%20Taproom%2C%20West%20Ashley%2C%20SC"}, {"day": "Sat", "place": "Saturday Market", "area": "Summerville, SC", "start": "09:00", "end": "14:00", "map": "https://www.google.com/maps/search/?api=1&query=Saturday%20Market%2C%20Summerville%2C%20SC"}, {"day": "Sun", "place": "Private events", "area": "", "start": "", "end": "", "map": "https://www.google.com/maps/search/?api=1&query=Private%20events"}]};</script>
+<script>/* Food truck starter: today card, menu tabs, booking form, gallery, motion. Reads window.SITE (written by build.py). */
+{
+  const S = window.SITE || {};
+  const $ = (q, el = document) => el.querySelector(q);
+  const $$ = (q, el = document) => [...el.querySelectorAll(q)];
+  document.documentElement.classList.add('js');
+
+  /* ---------- today card ---------- */
+  const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+  const LONG = { Sun: 'Sunday', Mon: 'Monday', Tue: 'Tuesday', Wed: 'Wednesday', Thu: 'Thursday', Fri: 'Friday', Sat: 'Saturday' };
+  const toMin = t => { if (!t) return null; const [h, m] = t.split(':').map(Number); return h * 60 + (m || 0); };
+  const fmt = t => {
+    const m = toMin(t); if (m == null) return '';
+    let h = Math.floor(m / 60), mm = m % 60, ap = h >= 12 ? 'PM' : 'AM';
+    h = h % 12 || 12;
+    return h + (mm ? ':' + String(mm).padStart(2, '0') : '') + ' ' + ap;
+  };
+  function nowThere() {
+    try {
+      const p = new Intl.DateTimeFormat('en-US', { timeZone: S.tz || undefined, weekday: 'short', hour: 'numeric', minute: 'numeric', hourCycle: 'h23' }).formatToParts(new Date());
+      const g = k => p.find(x => x.type === k)?.value;
+      return { day: g('weekday'), min: (+g('hour') % 24) * 60 + +g('minute') };
+    } catch (e) { const d = new Date(); return { day: DAYS[d.getDay()], min: d.getHours() * 60 + d.getMinutes() }; }
+  }
+  function pickStop() {
+    const sch = S.schedule || []; if (!sch.length) return null;
+    const n = nowThere(), di = DAYS.indexOf(n.day);
+    for (let k = 0; k < 8; k++) {
+      const day = DAYS[(di + k) % 7];
+      const s = sch.find(x => x.day === day); if (!s) continue;
+      const a = toMin(s.start), b = toMin(s.end);
+      if (k === 0) {
+        if (a == null) return { s, k, state: 'private' };
+        if (n.min < a) return { s, k, state: 'later' };
+        if (n.min < b) return { s, k, state: 'open' };
+        continue;
+      }
+      if (a == null) continue;
+      return { s, k, state: 'next' };
+    }
+    return null;
+  }
+  const card = $('#today');
+  if (card) {
+    const r = pickStop();
+    if (r) {
+      const { s, k, state } = r;
+      const label = {
+        open: 'Open now · until ' + fmt(s.end),
+        later: 'Today · opens ' + fmt(s.start),
+        private: 'Today · ' + (s.place || 'Private event'),
+        next: (k === 1 ? 'Tomorrow' : LONG[s.day]) + ' · ' + fmt(s.start) + ' to ' + fmt(s.end)
+      }[state];
+      card.classList.toggle('open', state === 'open');
+      $('.lbl', card).textContent = label;
+      $('h3', card).textContent = state === 'private' ? 'Booked for a private event' : s.place;
+      $('.where', card).textContent = state === 'private' ? 'Back on the road soon. See the week below.' : (s.area || '');
+      const dir = $('.dir', card);
+      if (dir) { if (state === 'private') dir.hidden = true; else dir.href = s.map; }
+      $$('.day').forEach(li => li.classList.toggle('is-today', li.dataset.day === s.day && k === 0));
+    }
+    const td = nowThere().day;
+    $$('.day').forEach(li => { if (li.dataset.day === td) li.classList.add('is-today'); });
+  }
+
+  /* ---------- menu tabs ---------- */
+  const groups = $$('.menu .group');
+  const tabs = $('.menu .tabs');
+  if (tabs && groups.length > 1) {
+    tabs.hidden = false;
+    const show = i => {
+      groups.forEach((g, j) => g.hidden = i !== j);
+      $$('button', tabs).forEach((b, j) => { b.setAttribute('aria-selected', i === j); b.tabIndex = i === j ? 0 : -1; });
+    };
+    $$('button', tabs).forEach((b, i) => {
+      b.addEventListener('click', () => show(i));
+      b.addEventListener('keydown', e => {
+        const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0; if (!d) return;
+        const all = $$('button', tabs), n = (i + d + all.length) % all.length; all[n].focus(); show(n);
+      });
+    });
+    show(0);
+  }
+
+  /* ---------- booking form ---------- */
+  const form = $('form.book');
+  if (form) {
+    const err = $('.err', form);
+    const val = id => ($('#' + id, form)?.value || '').trim();
+    form.addEventListener('submit', async e => {
+      e.preventDefault();
+      err.textContent = '';
+      const type = $('input[name=type]:checked', form)?.value || '';
+      const d = { name: val('f-name'), phone: val('f-phone'), email: val('f-email'), date: val('f-date'), place: val('f-place'), guests: val('f-guests'), note: val('f-note'), type };
+      if (!d.name) { err.textContent = 'Please add your name.'; $('#f-name').focus(); return; }
+      if (!d.phone && !d.email) { err.textContent = 'Please add a phone number or email so we can reply.'; $('#f-phone').focus(); return; }
+      if (!d.date) { err.textContent = 'Please pick your event date.'; $('#f-date').focus(); return; }
+      let when = d.date;
+      try { when = new Date(d.date + 'T12:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' }); } catch (x) {}
+      const msg = [
+        'Hi ' + S.name + ', I would like to book the ' + (S.vehicle || 'truck') + '.',
+        d.type && 'Event: ' + d.type,
+        'Date: ' + when,
+        d.place && 'Where: ' + d.place,
+        d.guests && 'Guests: about ' + d.guests,
+        d.note && 'Notes: ' + d.note,
+        'From: ' + d.name + (d.phone ? ', ' + d.phone : '') + (d.email ? ', ' + d.email : '')
+      ].filter(Boolean).join('\n');
+      if (S.endpoint) {
+        try {
+          const r = await fetch(S.endpoint, { method: 'POST', headers: { 'Content-Type': 'application/json', Accept: 'application/json' }, body: JSON.stringify({ ...d, message: msg }) });
+          if (r.ok) { $('.done .how', form).textContent = 'Got it. We will reply within a day.'; $('.done .row', form).hidden = true; form.classList.add('sent'); return; }
+        } catch (x) { /* fall through to text / email */ }
+      }
+      const sms = $('.send-sms', form), mail = $('.send-mail', form);
+      if (sms) sms.href = 'sms:' + S.phoneDigits + '?&body=' + encodeURIComponent(msg);
+      if (mail) mail.href = 'mailto:' + S.email + '?subject=' + encodeURIComponent('Event booking: ' + when) + '&body=' + encodeURIComponent(msg);
+      $('.done pre', form).textContent = msg;
+      form.classList.add('sent');
+      $('.done h3', form).focus();
+    });
+    $('.copy', form)?.addEventListener('click', async ev => {
+      const b = ev.currentTarget;
+      try { await navigator.clipboard.writeText($('.done pre', form).textContent); b.textContent = 'Copied'; }
+      catch (x) { b.textContent = 'Select the text above to copy'; }
+    });
+    $('.again', form)?.addEventListener('click', () => { form.classList.remove('sent'); form.reset(); $('#f-name').focus(); });
+    /* event chips from elsewhere on the page */
+  }
+
+  /* ---------- gallery arrows ---------- */
+  const strip = $('.strip');
+  if (strip) {
+    const go = d => strip.scrollBy({ left: d * (strip.querySelector('figure').offsetWidth + 12), behavior: 'smooth' });
+    $('.prev')?.addEventListener('click', () => go(-1));
+    $('.next')?.addEventListener('click', () => go(1));
+    strip.tabIndex = 0;
+    strip.addEventListener('keydown', e => { if (e.key === 'ArrowRight') go(1); if (e.key === 'ArrowLeft') go(-1); });
+  }
+
+  /* ---------- motion: reveals, sticker spin, phone bar ---------- */
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches || /[?&]still\b/.test(location.search);
+  const rv = $$('.rv');
+  if (!still && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    rv.forEach(el => io.observe(el));
+  } else rv.forEach(el => el.classList.add('in'));
+
+  const ring = $('.sticker svg');
+  const bar = $('.bar');
+  const hero = $('.hero');
+  let ticking = false, t0 = performance.now();
+  function frame(t) {
+    const y = scrollY;
+    if (ring && !still) ring.style.transform = 'rotate(' + ((t - t0) / 90 + y * 0.25) + 'deg)';
+    ticking = false;
+    if (ring && !still) requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+  if (still || !ring) addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(frame); } }, { passive: true });
+  if (still) document.documentElement.classList.add('still');
+}
+</script>
+<a class="ss-back" data-id="tidewheel" href="../work.html#tidewheel"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M16 9H3M8 4L3 9l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ssb-l">Back to Site Seen Studio</span><span class="ssb-s">Back to studio</span></a>
+<script>var VH=window.VH||innerHeight;addEventListener("resize",function(){VH=innerHeight})</script>
+<script>
+/* ssb: the studio back button. It stays clear of bars pinned to the bottom, steps aside while the chip in the top strip is on screen or while it would rest on a button, and the footer leaves room for it, also when a pinned bar lifts it higher (L). */
+(function(){var b=document.querySelector('.ss-back');if(!b)return;var q=0,t=0,L=0,over=false,tl=document.querySelector('a.ssb-top');
+/* back goes to the Work page entry when that is where the visitor came from */
+try{var rf=new URL(document.referrer),id=b.getAttribute('data-id');if(id&&rf.origin===location.origin&&rf.pathname.split('/').pop()==='work.html'){[].forEach.call(document.querySelectorAll('a[href="../work.html#tidewheel"]'),function(x){x.setAttribute('href','../work.html#'+id)})}}catch(e){}
+var CTL='a,button,input,select,textarea,label,summary,[role=button]';
+function topOn(){if(!tl)return false;var r=tl.getBoundingClientRect();return r.width>0&&r.bottom>4&&r.top<VH}
+function paint(){b.classList.toggle('ssb-off',over||topOn())}
+function m(){q=0;var h=VH,l=0,els=document.querySelectorAll('[data-dock],.dock,.rbar,.orderbar,.tally');
+for(var i=0;i<els.length;i++){var e=els[i],cs=getComputedStyle(e);if(cs.position!=='fixed'||cs.display==='none'||cs.visibility==='hidden')continue;var r=e.getBoundingClientRect();if(r.height>0&&r.top<h-2&&r.bottom>=h-40&&r.top>h*.5)l=Math.max(l,h-r.top)}
+b.style.setProperty('--ssb-lift',Math.round(l)+'px');if(l>L+1){var fs=document.querySelectorAll('footer'),f=fs[fs.length-1];if(f&&f.getBoundingClientRect().top<h){L=Math.round(l);footLater()}}paint();clearTimeout(t);t=setTimeout(rest,170)}
+function rest(){var r=b.getBoundingClientRect(),cx=(r.left+r.right)/2,cy=(r.top+r.bottom)/2,P=[[r.left+10,cy],[cx,cy],[r.right-10,cy],[cx,r.top+5],[cx,r.bottom-5]],hit=false;
+if(document.elementsFromPoint){for(var i=0;i<P.length&&!hit;i++){var a=document.elementsFromPoint(P[i][0],P[i][1]);for(var k=0;k<a.length;k++){var e=a[k];if(e===b||b.contains(e))continue;if(e.closest&&e.closest(CTL))hit=true;break}}}
+over=hit;paint()}
+function foot(){var fs=document.querySelectorAll('footer'),f=fs[fs.length-1];if(!f)return;f.style.paddingBottom='';
+var pb=parseFloat(getComputedStyle(f).paddingBottom)||0,fr=f.getBoundingClientRect(),br=b.getBoundingClientRect(),need=b.offsetHeight+(window.innerWidth<=600?12:20)+14+L,low=0,els=f.querySelectorAll('*');
+for(var i=0;i<els.length;i++){var e=els[i],tx=false;for(var c=e.firstChild;c;c=c.nextSibling){if(c.nodeType===3&&/\S/.test(c.nodeValue)){tx=true;break}}if(!tx)continue;var r=e.getBoundingClientRect();if(r.width>0&&r.height>0&&r.left<br.right+12&&r.bottom>low)low=r.bottom}
+var gap=fr.bottom-low;if(low&&gap<need)f.style.paddingBottom=Math.ceil(pb+need-gap)+'px'}
+function s(){if(!q)q=requestAnimationFrame(m)}
+function later(){s();setTimeout(s,120);setTimeout(s,450)}
+var ft=0;function footLater(){clearTimeout(ft);ft=setTimeout(foot,200)}
+addEventListener('scroll',s,{passive:true});addEventListener('resize',function(){s();footLater()});document.addEventListener('transitionend',s,true);document.addEventListener('click',later,true);document.addEventListener('keyup',later,true);
+if(window.MutationObserver){new MutationObserver(s).observe(document.body,{attributes:true,subtree:true,attributeFilter:['class','hidden','open']})}
+addEventListener('load',function(){foot();later()});if(document.fonts&&document.fonts.ready)document.fonts.ready.then(footLater);
+foot();later()})();
+</script>
+</body></html>

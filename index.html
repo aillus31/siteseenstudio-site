@@ -859,14 +859,14 @@ html.fx .why h2{font-size:clamp(30px,3.5vw,54px);line-height:1;transform-origin:
 /* the photograph stays behind the lenses, out of focus, in place of a black ground */
 .fx-soft{opacity:0}
 /* the view in the lenses is drawn: sky, the last light and the far hills, in tones sampled from the photograph */
-.fx-view{background:radial-gradient(ellipse 50% 66% at 50% 46%,rgba(28,18,13,0) 46%,rgba(28,18,13,.3) 100%),linear-gradient(to bottom,#8b625f 0%,#96696a 30%,#a2706b 56%,#bd7a70 70%,#c67b6d 77%,#94605a 81%,#574548 85%,#5a4547 93%,#664b48 100%)}
+.fx-view{background:radial-gradient(ellipse 50% 66% at 50% 46%,rgba(28,18,13,0) 46%,rgba(28,18,13,.3) 100%),linear-gradient(to bottom,#59607a 0%,#6f6a82 22%,#8f6e7c 44%,#b47a6c 60%,#cf8a62 69%,#d9976a 72.5%,#5d5563 75%,#3a4354 80%,#333c4c 100%)}
 /* the 50 ms shutter, then the glass: a shadow at the rim of each lens, a faint highlight, fine grain */
 .fx-shut{position:absolute;inset:0;opacity:0}
 .fx-shut img{width:100%;height:100%;max-width:none;object-fit:cover}
 .fx-shut.open{opacity:1}
 .fx-view.flash .fx-n{display:none}
-.fx-glass{position:absolute;inset:0;mix-blend-mode:multiply;background:radial-gradient(circle calc(var(--bh)/2) at calc(50% - var(--bh)*var(--sep)) 50%,#fff 58%,#cdbcb5 84%,#4a3731 100%),radial-gradient(circle calc(var(--bh)/2) at calc(50% + var(--bh)*var(--sep)) 50%,#fff 58%,#cdbcb5 84%,#4a3731 100%);background-blend-mode:lighten}
-.fx-shine{position:absolute;inset:0;background:radial-gradient(ellipse 26% 34% at 27% 21%,rgba(255,246,236,.17),rgba(255,246,236,0) 70%),radial-gradient(ellipse 26% 34% at 58% 21%,rgba(255,246,236,.17),rgba(255,246,236,0) 70%)}
+.fx-glass{position:absolute;inset:0;mix-blend-mode:multiply;background:radial-gradient(circle calc(var(--bh)/2) at calc(50% - var(--bh)*var(--sep)) 50%,#fff 80%,#ddd0ca 93%,#75605a 100%),radial-gradient(circle calc(var(--bh)/2) at calc(50% + var(--bh)*var(--sep)) 50%,#fff 80%,#ddd0ca 93%,#75605a 100%);background-blend-mode:lighten}
+.fx-shine{position:absolute;inset:0;background:radial-gradient(ellipse 26% 34% at 27% 21%,rgba(255,246,236,.07),rgba(255,246,236,0) 70%),radial-gradient(ellipse 26% 34% at 58% 21%,rgba(255,246,236,.07),rgba(255,246,236,0) 70%)}
 .fx-shine::after{content:"";position:absolute;inset:0;opacity:.5;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .16 0 0 0 0 .11 0 0 0 0 .08 0 0 0 .5 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
 .fx-n b{text-shadow:0 2px 30px rgba(28,18,13,.3)}
 .fx-n b.bl,.fx-n b.bl .u2{text-shadow:0 0 .13em rgba(239,230,214,.6)}

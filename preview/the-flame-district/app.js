@@ -1,6 +1,8 @@
 (function(){
 var gen=window.__gen=(window.__gen||0)+1,live=function(){return window.__gen===gen},d=document,R=d.documentElement;R.classList.add('js');
 var $=function(s,c){return (c||d).querySelector(s)},$$=function(s,c){return [].slice.call((c||d).querySelectorAll(s))},calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// the studio's own ?mine link stays uncounted on every page
+if(/[?&]mine\b/.test(location.search))$$('a[href]').forEach(function(a){var h=a.getAttribute('href');if(/^[a-z]+\.html$/.test(h))a.href=h+'?mine'});
 // site menu
 var bg=$('.burger'),top=$('.top');if(!$('.hero')&&!$('.first'))top.classList.add('still');function menu(o){top.classList.toggle('open',o);bg.setAttribute('aria-expanded',o);bg.setAttribute('aria-label',o?'Close the site menu':'Open the site menu');d.body.style.overflow=o?'hidden':''}
 bg.onclick=function(){menu(!top.classList.contains('open'))};d.addEventListener('keydown',function(e){if(e.key==='Escape')menu(false)});$$('#nav a').forEach(function(a){a.addEventListener('click',function(){menu(false)})});

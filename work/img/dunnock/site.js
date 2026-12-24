@@ -74,7 +74,7 @@
   /* ---------------- dock + header state ---------------- */
   const top = $('.top'), est = $('#estimate');
   const onScroll = () => {
-    top.classList.toggle('solid', !hero || hero.getBoundingClientRect().bottom < 70);
+    top.classList.toggle('solid', !hero || hero.getBoundingClientRect().bottom < innerHeight - 8);
     if (est) { const r = est.getBoundingClientRect(); document.body.classList.toggle('at-form', r.top < innerHeight * .6 && r.bottom > 0); }
   };
   addEventListener('scroll', onScroll, { passive: true }); onScroll();

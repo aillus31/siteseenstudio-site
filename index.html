@@ -166,8 +166,8 @@ button{font:inherit;color:inherit}
 .hcopy p,.hcopy .btns,.hcopy .hnote,.hmeta{opacity:0;animation:rise .8s var(--arrive) .5s forwards}
 .hcopy .btns,.hcopy .hnote{animation-delay:.6s}
 .hmeta{animation-delay:.7s}
-/* small laptops, tablets on their side and short laptop windows: a tighter copy block with both buttons on one row, so it clears the name and the viewer */
-@media (min-width:1000px) and (max-width:1099px),(min-width:1100px) and (max-height:720px){
+/* narrow laptops (up to 1279 wide), tablets on their side and short windows: a tighter copy block with both buttons on one row, so it clears the name and the viewer */
+@media (min-width:1000px) and (max-width:1279px),(min-width:1280px) and (max-height:720px){
   .hcopy p{font-size:16px;line-height:1.38;text-wrap:balance}
   .hcopy .btns{margin-top:14px;gap:8px;flex-wrap:nowrap}
   .hcopy .pill{font-size:15px;padding-left:16px;gap:8px}

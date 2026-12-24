@@ -16,7 +16,7 @@
 
   var site = (me.getAttribute('data-site') || '').trim(),
       keep = (me.getAttribute('data-keep') || 'Your phone number, email and social pages stay the same.').trim(),
-      from = 'siteseenstudio.com' + location.pathname.replace(/\/[^\/]*\.html$/, '/').replace(/\/$/, ''),
+      from = 'siteseenstudio.com' + (location.pathname.match(/^.*?\/preview\/[^\/]+/) || [''])[0].replace(/\/[^\/]*\.html$/, ''),
       to = site || 'your own address',
       MAIL = 'alex@siteseenstudio.com';
   if (!/\/preview\//.test(location.pathname)) from = 'siteseenstudio.com/preview';

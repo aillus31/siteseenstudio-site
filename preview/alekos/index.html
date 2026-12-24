@@ -80,6 +80,7 @@ header{position:sticky;top:0;z-index:20;background:rgba(255,252,245,.92);backdro
 .board{border-top:1px solid rgba(245,238,221,.22)}
 .row{display:grid;grid-template-columns:150px 1fr auto;gap:20px;align-items:center;padding:22px 0;border-bottom:1px solid rgba(245,238,221,.22);position:relative}
 .row.past{opacity:.45}
+.row.wait{grid-template-columns:1fr}
 .row.now{background:linear-gradient(90deg,rgba(47,95,158,.35),transparent 70%)}
 .row.now::before{content:"";position:absolute;left:calc(-1 * var(--pad) + 8px);top:0;bottom:0;width:4px;background:#9fc0ea;border-radius:2px}
 .day{font-family:Marcellus,serif;font-size:var(--fs-l);letter-spacing:.06em;text-transform:uppercase}
@@ -469,7 +470,7 @@ function renderWeek(){
     row.innerHTML = `<div class="day flap" style="--i:${i++}">${isToday?"Today":dayShort(day.date)}<small>${dateShort(day.date)}</small></div><div class="stops">${stops}</div><div class="acts">${acts}</div>`;
     board.appendChild(row);
   });
-  if (!days.length) board.innerHTML = `<div class="row"><div class="stops"><div class="stop"><span class="place">New stops are posted every week</span><span class="addr">Check back soon, or follow along on Instagram.</span></div></div></div>`;
+  if (!days.length) board.innerHTML = `<div class="row wait"><div class="stops"><div class="stop"><span class="place">New stops are posted every week</span><span class="addr">Check back soon, or follow along on Instagram.</span></div></div></div>`;
   const priv = SITE.week.some(d => d.date >= n.date && d.stops.some(s => s.private));
   if (priv) board.insertAdjacentHTML("beforeend", `<p class="priv-note">Weekday lunches from 11 AM to 1 PM are private bookings.</p>`);
 }

@@ -286,5 +286,9 @@
       requestAnimationFrame(function () { on(u); });
     });
   }, { threshold: 0.15 });
-  units.forEach(function (u) { io.observe(u.p); });
+  units.forEach(function (u) {
+    io.observe(u.p);
+    /* On a short phone screen a town page's photo starts below the fold, so its opening words can't wait for it. */
+    if (u.t && u.t.closest('.th')) { u.t._fx = u; io.observe(u.t); }
+  });
 })();

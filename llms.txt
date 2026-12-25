@@ -28,3 +28,15 @@ Each site is built around one business: what it sells, how it talks and who walk
 - Food truck websites: https://siteseenstudio.com/websites-for-food-trucks.html
 - Fishing charter and tour websites: https://siteseenstudio.com/websites-for-fishing-charters.html
 - Websites for contractors and home services: https://siteseenstudio.com/websites-for-contractors.html
+
+## Guides for small business owners
+- [Set up your Google Business Profile](https://siteseenstudio.com/guides/google-business-profile.html): A plain guide to your Google Business Profile: who qualifies, hiding a home address, video verification, photos and what actually affects local ranking.
+- [Show up when people ask ChatGPT](https://siteseenstudio.com/guides/show-up-in-chatgpt.html): What OpenAI and Google actually say about showing up in ChatGPT and AI Overviews: crawler access, claiming your listing, plain facts on your site, and what does not work.
+- [Get more Google reviews, the allowed way](https://siteseenstudio.com/guides/google-reviews.html): Ask for Google reviews the allowed way: your review link and QR code, a message to copy, how to reply, and what Google and the FTC prohibit.
+- [Facebook, Instagram or a website?](https://siteseenstudio.com/guides/facebook-or-website.html): An honest answer for small businesses: what social pages do well, what a website does that they cannot, and when you can skip it for now.
+- [Find out who owns your domain](https://siteseenstudio.com/guides/domain-ownership.html): How to find where your domain is registered, make sure it is in your name, get the transfer code and avoid being locked in by a web designer.
+- [Food trucks: get booked for events](https://siteseenstudio.com/guides/food-truck-catering.html): Weddings, office lunches and block parties are booked by people who plan ahead. What your page needs so they can ask you with all the facts.
+- [Charters: take direct bookings too](https://siteseenstudio.com/guides/charter-direct-bookings.html): What FishingBooker charges, what its rules forbid, how its commission-free Direct tool works and what your own charter site needs.
+- [Contractors: pass the homeowner's check](https://siteseenstudio.com/guides/contractor-trust.html): The FTC tells homeowners to check license, insurance, references and written estimates. Show each one on your site before they ask.
+- [Check your website on your phone](https://siteseenstudio.com/guides/phone-website-check.html): Twelve checks for a small business website: speed scores that matter, tap to call, forms, readability, accessibility and matching hours.
+- [Take website photos with your phone](https://siteseenstudio.com/guides/phone-photos.html): A simple shot list and five habits for food trucks, charters and contractors, plus the sizes Google asks for.

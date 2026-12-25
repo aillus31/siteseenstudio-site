@@ -19,6 +19,7 @@
 ## File map
 - Root `*.html`: the studio pages (index, work, services, how-it-works, questions, quote, story, three `websites-for-*` trade pages, privacy, terms, 404). Each page carries its own CSS and JS inline; there are no shared .css/.js files.
 - `guides/*.html`: guides for owners, with `assets/guides/` pictures. Nine of them (with tools or calculators) are made by a script kept outside the repo, so change the script, not the page.
+- `checkup.html`: the free website checkup. A script kept outside the repo puts it together from quote.html's header, form and footer, so build it again when those change. Its reader runs in the studio's Google account (address in `CHECKUP.reader`); that code and its key stay out of this public repo. `checkup/`: the sample it shows, with mistakes left in on purpose.
 - `assets/home/`: pictures, clips and fonts for "Your name on it", the home page from Dec 25 to 26, 2026 (last in commit 8f81767). No page uses it now.
 - `work/*.html`: the 17 example sites, one file each. Curlew, Half Past Low, Lath & Light and Eave & Tide are packed from sources outside the repo. `work/img/<site>/`: that example's images.
 - `assets/fonts/`: Anton and Bricolage Grotesque (woff2, self-hosted).
@@ -43,7 +44,7 @@
 
 ## Pages and sections
 - Home: "What's your business called?" (the name is painted on a truck, a skiff or a yard sign), Work (four example sites), What $800 gets you, Questions, Quote.
-- Work, Services, How it works, Questions, Quote, Story, Food trucks, Charters, Contractors, Guides, Privacy, Terms, 404.
+- Work, Services, How it works, Questions, Quote, Story, Food trucks, Charters, Contractors, Guides, Website checkup, Privacy, Terms, 404.
 - work/: 17 example sites (noindex), each with a top strip, Back to studio button and quote band.
 - Instagram: linked in the footer of the studio pages, and as a "Message on Instagram" button on Home, Quote and the trade pages.
 

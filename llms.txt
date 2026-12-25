@@ -11,6 +11,7 @@ Each site is built around one business: what it sells, how it talks and who walk
 - [Services](https://siteseenstudio.com/services.html): new websites, redesigns, booking and ordering, menus and schedules, local search, care after launch, and how pricing works
 - [How it works](https://siteseenstudio.com/how-it-works.html): six steps from the first message to launch day, and what happens after
 - [Questions](https://siteseenstudio.com/questions.html): what is needed to start, how long a site takes, how pricing works, who owns the site
+- [Website checkup](https://siteseenstudio.com/checkup.html): a free check of any small business website as a customer sees it on a phone: a number that dials, prices, menu, reviews and what to fix first. No email needed
 - [Get a quote](https://siteseenstudio.com/quote.html): a few lines about the business, and a reply by email, usually within a day
 
 ## Contact

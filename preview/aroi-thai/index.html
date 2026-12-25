@@ -904,7 +904,7 @@ img{height:auto}.ph img,.hero>img,.truck>img,.pq>img,.shero>img,.sfull>img,.cher
     <div><h4>Order</h4><ul><li><a data-order href="https://aroithaifoodtruck.com/menu">Order online</a></li><li><a href="https://aroithaifoodtruck.com/gift-cards">Gift Cards</a></li><li><a href="https://apps.apple.com/app/id6797587067">App Store</a></li><li><a href="https://play.google.com/store/apps/details?id=com.owner.aroithaifoodtruck">Google Play</a></li></ul></div>
     <div><h4>Contact</h4><ul><li><a href="tel:+18439816132">(843) 981-6132</a></li><li><a href="mailto:aroithai.charleston@gmail.com" style="overflow-wrap:anywhere">aroithai.charleston@gmail.com</a></li><li><a href="https://www.instagram.com/aroithai.charleston/">Instagram</a></li><li><a href="https://maps.google.com/?q=1173+Chuck+Dawley+Blvd+Mount+Pleasant+SC+29464">1173 Chuck Dawley Blvd</a></li></ul></div>
   </div>
-  <div class="fine"><span>&copy; 2026 Siamese Gourmet Low Country LLC</span><span>Website preview by Site Seen Studio</span></div>
+  <div class="fine"><span>&copy; <span data-year>2026</span> Siamese Gourmet Low Country LLC</span><span>Website preview by Site Seen Studio</span></div>
 </div></footer>
 
 <script>
@@ -1122,5 +1122,5 @@ addEventListener('resize',fitHeader);
 route();
 }
 </script>
-</body>
+<script>document.querySelectorAll("[data-year]").forEach(function(e){e.textContent=new Date().getFullYear()})</script></body>
 </html>

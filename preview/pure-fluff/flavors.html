@@ -81,7 +81,7 @@
       <p class="ok" role="status" hidden>Thanks! (Preview: nothing was sent.)</p>
     </form>
   </div>
-  <div class="ftr__b"><img src="img/logo-white.png" alt="Pure Fluff Co., Creatively Clean Cotton Candy" width="110" height="110" loading="lazy"><span>Charleston, SC<br>© 2026 Pure Fluff Co.</span></div>
+  <div class="ftr__b"><img src="img/logo-white.png" alt="Pure Fluff Co., Creatively Clean Cotton Candy" width="110" height="110" loading="lazy"><span>Charleston, SC<br>© <span data-year>2026</span> Pure Fluff Co.</span></div>
   <p class="ftr__c2">Lemon and watermelon photos: Mockup Graphics. Blueberries: Melissa Belanger. Strawberry: Allec Gomes. All on Unsplash.</p>
 </footer>
 <div class="mbar"><p>Hosted packages <b>start at $250.</b></p><button class="btn btn--pink" type="button" data-ck-open="">Book Your Event</button></div>
@@ -103,5 +103,5 @@
 <!-- Site Seen next step -->
 <script src="/preview/next-step.js" defer data-site="purefluffco.com" data-keep="Your Shopify store stays, with the same products and checkout."></script>
 <!-- /Site Seen next step -->
-</body>
+<script>document.querySelectorAll("[data-year]").forEach(function(e){e.textContent=new Date().getFullYear()})</script></body>
 </html>

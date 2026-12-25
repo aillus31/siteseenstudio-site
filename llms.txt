@@ -6,7 +6,7 @@ Each site is built around one business: what it sells, how it talks and who walk
 
 ## Key pages
 
-- [Home](https://siteseenstudio.com/): what the studio does, with example sites
+- [Home](https://siteseenstudio.com/): type a business name and see it on a sample site, what an $800 site includes, and four example sites (a soft serve truck, a fishing charter, a remodeler and an exterior contractor)
 - [Work](https://siteseenstudio.com/work.html): thirteen example sites, one for each kind of business, including a supper house, a boxing gym, a coffee shop, walking tours, a hair studio, a barbershop, a clothing boutique, a fishing charter, mobile detailing, a pilates studio and a tattoo studio
 - [Services](https://siteseenstudio.com/services.html): new websites, redesigns, booking and ordering, menus and schedules, local search, care after launch, and how pricing works
 - [How it works](https://siteseenstudio.com/how-it-works.html): six steps from the first message to launch day, and what happens after

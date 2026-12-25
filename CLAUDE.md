@@ -26,7 +26,7 @@
 - `assets/` root: favicons, app icons, og.jpg (share image).
 - Root config: CNAME (domain), .nojekyll, robots.txt, sitemap.xml, llms.txt, site.webmanifest.
 - `preview/<business>/`: preview sites for real businesses, all noindex. Adding, changing or removing one needs Alex's OK, because the owner may have the link.
-- `tools/followups/Code.gs`: a copy of the quote form's auto-reply and follow-up script. The live one runs in Google Apps Script, so editing this file changes nothing by itself.
+- Not in the repo: the quote form's auto-reply and follow-up script. It runs in Alex's Google account, and its code is kept in the private project files, because this repo is public.
 - Not in the repo: the logo source files (`brand/logo/`).
 
 ## Brand

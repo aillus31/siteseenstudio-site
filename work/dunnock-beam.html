@@ -51,7 +51,7 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
 @media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
 </style>
 <style>.ssx{position:fixed!important;top:0;left:0;right:0;height:32px;z-index:70!important}body{padding-top:32px}header.top{top:32px!important}.hero .pin{top:32px;height:calc(100svh - 32px)!important}.ss-back.ssb-hero{opacity:0;visibility:hidden;pointer-events:none}</style>
-<script>addEventListener("submit",function(e){e.preventDefault();e.stopImmediatePropagation();var f=e.target,m=f.querySelector(".ex-sent");if(!m){m=document.createElement("p");m.className="ex-sent";m.setAttribute("role","status");m.style.cssText="margin:12px 0 0;padding:12px 14px;border-radius:12px;background:#efe6d6;color:#2a1d15;font:600 14px/1.4 system-ui,sans-serif;text-align:center";m.textContent="This is an example site, so nothing was sent.";f.appendChild(m)}},true)</script>
+<script>addEventListener("submit",function(e){e.preventDefault();e.stopImmediatePropagation();var f=e.target,m=f.querySelector(".ex-sent");if(!m){m=document.createElement("p");m.className="ex-sent";m.setAttribute("role","status");m.style.cssText="margin:12px 0 0;padding:12px 14px;border-radius:12px;background:#efe6d6;color:#2a1d15;font:600 14px/1.4 system-ui,sans-serif;text-align:center";m.textContent="This is an example site, so nothing was sent. On your own site, this would land in your inbox.";f.appendChild(m)}},true)</script>
 <style>@font-face {
   font-family: 'Fraunces';
   font-style: normal;
@@ -163,13 +163,13 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
 <h2 class="ssq-h" id="ssq-h">Want a site like this for your business?</h2>
 <div>
 <p class="ssq-p">Each site is built around one business: what it sells, how it talks, who walks in. Free quote, usually within a day.</p>
-<div class="ssq-a"><a class="ssq-b" href="../quote.html">Get a quote <span aria-hidden="true">&rarr;</span></a><a class="ssq-l" href="../work.html">See the other examples</a></div>
+<div class="ssq-a"><a class="ssq-b" href="../websites-for-contractors.html#quote">Get a quote <span aria-hidden="true">&rarr;</span></a><a class="ssq-l" href="../work.html">See the other examples</a></div>
 </div>
 </div>
 </section>
 <footer class="foot"><div class="wrap"><div class="foot-top"><span class="wordmark big">Dunnock &amp; Beam</span><a class="btn primary" href="#estimate">Free estimate</a></div>
 <p class="foot-phone"><a href="tel:+18435550142">(843) 555-0142</a></p>
-<p><b>Serving</b> Charleston, Mount Pleasant, James Island, West Ashley, Summerville</p><p><b>Hours</b> Mon to Fri, 7 AM to 5 PM</p><p>Licensed and insured in South Carolina</p><p class="credit">© 2026 Dunnock &amp; Beam · Site by Site Seen Studio</p></div></footer>
+<p><b>Serving</b> Charleston, Mount Pleasant, James Island, West Ashley, Summerville</p><p><b>Hours</b> Mon to Fri, 7 AM to 5 PM</p><p>Licensed and insured in South Carolina</p><p class="credit">© <span data-year>2026</span> Dunnock &amp; Beam · Site by Site Seen Studio</p></div></footer>
 <nav class="dock" aria-label="Quick contact"><a class="btn ghost" href="tel:+18435550142">Call</a><a class="btn primary" href="#estimate">Free estimate</a></nav>
 <div class="lightbox" hidden><button class="lb-x" aria-label="Close">×</button><button class="lb-p" aria-label="Previous photo">‹</button><img alt=""><p class="lb-c"></p><button class="lb-n" aria-label="Next photo">›</button></div>
 <script>window.SITE={house:{"siding": "#a9cdea", "roof": ["#4d3427", "#54392a", "#473023", "#654d3f"], "door": "#a8502c", "shutter": "#4a3426", "trim": "#fbf6ec", "flag": "#a8502c"},process:[{"t": "You call. A real person picks up.", "d": "Tell us what you have in mind. Most calls take ten minutes."}, {"t": "We come take a look.", "d": "We walk the job with you and measure, at a time that suits you."}, {"t": "You get a written estimate.", "d": "Line by line, so you know what you're paying for."}, {"t": "We build. You get updates.", "d": "One crew lead from start to finish, and a text at the end of each day."}, {"t": "Final walkthrough.", "d": "We walk it together and fix anything before we call it done."}],night:true};</script>
@@ -203,4 +203,4 @@ addEventListener('load',function(){foot();later()});if(document.fonts&&document.
 foot();later()})();
 </script>
 <script>(function(){var b=document.querySelector(".ss-back"),w=document.querySelector('img[src*="work"],figure,.work,#work');var h=document.querySelector("#work")||w;function f(){b.classList.toggle("ssb-hero",!!h&&h.getBoundingClientRect().top>innerHeight*.6)}addEventListener("scroll",f,{passive:true});f()})();</script>
-</body></html>
+<script>document.querySelectorAll("[data-year]").forEach(function(e){e.textContent=new Date().getFullYear()})</script></body></html>

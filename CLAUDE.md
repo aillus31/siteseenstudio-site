@@ -17,8 +17,10 @@
 - Ask before deleting files, renaming pages or changing URLs.
 
 ## File map
-- Root `*.html`: the studio pages (index, work, services, how-it-works, questions, quote, story, privacy, terms, 404). Each page carries its own CSS and JS inline; there are no shared .css/.js files.
-- `work/*.html`: the 11 example sites, one file each. `work/img/<site>/`: that example's images.
+- Root `*.html`: the studio pages (index, work, services, how-it-works, questions, quote, story, three `websites-for-*` trade pages, privacy, terms, 404). Each page carries its own CSS and JS inline; there are no shared .css/.js files.
+- `guides/*.html`: guides for owners, with `assets/guides/` pictures. Nine of them (with tools or calculators) are made by a script kept outside the repo, so change the script, not the page.
+- `assets/home/`: pictures, clips and fonts for the home page (the painted name, the four example clips).
+- `work/*.html`: the 17 example sites, one file each. Curlew, Half Past Low, Lath & Light and Eave & Tide are packed from sources outside the repo. `work/img/<site>/`: that example's images.
 - `assets/fonts/`: Anton and Bricolage Grotesque (woff2, self-hosted).
 - `assets/hero/`, `how/`, `shots/`, `story/`, `svc/`, `why/`: page images (webp, multiple sizes). `shots/` = example-site screenshots.
 - `assets/` root: favicons, app icons, og.jpg (share image).
@@ -37,13 +39,13 @@
 - For: small local business owners, anywhere (based in Charleston, SC; never Charleston-only, and never "student" in brand copy).
 - Main action: Get a quote (form, reply usually within a day).
 - Services: new website, redesign, booking and ordering, menus/prices/schedules, Google and local search, care after launch (care plans: month to month, start the day they sign up; fixes free for 30 days after launch).
-- Pricing: the only prices on the site are "Founding price: sites from $800" and the care plans on Services (#plans): Care $49/mo, Growth $99/mo, Growth + Follow-up $149/mo (setup free, 3-month minimum). No other numbers, and never hours or an hourly rate.
+- Pricing: the only prices on the site are "Founding price: sites from $800" and the care plans on Services (#plans): Care $49/mo, Growth $99/mo, Growth + Follow-up $149/mo (setup free, 3-month minimum). The home page also says what $800 covers: up to 5 pages, one request form or booking link, two rounds of changes, half to start ($400) and half once the owner has seen it finished, and about $12 a year for a .com. No other studio prices, and never hours or an hourly rate. Guides may quote what other companies charge, with a source and date.
 
 ## Pages and sections
-- Home: hero, Work (example sites), About, numbers (lookout viewer), Services, Every site includes, Questions, Quote.
-- Work, Services, How it works, Questions, Quote, Story, Privacy, Terms, 404.
-- work/: 11 example sites (noindex), each with a top strip, Back to studio button and quote band.
-- Instagram: linked in the footer of the studio pages and on the Quote page.
+- Home: "What's your business called?" (the name is painted on a truck, a skiff or a yard sign), Work (four example sites), What $800 gets you, Questions, Quote.
+- Work, Services, How it works, Questions, Quote, Story, Food trucks, Charters, Contractors, Guides, Privacy, Terms, 404.
+- work/: 17 example sites (noindex), each with a top strip, Back to studio button and quote band.
+- Instagram: linked in the footer of the studio pages, and as a "Message on Instagram" button on Home, Quote and the trade pages.
 
 ## Design direction
 - Exhibit look: premium, minimal, warm sunset/gold. One section per screen, one or two scroll moments per page, hover only on mouse devices, reduced motion respected, content visible without JS.
@@ -57,7 +59,7 @@
 
 ## Tech and hosting
 - Hand-coded HTML/CSS/JS, no framework. GitHub Pages from aillus31/siteseenstudio-site (main, root), HTTPS on. Domain at Porkbun (keep Zoho mail DNS records).
-- Quote form: Web3Forms, plus a copy of each request to the follow-up script (`FOLLOWUP_URL` in quote, index and questions). Analytics: Cloudflare Web Analytics.
+- Quote form: Web3Forms. When the owner picks Email, a copy also goes to the follow-up script (`FOLLOWUP_URL`), which sends the automatic reply. Text and Instagram requests get no automatic reply. The same form is on Home, Quote and the trade pages: change it in all of them. Analytics: Cloudflare Web Analytics.
 
 ## Rules
 - The repo is PUBLIC: never commit passwords, API keys, tokens or client info. The Web3Forms access key and the Cloudflare analytics token are public by design; nothing else secret goes in.

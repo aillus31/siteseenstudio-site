@@ -714,7 +714,7 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
     <div class="days" role="tablist" aria-label="Day" data-days></div>
     <div class="tt-body">
       <div>
-        <ul class="slots" data-slots></ul>
+        <div data-slotpanel><ul class="slots" data-slots></ul></div>
         <noscript>
           <dl class="wk">
             <div><dt>Monday</dt><dd>6:30 AM Reformer Flow, 7:45 AM Strength Lab, 9:30 AM Reformer Foundations, 12:15 PM Reformer Flow, 5:30 PM Reformer Strength, 6:45 PM Mat and Mobility</dd></div>
@@ -1029,7 +1029,7 @@ days.forEach(function(dd){
   b.addEventListener('click',function(){setDay(dd.i,false)});
   dayEl.appendChild(b);
 });
-slotEl.id='slots';slotEl.setAttribute('role','tabpanel');
+var panelEl=slotEl.parentNode;panelEl.id='slots';panelEl.setAttribute('role','tabpanel');
 dayEl.addEventListener('keydown',function(e){
   var k=e.key,n=day;
   if(k==='ArrowRight')n=(day+1)%7;else if(k==='ArrowLeft')n=(day+6)%7;else if(k==='Home')n=0;else if(k==='End')n=6;else return;
@@ -1039,7 +1039,7 @@ function setDay(n,focus){day=n;sel=null;render();var b=dayEl.children[n];if(focu
 function render(){
   var bs=dayEl.children;
   for(var i=0;i<7;i++){var c=avail(days[i]).length,b=bs[i];b.setAttribute('aria-selected',i===day?'true':'false');b.tabIndex=i===day?0:-1;b.querySelector('em').textContent=c?c+(c>1?' classes':' class'):'None';b.classList.toggle('none',!c);b.setAttribute('aria-label',DN[days[i].wd]+', '+MN[days[i].date.getMonth()]+' '+days[i].date.getDate()+', '+(c||'no')+' matching '+(c===1?'class':'classes'))}
-  slotEl.setAttribute('aria-labelledby','day-'+day);
+  panelEl.setAttribute('aria-labelledby','day-'+day);
   var dd=days[day],list=dd.slots.filter(match);
   slotEl.innerHTML='';
   if(!list.length){

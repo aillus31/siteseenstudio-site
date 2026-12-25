@@ -6,7 +6,7 @@ Each site is built around one business: what it sells, how it talks and who walk
 
 ## Key pages
 
-- [Home](https://siteseenstudio.com/): what the studio does, with example sites
+- [Home](https://siteseenstudio.com/): type a business name and see it on a sample site, what an $800 site includes, and four example sites (a soft serve truck, a fishing charter, a remodeler and an exterior contractor)
 - [Work](https://siteseenstudio.com/work.html): thirteen example sites, one for each kind of business, including a supper house, a boxing gym, a coffee shop, walking tours, a hair studio, a barbershop, a clothing boutique, a fishing charter, mobile detailing, a pilates studio and a tattoo studio
 - [Services](https://siteseenstudio.com/services.html): new websites, redesigns, booking and ordering, menus and schedules, local search, care after launch, and how pricing works
 - [How it works](https://siteseenstudio.com/how-it-works.html): six steps from the first message to launch day, and what happens after
@@ -28,3 +28,24 @@ Each site is built around one business: what it sells, how it talks and who walk
 - Food truck websites: https://siteseenstudio.com/websites-for-food-trucks.html
 - Fishing charter and tour websites: https://siteseenstudio.com/websites-for-fishing-charters.html
 - Websites for contractors and home services: https://siteseenstudio.com/websites-for-contractors.html
+
+## Guides for small business owners
+- [Set up your Google Business Profile](https://siteseenstudio.com/guides/google-business-profile.html): A plain guide to your Google Business Profile: who qualifies, hiding a home address, video verification, photos and what actually affects local ranking.
+- [Show up when people ask ChatGPT](https://siteseenstudio.com/guides/show-up-in-chatgpt.html): What OpenAI and Google actually say about showing up in ChatGPT and AI Overviews: crawler access, claiming your listing, plain facts on your site, and what does not work.
+- [Get more Google reviews, the allowed way](https://siteseenstudio.com/guides/google-reviews.html): Ask for Google reviews the allowed way: your review link and QR code, a message to copy, how to reply, and what Google and the FTC prohibit.
+- [Facebook, Instagram or a website?](https://siteseenstudio.com/guides/facebook-or-website.html): An honest answer for small businesses: what social pages do well, what a website does that they cannot, and when you can skip it for now.
+- [Find out who owns your domain](https://siteseenstudio.com/guides/domain-ownership.html): How to find where your domain is registered, make sure it is in your name, get the transfer code and avoid being locked in by a web designer.
+- [Food trucks: get booked for events](https://siteseenstudio.com/guides/food-truck-catering.html): Weddings, office lunches and block parties are booked by people who plan ahead. What your page needs so they can ask you with all the facts.
+- [Charters: take direct bookings too](https://siteseenstudio.com/guides/charter-direct-bookings.html): What FishingBooker charges, what its rules forbid, how its commission-free Direct tool works and what your own charter site needs.
+- [Contractors: pass the homeowner's check](https://siteseenstudio.com/guides/contractor-trust.html): The FTC tells homeowners to check license, insurance, references and written estimates. Show each one on your site before they ask.
+- [Check your website on your phone](https://siteseenstudio.com/guides/phone-website-check.html): Twelve checks for a small business website: speed scores that matter, tap to call, forms, readability, accessibility and matching hours.
+- [Take website photos with your phone](https://siteseenstudio.com/guides/phone-photos.html): A simple shot list and five habits for food trucks, charters and contractors, plus the sizes Google asks for.
+- [What a website should cost](https://siteseenstudio.com/guides/website-cost.html): Website builder, monthly rental or a one-time build: what each costs over three years, with real 2026 prices, a calculator and questions to ask.
+- [Is Angi worth it for contractors?](https://siteseenstudio.com/guides/angi-thumbtack-cost.html): How Angi and Thumbtack charge, what you pay when nobody answers, and a calculator that turns your lead price into the cost of one signed job.
+- [SC: do you need a contractor license?](https://siteseenstudio.com/guides/sc-contractor-license.html): The $500 and $5,000 rules for home work in South Carolina, trade by trade: painting, roofing, carpentry, plumbing, HVAC and handyman jobs.
+- [SC: food truck permits, in order](https://siteseenstudio.com/guides/sc-food-truck-permits.html): What a food truck needs in South Carolina, in order: commissary, state food permit, business license and fire permit, with Charleston rules.
+- [Charters: what each booking costs you](https://siteseenstudio.com/guides/charter-booking-fees.html): What FareHarbor, Peek, FishingBooker, Bokun and a simple request form take from one charter trip and a whole year, with a calculator.
+- [Write your website in ten minutes](https://siteseenstudio.com/guides/website-words.html): Fill in a few blanks and get your headline, front page, customer questions and Google listing. For contractors, food trucks and fishing charters.
+- [Not showing up on Google?](https://siteseenstudio.com/guides/not-on-google.html): Find the reason in a few taps: an unverified profile, a new site, a hidden switch in Wix, Squarespace or WordPress, or simply being outranked.
+- [Can ChatGPT build your website?](https://siteseenstudio.com/guides/chatgpt-website.html): Yes, on paid plans, with limits. What ChatGPT Sites, Wix and Squarespace can do for a small business, what is left for you, and a prompt to copy.
+- [What goes wrong on contractor websites](https://siteseenstudio.com/guides/contractor-website-mistakes.html): We read 89 contractor websites and wrote down what was broken: wrong numbers, dead buttons, blank templates. Find the faults, then check yours.

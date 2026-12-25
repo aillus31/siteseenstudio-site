@@ -923,6 +923,48 @@ html.fw .fword.in .ch{transform:none}
 @media (max-width:899px){.quote .side .fp-x{order:1}.fp-x+.after-send{margin-top:18px}}
 .more-in .f-wide{grid-column:1/-1}
 form>.f-wide{grid-column:1/-1}
+
+/* ---- easier to reach: reply by email, text or Instagram ---- */
+.igg{width:20px;height:20px;flex:none;display:block}
+.pill.igm{gap:10px}
+.reply{border:0;grid-column:1/-1;min-width:0}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:16px;background:#e9dfcd}
+.seg label{position:relative;display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;font-weight:600;font-size:16px;letter-spacing:-.005em;cursor:pointer;color:var(--soft);transition:background-color .2s var(--leave),color .2s var(--leave)}
+.seg input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.seg label:has(input:checked){background:#fffdf8;color:var(--deep);box-shadow:0 1px 2px rgba(42,29,21,.18),0 0 0 1px rgba(42,29,21,.08)}
+.seg label:has(input:focus-visible){outline:2px solid var(--deep);outline-offset:2px}
+.reply .rin{margin-top:10px}
+.reply .rin[hidden]{display:none}
+input[type=tel]{font:inherit;font-size:17px;color:var(--deep);background:#fffdf8;border:1.5px solid var(--line-strong);border-radius:14px;min-height:54px;padding:12px 16px;width:100%;box-shadow:0 0 0 3px rgba(169,205,234,0);transition:border-color .2s var(--leave),box-shadow .2s var(--leave);-webkit-appearance:none;appearance:none}
+.picks{display:flex;flex-wrap:wrap;gap:8px}
+.picks label{position:relative;display:inline-flex;align-items:center;min-height:46px;padding:0 16px;border-radius:999px;background:#fffdf8;box-shadow:inset 0 0 0 1.5px var(--line-strong);font-weight:600;font-size:15px;cursor:pointer;transition:background-color .2s var(--leave),box-shadow .2s var(--leave)}
+.picks input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.picks label:has(input:checked){background:var(--blue-tint);box-shadow:inset 0 0 0 2px var(--deep)}
+.picks label:has(input:focus-visible){outline:2px solid var(--deep);outline-offset:2px}
+.what-o{margin-top:10px}
+.what-o[hidden]{display:none}
+.alt.talk{display:block}
+.alt.talk>b{display:block;color:var(--deep);font-weight:600;font-size:17px;line-height:1.35}
+.alt.talk>p{margin-top:4px;font-size:15px;line-height:1.45;color:var(--soft)}
+.alt.talk .rowx{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:16px}
+@media (max-width:640px){.alt.talk .igm{width:100%}.seg label{font-size:15px}}
+/* ---- who you are talking to ---- */
+.hey{position:relative;z-index:2}
+.hey{background:var(--cream);padding:clamp(20px,2.6vw,44px) 0 0}
+.hey-in{display:flex;align-items:center;gap:18px 22px;padding:16px 18px 16px 16px;border-radius:24px;background:var(--paper);box-shadow:0 0 0 1px rgba(42,29,21,.07),0 26px 50px -36px rgba(42,29,21,.5)}
+.hey img{flex:none;width:76px;height:76px;border-radius:18px;object-fit:cover;object-position:50% 20%;background:var(--sand)}
+.hey p{font-size:17px;line-height:1.42;color:var(--soft);text-wrap:pretty}
+.hey p b{display:block;font-weight:600;color:var(--deep);letter-spacing:-.01em}
+.hey .igm{margin-left:auto;flex:none}
+@media (max-width:760px){
+  .hey{padding-top:14px}
+  .hey-in{flex-wrap:wrap;gap:14px;padding:14px;margin:0 -6px;border-radius:22px}
+  .hey img{width:64px;height:64px;border-radius:16px}
+  .hey p{flex:1 1 200px;min-width:0;font-size:15.5px;line-height:1.4}
+  .hey .igm{margin:0;width:100%;min-height:48px}
+}
+.mfor{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:10px;font-size:16px;font-weight:600}
+.mfor a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px;text-decoration-color:var(--line-strong)}
 </style>
 <style id="vt">
 @view-transition{navigation:auto}
@@ -948,6 +990,7 @@ form>.f-wide{grid-column:1/-1}
 </div>
 <div class="mnav" id="mnav" hidden>
 <nav aria-label="Menu"><a href="index.html">Home</a><a href="work.html">Work</a><a href="how-it-works.html">How it works</a><a href="story.html">Story</a><a href="services.html">Services</a><a href="questions.html">Questions</a></nav>
+<p class="mfor"><a href="websites-for-food-trucks.html">Food trucks</a><a href="websites-for-fishing-charters.html">Charters</a><a href="websites-for-contractors.html">Contractors</a></p>
 <a class="pill dark go" href="quote.html">Get a quote <i><svg viewBox="0 0 14 14" fill="none" stroke="#2a1d15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></i></a>
 <a class="mmail" href="mailto:alex@siteseenstudio.com">alex@siteseenstudio.com</a>
 </div>
@@ -957,14 +1000,14 @@ form>.f-wide{grid-column:1/-1}
 <section class="quote" id="quote" aria-labelledby="quote-h"><div class="wrap split">
 <div class="side">
 <h1 id="quote-h">Get a quote.</h1>
-<p>Tell us about your business and what the site needs to do.</p>
-<p class="side-fp"><span class="fp">Founding price: sites from $800</span></p><p class="fp-x">The rate for our first 5 clients, for a full site.</p>
+<p>Four short answers. A reply usually comes within a day.</p>
+<p class="side-fp"><span class="fp">Founding price: sites from $800</span></p><p class="fp-x">Up to 5 pages, for our first 5 clients.</p>
 <div class="after-send"><b>After you send it</b>
-<p class="as-one">A reply usually within a day, then a quote in writing and a private preview.</p>
+<p class="as-one">One price and a date, in writing. You owe nothing until you say go.</p>
 <ol class="next">
 <li><b>A reply, usually within a day</b></li>
-<li><b>A quote in writing, with the date</b></li>
-<li><b>A private preview before it goes live</b></li>
+<li><b>One price and a date, in writing</b></li>
+<li><b>You owe nothing until you say go</b></li>
 </ol>
 <a class="visit" href="how-it-works.html"><span>See every step</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a></div>
 <p class="who"><img src="assets/story/alex-360.webp" width="640" height="800" alt="" loading="lazy" decoding="async"><span><b>Alexander Illus</b> designs and builds every site.</span></p>
@@ -973,31 +1016,34 @@ form>.f-wide{grid-column:1/-1}
 <form id="qf" novalidate action="mailto:alex@siteseenstudio.com" method="post" enctype="text/plain">
 <div class="f"><label class="lb" for="q-biz">Business name</label><input type="text" id="q-biz" name="business" autocomplete="organization" required aria-describedby="e-biz"><p class="err" id="e-biz"></p></div>
 <div class="f"><label class="lb" for="q-name">Your name</label><input type="text" id="q-name" name="name" autocomplete="name" required aria-describedby="e-name"><p class="err" id="e-name"></p></div>
-<div class="f"><label class="lb" for="q-email">Email</label><input type="email" id="q-email" name="email" autocomplete="email" inputmode="email" required aria-describedby="e-email"><p class="err" id="e-email"></p></div> <div class="f"><label class="lb" for="q-phone">Phone <span class="opt">(optional)</span></label><input type="text" id="q-phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="For a call or text"></div>
-<div class="f f-wide"><label class="lb" for="q-what">What you do <span class="opt">(optional)</span></label><input type="text" id="q-what" name="what_you_do" placeholder="For example, a food truck" maxlength="120" aria-describedby="e-what"><p class="err" id="e-what"></p></div>
+<fieldset class="reply" id="q-reply"><legend class="lb">How should we reply?</legend>
+<div class="seg"><label><input type="radio" name="reply_by" value="email" checked>Email</label><label><input type="radio" name="reply_by" value="text">Text</label><label><input type="radio" name="reply_by" value="instagram">Instagram</label></div>
+<div class="rin" data-by="email"><label class="vh" for="q-email">Your email</label><input type="email" id="q-email" name="email" autocomplete="email" inputmode="email" placeholder="you@email.com" aria-describedby="e-email"><p class="err" id="e-email"></p></div>
+<div class="rin" data-by="text" hidden><label class="vh" for="q-phone">Your phone number</label><input type="tel" id="q-phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="Your phone number" aria-describedby="e-phone"><p class="err" id="e-phone"></p></div>
+<div class="rin" data-by="instagram" hidden><label class="vh" for="q-ig">Your Instagram handle</label><input type="text" id="q-ig" name="instagram" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="@yourbusiness" aria-describedby="e-ig"><p class="err" id="e-ig"></p></div>
+</fieldset>
+<fieldset class="f full" id="q-kind"><legend class="lb">What do you run? <span class="opt">(optional)</span></legend>
+<div class="picks"><label><input type="radio" name="kind" value="Food truck or cart">Food truck</label><label><input type="radio" name="kind" value="Charter or tour">Charter or tour</label><label><input type="radio" name="kind" value="Contractor or home service">Contractor</label><label><input type="radio" name="kind" value="Other">Something else</label></div>
+<div class="what-o" id="what-o" hidden><label class="vh" for="q-what">What you do</label><input type="text" id="q-what" name="what_you_do" placeholder="For example, a bakery" maxlength="120"></div></fieldset>
 
-<details class="more" id="q-more"><summary class="more-s"><span>Add details <span class="opt">(optional)</span><small>Your current site, timeline, what you need, anything else</small></span><i aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></i></summary>
+<details class="more" id="q-more"><summary class="more-s"><span>Add details <span class="opt">(optional)</span><small>Your current site, timing, anything else</small></span><i aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></i></summary>
 <div class="more-in">
-<div class="f"><label class="lb" for="q-site">Site or Instagram <span class="opt">(optional)</span></label><input type="text" id="q-site" name="current_site" autocomplete="url" placeholder="yoursite.com or @handle"></div>
-<div class="f"><label class="lb" for="q-when">Timeline <span class="opt">(optional)</span></label><select id="q-when" name="timeline" aria-describedby="e-when"><option value="">Choose one</option><option>As soon as possible</option><option>Within a month</option><option>In the next few months</option><option>No set date yet</option></select><p class="err" id="e-when"></p></div>
-
-<fieldset class="f" id="q-needs" aria-describedby="e-needs"><legend class="lb">What you need <span class="opt">(optional)</span></legend>
-<div class="tiles"><label class="tile"><input type="checkbox" name="needs" value="New website"><span class="tile-t">New website</span><svg class="tick" aria-hidden="true"><use href="#i-check"/></svg></label><label class="tile"><input type="checkbox" name="needs" value="Redesign"><span class="tile-t">Redesign</span><svg class="tick" aria-hidden="true"><use href="#i-check"/></svg></label><label class="tile"><input type="checkbox" name="needs" value="Booking or ordering"><span class="tile-t">Booking or ordering</span><svg class="tick" aria-hidden="true"><use href="#i-check"/></svg></label><label class="tile"><input type="checkbox" name="needs" value="Menus and schedules"><span class="tile-t">Menus and schedules</span><svg class="tick" aria-hidden="true"><use href="#i-check"/></svg></label><label class="tile"><input type="checkbox" name="needs" value="Google and local search"><span class="tile-t">Google and local search</span><svg class="tick" aria-hidden="true"><use href="#i-check"/></svg></label><label class="tile"><input type="checkbox" name="needs" value="Not sure yet"><span class="tile-t">Not sure yet</span><svg class="tick" aria-hidden="true"><use href="#i-check"/></svg></label></div><p class="err" id="e-needs"></p></fieldset>
-
+<div class="f"><label class="lb" for="q-site">Your site or Instagram <span class="opt">(optional)</span></label><input type="text" id="q-site" name="current_site" autocomplete="url" autocapitalize="none" placeholder="yoursite.com or @handle"></div>
+<div class="f"><label class="lb" for="q-when">Timing <span class="opt">(optional)</span></label><select id="q-when" name="timeline"><option value="">Choose one</option><option>As soon as possible</option><option>Within a month</option><option>In the next few months</option><option>No set date yet</option></select></div>
 <div class="f full"><label class="lb" for="q-msg">Message <span class="opt">(optional)</span></label><textarea id="q-msg" name="message" rows="4" placeholder="Anything else worth knowing"></textarea></div>
 </div></details>
 <div class="hp" aria-hidden="true"><label for="q-bot">Leave this box unchecked</label><input type="checkbox" id="q-bot" name="botcheck" tabindex="-1" autocomplete="off"></div>
 <div class="send"><button class="pill dark go" type="submit" id="q-send"><span id="q-send-t">Send quote request</span><i><svg viewBox="0 0 14 14" fill="none" stroke="#2a1d15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></i></button><small id="q-how">Opens your own email app with the request filled in. Press send there.</small></div>
 <div class="note" id="q-note" role="status" aria-live="polite" tabindex="-1" hidden></div>
 </form>
-<div class="alt" id="alt-row"><span>Or email</span><a class="mail lk" href="mailto:alex@siteseenstudio.com">alex@siteseenstudio.com</a><button class="pill line sm copy" type="button" id="copy" data-email="alex@siteseenstudio.com"><span class="c0">Copy email</span><span class="c1" aria-hidden="true"><svg class="ck" aria-hidden="true"><use href="#i-check"/></svg>Copied</span></button><span class="vh" role="status" id="copystat"></span></div>
+<div class="alt talk" id="alt-row"><b>Rather just message?</b><p>Got a message from Alex? Reply there. It goes to the same person.</p><div class="rowx"><a class="pill line igm" href="https://ig.me/m/siteseenstudio" rel="noopener"><svg class="igg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.4" y="2.4" width="15.2" height="15.2" rx="4.6"/><circle cx="10" cy="10" r="3.6"/><path d="M14.5 5.5h.01" stroke-width="2.2"/></svg><span>Message on Instagram</span></a><a class="mail lk" href="mailto:alex@siteseenstudio.com">alex@siteseenstudio.com</a></div></div>
 </div>
 </div></section>
 </main>
 <footer class="dark"><div class="wrap">
 <div class="fgrid">
 <p class="fsay">Based in Charleston, SC. Working with businesses anywhere.</p>
-<div class="fcols"><ul class="fnav" id="fnav"><li><a href="index.html">Home</a></li><li><a href="work.html">Work</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="story.html">Story</a></li><li><a href="services.html">Services</a></li><li><a href="questions.html">Questions</a></li><li><a href="quote.html" aria-current="page">Get a quote</a></li></ul><ul class="ffor" style="gap:0 20px"><li><a href="websites-for-food-trucks.html">Food trucks</a></li><li><a href="websites-for-fishing-charters.html">Charters and tours</a></li><li><a href="websites-for-contractors.html">Contractors</a></li></ul>
+<div class="fcols"><ul class="fnav" id="fnav"><li><a href="index.html">Home</a></li><li><a href="work.html">Work</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="story.html">Story</a></li><li><a href="services.html">Services</a></li><li><a href="questions.html">Questions</a></li><li><a href="guides/">Guides</a></li><li><a href="quote.html" aria-current="page">Get a quote</a></li></ul><ul class="ffor" style="gap:0 20px"><li><a href="websites-for-food-trucks.html">Food trucks</a></li><li><a href="websites-for-fishing-charters.html">Charters and tours</a></li><li><a href="websites-for-contractors.html">Contractors</a></li></ul>
 <ul><li><a href="mailto:alex@siteseenstudio.com">alex@siteseenstudio.com</a></li><li><a href="https://www.instagram.com/siteseenstudio/" rel="noopener">Instagram</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li><li><span>&copy;&nbsp;<span id="yr">2026</span>&nbsp;Site Seen Studio</span></li></ul></div>
 </div>
 </div><span class="fword" aria-hidden="true">SITE SEEN</span></footer>
@@ -1142,64 +1188,72 @@ var FOLLOWUP_URL = "https://script.google.com/macros/s/AKfycbx6dJ8zUZIk3_mG-dyZq
     });
   });
 
-  /* copy email */
-  var b=document.getElementById('copy'),s=document.getElementById('copystat'),t;
-  function done(){b.classList.add('done');s.textContent='Email address copied';clearTimeout(t);t=setTimeout(function(){b.classList.remove('done');s.textContent=''},2200)}
-  function old(v){var a=document.createElement('textarea');a.value=v;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}document.body.removeChild(a)}
-  if(b)b.addEventListener('click',function(){var v=b.getAttribute('data-email');
-    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(v).then(done,function(){old(v)})}else{old(v)}});
+  /* on a computer the Instagram buttons open the profile: ig.me message links only work in the phone app */
+  if(!matchMedia('(pointer:coarse)').matches)[].forEach.call(document.querySelectorAll('a.igm'),function(a){a.href='https://www.instagram.com/siteseenstudio/'});
 
   /* quote form */
   var f=document.getElementById('qf');if(!f)return;
-  var note=document.getElementById('q-note'),send=document.getElementById('q-send'),sendT=document.getElementById('q-send-t'),tried=false;
+  function el(id){return document.getElementById(id)}
+  var note=el('q-note'),send=el('q-send'),sendT=el('q-send-t'),tried=false,trade=f.getAttribute('data-trade')||'';
   var LABEL=WEB3FORMS_KEY?'Send quote request':'Open email with my answers';
   sendT.textContent=LABEL;
-  if(WEB3FORMS_KEY){el('q-how').textContent='Free, and no obligation. Your answers come straight to our inbox.'}
-  function el(id){return document.getElementById(id)}
-  function val(id){return el(id).value.trim()}
-  function needs(){return [].slice.call(f.querySelectorAll('input[name=needs]:checked')).map(function(i){return i.value})}
-  function setErr(id,eid,msg){var e=el(eid);e.textContent=msg||'';if(id){el(id).setAttribute('aria-invalid',msg?'true':'false')}}
+  if(WEB3FORMS_KEY){el('q-how').textContent='Free, and you owe nothing for asking.'}
+  function val(id){var e=el(id);return e?e.value.trim():''}
+  function pick(n){var e=f.querySelector('input[name='+n+']:checked');return e?e.value:''}
+  function setErr(id,eid,msg){el(eid).textContent=msg||'';el(id).setAttribute('aria-invalid',msg?'true':'false')}
+  /* one reply box at a time, with the right phone keyboard for it */
+  function by(){return pick('reply_by')||'email'}
+  function swap(focus){var b=by();[].forEach.call(f.querySelectorAll('.rin'),function(r){var on=r.getAttribute('data-by')===b,i=r.querySelector('input');r.hidden=!on;i.setAttribute('aria-required',on?'true':'false')});
+    if(focus){var i=f.querySelector('.rin[data-by='+b+'] input');if(i)i.focus({preventScroll:true})}}
+  [].forEach.call(f.querySelectorAll('input[name=reply_by]'),function(r){r.addEventListener('change',function(){swap(false)})});
+  [].forEach.call(f.querySelectorAll('.seg label'),function(l){l.addEventListener('click',function(e){if(e.detail)setTimeout(function(){swap(true)},0)})});
+  if(el('what-o'))[].forEach.call(f.querySelectorAll('input[name=kind]'),function(r){r.addEventListener('change',function(){el('what-o').hidden=pick('kind')!=='Other'})});
+  swap(false);
+  function handle(v){v=v.replace(/^https?:\/\//i,'').replace(/^(www\.)?instagram\.com\//i,'').replace(/^@/,'').replace(/[\/?#].*$/,'').trim();return /^[A-Za-z0-9._]{2,30}$/.test(v)?'@'+v:''}
   function check(){
-    var bad=[];
+    var bad=[],b=by();
     function req(id,eid,msg){var ok=!!val(id);setErr(id,eid,ok?'':msg);if(!ok)bad.push(el(id))}
     req('q-biz','e-biz','Add the name of your business.');
     req('q-name','e-name','Add your name.');
-    var em=val('q-email');
-    if(!em){setErr('q-email','e-email','Add an email address for the reply.');bad.push(el('q-email'))}
-    else if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){setErr('q-email','e-email','That email address looks incomplete. Check it and try again.');bad.push(el('q-email'))}
-    else setErr('q-email','e-email','');
+    if(b==='email'){var em=val('q-email'),m=!em?'Add your email, or pick Text or Instagram above.':/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)?'':'That email looks incomplete. Check it and try again.';setErr('q-email','e-email',m);if(m)bad.push(el('q-email'))}
+    if(b==='text'){var ph=val('q-phone'),dg=ph.replace(/\D/g,''),m2=!ph?'Add your phone number, or pick another way above.':dg.length<10?'That number looks short. Include the area code.':'';setErr('q-phone','e-phone',m2);if(m2)bad.push(el('q-phone'))}
+    if(b==='instagram'){var ig=val('q-ig'),m3=!ig?'Add your Instagram handle, or pick another way above.':handle(ig)?'':'That does not look like a handle. Try it like this: @yourbusiness';setErr('q-ig','e-ig',m3);if(m3)bad.push(el('q-ig'))}
     return bad;
   }
   f.addEventListener('input',function(){if(tried)check()});
   f.addEventListener('change',function(){if(tried)check()});
-  function data(){return{business:val('q-biz'),name:val('q-name'),email:val('q-email'),phone:val('q-phone')||'Not given',what_you_do:val('q-what')||'Not given',current_site:val('q-site')||'None given',needs:needs().join(', ')||'Not given',timeline:val('q-when')||'Not given',message:val('q-msg')||'None'}}
+  function data(){var b=by(),k=pick('kind'),w=trade||(k==='Other'?(val('q-what')||'Something else'):k);
+    return{business:val('q-biz'),name:val('q-name'),reply_by:b,email:b==='email'?val('q-email'):'',phone:b==='text'?val('q-phone'):'Not given',instagram:b==='instagram'?handle(val('q-ig')):'Not given',what_you_do:w||'Not given',current_site:val('q-site')||'None given',timeline:val('q-when')||'Not given',message:val('q-msg')||'None'}}
   function show(html,cls){note.className='note'+(cls?' '+cls:'');note.innerHTML=html;note.hidden=false;note.focus({preventScroll:true});note.scrollIntoView({block:'nearest',behavior:still.matches?'auto':'smooth'})}
   function mailto(d){
-    var body='Business name: '+d.business+'\nYour name: '+d.name+'\nEmail: '+d.email+'\nPhone: '+d.phone+'\nWhat you do: '+d.what_you_do+'\nCurrent website or Instagram: '+d.current_site+'\nWhat you need: '+d.needs+'\nTimeline: '+d.timeline+'\nMessage: '+d.message+'\n';
+    var body='Business name: '+d.business+'\nYour name: '+d.name+'\nReply by: '+d.reply_by+'\nEmail: '+(d.email||'Not given')+'\nPhone: '+d.phone+'\nInstagram: '+d.instagram+'\nWhat you do: '+d.what_you_do+'\nCurrent website or Instagram: '+d.current_site+'\nTimeline: '+d.timeline+'\nMessage: '+d.message+'\n';
     return 'mailto:'+EMAIL+'?subject='+encodeURIComponent('Quote request: '+d.business)+'&body='+encodeURIComponent(body);
   }
   function openMail(url){var a=document.createElement('a');a.href=url;a.style.display='none';document.body.appendChild(a);a.click();document.body.removeChild(a)}
-  var fallback='Or use the address just below.';
+  var DONE={email:FOLLOWUP_URL?'Check your inbox in a minute for a note from us.':'A reply comes by email.',text:'Look for a text from Alex, usually within a day.',instagram:'Look for a message from Alex, usually within a day. It may land in your message requests.'};
+  var fallback='Or message us just below.';
   f.addEventListener('submit',function(ev){
     ev.preventDefault();tried=true;
     var bad=check();
     if(bad.length){note.hidden=true;bad[0].scrollIntoView({block:'center',behavior:'auto'});bad[0].focus({preventScroll:true});return}
     var d=data();
-    if(el('q-bot').checked){show('<b>Thanks.</b>A reply comes by email.');return}
+    if(el('q-bot').checked){show('<b>Thanks.</b>Your request is in.');return}
     if(!WEB3FORMS_KEY){
       openMail(mailto(d));
-      show('<b>Your email app should now be open.</b>The request is already written out and addressed. Press send there and it is on its way. Nothing opened? Use the address just below.');
+      show('<b>Your email app should now be open.</b>The request is already written out and addressed. Press send there and it is on its way. Nothing opened? Message us just below.');
       return;
     }
     send.disabled=true;sendT.textContent='Sending';
-    var payload={access_key:WEB3FORMS_KEY,subject:'Quote request: '+d.business,from_name:d.name+' ('+d.business+')',replyto:d.email,botcheck:false};
-    for(var k in d)payload[k]=d[k];
+    var payload={access_key:WEB3FORMS_KEY,subject:'Quote request: '+d.business+(d.reply_by==='email'?'':' (reply by '+d.reply_by+')'),from_name:d.name+' ('+d.business+')',botcheck:false};
+    if(d.email)payload.replyto=d.email;
+    for(var k in d)if(d[k])payload[k]=d[k];
     fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)})
       .then(function(r){return r.json().catch(function(){return{success:false}})})
       .then(function(j){
         if(j&&j.success){
-          if(FOLLOWUP_URL){try{fetch(FOLLOWUP_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d),keepalive:true})}catch(e){}}
-          f.reset();tried=false;show(FOLLOWUP_URL?'<b>Thanks. Your request is in.</b>Check your inbox in a minute for a note from us.':'<b>Thanks. Your request is in.</b>A reply comes by email.')}
+          /* the automatic reply and reminders are emails, so only email requests go to that script */
+          if(FOLLOWUP_URL&&d.email){try{fetch(FOLLOWUP_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d),keepalive:true})}catch(e){}}
+          f.reset();swap(false);if(el('what-o'))el('what-o').hidden=true;tried=false;show('<b>Thanks. Your request is in.</b>'+DONE[d.reply_by])}
         else throw new Error('fail');
       })
       .catch(function(){show('<b>That did not go through.</b>Your answers are still here, so try again in a moment. '+fallback,'bad')})

@@ -919,6 +919,48 @@ html.fw .fword.in .ch{transform:none}
 .cta-fp+.cta-n{margin-top:10px}
 @media (max-width:899px){.cta{padding-bottom:calc(var(--sec)*.62 + 32px)}}
 @media (min-width:900px){.cta .wrap{align-items:start}.cta h2{margin-top:-.06em}}
+
+/* ---- easier to reach: reply by email, text or Instagram ---- */
+.igg{width:20px;height:20px;flex:none;display:block}
+.pill.igm{gap:10px}
+.reply{border:0;grid-column:1/-1;min-width:0}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:16px;background:#e9dfcd}
+.seg label{position:relative;display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;font-weight:600;font-size:16px;letter-spacing:-.005em;cursor:pointer;color:var(--soft);transition:background-color .2s var(--leave),color .2s var(--leave)}
+.seg input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.seg label:has(input:checked){background:#fffdf8;color:var(--deep);box-shadow:0 1px 2px rgba(42,29,21,.18),0 0 0 1px rgba(42,29,21,.08)}
+.seg label:has(input:focus-visible){outline:2px solid var(--deep);outline-offset:2px}
+.reply .rin{margin-top:10px}
+.reply .rin[hidden]{display:none}
+input[type=tel]{font:inherit;font-size:17px;color:var(--deep);background:#fffdf8;border:1.5px solid var(--line-strong);border-radius:14px;min-height:54px;padding:12px 16px;width:100%;box-shadow:0 0 0 3px rgba(169,205,234,0);transition:border-color .2s var(--leave),box-shadow .2s var(--leave);-webkit-appearance:none;appearance:none}
+.picks{display:flex;flex-wrap:wrap;gap:8px}
+.picks label{position:relative;display:inline-flex;align-items:center;min-height:46px;padding:0 16px;border-radius:999px;background:#fffdf8;box-shadow:inset 0 0 0 1.5px var(--line-strong);font-weight:600;font-size:15px;cursor:pointer;transition:background-color .2s var(--leave),box-shadow .2s var(--leave)}
+.picks input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.picks label:has(input:checked){background:var(--blue-tint);box-shadow:inset 0 0 0 2px var(--deep)}
+.picks label:has(input:focus-visible){outline:2px solid var(--deep);outline-offset:2px}
+.what-o{margin-top:10px}
+.what-o[hidden]{display:none}
+.alt.talk{display:block}
+.alt.talk>b{display:block;color:var(--deep);font-weight:600;font-size:17px;line-height:1.35}
+.alt.talk>p{margin-top:4px;font-size:15px;line-height:1.45;color:var(--soft)}
+.alt.talk .rowx{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:16px}
+@media (max-width:640px){.alt.talk .igm{width:100%}.seg label{font-size:15px}}
+/* ---- who you are talking to ---- */
+.hey{position:relative;z-index:2}
+.hey{background:var(--cream);padding:clamp(20px,2.6vw,44px) 0 0}
+.hey-in{display:flex;align-items:center;gap:18px 22px;padding:16px 18px 16px 16px;border-radius:24px;background:var(--paper);box-shadow:0 0 0 1px rgba(42,29,21,.07),0 26px 50px -36px rgba(42,29,21,.5)}
+.hey img{flex:none;width:76px;height:76px;border-radius:18px;object-fit:cover;object-position:50% 20%;background:var(--sand)}
+.hey p{font-size:17px;line-height:1.42;color:var(--soft);text-wrap:pretty}
+.hey p b{display:block;font-weight:600;color:var(--deep);letter-spacing:-.01em}
+.hey .igm{margin-left:auto;flex:none}
+@media (max-width:760px){
+  .hey{padding-top:14px}
+  .hey-in{flex-wrap:wrap;gap:14px;padding:14px;margin:0 -6px;border-radius:22px}
+  .hey img{width:64px;height:64px;border-radius:16px}
+  .hey p{flex:1 1 200px;min-width:0;font-size:15.5px;line-height:1.4}
+  .hey .igm{margin:0;width:100%;min-height:48px}
+}
+.mfor{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:10px;font-size:16px;font-weight:600}
+.mfor a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px;text-decoration-color:var(--line-strong)}
 </style>
 <style id="vt">
 @view-transition{navigation:auto}
@@ -944,6 +986,7 @@ html.fw .fword.in .ch{transform:none}
 </div>
 <div class="mnav" id="mnav" hidden>
 <nav aria-label="Menu"><a href="index.html">Home</a><a href="work.html">Work</a><a href="how-it-works.html">How it works</a><a href="story.html">Story</a><a href="services.html">Services</a><a href="questions.html" aria-current="page">Questions</a></nav>
+<p class="mfor"><a href="websites-for-food-trucks.html">Food trucks</a><a href="websites-for-fishing-charters.html">Charters</a><a href="websites-for-contractors.html">Contractors</a></p>
 <a class="pill dark go" href="quote.html">Get a quote <i><svg viewBox="0 0 14 14" fill="none" stroke="#2a1d15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></i></a>
 <a class="mmail" href="mailto:alex@siteseenstudio.com">alex@siteseenstudio.com</a>
 </div>
@@ -952,13 +995,14 @@ html.fw .fword.in .ch{transform:none}
 <main id="main" tabindex="-1">
 <div class="phead"><div class="wrap">
 <h1>Questions.</h1>
-<div class="prow"><p class="lede">Thirteen plain answers.</p></div>
+<div class="prow"><p class="lede">Sixteen plain answers.</p></div>
 </div></div>
 <section class="qg" id="start" aria-labelledby="start-h"><div class="wrap">
 <div class="qg-h"><h2 id="start-h">Before you start</h2></div>
 <div class="qs">
 <details><summary><span>What is needed to start?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><div><p>A few lines about your business, your current website or Instagram if you have one, and what you want the site to do. <a href="quote.html">The quote form</a> covers it.</p></div></div></details>
 <details><summary><span>Do I need photos or a logo?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><div><p>No. Send what you have. Where photos are missing, we choose licensed photos that fit your services, and they can be swapped for your own later.</p></div></div></details>
+<details><summary><span>I already have a website.</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><div><p>It stays up while the new one is built. At launch your address points to the new site, and then you can cancel the old plan. If your domain was bought through the old builder, we sort that out with you first, so you keep it.</p></div></div></details>
 <details><summary><span>Is it a template?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><div><p>No. We start from our own designs and build each one around your services, photos and words. No page builder.</p></div></div></details>
 <details><summary><span>Do you only work with Charleston businesses?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><div><p>No. We are based in Charleston, SC and work with businesses anywhere. Everything can be handled by email.</p></div></div></details>
 </div>
@@ -966,7 +1010,7 @@ html.fw .fword.in .ch{transform:none}
 <section class="qg" id="build" aria-labelledby="build-h"><div class="wrap">
 <div class="qg-h"><h2 id="build-h">While it is built</h2></div>
 <div class="qs">
-<details><summary><span>How long does it take?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><div><p>Most sites are ready within a week of getting your details. A site with booking, ordering or many pages can take a little longer, and the quote names the date before any work starts.</p></div></div></details>
+<details><summary><span>How long does it take?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><div><p>Plan on about a week once we have your details. A site with booking, ordering or many pages can take a little longer, and the quote names the date before any work starts.</p></div></div></details>
 <details><summary><span>Who writes the text?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><div><p>We draft it with you. You share the facts about your business, and the wording comes back for you to approve.</p></div></div></details>
 <details><summary><span>Can I see it before it goes live?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><div><p>Yes. You get a private preview link, and nothing goes live until you say so.</p></div></div></details>
 <details><summary><span>What if I want changes?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><div><p>Tell us on the preview. Two rounds of changes are included, and nothing goes live until you approve it.</p></div></div></details>
@@ -976,9 +1020,11 @@ html.fw .fword.in .ch{transform:none}
 <section class="qg" id="cost" aria-labelledby="cost-h"><div class="wrap">
 <div class="qg-h"><h2 id="cost-h">Cost and ownership</h2></div>
 <div class="qs">
-<details><summary><span>How does pricing work?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><div><p>Founding price: sites from $800. That is the rate for our first 5 clients, for a full site. Booking, ordering or extra features are quoted from there. Each project gets one fixed price, agreed in writing before any work starts.</p></div></div></details>
+<details><summary><span>How does pricing work?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><div><p>Founding price: sites from $800. That is the rate for our first 5 clients, and it covers up to 5 pages, with a request form or a link to the booking tool you already use. Online ordering, more pages and other extras are quoted from there. Each project gets one fixed price, agreed in writing before any work starts.</p></div></div></details>
+<details><summary><span>When do I pay?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><div><p>Half to start and half once you have seen it finished. The price and the dates are in writing first, and you owe nothing until you say go.</p></div></div></details>
 <details><summary><span>Who owns the site?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><div><p>You do. Once it is paid in full, the site belongs to you.</p></div></div></details>
-<details><summary><span>Who pays for hosting and the domain?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><div><p>Hosting and the domain are your own, in your name, and usually cost little. Exact figures are given in the quote. A care plan with us is optional.</p></div></div></details>
+<details><summary><span>What if you are not around in a year?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><div><p>Your site keeps running. The domain and hosting are in your own name, and you get the logins and files at launch, so you or anyone you choose can take it from there.</p></div></div></details>
+<details><summary><span>Who pays for hosting and the domain?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><div><p>Your web address, about $12 a year for a .com, in your own name. Hosting for a site this size is usually free, and the quote says so either way. A care plan with us is optional.</p></div></div></details>
 <details><summary><span>Can the site change later?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><div><p>Yes. The site is built so updates are simple. After launch, fixes to the site are free for 30 days. An optional care plan covers hosting, backups and small changes each month. Care and Growth are month to month. The site is yours with or without it. <a class="lk" href="services.html#plans">See the care plans</a>.</p></div></div></details>
 </div>
 </div></section>
@@ -990,7 +1036,7 @@ html.fw .fword.in .ch{transform:none}
 <footer class="dark"><div class="wrap">
 <div class="fgrid">
 <p class="fsay">Based in Charleston, SC. Working with businesses anywhere.</p>
-<div class="fcols"><ul class="fnav" id="fnav"><li><a href="index.html">Home</a></li><li><a href="work.html">Work</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="story.html">Story</a></li><li><a href="services.html">Services</a></li><li><a href="questions.html" aria-current="page">Questions</a></li><li><a href="quote.html">Get a quote</a></li></ul><ul class="ffor" style="gap:0 20px"><li><a href="websites-for-food-trucks.html">Food trucks</a></li><li><a href="websites-for-fishing-charters.html">Charters and tours</a></li><li><a href="websites-for-contractors.html">Contractors</a></li></ul>
+<div class="fcols"><ul class="fnav" id="fnav"><li><a href="index.html">Home</a></li><li><a href="work.html">Work</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="story.html">Story</a></li><li><a href="services.html">Services</a></li><li><a href="questions.html" aria-current="page">Questions</a></li><li><a href="guides/">Guides</a></li><li><a href="quote.html">Get a quote</a></li></ul><ul class="ffor" style="gap:0 20px"><li><a href="websites-for-food-trucks.html">Food trucks</a></li><li><a href="websites-for-fishing-charters.html">Charters and tours</a></li><li><a href="websites-for-contractors.html">Contractors</a></li></ul>
 <ul><li><a href="mailto:alex@siteseenstudio.com">alex@siteseenstudio.com</a></li><li><a href="https://www.instagram.com/siteseenstudio/" rel="noopener">Instagram</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li><li><span>&copy;&nbsp;<span id="yr">2026</span>&nbsp;Site Seen Studio</span></li></ul></div>
 </div>
 </div><span class="fword" aria-hidden="true">SITE SEEN</span></footer>

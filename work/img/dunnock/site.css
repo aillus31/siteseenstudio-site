@@ -41,6 +41,7 @@ section{padding:88px 0}
 .hero.day-end{height:330vh}
 .hero{--hb:color-mix(in srgb,var(--bg),var(--night) calc(var(--n,0)*100%));height:390vh;padding:0;background:var(--hb);position:relative}
 .hero.is-night{--hero-ink:#f6efe2}
+.hero.is-night .eyebrow{color:var(--hero-ink);opacity:.85}
 .hero .pin{position:sticky;top:0;height:100vh;height:100svh;display:grid;grid-template-rows:auto 1fr auto;padding:84px 20px 88px;overflow:hidden;color:color-mix(in srgb,var(--ink),#f6efe2 calc(var(--n,0)*100%))}
 .hero-copy .sub{font-size:17px;max-width:520px;margin:12px 0 0;opacity:.8}
 .hero-copy .cta{display:none;gap:12px;margin-top:24px;flex-wrap:wrap}

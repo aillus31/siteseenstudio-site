@@ -952,6 +952,48 @@ html.fw .fword.in .ch{transform:none}
   .phead.long .lede{font-size:clamp(22px,2.25vw,33px);line-height:1.3;letter-spacing:-.015em;font-weight:500;color:var(--deep);max-width:15em;text-wrap:balance}
 }
 @media (min-width:900px){.cta .wrap{align-items:start}.cta h2{margin-top:-.06em}}
+
+/* ---- easier to reach: reply by email, text or Instagram ---- */
+.igg{width:20px;height:20px;flex:none;display:block}
+.pill.igm{gap:10px}
+.reply{border:0;grid-column:1/-1;min-width:0}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:16px;background:#e9dfcd}
+.seg label{position:relative;display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;font-weight:600;font-size:16px;letter-spacing:-.005em;cursor:pointer;color:var(--soft);transition:background-color .2s var(--leave),color .2s var(--leave)}
+.seg input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.seg label:has(input:checked){background:#fffdf8;color:var(--deep);box-shadow:0 1px 2px rgba(42,29,21,.18),0 0 0 1px rgba(42,29,21,.08)}
+.seg label:has(input:focus-visible){outline:2px solid var(--deep);outline-offset:2px}
+.reply .rin{margin-top:10px}
+.reply .rin[hidden]{display:none}
+input[type=tel]{font:inherit;font-size:17px;color:var(--deep);background:#fffdf8;border:1.5px solid var(--line-strong);border-radius:14px;min-height:54px;padding:12px 16px;width:100%;box-shadow:0 0 0 3px rgba(169,205,234,0);transition:border-color .2s var(--leave),box-shadow .2s var(--leave);-webkit-appearance:none;appearance:none}
+.picks{display:flex;flex-wrap:wrap;gap:8px}
+.picks label{position:relative;display:inline-flex;align-items:center;min-height:46px;padding:0 16px;border-radius:999px;background:#fffdf8;box-shadow:inset 0 0 0 1.5px var(--line-strong);font-weight:600;font-size:15px;cursor:pointer;transition:background-color .2s var(--leave),box-shadow .2s var(--leave)}
+.picks input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.picks label:has(input:checked){background:var(--blue-tint);box-shadow:inset 0 0 0 2px var(--deep)}
+.picks label:has(input:focus-visible){outline:2px solid var(--deep);outline-offset:2px}
+.what-o{margin-top:10px}
+.what-o[hidden]{display:none}
+.alt.talk{display:block}
+.alt.talk>b{display:block;color:var(--deep);font-weight:600;font-size:17px;line-height:1.35}
+.alt.talk>p{margin-top:4px;font-size:15px;line-height:1.45;color:var(--soft)}
+.alt.talk .rowx{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:16px}
+@media (max-width:640px){.alt.talk .igm{width:100%}.seg label{font-size:15px}}
+/* ---- who you are talking to ---- */
+.hey{position:relative;z-index:2}
+.hey{background:var(--cream);padding:clamp(20px,2.6vw,44px) 0 0}
+.hey-in{display:flex;align-items:center;gap:18px 22px;padding:16px 18px 16px 16px;border-radius:24px;background:var(--paper);box-shadow:0 0 0 1px rgba(42,29,21,.07),0 26px 50px -36px rgba(42,29,21,.5)}
+.hey img{flex:none;width:76px;height:76px;border-radius:18px;object-fit:cover;object-position:50% 20%;background:var(--sand)}
+.hey p{font-size:17px;line-height:1.42;color:var(--soft);text-wrap:pretty}
+.hey p b{display:block;font-weight:600;color:var(--deep);letter-spacing:-.01em}
+.hey .igm{margin-left:auto;flex:none}
+@media (max-width:760px){
+  .hey{padding-top:14px}
+  .hey-in{flex-wrap:wrap;gap:14px;padding:14px;margin:0 -6px;border-radius:22px}
+  .hey img{width:64px;height:64px;border-radius:16px}
+  .hey p{flex:1 1 200px;min-width:0;font-size:15.5px;line-height:1.4}
+  .hey .igm{margin:0;width:100%;min-height:48px}
+}
+.mfor{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:10px;font-size:16px;font-weight:600}
+.mfor a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px;text-decoration-color:var(--line-strong)}
 </style>
 <style id="vt">
 @view-transition{navigation:auto}
@@ -977,6 +1019,7 @@ html.fw .fword.in .ch{transform:none}
 </div>
 <div class="mnav" id="mnav" hidden>
 <nav aria-label="Menu"><a href="index.html">Home</a><a href="work.html">Work</a><a href="how-it-works.html">How it works</a><a href="story.html" aria-current="page">Story</a><a href="services.html">Services</a><a href="questions.html">Questions</a></nav>
+<p class="mfor"><a href="websites-for-food-trucks.html">Food trucks</a><a href="websites-for-fishing-charters.html">Charters</a><a href="websites-for-contractors.html">Contractors</a></p>
 <a class="pill dark go" href="quote.html">Get a quote <i><svg viewBox="0 0 14 14" fill="none" stroke="#2a1d15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></i></a>
 <a class="mmail" href="mailto:alex@siteseenstudio.com">alex@siteseenstudio.com</a>
 </div>
@@ -1000,7 +1043,7 @@ html.fw .fword.in .ch{transform:none}
 <p>I&rsquo;m a freshman in the Honors College at the College of Charleston, studying entrepreneurship. I&rsquo;ve caddied at a golf club since 2024, and I&rsquo;m a certified personal trainer. Caddying and training both come down to reading people, and both taught me how fast people make up their minds.</p>
 <p class="shake">A website is a business&rsquo;s first <b>handshake</b>.</p>
 </div>
-<p>The domain, hosting and files are set up in your name, so the site is yours. I build for businesses anywhere.</p>
+<p>The domain, hosting and files are set up in your name, so the site is yours, and it keeps running with or without me. I build for businesses anywhere.</p>
 <div class="sign"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" aria-hidden="true"><rect width="512" height="512" fill="#4a3426"/><path d="M164.0,108.0 L108.0,108.0 L108.0,164.0" fill="none" stroke="#a9cdea" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/><path d="M348.0,108.0 L404.0,108.0 L404.0,164.0" fill="none" stroke="#a9cdea" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/><path d="M164.0,404.0 L108.0,404.0 L108.0,348.0" fill="none" stroke="#a9cdea" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/><path d="M348.0,404.0 L404.0,404.0 L404.0,348.0" fill="none" stroke="#a9cdea" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/><path d="M256.6 338.8Q240.4 338.8 227.9 334.8Q215.4 330.8 207.3 323.0Q199.1 315.2 195.7 303.8Q192.3 292.3 194.3 277.6L231.7 274.2Q231.4 284.7 234.1 292.5Q236.7 300.3 242.5 304.4Q248.4 308.6 257.5 308.6Q266.3 308.6 271.8 304.9Q277.4 301.2 277.4 293.4Q277.4 286.9 274.0 282.7Q270.7 278.5 263.8 275.3Q257.0 272.1 246.4 268.7Q235.4 265.2 225.8 261.4Q216.2 257.7 208.9 252.4Q201.7 247.1 197.7 239.5Q193.7 231.8 193.7 220.7Q193.7 205.8 201.1 195.2Q208.5 184.6 222.1 178.9Q235.6 173.1 254.1 173.1Q271.4 173.1 285.4 178.9Q299.4 184.7 307.0 197.4Q314.6 210.0 312.4 230.7L275.8 234.9Q276.8 225.6 274.2 218.6Q271.6 211.7 266.2 207.9Q260.7 204.1 252.7 204.1Q243.8 204.1 238.9 208.2Q233.9 212.3 233.9 218.7Q233.9 224.4 237.5 228.3Q241.1 232.2 247.9 234.9Q254.8 237.7 264.4 240.7Q273.4 243.5 282.9 247.3Q292.4 251.1 300.4 256.9Q308.5 262.6 313.4 271.3Q318.3 280.0 318.3 292.6Q318.3 306.3 311.4 316.7Q304.4 327.2 290.8 333.0Q277.1 338.8 256.6 338.8Z" fill="#efe6d6"/></svg><div><b>Alex</b><span>Alexander Illus, founder of Site Seen Studio</span><a class="lk" href="mailto:alex@siteseenstudio.com">alex@siteseenstudio.com</a></div></div>
 </div>
 </div></section>
@@ -1012,7 +1055,7 @@ html.fw .fword.in .ch{transform:none}
 <footer class="dark"><div class="wrap">
 <div class="fgrid">
 <p class="fsay">Based in Charleston, SC. Working with businesses anywhere.</p>
-<div class="fcols"><ul class="fnav" id="fnav"><li><a href="index.html">Home</a></li><li><a href="work.html">Work</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="story.html" aria-current="page">Story</a></li><li><a href="services.html">Services</a></li><li><a href="questions.html">Questions</a></li><li><a href="quote.html">Get a quote</a></li></ul><ul class="ffor" style="gap:0 20px"><li><a href="websites-for-food-trucks.html">Food trucks</a></li><li><a href="websites-for-fishing-charters.html">Charters and tours</a></li><li><a href="websites-for-contractors.html">Contractors</a></li></ul>
+<div class="fcols"><ul class="fnav" id="fnav"><li><a href="index.html">Home</a></li><li><a href="work.html">Work</a></li><li><a href="how-it-works.html">How it works</a></li><li><a href="story.html" aria-current="page">Story</a></li><li><a href="services.html">Services</a></li><li><a href="questions.html">Questions</a></li><li><a href="guides/">Guides</a></li><li><a href="quote.html">Get a quote</a></li></ul><ul class="ffor" style="gap:0 20px"><li><a href="websites-for-food-trucks.html">Food trucks</a></li><li><a href="websites-for-fishing-charters.html">Charters and tours</a></li><li><a href="websites-for-contractors.html">Contractors</a></li></ul>
 <ul><li><a href="mailto:alex@siteseenstudio.com">alex@siteseenstudio.com</a></li><li><a href="https://www.instagram.com/siteseenstudio/" rel="noopener">Instagram</a></li><li><a href="privacy.html">Privacy</a></li><li><a href="terms.html">Terms</a></li><li><span>&copy;&nbsp;<span id="yr">2026</span>&nbsp;Site Seen Studio</span></li></ul></div>
 </div>
 </div><span class="fword" aria-hidden="true">SITE SEEN</span></footer>

@@ -7,10 +7,6 @@
  function open(o,quiet){clearTimeout(t);if(o)sc.hidden=false;else t=setTimeout(function(){sc.hidden=true},300);sc.offsetWidth;sh.classList.toggle('on',o);sc.classList.toggle('on',o);sh.inert=!o;mainEl.inert=o;mb.setAttribute('aria-expanded',o);d.documentElement.style.overflow=o?'hidden':'';if(o)sh.querySelector('a').focus({preventScroll:true});else if(!quiet)mb.focus({preventScroll:true})}
  mb.onclick=function(){open(true)};$('.close').onclick=sc.onclick=function(){open(false)};addEventListener('keydown',function(e){if(e.key==='Escape'&&sh.classList.contains('on'))open(false)});
  sh.querySelectorAll('nav a').forEach(function(a){a.addEventListener('click',function(){open(false,true)})});
- /* thumb bar: only when no main button is already on screen */
- var dk=$('.dock'),seen=new Set(),past=false;function dock(){dk.classList.toggle('on',past&&!seen.size)}
- var io=new IntersectionObserver(function(es){es.forEach(function(e){seen[e.isIntersecting?'add':'delete'](e.target)});dock()},{threshold:.5});d.querySelectorAll('main .btn:not(.line),.foot,.frame,.tw-stage').forEach(function(x){io.observe(x)});
- new IntersectionObserver(function(e){past=!e[0].isIntersecting&&e[0].boundingClientRect.top<0;dock()}).observe($('.hero'));
  /* the build */
  var sec=$('.build'),fr=$('.frame'),w=$('.world');
  if(calm||!window.gsap||!window.ScrollTrigger){sec.classList.add('still');return}

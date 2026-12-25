@@ -17,12 +17,11 @@
 <meta name="twitter:card" content="summary_large_image">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preload" href="assets/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=pf26">
+<link rel="stylesheet" href="assets/site.css">
 <link rel="preload" href="img/hero/cloud.webp" as="image" type="image/webp">
-</head>
+<link rel="stylesheet" href="assets/up.css"></head>
 <body class="p-flavors">
 <a class="skip" href="#main">Skip to content</a>
-<p class="ss-tag">Mockup by Site Seen Studio</p>
 <header class="hdr" id="top">
   <button class="burger" type="button" aria-label="Open menu" aria-haspopup="dialog"><i></i><i></i></button>
   <nav class="hdr__nav" aria-label="Main"><a href="events.html">Events</a><a href="flavors.html" aria-current="page">Flavors</a><a href="shop.html">Shop</a><a href="contact.html">Contact</a></nav>
@@ -31,7 +30,7 @@
     <a class="hdr__shop" href="shop.html">Shop</a>
     <a class="ico ico--q" href="shop.html#search" aria-label="Search the shop"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
     <button class="ico js-cart" type="button" aria-label="Cart, 0 items"><span class="js-count">0</span></button>
-    <button class="btn hdr__b" type="button" data-ck-open="">Book Your Event</button>
+    <button class="btn hdr__b" type="button" data-ck-open=""><span class="bk">Book<i> Your Event</i></span></button>
   </div>
 </header>
 <dialog class="menu" id="menu" aria-label="Menu">
@@ -81,10 +80,9 @@
       <p class="ok" role="status" hidden>Thanks! (Preview: nothing was sent.)</p>
     </form>
   </div>
-  <div class="ftr__b"><img src="img/logo-white.png" alt="Pure Fluff Co., Creatively Clean Cotton Candy" width="110" height="110" loading="lazy"><span>Charleston, SC<br>© <span data-year>2026</span> Pure Fluff Co.</span></div>
+  <div class="ftr__b"><img src="img/logo-white.png" alt="Pure Fluff Co., Creatively Clean Cotton Candy" width="110" height="110" loading="lazy"><span>Charleston, SC<br>© <span class="yr">2026</span> Pure Fluff Co.<br>Website preview by Site Seen Studio</span></div>
   <p class="ftr__c2">Lemon and watermelon photos: Mockup Graphics. Blueberries: Melissa Belanger. Strawberry: Allec Gomes. All on Unsplash.</p>
 </footer>
-<div class="mbar"><p>Hosted packages <b>start at $250.</b></p><button class="btn btn--pink" type="button" data-ck-open="">Book Your Event</button></div>
 <dialog class="sheet" id="ck-sheet" aria-labelledby="ck-h">
   <div class="sheet__in">
     <div class="sheet__top"><button class="sheet__back round" type="button" aria-label="Back">‹</button><span class="sheet__n"></span><button class="sheet__x round" type="button" aria-label="Close">×</button></div>
@@ -98,10 +96,7 @@
   <ul class="cart__l"></ul>
   <div class="cart__f"><p><span>Subtotal</span><b class="cart__s"></b></p><button class="btn btn--wide cart__go" type="button">Proceed to Checkout</button><p class="cart__demo" role="status" hidden>Preview: on the live site this opens your Shopify checkout.</p></div></div>
 </dialog>
-<script src="assets/cloud.js?v=pf25"></script>
-<script src="assets/site.js?v=pf26"></script>
-<!-- Site Seen next step -->
-<script src="/preview/next-step.js" defer data-site="purefluffco.com" data-keep="Your Shopify store stays, with the same products and checkout."></script>
-<!-- /Site Seen next step -->
-<script>document.querySelectorAll("[data-year]").forEach(function(e){e.textContent=new Date().getFullYear()})</script></body>
+<script src="assets/cloud.js"></script>
+<script src="assets/site.js"></script>
+<script>document.querySelectorAll(".yr").forEach(function(e){e.textContent=Math.max(2026,new Date().getFullYear())})</script><script src="/preview/next-step.js" defer data-site="purefluffco.com" data-keep="Your Shopify store stays, with the same products and checkout."></script></body>
 </html>

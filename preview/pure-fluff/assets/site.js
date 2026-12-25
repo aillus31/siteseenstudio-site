@@ -292,7 +292,7 @@ if(stage&&FL.length)(function(){
 
 /* ---------- header, menu, booking bar ---------- */
 var hdr=$('.hdr'),bar=$('.mbar'),burger=$('.burger'),menu=$('#menu'),tick=false;
-function scrolled(){tick=false;
+function scrolled(){tick=false;var hv=$('.h2o');if(hv&&hdr){var on=hv.getBoundingClientRect().bottom>170;hdr.classList.toggle('solid',!on);hdr.classList.toggle('light',on);return}
   if(hdr){var e=stage?stage.getBoundingClientRect().bottom<(parseFloat(getComputedStyle(root).getPropertyValue('--h'))||60)+4:scrollY>20;if(stage&&(stage.classList.contains('is-live')||stage.classList.contains('is-top')))e=true;hdr.classList.toggle('solid',e);if(stage){hdr.classList.toggle('light',!e&&stage.classList.contains('is-dark'));var up=!e&&stage.getBoundingClientRect().bottom<innerHeight-2,c=window.pfStage?pfStage.state().cur:-1;hdr.style.background=up?(c>=0?FL[c].b:'#F288AC'):''}} /* once the stage lets go, the header takes the flavor's color so nothing shows through it */
   if(bar){var h=$$('[data-hide-bar]').some(function(s){var r=s.getBoundingClientRect();return r.top<innerHeight-50&&r.bottom>70});bar.classList.toggle('on',!h)}}
 addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(scrolled)}},{passive:true});addEventListener('resize',scrolled);
@@ -334,7 +334,7 @@ d.addEventListener('click',function(e){if(e.target.closest('.js-cart')){e.preven
   var a=e.target.closest('[data-add]');if(a){e.preventDefault();add(a)}
   var p=e.target.closest('[data-view]');if(p&&pv){e.preventDefault();view(p.getAttribute('data-view'))}});
 function view(id){var p=d.getElementById(id);if(!p||!pv)return;var b=$('[data-add]',p),k=p.getAttribute('data-cat');
-  $('.pv__b',pv).innerHTML='<div class="pv__i" style="'+(p.getAttribute('style')||'')+'">'+$('.prod__i',p).innerHTML+'</div><div class="pv__t"><h2 id="pv-h">'+$('h3',p).textContent+'</h2><p class="pv__p">'+money(+b.getAttribute('data-price'))+'</p>'+(k==='tub'?'<p>All of our fluff is hand spun with love &amp; packed fresh.</p>':'')+b.outerHTML.replace('prod__a','btn btn--wide').replace(/>[^<]*<\/button>/,'>Add to cart</button>')+'</div>';
+  $('.pv__b',pv).innerHTML='<div class="pv__i" style="'+(p.getAttribute('style')||'')+'">'+$('.prod__i',p).innerHTML+'</div><div class="pv__t"><h2 id="pv-h">'+$('h3',p).textContent+'</h2><p class="pv__p">'+money(+b.getAttribute('data-price'))+'</p>'+(k==='tub'?'<p>All of our fluff is hand spun with love &amp; packed fresh. Toned with plant based dyes or food coloring denoted with (*).</p>':'')+b.outerHTML.replace('prod__a','btn btn--wide').replace(/>[^<]*<\/button>/,'>Add to cart</button>')+'</div>';
   openD(pv)}
 if(pv){pv.addEventListener('close',function(){if(!$('dialog[open]'))root.classList.remove('lock')});pv.addEventListener('click',function(e){if(e.target===pv||e.target.closest('.menu__x'))pv.close()});
   var fromHash=function(){var h=location.hash.slice(1);var x=h&&d.getElementById(h);if(x&&x.classList.contains('prod'))view(h);if(h==='search')find()};

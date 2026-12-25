@@ -1,0 +1,68 @@
+/* Dec 24 upgrade: the opening plays inside one screen, the four trips are a swipe with the sun crossing the sky */
+h1 em,h2 em{font-style:normal;color:#5b7446}.crew h2 em,.meet h2 em{color:var(--sun)}.book h2 em{color:#8a4a12}
+.voy{height:100vh;height:100svh;min-height:600px}.voy .pin{position:relative;min-height:600px;--N:min(calc(100vw - 52px),calc((100svh - 400px)*.9317))}
+.hp{display:block;margin-top:4px;font-weight:800}
+.hcall{background:var(--gold);color:var(--deep);border-radius:99px;min-height:42px;justify-content:center;padding:0 16px;margin-right:-2px;white-space:nowrap}
+.btn{border-radius:99px;box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 12px 24px -16px rgba(18,53,49,.8)}.btn--line{box-shadow:inset 0 0 0 1.5px var(--ink)}
+@media(max-width:899px){.voy .copy .btns{display:flex;gap:10px;justify-content:center;margin-top:18px}.voy .copy .btn{min-height:54px;padding:0 22px;font-size:16px;white-space:nowrap}.voy .copy h1{font-size:clamp(33px,9.4vw,42px)}.voy .copy p{font-size:16px;margin-top:10px}.hdr{padding-inline:8px 14px}}
+@media(max-width:374px){.brand{font-size:17px}.voy .copy .btn{padding:0 16px;font-size:15px}}
+/* carousel */
+.car{position:relative}.car-t{display:flex;gap:var(--gap,16px);overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding-inline:calc((100vw - var(--cw))/2);overscroll-behavior-x:contain}.car-t::-webkit-scrollbar{display:none}.car-t>*{flex:0 0 var(--cw);scroll-snap-align:center}
+.dots{display:flex;justify-content:center}.dots button{width:32px;height:44px;display:grid;place-items:center;border:0;background:none;padding:0}.dots button::before{content:"";width:8px;height:8px;border-radius:9px;background:currentColor;opacity:.32;transition:width .35s var(--ease),opacity .3s}.dots button[aria-current=true]::before{width:24px;opacity:1}
+/* one day on the water */
+.day{position:relative;overflow:hidden;padding:46px 0 26px;text-align:center;--HZ:420px;--cw:min(72vw,calc((100svh - 400px)*.9317),320px)}
+.day .skyc{transition:opacity .8s}.day[data-i="1"] .skyc--1,.day[data-i="2"] .skyc--2,.day[data-i="3"] .skyc--3,.day[data-i="4"] .skyc--4{opacity:1}
+.day[data-i="1"]{--s:#F7C23E;--g:#FFF0BC}.day[data-i="2"]{--s:#F2B62F;--g:#FFF3C0}.day[data-i="3"]{--s:#EE8527;--g:#FFE09A}.day[data-i="4"]{--s:#DF4A25;--g:#FFC46E}
+.day h2{position:relative;z-index:3;font-size:clamp(35px,9.6vw,46px);padding:0 var(--pad)}.day .car{margin-top:82px;z-index:3}
+.day li{position:relative}.day li a{display:block;overflow:hidden;border-radius:50% 50% 0 0/46.58% 46.58% 0 0;aspect-ratio:791/849;transform:scale(.9);transform-origin:50% 100%;transition:transform .6s var(--ease);background:#7FAE9B}.day li.now a{transform:none}.day li img{width:100%;height:100%;object-fit:cover}.day li small{position:absolute;left:10px;bottom:8px;font-size:12px;font-weight:600;color:#fff;text-shadow:0 0 6px rgba(0,20,24,.9)}
+.day__c{display:grid;padding:20px var(--pad) 0}.day__c article{grid-area:1/1;opacity:0;visibility:hidden;transform:translateY(16px);transition:opacity .25s,transform .5s var(--ease),visibility 0s .25s}.day__c .on{opacity:1;visibility:visible;transform:none;transition:opacity .45s .1s,transform .6s var(--ease) .06s}
+.day h3{font-size:clamp(32px,9vw,42px)}.day p{margin:10px auto 0;font-weight:600;font-size:16px;line-height:1.4;max-width:21em;text-wrap:balance}.day .btns{display:flex;gap:10px;justify-content:center;margin-top:18px}.day .btn{min-height:52px;padding:0 22px;font-size:16px;white-space:nowrap}
+.day .sun{will-change:transform}
+/* crew: one screen */
+.crew{padding:56px var(--pad) 54px}.crew__a--h{width:min(74%,290px)}.crew h2{margin-top:26px;font-size:clamp(38px,10.4vw,50px)}.crew__l{margin-top:18px}.crew__l li{padding:13px 0}.crew__l h3{font-size:22px}.crew__l p{font-size:16px;margin-top:3px;line-height:1.42}.crew .txt{margin-top:4px}
+/* her own photos and the guest quote */
+.salt{position:relative;padding:62px 0 60px;text-align:center;overflow:hidden}.salt h2{position:relative;z-index:2;padding:0 var(--pad);font-size:clamp(38px,10.6vw,52px)}.salt .car{z-index:2;margin-top:24px;--cw:min(70vw,300px);--gap:12px}.salt li{border-radius:26px;overflow:hidden;aspect-ratio:4/4.7;transform:scale(.95);transition:transform .5s var(--ease)}.salt li.now{transform:none}.salt li img{width:100%;height:100%;object-fit:cover}
+.salt figure{position:relative;z-index:2;padding:18px var(--pad) 0}.salt blockquote{font:400 clamp(22px,6.1vw,28px)/1.22 "Young Serif",Georgia,serif;letter-spacing:-.012em;text-wrap:balance}.salt figcaption{margin-top:12px;font-weight:600;font-size:15px}
+.meet__i img{aspect-ratio:390/400}.meet__t{padding-bottom:54px}.meet__t li{padding:12px 0}
+.book{padding:64px var(--pad) 58px}.book h2{font-size:clamp(42px,12vw,60px)}
+.foot{padding-bottom:34px}.foot__logo b{font-size:clamp(40px,11.6vw,60px)}.foot__g{margin-top:36px;gap:24px 18px}
+@media(min-width:900px){.voy .pin{--N:min(46vw,calc((100svh - 236px)*.9317))}.hcall{display:none}.hp{display:none}.lg{display:inline}
+ .day{--cw:min(30vw,440px);padding:120px 0 60px}.day h2{font-size:clamp(56px,5.4vw,96px)}.day .car{margin-top:150px}.day .car-t{--gap:34px}.day h3{font-size:clamp(46px,4.4vw,76px)}.day p{font-size:20px}.day .btn{min-height:60px;padding:0 32px;font-size:18px}.day__c{padding-top:34px}
+ .crew{padding-block:110px 0}.crew__a--h{width:100%}.crew h2{font-size:clamp(56px,5vw,92px);margin-top:0}.crew__l h3{font-size:30px}.crew__l p{font-size:18px}
+ .salt{padding:120px 0}.salt h2{font-size:clamp(56px,5.7vw,104px)}.salt .car{--cw:360px;--gap:20px;margin-top:50px}.salt blockquote{font-size:clamp(32px,2.9vw,50px);max-width:22em;margin:auto}.salt figure{padding-top:34px}.book h2{font-size:clamp(84px,8.4vw,150px)}.foot__logo b{font-size:clamp(80px,8vw,140px)}}
+@media(prefers-reduced-motion:reduce){.day *,.salt *{transition:none!important}}
+@media(max-width:899px){.hdr{grid-template-columns:auto 1fr auto;gap:4px}.brand{font-size:clamp(16.5px,4.75vw,19.5px);text-align:center;padding-inline:0}.mbtn{min-width:52px;padding-right:0}.hcall{padding:0 15px;font-size:15px}}
+h1 em,h2 em{color:#41592f}.qa h2 em,.det h2 em{color:#41592f}.more h2 em{color:var(--sun)}.book h2 em{color:#8a4a12}.foot{padding-top:48px}.foot__g{margin-top:28px}.foot__f{margin-top:26px}.foot__logo img{width:120px}
+
+.day .sun{width:48px;height:48px;margin:-24px 0 0 -24px}
+.archb span{width:auto!important;display:inline-flex!important;align-items:center;gap:8px;padding:0 14px 0 16px;border-radius:99px!important}.archb b{font:600 14px/1 Manrope,system-ui,sans-serif;white-space:nowrap}
+.foot__f span{opacity:.75}
+@media(max-width:899px){.th .copy .btns{display:flex;gap:10px;justify-content:center;margin-top:18px}.th .copy .btn{min-height:54px;padding:0 20px;font-size:16px;white-space:nowrap}.th{padding-bottom:34px;--N:min(calc(100vw - 52px),calc((100svh - 430px)*.9317))}.th .copy h1{font-size:clamp(30px,8.5vw,40px)!important}.th .copy h1 em{display:block}.th .copy p{font-size:16px!important;margin-top:10px}.qa h2,.det h2,.more h2,.fish h2{text-align:center}.more h2{margin-inline:auto}.qa{padding-top:58px}.det{padding-top:56px}}
+@media(max-width:374px){.th .copy .btn{padding:0 14px;font-size:15px}}
+@media(min-width:900px){.day .sun{width:92px;height:92px;margin:-46px 0 0 -46px}}
+.day h2 em{transition:color .8s}.day[data-i="4"] h2 em,.th[data-hero=sunset] h1 em{color:#7a2509}
+@media(max-width:899px){.th .copy .btn{padding:0 16px;font-size:15.5px}}
+
+/* second pass: a bigger arch on a real iPhone screen, less air over the trips, buttons that stay put */
+@media(max-width:899px){.voy .pin{--N:min(calc(100vw - 52px),calc((100svh - 342px)*.9317))}.archb span{padding:0!important;width:46px!important;height:46px;justify-content:center}
+.day{padding-top:36px}.day .car{margin-top:54px}.day .sun{width:40px;height:40px;margin:-20px 0 0 -20px}}
+.day__c article{display:flex;flex-direction:column}.day__c .btns{margin-top:auto!important;padding-top:18px}
+.meet__i img{filter:brightness(1.1) saturate(1.22) contrast(1.03)}
+.foot__f .cr{display:block;margin-top:4px}
+@media(max-width:899px){.th .copy h1{font-size:clamp(27px,7.8vw,38px)!important}}
+
+/* the net button says what it does */
+@media(max-width:899px){.archb span{width:auto!important;padding:0 15px 0 12px!important;gap:7px!important}.archb b{font-size:14px}}
+
+@media(min-width:900px){.th .copy h1{font-size:clamp(40px,4.3vw,84px)}}
+
+@media(min-width:900px) and (max-width:1180px){.th .copy h1{font-size:36px}.th .copy .btns{flex-wrap:wrap}.th .copy .btn{white-space:nowrap;padding:0 20px}}
+
+/* the day they picked: its sunset and tide */
+.dayc{position:relative;overflow:hidden;border-radius:18px;min-height:112px;margin:0 0 16px;background:linear-gradient(#f3c55f,#ee9a52 58%,#e47e4c);color:var(--deep);isolation:isolate}
+.dayc[hidden]{display:none}.dayc svg{position:absolute;left:0;right:0;bottom:0;width:100%;height:76px;z-index:1}.dayc .wv{fill:var(--deep)}
+.dayc i{position:absolute;right:26px;top:10px;width:58px;height:58px;border-radius:50%;background:#fff3cf;box-shadow:0 0 34px 10px rgba(255,240,190,.75)}
+.dayc.go i{animation:setsun 2.2s cubic-bezier(.3,.6,.3,1) both}@keyframes setsun{from{transform:translateY(-54px)}to{transform:translateY(16px)}}
+.dayc p{position:absolute;z-index:2;left:16px;right:16px;bottom:9px;margin:0;color:var(--cream)}.dayc b{position:absolute;left:0;bottom:44px;color:var(--deep);font-size:22px;line-height:1}.dayc span{display:block;font-size:14px;line-height:1.35;font-weight:600}
+@media(prefers-reduced-motion:reduce){.dayc.go i{animation:none;transform:translateY(16px)}}
+.dayc{min-height:118px}.dayc svg{height:112px}.dayc span{font-size:13.5px}.dayc p{bottom:10px}.dayc b{bottom:41px}

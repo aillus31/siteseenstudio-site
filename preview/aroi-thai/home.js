@@ -1,0 +1,16 @@
+(()=>{const {$,$$,calm}=Kit,A=window.AR,pan=$('.pan'),cam=$('.cam'),sp=$$('.sp'),card=$('.dish'),cl=$('.cl'),ci=$('img',cl),back=$('.back');back.onclick=()=>{cl.classList.remove('on');back.hidden=true;show(0,0);tx=ty=.5;tz=1;go();pan.focus({preventScroll:true,focusVisible:false})};
+/* a camera over one big photo: drag to look around, tap a dish and it comes to the middle */
+let x=.5,y=.5,z=1,tx=.5,ty=.5,tz=1,cur=-1,raf=0,seen=0;
+const size=()=>{const w=pan.clientWidth,h=pan.clientHeight,b=Math.max(w/1498,h/1199);return{w,h,iw:1498*b,ih:1199*b}};
+const lim=(v,view,img)=>{const m=view/2/img;return m>=.5?.5:Math.max(m,Math.min(1-m,v))};
+const draw=()=>{raf=0;const s=size(),k=calm?1:.11;x+=(tx-x)*k;y+=(ty-y)*k;z+=(tz-z)*k;const iw=s.iw*z,ih=s.ih*z,cx=lim(x,s.w,iw),cy=lim(y,s.h,ih);cam.style.width=s.iw+'px';cam.style.height=s.ih+'px';cam.style.transform=`translate(${s.w/2-cx*iw}px,${s.h/2-cy*ih}px) scale(${z})`;cam.style.setProperty('--z',1/z);if(Math.abs(tx-x)+Math.abs(ty-y)+Math.abs(tz-z)>.0008)go()};
+const go=()=>{if(!raf)raf=requestAnimationFrame(draw)};
+const show=(i,move)=>{cur=(i+A.length)%A.length;const d=A[cur];sp.forEach((b,k)=>b.setAttribute('aria-pressed',k===cur));cl.classList.toggle('on',!!(move&&d.c));if(d.c&&move){ci.src=`img/${d.c}.webp`;ci.alt=d.n}if(move){tx=d.x/100;ty=d.y/100;tz=innerWidth<760?1.75:1.5;back.hidden=false;go()}
+  card.innerHTML=`<p class="nm"><b>${d.n}</b><i>${d.p.replace('.00','').replace('+','<u>+</u>')}</i></p><p class="ds">${d.d}</p><div class="ct"><button type="button" aria-label="Previous dish"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button type="button" aria-label="Next dish"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button><a class="btn or" href="https://aroithaifoodtruck.com/menu" target="_blank" rel="noopener">Order online</a></div>`;
+  const b=$$('button',card);b[0].onclick=()=>{show(cur-1,1);$$('button',card)[0].focus({preventScroll:true})};b[1].onclick=()=>{show(cur+1,1);$$('button',card)[1].focus({preventScroll:true})}};
+sp.forEach((b,i)=>b.addEventListener('click',()=>{if(!mv)show(i,1)}));
+let sx=null,ox,mv=0,sy,oy;pan.addEventListener('pointerdown',e=>{if(e.target.closest('.cl,.back'))return;sx=e.clientX;sy=e.clientY;ox=tx;oy=ty;mv=0});
+addEventListener('pointermove',e=>{if(sx===null)return;const dx=e.clientX-sx;if(Math.abs(dx)>6&&!mv){mv=1;seen=1;ox=tx=x=lim(x,size().w,size().iw*z)}if(mv){tx=lim(ox-dx/(size().iw*z),size().w,size().iw*z);if(e.pointerType==='mouse')ty=lim(oy-(e.clientY-sy)/(size().ih*z),size().h,size().ih*z);go()}});
+const up=()=>{sx=null;setTimeout(()=>mv=0,30)};addEventListener('pointerup',up);addEventListener('pointercancel',up);pan.addEventListener('dragstart',e=>e.preventDefault());
+pan.addEventListener('keydown',e=>{if(e.key==='ArrowRight'){show(cur+1,1)}else if(e.key==='ArrowLeft'){show(cur-1,1)}else return;e.preventDefault()});
+addEventListener('resize',()=>{x=tx;y=ty;go()});x=tx=.5;y=ty=.5;show(0,0);draw()})();

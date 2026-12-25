@@ -17,11 +17,10 @@
 <meta name="twitter:card" content="summary_large_image">
 <script>document.documentElement.classList.add('js')</script>
 <link rel="preload" href="assets/fonts/montserrat.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="assets/site.css?v=pf26">
-</head>
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/up.css"></head>
 <body class="p-events">
 <a class="skip" href="#main">Skip to content</a>
-<p class="ss-tag">Mockup by Site Seen Studio</p>
 <header class="hdr" id="top">
   <button class="burger" type="button" aria-label="Open menu" aria-haspopup="dialog"><i></i><i></i></button>
   <nav class="hdr__nav" aria-label="Main"><a href="events.html" aria-current="page">Events</a><a href="flavors.html">Flavors</a><a href="shop.html">Shop</a><a href="contact.html">Contact</a></nav>
@@ -30,7 +29,7 @@
     <a class="hdr__shop" href="shop.html">Shop</a>
     <a class="ico ico--q" href="shop.html#search" aria-label="Search the shop"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg></a>
     <button class="ico js-cart" type="button" aria-label="Cart, 0 items"><span class="js-count">0</span></button>
-    <button class="btn hdr__b" type="button" data-ck-open="">Book Your Event</button>
+    <button class="btn hdr__b" type="button" data-ck-open=""><span class="bk">Book<i> Your Event</i></span></button>
   </div>
 </header>
 <dialog class="menu" id="menu" aria-label="Menu">
@@ -40,22 +39,22 @@
 </dialog>
 <main id="main">
 <div class="evh-w">
-<div class="evh__i"><img src="img/spin-b-900.webp" srcset="img/spin-b-900.webp 900w, img/spin-b-1700.webp 1700w" sizes="(min-width:900px) 100vw, 230vw" alt="Spinning a big white cloud of cotton candy at the machine" width="1700" height="1078" fetchpriority="high"></div>
+<div class="evh__i"><img src="img/umbrella-1224.webp" width="1224" height="689" alt="A Pure Fluff artist spinning under a red fringed umbrella, a big blue cone in front" fetchpriority="high"></div>
 <section class="evh sheet-up" id="check-date" data-hide-bar>
-  <h1><span>Instant Booking.</span> <span>Guaranteed Magic.</span></h1>
+  <h1><span>Instant Booking.</span> <span><em>Guaranteed Magic.</em></span></h1>
   <p class="evh__c">Hosted packages start at $250.</p>
   <p class="evh__p">Choose pay-per-cone concession service, or book a pre-paid hosted package for unlimited servings.</p>
   <div class="cal" id="ev-cal"></div><div class="ans" id="ev-ans" aria-live="polite"></div>
 </section>
 </div>
 <section class="custom" id="packages">
-  <div class="custom__t"><h2>Hosted packages start at $250.</h2><p>We customize everything to match your vision - flavors, colors, packaging, labels, even the cart setup to make the event uniquely yours.</p><button class="btn" type="button" data-ck-open="" data-pkg="Hosted package">Book Your Event</button></div>
+  <div class="custom__t"><h2>Make it <em>uniquely yours</em></h2><p>We customize everything to match your vision - flavors, colors, packaging, labels, even the cart setup to make the event uniquely yours.</p><button class="btn" type="button" data-ck-open="" data-pkg="Hosted package">Book Your Event</button></div>
   <ul><li><i class="puff" style="--i:4" aria-hidden="true"></i>Color Matching</li><li><i class="puff" style="--i:3" aria-hidden="true"></i>Custom Flavors</li><li><i class="puff" style="--i:5" aria-hidden="true"></i>Corporate Branding</li><li><i class="puff" style="--i:6" aria-hidden="true"></i>Fluff Toppings</li></ul>
 </section>
 <section class="book" data-hide-bar>
   <img class="book__i" src="img/toast-900.webp" srcset="img/toast-900.webp 900w, img/toast-1600.webp 1600w" sizes="(min-width:900px) 80vw, 100vw" alt="Guests holding glasses topped with little cotton candy clouds" width="1600" height="1067" loading="lazy">
   <div class="book__in" id="book">
-    <h2>Book Your Event</h2>
+    <h2>Book <em>Your Event</em></h2>
     <ol class="prog" aria-label="Steps"><li>Event</li><li>Package</li><li>You</li></ol>
     <p class="book__sum" hidden><b></b><button class="txt" type="button" data-go="0">Change</button></p>
     <form id="book-form" data-demo action="#" method="post">
@@ -101,10 +100,9 @@
       <p class="ok" role="status" hidden>Thanks! (Preview: nothing was sent.)</p>
     </form>
   </div>
-  <div class="ftr__b"><img src="img/logo-white.png" alt="Pure Fluff Co., Creatively Clean Cotton Candy" width="110" height="110" loading="lazy"><span>Charleston, SC<br>© <span data-year>2026</span> Pure Fluff Co.</span></div>
+  <div class="ftr__b"><img src="img/logo-white.png" alt="Pure Fluff Co., Creatively Clean Cotton Candy" width="110" height="110" loading="lazy"><span>Charleston, SC<br>© <span class="yr">2026</span> Pure Fluff Co.<br>Website preview by Site Seen Studio</span></div>
   <p class="ftr__c2">Lemon and watermelon photos: Mockup Graphics. Blueberries: Melissa Belanger. Strawberry: Allec Gomes. All on Unsplash.</p>
 </footer>
-<div class="mbar"><p>Hosted packages <b>start at $250.</b></p><button class="btn btn--pink" type="button" data-ck-open="">Book Your Event</button></div>
 <dialog class="sheet" id="ck-sheet" aria-labelledby="ck-h">
   <div class="sheet__in">
     <div class="sheet__top"><button class="sheet__back round" type="button" aria-label="Back">‹</button><span class="sheet__n"></span><button class="sheet__x round" type="button" aria-label="Close">×</button></div>
@@ -118,9 +116,6 @@
   <ul class="cart__l"></ul>
   <div class="cart__f"><p><span>Subtotal</span><b class="cart__s"></b></p><button class="btn btn--wide cart__go" type="button">Proceed to Checkout</button><p class="cart__demo" role="status" hidden>Preview: on the live site this opens your Shopify checkout.</p></div></div>
 </dialog>
-<script src="assets/site.js?v=pf26"></script>
-<!-- Site Seen next step -->
-<script src="/preview/next-step.js" defer data-site="purefluffco.com" data-keep="Your Shopify store stays, with the same products and checkout."></script>
-<!-- /Site Seen next step -->
-<script>document.querySelectorAll("[data-year]").forEach(function(e){e.textContent=new Date().getFullYear()})</script></body>
+<script src="assets/site.js"></script>
+<script>document.querySelectorAll(".yr").forEach(function(e){e.textContent=Math.max(2026,new Date().getFullYear())})</script><script src="/preview/next-step.js" defer data-site="purefluffco.com" data-keep="Your Shopify store stays, with the same products and checkout."></script></body>
 </html>

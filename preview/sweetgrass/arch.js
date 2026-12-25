@@ -55,7 +55,7 @@ window.SGArch=function(cv,first,ready,failed){
   var need=[first,'water2'].concat(first==='logo'?['map']:[]),left=need.length;
   need.forEach(function(x){load(x,function(){if(!--left)ready()})});
   return {S:S,mask:mx,load:load,has:function(x){return !!T[x]},
-    size:function(w){var s=Math.round(w*Math.min(window.devicePixelRatio||1,2));if(cv.width!==s){cv.width=s;cv.height=Math.round(s/ASP)}},
+    size:function(w){var s=Math.round(w*Math.min(window.devicePixelRatio||1,2));if(cv.width!==s||cv.height!==Math.round(s/ASP)){cv.width=s;cv.height=Math.round(s/ASP)}},
     /* go(name): bring the next picture in on the tide */
     go:function(name,ms,done){if(run&&run.to===name)return;if(!run&&S.a===name){if(done)done();return}
       load(name,function(){if(run){ /* someone scrolls fast: swap a picture that has barely come in, or hurry it along */
@@ -107,7 +107,7 @@ window.SGCast=function(cv,arch,box,done){ /* box() gives the arch and the canvas
     for(i=0;i<44;i++){var a1=i/44*TAU+o.spin,p1=o.rim(a1,1.004),p2=o.rim(a1+.03,1.004),an=Math.atan2(p2[1]-p1[1],p2[0]-p1[0]);if(p1[0]<-30||p1[0]>W+30||p1[1]<-30||p1[1]>H+30)continue;
       g.save();g.translate(p1[0],p1[1]);g.rotate(an+(i%3-1)*.25);g.globalAlpha=alpha;g.fillStyle=INK;g.beginPath();g.ellipse(0,0,(5.2+i%2*1.4)*s*.8,3.1*s*.8,0,0,TAU);g.fill();if(i%2){g.fillStyle=CREAM;g.beginPath();g.ellipse(-.6*s,-.7*s,2.2*s*.8,1.1*s*.8,0,0,TAU);g.fill()}g.restore()}
     g.restore()}
-  var WIND=430,LET=250,FLY=1500; /* wind up, let go, fly */
+  var WIND=330,LET=190,FLY=1050; /* wind up, let go, fly */
   return {size:size,ready:function(){return ok>1},mode:function(){return mode},
     rest:function(){mode='rest'},off:function(){mode='off';g.setTransform(1,0,0,1,0,0);g.clearRect(0,0,cv.width,cv.height)},
     throwIt:function(name){to=name;mode='throw';t0=performance.now();drops=[];for(var i=0;i<30;i++)drops.push([Math.random(),Math.random(),Math.random()])},

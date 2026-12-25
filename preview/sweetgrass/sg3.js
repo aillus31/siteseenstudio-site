@@ -23,7 +23,7 @@ if(host)(function(){
     if(l<s)return [box.x-o,box.y+h-l];if(l>s+Math.PI*r)return [box.x+w+o,box.y+r+(l-s-Math.PI*r)];
     var a=Math.PI-(l-s)/r;o-=low*Math.pow(Math.sin(a),2);return [box.x+r+Math.cos(a)*(r+o),box.y+r-Math.sin(a)*(r+o)]}
   /* where the sun stands for each part of the scroll: up on the left, over the top, down behind the horizon on the right */
-  var PATH=[[0,.06],[.095,.13],[.2,.27],[.4,.47],[.61,.69],[.74,.85],[.83,.95],[.915,.985],[1,1.12]];
+  var PATH=[[0,.2],[.095,.2],[.2,.27],[.4,.47],[.61,.69],[.74,.85],[.83,.95],[.915,.985],[1,1.12]];
   /* the color and strength of its light on the photo, by where it stands: r, g, b, strength */
   var LIGHT=[[0,1,.76,.44,.6],[.27,1,.88,.64,.46],[.5,1,.95,.8,.3],[.7,1,.8,.46,.5],[.96,1,.5,.22,.62],[1.12,1,.4,.2,.3]];
   function along(T,x){var i=1;while(i<T.length-1&&x>T[i][0])i++;var a=T[i-1],b=T[i],k=clamp((x-a[0])/(b[0]-a[0]),0,1);return a.map(function(v,j){return v+(b[j]-v)*k})}
@@ -40,7 +40,7 @@ if(host)(function(){
     if(want==='logo'){if(A.S.a==='logo')soon(700);return}
     if(A.S.a==='logo'){clearTimeout(timer);if(!A.has('logofull')){A.load('logofull',function(){if(A.S.a==='logo'&&C.mode()!=='throw')follow()});return}C.off();A.S.a='logofull';settle();want=at?need():hero}
     A.go(want,reduce?1:940,function(){var now=need();if(now!==want&&now!=='logo')follow()})}
-  function where(){if(!voy)return;var r=voy.getBoundingClientRect();p=clamp(-r.top/Math.max(1,r.height-H),0,1);seen=r.bottom>0;
+  function where(){if(!voy)return;var r=voy.getBoundingClientRect();p=r.height-H<60?0:clamp(-r.top/(r.height-H),0,1);seen=r.bottom>0;
     root.classList.toggle('eve',p>.93);
     var n=p<.095?0:p<.3?1:p<.505?2:p<.71?3:4,l=n===4&&p>.86;if(n!==at||l!==late){late=l;host.classList.toggle('late',l);show(n)}}
   function seenIt(){try{sessionStorage.setItem(once,'1')}catch(e){}}
@@ -54,7 +54,7 @@ if(host)(function(){
   function soon(ms){clearTimeout(timer);timer=setTimeout(function(){if(!at&&A.S.a==='logo'&&C.mode()==='rest'&&A.has(hero))C.throwIt(hero)},ms)} /* the throw, if she is still standing there */
   function go(){ /* first drawn frame is ready */
     if(live)return;live=true;measure();arch.classList.add('live');
-    if(A.S.a==='logo'){C.rest();A.load('logofull');A.load(hero,function(){soon(1150)})}
+    if(A.S.a==='logo'){C.rest();A.load('logofull');A.load(hero,function(){soon(350)})}
     else landed();
     if(at)follow()}
   function fallback(){ /* no WebGL: plain pictures that change with the step */
@@ -83,9 +83,9 @@ if(host)(function(){
 /* ---------- header, menu, phone bar ---------- */
 var hdr=$('.hdr'),bar=$('.mbar'),menu=$('#menu'),tick=false;
 var parts=$$('#main>section,#main>dl,.foot');
-function scrolled(){tick=false;if(hdr){hdr.classList.toggle('solid',voy?voy.getBoundingClientRect().bottom<innerHeight-2:scrollY>8);
+function scrolled(){tick=false;if(hdr){hdr.classList.toggle('solid',scrollY>8);
     /* the bar takes the color of what is under it: light sections, or the deep green ones */
-    var y=hdr.offsetHeight*.7,on=parts.filter(function(s){var r=s.getBoundingClientRect();return r.top<=y&&r.bottom>y})[0];hdr.classList.toggle('dark',!!on&&on.matches('.voy,.crew,.story,.facts,.meet,.foot'))}
+    var y=hdr.offsetHeight*.7,on=parts.filter(function(s){var r=s.getBoundingClientRect();return r.top<=y&&r.bottom>y})[0];hdr.classList.toggle('dark',!!on&&on.matches('.shop,.crew,.story,.facts,.meet,.foot'))}
   if(bar){var h=$$('[data-hide-bar]').some(function(s){var r=s.getBoundingClientRect();return r.top<innerHeight-120&&r.bottom>60});bar.classList.toggle('off',h)}}
 addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(scrolled)}},{passive:true});addEventListener('resize',scrolled);scrolled();
 var mb=$('.mbtn');if(mb&&menu){mb.addEventListener('click',function(){menu.showModal();root.classList.add('lock')});menu.addEventListener('close',function(){root.classList.remove('lock')});menu.addEventListener('click',function(e){if(e.target.closest('a,.menu__x'))menu.close()})}
@@ -100,7 +100,7 @@ var bk=$('#bk');if(bk)(function(){
     out.textContent=n;$('[data-n="-1"]',bk).disabled=n<2;$('[data-n="1"]',bk).disabled=n>4;send.href='sms:+18436478881?&body='+encodeURIComponent(parts.join('').replace('\u2019',"'"))}
   d.addEventListener('click',function(e){var a=e.target.closest('a[href="#book"]');if(!a)return;var k=a.getAttribute('data-trip')||(window.sgArch&&voy&&voy.getBoundingClientRect().bottom>innerHeight*.5?sgArch.trip():''),r=k&&$('input[data-k="'+k+'"]',bk);if(r){r.checked=true;draw()}
     e.preventDefault();if(menu&&menu.open)menu.close();var s=$('#book');scrollTo({top:scrollY+s.getBoundingClientRect().top+(innerWidth<900?16:40),behavior:reduce?'auto':'smooth'});setTimeout(function(){var f=$('input:checked',bk)||$('input',bk);f.focus({preventScroll:true})},reduce?0:900)});
-  bk.addEventListener('change',draw);bk.addEventListener('click',function(e){var b=e.target.closest('[data-n]');if(b){n=clamp(n+ +b.getAttribute('data-n'),1,5);draw()}});
+  bk.addEventListener('change',draw);bk.addEventListener('click',function(e){var b=e.target.closest('[data-n]');if(b){n=clamp(n+ +b.getAttribute('data-n'),1,9);draw()}});
   date.addEventListener('click',function(){try{date.showPicker()}catch(e){}});bk.addEventListener('submit',function(e){e.preventDefault()});draw();
 })();
 })();

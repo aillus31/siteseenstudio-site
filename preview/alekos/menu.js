@@ -1,0 +1,2 @@
+(()=>{const n=document.querySelector('.jump'),a=[...n.querySelectorAll('a')],s=a.map(x=>document.querySelector(x.hash));
+const f=()=>{let k=0;s.forEach((x,i)=>{if(x.getBoundingClientRect().top<innerHeight*.45)k=i});if(scrollY+innerHeight>document.body.scrollHeight-40&&s[s.length-1].getBoundingClientRect().top<innerHeight)k=s.length-1;a.forEach((x,i)=>x.classList.toggle('on',i===k));const r=a[k];if(n.dataset.k!=k){n.dataset.k=k;n.scrollTo({left:r.offsetLeft-20,behavior:'smooth'})}};addEventListener('scroll',f,{passive:true});f()})();

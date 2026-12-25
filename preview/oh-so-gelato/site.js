@@ -291,6 +291,8 @@ document.querySelectorAll('[data-pick]').forEach(function (g) {
     set = set.map(function (f) { return own[f] ? f : nw.shift(); }); seen = true; up(); /* their own picks stay */
     sc.forEach(function (b, i) { if (!own[set[i]]) setTimeout(function () { hop(b); }, calm ? 0 : i * 55); });
   });
+  /* the stacking game borrows the scoops, and can hand its flavors back to the cone */
+  window.OSG = { all: F, art: art, use: function (l) { own = {}; l.forEach(function (f) { own[f] = 1; }); var rest = set.filter(function (f) { return f >= 0 && !own[f]; }); set = l.concat(rest); while (set.length < 9) set.push(spare()); set.length = 9; n = Math.max(3, l.length); if (cart && !fits(cart)) cart = null; seen = true; up(); sc.forEach(function (x, i) { if (i < n) setTimeout(function () { hop(x); }, calm ? 0 : 500 + i * 70); }); } };
   addEventListener('resize', function () { up(); });
   up(); if (document.fonts && document.fonts.ready) document.fonts.ready.then(up);
   if (calm || new URLSearchParams(location.search).get('shot')) { seen = true; up(); }

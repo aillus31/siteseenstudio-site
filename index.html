@@ -953,6 +953,82 @@ body:not(.sub) .includes .specs li{flex-direction:row;align-items:center;gap:14p
 body:not(.sub) .includes .specs b{font-size:17px}
 
 @media (max-width:760px){html.fx .why .wrap{height:calc(calc(var(--vu,1vh)*100) + (var(--fxn,4) + 1.3)*calc(var(--vu,1vh)*44))}}
+
+/* ---- easier to reach: reply by email, text or Instagram ---- */
+.igg{width:20px;height:20px;flex:none;display:block}
+.pill.igm{gap:10px}
+.reply{border:0;grid-column:1/-1;min-width:0}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:16px;background:#e9dfcd}
+.seg label{position:relative;display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;font-weight:600;font-size:16px;letter-spacing:-.005em;cursor:pointer;color:var(--soft);transition:background-color .2s var(--leave),color .2s var(--leave)}
+.seg input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.seg label:has(input:checked){background:#fffdf8;color:var(--deep);box-shadow:0 1px 2px rgba(42,29,21,.18),0 0 0 1px rgba(42,29,21,.08)}
+.seg label:has(input:focus-visible){outline:2px solid var(--deep);outline-offset:2px}
+.reply .rin{margin-top:10px}
+.reply .rin[hidden]{display:none}
+input[type=tel]{font:inherit;font-size:17px;color:var(--deep);background:#fffdf8;border:1.5px solid var(--line-strong);border-radius:14px;min-height:54px;padding:12px 16px;width:100%;box-shadow:0 0 0 3px rgba(169,205,234,0);transition:border-color .2s var(--leave),box-shadow .2s var(--leave);-webkit-appearance:none;appearance:none}
+.picks{display:flex;flex-wrap:wrap;gap:8px}
+.picks label{position:relative;display:inline-flex;align-items:center;min-height:46px;padding:0 16px;border-radius:999px;background:#fffdf8;box-shadow:inset 0 0 0 1.5px var(--line-strong);font-weight:600;font-size:15px;cursor:pointer;transition:background-color .2s var(--leave),box-shadow .2s var(--leave)}
+.picks input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.picks label:has(input:checked){background:var(--blue-tint);box-shadow:inset 0 0 0 2px var(--deep)}
+.picks label:has(input:focus-visible){outline:2px solid var(--deep);outline-offset:2px}
+.what-o{margin-top:10px}
+.what-o[hidden]{display:none}
+.alt.talk{display:block}
+.alt.talk>b{display:block;color:var(--deep);font-weight:600;font-size:17px;line-height:1.35}
+.alt.talk>p{margin-top:4px;font-size:15px;line-height:1.45;color:var(--soft)}
+.alt.talk .rowx{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:16px}
+@media (max-width:640px){.alt.talk .igm{width:100%}.seg label{font-size:15px}}
+/* ---- who you are talking to ---- */
+.hey{position:relative;z-index:2}
+.hey{background:var(--cream);padding:clamp(20px,2.6vw,44px) 0 0}
+.hey-in{display:flex;align-items:center;gap:18px 22px;padding:16px 18px 16px 16px;border-radius:24px;background:var(--paper);box-shadow:0 0 0 1px rgba(42,29,21,.07),0 26px 50px -36px rgba(42,29,21,.5)}
+.hey img{flex:none;width:76px;height:76px;border-radius:18px;object-fit:cover;object-position:50% 20%;background:var(--sand)}
+.hey p{font-size:17px;line-height:1.42;color:var(--soft);text-wrap:pretty}
+.hey p b{display:block;font-weight:600;color:var(--deep);letter-spacing:-.01em}
+.hey .igm{margin-left:auto;flex:none}
+@media (max-width:760px){
+  .hey{padding-top:14px}
+  .hey-in{flex-wrap:wrap;gap:14px;padding:14px;margin:0 -6px;border-radius:22px}
+  .hey img{width:64px;height:64px;border-radius:16px}
+  .hey p{flex:1 1 200px;min-width:0;font-size:15.5px;line-height:1.4}
+  .hey .igm{margin:0;width:100%;min-height:48px}
+}
+.mfor{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:10px;font-size:16px;font-weight:600}
+.mfor a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px;text-decoration-color:var(--line-strong)}
+/* ---- home: the three trades in the first line, what the price gets, half and half ---- */
+.hcopy .hl{color:inherit;font-weight:650;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:3px;text-decoration-color:var(--blue-ink,#6f9cc4);padding:6px 0}
+body:not(.sub) .gets{padding-top:var(--sec)}
+body:not(.sub) .gets .specs li{align-items:flex-start;padding:20px 0}
+body:not(.sub) .gets .specs span.d{display:block;margin-top:4px}
+body:not(.sub) .gets .specs b{font-size:18px}
+.halves{display:grid;grid-template-columns:1fr 1fr;margin-top:clamp(28px,3.4vw,52px);border-radius:28px;overflow:hidden}
+.hv{padding:clamp(22px,2.8vw,42px);display:flex;flex-direction:column;justify-content:space-between;gap:clamp(28px,4vw,64px);min-height:clamp(170px,17vw,260px)}
+.hv b{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(34px,4.3vw,70px);line-height:1.02;letter-spacing:.002em;max-width:9.5em;text-wrap:balance}
+.hv span{font-size:clamp(16px,1.25vw,19px);line-height:1.4}
+.h1v{background:var(--deep);color:var(--cream)}.h1v span{color:var(--night-soft)}
+.h2v{background:var(--blue);color:var(--deep)}
+.gmore{display:flex;justify-content:space-between;align-items:flex-start;gap:10px 48px;margin-top:22px}
+.gmore p{max-width:36em;font-size:17px;line-height:1.5;color:var(--soft);text-wrap:pretty}
+.gmore .visit{flex:none}
+@media (max-width:760px){
+  .halves{grid-template-columns:1fr;margin-left:-6px;margin-right:-6px;border-radius:24px}
+  .hv{min-height:150px;gap:18px}.hv b{font-size:38px}
+  .gmore{flex-direction:column}
+  body:not(.sub) .gets .specs li{padding:16px 0}
+  body:not(.sub) .gets .specs b{font-size:17px}
+  html.fx1 .why .wrap{height:calc(var(--vu,1vh)*176)}
+  html.fx1 .why{margin-top:0}
+  html.fx1 .fsrc li:not(:nth-child(2)){display:none}
+}
+@media (min-width:1181px) and (min-height:741px){@container (min-width:700px){.work.walk .label .what{display:-webkit-box}}}
+@media (max-width:640px){
+  .work .row .label .kind{padding-bottom:0;border-bottom:0}
+  .work .row .label .what{display:block;grid-column:1/-1;margin:6px 0 0;padding:0 0 16px;border-top:0;border-bottom:1px solid;font-size:16px;line-height:1.4;min-height:calc(2.8em + 16px)}
+  .work .row .label .tag{margin-top:14px}
+  .work .row .label .visit{margin-top:14px;padding:0 16px;border-radius:999px;box-shadow:inset 0 0 0 1.5px currentColor}
+  .work .row .label .visit span{text-decoration:none}
+}
+html.fx1 .why .wrap{height:calc(var(--vu,1vh)*176)}
 </style>
 <style id="vt">
 @view-transition{navigation:auto}
@@ -986,6 +1062,7 @@ body:not(.sub) .includes .specs b{font-size:17px}
 </div>
 <div class="mnav" id="mnav" hidden>
 <nav aria-label="Menu"><a href="index.html" aria-current="page">Home</a><a href="work.html">Work</a><a href="how-it-works.html">How it works</a><a href="story.html">Story</a><a href="services.html">Services</a><a href="questions.html">Questions</a></nav>
+<p class="mfor"><a href="websites-for-food-trucks.html">Food trucks</a><a href="websites-for-fishing-charters.html">Charters</a><a href="websites-for-contractors.html">Contractors</a></p>
 <a class="pill dark go" href="quote.html">Get a quote <i><svg viewBox="0 0 14 14" fill="none" stroke="#2a1d15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></i></a>
 <a class="mmail" href="mailto:alex@siteseenstudio.com">alex@siteseenstudio.com</a>
 </div>
@@ -1000,7 +1077,7 @@ body:not(.sub) .includes .specs b{font-size:17px}
     <img src="assets/hero/viewer-1920.webp" srcset="assets/hero/viewer-1920.webp 1920w, assets/hero/viewer-3840.webp 3840w" sizes="max(min(150vw,270vh),213vh)" alt="A coin-operated viewer looking out over the water" width="1920" height="902" fetchpriority="high" decoding="async">
   </picture></div>
   <div class="hcopy">
-    <p>Custom web design for small businesses, built to look like the business and to bring in calls, bookings and walk-ins.</p>
+    <p>Custom websites for <a class="hl" href="websites-for-food-trucks.html">food trucks</a>, <a class="hl" href="websites-for-fishing-charters.html">charters</a>, <a class="hl" href="websites-for-contractors.html">contractors</a> and other small businesses, built to bring in calls and bookings.</p>
     <div class="btns"><a class="pill dark go" href="#quote">Get a quote <i><svg viewBox="0 0 14 14" fill="none" stroke="#2a1d15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></i></a><a class="pill line" href="#work">See the work</a></div>
     <div class="hnote"><b class="hprice">Founding price: sites from $800</b>Free quote, usually within a day.<span class="hloc"> Based in Charleston, SC.</span></div>
   </div>
@@ -1009,27 +1086,44 @@ body:not(.sub) .includes .specs b{font-size:17px}
 
 <div class="after">
 <div class="lip" aria-hidden="true"></div>
+<section class="hey" aria-label="Who you are talking to"><div class="wrap"><div class="hey-in"><img src="assets/story/alex-360.webp" width="640" height="800" alt="Alex Illus" loading="lazy" decoding="async"><p><b>Alex designs and builds every site.</b>Got a message from Alex? Reply there, or write to @siteseenstudio.</p><a class="pill line igm" href="https://ig.me/m/siteseenstudio" rel="noopener"><svg class="igg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.4" y="2.4" width="15.2" height="15.2" rx="4.6"/><circle cx="10" cy="10" r="3.6"/><path d="M14.5 5.5h.01" stroke-width="2.2"/></svg><span>Message on Instagram</span></a></div></div></section>
 
 <section class="work" id="work" aria-labelledby="work-h">
 <div class="pin">
 <div class="track" id="track">
-  <div class="intro"><h2 id="work-h">Every business gets its own look.</h2><div class="ilede"><p class="lede">Five example sites, each built from scratch for a different kind of business.</p><a class="visit" href="work.html"><span>See all thirteen</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a></div></div>
+  <div class="intro"><h2 id="work-h">Every business gets its own look.</h2><div class="ilede"><p class="lede">Five of our thirteen example sites, each built from scratch.</p><a class="visit" href="work.html"><span>See all thirteen</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a></div></div>
 <div class="row" id="row">
-  <article class="piece" data-room="#b02a17" data-dk="1" style="--room:#b02a17"><a class="frame" href="work/tidewheel-tacos.html" tabindex="-1" aria-hidden="true"><span class="xs"><i class="xs-bar"><b></b><b></b><b></b></i><img src="assets/shots/tidewheel-tacos-desktop-hd-960.webp" srcset="assets/shots/tidewheel-tacos-desktop-hd-960.webp 960w, assets/shots/tidewheel-tacos-desktop-hd-1920.webp 1920w" sizes="(min-width:900px) 64vw, 92vw" width="1920" height="1200" alt="The Tidewheel Tacos example site on a laptop" decoding="async" loading="lazy"></span><span class="xp"><img src="assets/shots/tidewheel-tacos-phone-hd-390.webp" srcset="assets/shots/tidewheel-tacos-phone-hd-390.webp 390w, assets/shots/tidewheel-tacos-phone-hd-780.webp 780w" sizes="(max-width:640px) 62vw, (min-width:900px) 12vw, 20vw" width="390" height="844" alt="The Tidewheel Tacos example site on a phone" decoding="async" loading="lazy"></span></a><div class="label"><h3>Tidewheel Tacos</h3><p class="kind">Taco truck</p><span class="tag">Example site</span><a class="visit" href="work/tidewheel-tacos.html" aria-label="Visit the site: Tidewheel Tacos, an example site"><span>Visit the site</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a></div></article>
-  <article class="piece" data-room="#0a1f29" data-dk="1" style="--room:#0a1f29"><a class="frame" href="work/saltline-charters.html" tabindex="-1" aria-hidden="true"><span class="xs"><i class="xs-bar"><b></b><b></b><b></b></i><img src="assets/shots/saltline-charters-desktop-hd-960.webp" srcset="assets/shots/saltline-charters-desktop-hd-960.webp 960w, assets/shots/saltline-charters-desktop-hd-1920.webp 1920w" sizes="(min-width:900px) 64vw, 92vw" width="1920" height="1200" alt="The Saltline Charters example site on a laptop" decoding="async" loading="lazy"></span><span class="xp"><img src="assets/shots/saltline-charters-phone-hd-390.webp" srcset="assets/shots/saltline-charters-phone-hd-390.webp 390w, assets/shots/saltline-charters-phone-hd-780.webp 780w" sizes="(max-width:640px) 62vw, (min-width:900px) 12vw, 20vw" width="390" height="844" alt="The Saltline Charters example site on a phone" decoding="async" loading="lazy"></span></a><div class="label"><h3>Saltline Charters</h3><p class="kind">Fishing charter</p><span class="tag">Example site</span><a class="visit" href="work/saltline-charters.html" aria-label="Visit the site: Saltline Charters, an example site"><span>Visit the site</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a></div></article>
-  <article class="piece" data-room="#1b212d" data-dk="1" style="--room:#1b212d"><a class="frame" href="work/dunnock-beam.html" tabindex="-1" aria-hidden="true"><span class="xs"><i class="xs-bar"><b></b><b></b><b></b></i><img src="assets/shots/dunnock-beam-desktop-hd-960.webp" srcset="assets/shots/dunnock-beam-desktop-hd-960.webp 960w, assets/shots/dunnock-beam-desktop-hd-1920.webp 1920w" sizes="(min-width:900px) 64vw, 92vw" width="1920" height="1200" alt="The Dunnock &amp; Beam example site on a laptop" decoding="async" loading="lazy"></span><span class="xp"><img src="assets/shots/dunnock-beam-phone-hd-390.webp" srcset="assets/shots/dunnock-beam-phone-hd-390.webp 390w, assets/shots/dunnock-beam-phone-hd-780.webp 780w" sizes="(max-width:640px) 62vw, (min-width:900px) 12vw, 20vw" width="390" height="844" alt="The Dunnock &amp; Beam example site on a phone" decoding="async" loading="lazy"></span></a><div class="label"><h3>Dunnock &amp; Beam</h3><p class="kind">Remodeling contractor</p><span class="tag">Example site</span><a class="visit" href="work/dunnock-beam.html" aria-label="Visit the site: Dunnock &amp; Beam, an example site"><span>Visit the site</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a></div></article>
-  <article class="piece" data-room="#d6c2a4" data-dk="0" style="--room:#d6c2a4"><a class="frame" href="work/morning-tide-coffee.html" tabindex="-1" aria-hidden="true"><span class="xs"><i class="xs-bar"><b></b><b></b><b></b></i><img src="assets/shots/morning-tide-coffee-desktop-hd-960.webp" srcset="assets/shots/morning-tide-coffee-desktop-hd-960.webp 960w, assets/shots/morning-tide-coffee-desktop-hd-1920.webp 1920w" sizes="(min-width:900px) 64vw, 92vw" width="1920" height="1200" alt="The Morning Tide Coffee example site on a laptop" decoding="async" loading="lazy"></span><span class="xp"><img src="assets/shots/morning-tide-coffee-phone-hd-390.webp" srcset="assets/shots/morning-tide-coffee-phone-hd-390.webp 390w, assets/shots/morning-tide-coffee-phone-hd-780.webp 780w" sizes="(max-width:640px) 62vw, (min-width:900px) 12vw, 20vw" width="390" height="844" alt="The Morning Tide Coffee example site on a phone" decoding="async" loading="lazy"></span></a><div class="label"><h3>Morning Tide Coffee</h3><p class="kind">Coffee shop and roaster</p><span class="tag">Example site</span><a class="visit" href="work/morning-tide-coffee.html" aria-label="Visit the site: Morning Tide Coffee, an example site"><span>Visit the site</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a></div></article>
-  <article class="piece" data-room="#1c2721" data-dk="1" style="--room:#1c2721"><a class="frame" href="work/scrollwork-walks.html" tabindex="-1" aria-hidden="true"><span class="xs"><i class="xs-bar"><b></b><b></b><b></b></i><img src="assets/shots/scrollwork-walks-desktop-hd-960.webp" srcset="assets/shots/scrollwork-walks-desktop-hd-960.webp 960w, assets/shots/scrollwork-walks-desktop-hd-1920.webp 1920w" sizes="(min-width:900px) 64vw, 92vw" width="1920" height="1200" alt="The Scrollwork Walks example site on a laptop" decoding="async" loading="lazy"></span><span class="xp"><img src="assets/shots/scrollwork-walks-phone-hd-390.webp" srcset="assets/shots/scrollwork-walks-phone-hd-390.webp 390w, assets/shots/scrollwork-walks-phone-hd-780.webp 780w" sizes="(max-width:640px) 62vw, (min-width:900px) 12vw, 20vw" width="390" height="844" alt="The Scrollwork Walks example site on a phone" decoding="async" loading="lazy"></span></a><div class="label"><h3>Scrollwork Walks</h3><p class="kind">Walking tours</p><span class="tag">Example site</span><a class="visit" href="work/scrollwork-walks.html" aria-label="Visit the site: Scrollwork Walks, an example site"><span>Visit the site</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a></div></article>
+  <article class="piece" data-room="#b02a17" data-dk="1" style="--room:#b02a17"><a class="frame" href="work/tidewheel-tacos.html" tabindex="-1" aria-hidden="true"><span class="xs"><i class="xs-bar"><b></b><b></b><b></b></i><img src="assets/shots/tidewheel-tacos-desktop-hd-960.webp" srcset="assets/shots/tidewheel-tacos-desktop-hd-960.webp 960w, assets/shots/tidewheel-tacos-desktop-hd-1920.webp 1920w" sizes="(min-width:900px) 64vw, 92vw" width="1920" height="1200" alt="The Tidewheel Tacos example site on a laptop" decoding="async" loading="lazy"></span><span class="xp"><img src="assets/shots/tidewheel-tacos-phone-hd-390.webp" srcset="assets/shots/tidewheel-tacos-phone-hd-390.webp 390w, assets/shots/tidewheel-tacos-phone-hd-780.webp 780w" sizes="(max-width:640px) 62vw, (min-width:900px) 12vw, 20vw" width="390" height="844" alt="The Tidewheel Tacos example site on a phone" decoding="async" loading="lazy"></span></a><div class="label"><h3>Tidewheel Tacos</h3><p class="kind">Taco truck</p><p class="what">Where the truck is, the menu and catering requests, up front.</p><span class="tag">Example site</span><a class="visit" href="work/tidewheel-tacos.html" aria-label="Visit the site: Tidewheel Tacos, an example site"><span>Visit the site</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a></div></article>
+  <article class="piece" data-room="#0a1f29" data-dk="1" style="--room:#0a1f29"><a class="frame" href="work/saltline-charters.html" tabindex="-1" aria-hidden="true"><span class="xs"><i class="xs-bar"><b></b><b></b><b></b></i><img src="assets/shots/saltline-charters-desktop-hd-960.webp" srcset="assets/shots/saltline-charters-desktop-hd-960.webp 960w, assets/shots/saltline-charters-desktop-hd-1920.webp 1920w" sizes="(min-width:900px) 64vw, 92vw" width="1920" height="1200" alt="The Saltline Charters example site on a laptop" decoding="async" loading="lazy"></span><span class="xp"><img src="assets/shots/saltline-charters-phone-hd-390.webp" srcset="assets/shots/saltline-charters-phone-hd-390.webp 390w, assets/shots/saltline-charters-phone-hd-780.webp 780w" sizes="(max-width:640px) 62vw, (min-width:900px) 12vw, 20vw" width="390" height="844" alt="The Saltline Charters example site on a phone" decoding="async" loading="lazy"></span></a><div class="label"><h3>Saltline Charters</h3><p class="kind">Fishing charter</p><p class="what">Trips, the boat and a date check, with the captain one tap away.</p><span class="tag">Example site</span><a class="visit" href="work/saltline-charters.html" aria-label="Visit the site: Saltline Charters, an example site"><span>Visit the site</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a></div></article>
+  <article class="piece" data-room="#1b212d" data-dk="1" style="--room:#1b212d"><a class="frame" href="work/dunnock-beam.html" tabindex="-1" aria-hidden="true"><span class="xs"><i class="xs-bar"><b></b><b></b><b></b></i><img src="assets/shots/dunnock-beam-desktop-hd-960.webp" srcset="assets/shots/dunnock-beam-desktop-hd-960.webp 960w, assets/shots/dunnock-beam-desktop-hd-1920.webp 1920w" sizes="(min-width:900px) 64vw, 92vw" width="1920" height="1200" alt="The Dunnock &amp; Beam example site on a laptop" decoding="async" loading="lazy"></span><span class="xp"><img src="assets/shots/dunnock-beam-phone-hd-390.webp" srcset="assets/shots/dunnock-beam-phone-hd-390.webp 390w, assets/shots/dunnock-beam-phone-hd-780.webp 780w" sizes="(max-width:640px) 62vw, (min-width:900px) 12vw, 20vw" width="390" height="844" alt="The Dunnock &amp; Beam example site on a phone" decoding="async" loading="lazy"></span></a><div class="label"><h3>Dunnock &amp; Beam</h3><p class="kind">Remodeling contractor</p><p class="what">Finished jobs to look through, then a short estimate form.</p><span class="tag">Example site</span><a class="visit" href="work/dunnock-beam.html" aria-label="Visit the site: Dunnock &amp; Beam, an example site"><span>Visit the site</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a></div></article>
+  <article class="piece" data-room="#d6c2a4" data-dk="0" style="--room:#d6c2a4"><a class="frame" href="work/morning-tide-coffee.html" tabindex="-1" aria-hidden="true"><span class="xs"><i class="xs-bar"><b></b><b></b><b></b></i><img src="assets/shots/morning-tide-coffee-desktop-hd-960.webp" srcset="assets/shots/morning-tide-coffee-desktop-hd-960.webp 960w, assets/shots/morning-tide-coffee-desktop-hd-1920.webp 1920w" sizes="(min-width:900px) 64vw, 92vw" width="1920" height="1200" alt="The Morning Tide Coffee example site on a laptop" decoding="async" loading="lazy"></span><span class="xp"><img src="assets/shots/morning-tide-coffee-phone-hd-390.webp" srcset="assets/shots/morning-tide-coffee-phone-hd-390.webp 390w, assets/shots/morning-tide-coffee-phone-hd-780.webp 780w" sizes="(max-width:640px) 62vw, (min-width:900px) 12vw, 20vw" width="390" height="844" alt="The Morning Tide Coffee example site on a phone" decoding="async" loading="lazy"></span></a><div class="label"><h3>Morning Tide Coffee</h3><p class="kind">Coffee shop and roaster</p><p class="what">Whether it is open, what is in the cup and ordering ahead.</p><span class="tag">Example site</span><a class="visit" href="work/morning-tide-coffee.html" aria-label="Visit the site: Morning Tide Coffee, an example site"><span>Visit the site</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a></div></article>
+  <article class="piece" data-room="#1c2721" data-dk="1" style="--room:#1c2721"><a class="frame" href="work/scrollwork-walks.html" tabindex="-1" aria-hidden="true"><span class="xs"><i class="xs-bar"><b></b><b></b><b></b></i><img src="assets/shots/scrollwork-walks-desktop-hd-960.webp" srcset="assets/shots/scrollwork-walks-desktop-hd-960.webp 960w, assets/shots/scrollwork-walks-desktop-hd-1920.webp 1920w" sizes="(min-width:900px) 64vw, 92vw" width="1920" height="1200" alt="The Scrollwork Walks example site on a laptop" decoding="async" loading="lazy"></span><span class="xp"><img src="assets/shots/scrollwork-walks-phone-hd-390.webp" srcset="assets/shots/scrollwork-walks-phone-hd-390.webp 390w, assets/shots/scrollwork-walks-phone-hd-780.webp 780w" sizes="(max-width:640px) 62vw, (min-width:900px) 12vw, 20vw" width="390" height="844" alt="The Scrollwork Walks example site on a phone" decoding="async" loading="lazy"></span></a><div class="label"><h3>Scrollwork Walks</h3><p class="kind">Walking tours</p><p class="what">The next walks, a map of the route and booking.</p><span class="tag">Example site</span><a class="visit" href="work/scrollwork-walks.html" aria-label="Visit the site: Scrollwork Walks, an example site"><span>Visit the site</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a></div></article>
 </div>
 </div>
 <div class="prog" aria-hidden="true"><span class="rail"><b id="prog-b"></b></span><span id="prog-t">Keep scrolling</span><span class="sw">Swipe</span></div>
 </div>
 </section>
 
+<section class="includes gets" id="includes" aria-labelledby="inc-h"><div class="wrap">
+<div class="head"><h2 id="inc-h">What $800 gets you.</h2><p class="lede">The founding price, for our first 5 clients.</p></div>
+<ol class="specs" id="specs">
+<li><span class="tk"><svg class="ck" aria-hidden="true"><use href="#i-check"/></svg></span><div><b>Up to 5 pages</b><span class="d">Home, services, photos, about and contact, or whatever fits the business.</span></div></li>
+<li><span class="tk"><svg class="ck" aria-hidden="true"><use href="#i-check"/></svg></span><div><b>A request form, or your booking tool</b><span class="d">FareHarbor, Square, Calendly, Toast and others, linked from every page.</span></div></li>
+<li><span class="tk"><svg class="ck" aria-hidden="true"><use href="#i-check"/></svg></span><div><b>Built for phones first</b><span class="d">Call, text and directions stay one tap away.</span></div></li>
+<li><span class="tk"><svg class="ck" aria-hidden="true"><use href="#i-check"/></svg></span><div><b>Your photos, or licensed ones</b><span class="d">Send what is on your phone. We fill the gaps, and you can swap them later.</span></div></li>
+<li><span class="tk"><svg class="ck" aria-hidden="true"><use href="#i-check"/></svg></span><div><b>Ready for Google</b><span class="d">What you do and the towns you cover, in words Google can read.</span></div></li>
+<li><span class="tk"><svg class="ck" aria-hidden="true"><use href="#i-check"/></svg></span><div><b>Two rounds of changes</b><span class="d">On a private preview. Nothing goes live until you approve it.</span></div></li>
+<li><span class="tk"><svg class="ck" aria-hidden="true"><use href="#i-check"/></svg></span><div><b>Everything in your name</b><span class="d">The domain, the logins and the files are yours, so the site keeps running with or without us.</span></div></li>
+<li><span class="tk"><svg class="ck" aria-hidden="true"><use href="#i-check"/></svg></span><div><b>Free fixes for 30 days</b><span class="d">After launch, if something breaks, we fix it.</span></div></li>
+</ol>
+<div class="halves"><p class="hv h1v"><b>Half to start.</b><span>On an $800 site, that is $400. You owe nothing until you say go.</span></p><p class="hv h2v"><b>Half once you have seen it finished.</b><span>The other $400. Then it goes live, and it is yours.</span></p></div>
+<div class="gmore"><p>After launch you pay for your web address, about $12 a year for a .com. There is no monthly fee unless you want us to look after the site. Online ordering, more pages and other extras are priced before any work starts.</p><a class="visit" href="services.html"><span>Every service, and the care plans</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a></div>
+</div></section>
+
 <section class="about" id="about" aria-labelledby="about-h"><div class="wrap">
 <h2 id="about-h">The business, seen.</h2>
 <div>
-<p class="big">Most small businesses end up on the same template as the shop next door. Each site here is built around what makes a business itself, so customers see your business, not a theme.</p>
+<p class="big">A template makes you look like the shop next door. Each site here is built around what makes a business itself, so customers see your business, not a theme.</p>
 <a class="visit" href="story.html"><span>The story behind the studio</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a>
 </div>
 </div></section>
@@ -1040,44 +1134,18 @@ body:not(.sub) .includes .specs b{font-size:17px}
 <li class="stat"><p class="num"><span class="n" data-to="50">50</span><span class="u2">ms</span></p><div class="lab"><p class="st">to form a first impression of a web page.</p><span class="src">Lindgaard et al., 2006, via Nature</span></div></li>
 <li class="stat"><p class="num"><span class="n" data-to="54">54</span><span class="u2">%</span></p><div class="lab"><p class="st">visit a business&rsquo;s website after reading good reviews.</p><span class="src">BrightLocal, 2026</span></div></li>
 <li class="stat"><p class="num"><span class="n" data-to="75">75</span><span class="u2">%</span></p><div class="lab"><p class="st">pick a local business in under 30 minutes of searching.</p><span class="src">BrightLocal, 2026</span></div></li>
-<li class="stat"><p class="num"><span class="n" data-to="8.4">8.4</span><span class="u2">%</span></p><div class="lab"><p class="st">more orders when a phone site loads 0.1 seconds faster.</p><span class="src">Deloitte for Google, 2020</span></div></li>
+<li class="stat"><p class="num"><span class="n" data-to="8.4">8.4</span><span class="u2">%</span></p><div class="lab"><p class="st">more retail orders when a phone site loads 0.1 seconds faster.</p><span class="src">Deloitte for Google, 2020</span></div></li>
 </ol>
 </div></section>
 
-<section class="services" id="services" aria-labelledby="svc-h"><div class="wrap">
-<div class="head"><h2 id="svc-h">What the studio makes.</h2><p class="lede">Pick one, or put several together.</p></div>
-<ul class="svr" id="svr">
-      <li><a href="services.html#new"><span class="svr-w">New website</span><span class="svr-d">For a business with no site yet.</span><svg class="svr-a" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a></li>
-      <li><a href="services.html#redesign"><span class="svr-w">Redesign</span><span class="svr-d">For a site that is slow or dated.</span><svg class="svr-a" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a></li>
-      <li><a href="services.html#booking"><span class="svr-w">Booking</span><span class="svr-d">Works with the booking app you already use.</span><svg class="svr-a" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a></li>
-      <li><a href="services.html#menus"><span class="svr-w">Menus</span><span class="svr-d">Menus, prices and hours at a glance.</span><svg class="svr-a" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a></li>
-      <li><a href="services.html#search"><span class="svr-w">Local search</span><span class="svr-d">So people nearby can find you.</span><svg class="svr-a" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a></li>
-      <li><a href="services.html#care"><span class="svr-w">Care</span><span class="svr-d">Updates after launch, on an optional monthly plan.</span><svg class="svr-a" viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a></li>
-    </ul>
-<p class="more"><a class="visit" href="services.html"><span>Each service in detail</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a></p>
-</div></section>
-
-<section class="includes" id="includes" aria-labelledby="inc-h"><div class="wrap">
-<div class="head"><h2 id="inc-h">Every site includes.</h2><p class="lede">Eight things, standard.</p></div>
-<ol class="specs" id="specs">
-<li><span class="tk"><svg class="ck" aria-hidden="true"><use href="#i-check"/></svg></span><div><b>Made for phones first</b><span class="d">Most customers will see the site on a phone, so it is designed there first, then for larger screens.</span></div></li>
-<li><span class="tk"><svg class="ck" aria-hidden="true"><use href="#i-check"/></svg></span><div><b>Quick to load</b><span class="d">Small images, clean code and no heavy page builder, so pages open fast on a cell signal.</span></div></li>
-<li><span class="tk"><svg class="ck" aria-hidden="true"><use href="#i-check"/></svg></span><div><b>Your domain, your name</b><span class="d">The domain and hosting are set up in your name. Logins and files are handed over at launch.</span></div></li>
-<li><span class="tk"><svg class="ck" aria-hidden="true"><use href="#i-check"/></svg></span><div><b>Ready for search</b><span class="d">Page titles, descriptions, a sitemap and business details that Google can read.</span></div></li>
-<li><span class="tk"><svg class="ck" aria-hidden="true"><use href="#i-check"/></svg></span><div><b>Looks right when shared</b><span class="d">A preview image and title show up when the link is texted or posted.</span></div></li>
-<li><span class="tk"><svg class="ck" aria-hidden="true"><use href="#i-check"/></svg></span><div><b>Easy for everyone to use</b><span class="d">Readable text, clear contrast and buttons big enough to tap, checked on real screen sizes.</span></div></li>
-<li><span class="tk"><svg class="ck" aria-hidden="true"><use href="#i-check"/></svg></span><div><b>One tap to reach you</b><span class="d">Call, directions and email are never more than a tap away.</span></div></li>
-<li><span class="tk"><svg class="ck" aria-hidden="true"><use href="#i-check"/></svg></span><div><b>Tested before launch</b><span class="d">Every page, button and form is checked on phones, tablets and laptops before it goes live.</span></div></li>
-</ol>
-</div></section>
 <section class="faq" id="faq" aria-labelledby="faq-h"><div class="wrap">
-<div class="head"><h2 id="faq-h">Questions.</h2><p class="lede">The six asked most.</p></div>
+<div class="head"><h2 id="faq-h">Questions.</h2><p class="lede">Six short answers.</p></div>
 <div class="qs2"><div class="qs">
-<details><summary><span>How long does it take?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><div><p>Most sites are ready within a week of getting your details. A site with booking, ordering or many pages can take a little longer, and the quote names the date before any work starts.</p></div></div></details>
-<details><summary><span>Who owns the site?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><div><p>You do. Once it is paid in full, the site belongs to you.</p></div></div></details>
-<details><summary><span>Who pays for hosting and the domain?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><div><p>Hosting and the domain are your own, in your name, and usually cost little. Exact figures are given in the quote. A care plan with us is optional.</p></div></div></details>
+<details><summary><span>How long does it take?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><div><p>Plan on about a week once we have your details. A site with booking, ordering or many pages can take a little longer, and the quote names the date before any work starts.</p></div></div></details>
+<details><summary><span>When do I pay?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><div><p>Half to start and half once you have seen it finished. The price and the dates are in writing first, and you owe nothing until you say go.</p></div></div></details>
+<details><summary><span>I already have a website.</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><div><p>It stays up while the new one is built. At launch your address points to the new site, and then you can cancel the old plan. If your domain was bought through the old builder, we sort that out with you first, so you keep it.</p></div></div></details>
 </div><div class="qs">
-<details><summary><span>Is it a template?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><div><p>No. We start from our own designs and build each one around your services, photos and words. No page builder.</p></div></div></details>
+<details><summary><span>What if you are not around in a year?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><div><p>Your site keeps running. The domain and hosting are in your own name, and you get the logins and files at launch, so you or anyone you choose can take it from there.</p></div></div></details>
 <details><summary><span>Do I need photos or a logo?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><div><p>No. Send what you have. Where photos are missing, we choose licensed photos that fit your services, and they can be swapped for your own later.</p></div></div></details>
 <details><summary><span>Can I see it before it goes live?</span><span class="pm" aria-hidden="true"></span></summary><div class="a"><div><p>Yes. You get a private preview link, and nothing goes live until you say so.</p></div></div></details>
 </div></div>
@@ -1087,14 +1155,14 @@ body:not(.sub) .includes .specs b{font-size:17px}
 <section class="quote" id="quote" aria-labelledby="quote-h"><div class="wrap split">
 <div class="side">
 <h2 id="quote-h">Get a quote.</h2>
-<p>Tell us about your business and what the site needs to do.</p>
-<p class="side-fp"><span class="fp">Founding price: sites from $800</span></p><p class="fp-x">The rate for our first 5 clients, for a full site.</p>
+<p>Four short answers. A reply usually comes within a day.</p>
+<p class="side-fp"><span class="fp">Founding price: sites from $800</span></p>
 <div class="after-send"><b>After you send it</b>
-<p class="as-one">A reply usually within a day, then a quote in writing and a private preview.</p>
+<p class="as-one">One price and a date, in writing. You owe nothing until you say go.</p>
 <ol class="next">
 <li><b>A reply, usually within a day</b></li>
-<li><b>A quote in writing, with the date</b></li>
-<li><b>A private preview before it goes live</b></li>
+<li><b>One price and a date, in writing</b></li>
+<li><b>You owe nothing until you say go</b></li>
 </ol>
 <a class="visit" href="how-it-works.html"><span>See every step</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a></div>
 <p class="who"><img src="assets/story/alex-360.webp" width="640" height="800" alt="" loading="lazy" decoding="async"><span><b>Alexander Illus</b> designs and builds every site.</span></p>
@@ -1103,24 +1171,27 @@ body:not(.sub) .includes .specs b{font-size:17px}
 <form id="qf" novalidate action="mailto:alex@siteseenstudio.com" method="post" enctype="text/plain">
 <div class="f"><label class="lb" for="q-biz">Business name</label><input type="text" id="q-biz" name="business" autocomplete="organization" required aria-describedby="e-biz"><p class="err" id="e-biz"></p></div>
 <div class="f"><label class="lb" for="q-name">Your name</label><input type="text" id="q-name" name="name" autocomplete="name" required aria-describedby="e-name"><p class="err" id="e-name"></p></div>
-<div class="f"><label class="lb" for="q-email">Email</label><input type="email" id="q-email" name="email" autocomplete="email" inputmode="email" required aria-describedby="e-email"><p class="err" id="e-email"></p></div> <div class="f"><label class="lb" for="q-phone">Phone <span class="opt">(optional)</span></label><input type="text" id="q-phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="For a call or text"></div>
-<div class="f f-wide"><label class="lb" for="q-what">What you do <span class="opt">(optional)</span></label><input type="text" id="q-what" name="what_you_do" placeholder="For example, a food truck" maxlength="120" aria-describedby="e-what"><p class="err" id="e-what"></p></div>
+<fieldset class="reply" id="q-reply"><legend class="lb">How should we reply?</legend>
+<div class="seg"><label><input type="radio" name="reply_by" value="email" checked>Email</label><label><input type="radio" name="reply_by" value="text">Text</label><label><input type="radio" name="reply_by" value="instagram">Instagram</label></div>
+<div class="rin" data-by="email"><label class="vh" for="q-email">Your email</label><input type="email" id="q-email" name="email" autocomplete="email" inputmode="email" placeholder="you@email.com" aria-describedby="e-email"><p class="err" id="e-email"></p></div>
+<div class="rin" data-by="text" hidden><label class="vh" for="q-phone">Your phone number</label><input type="tel" id="q-phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="Your phone number" aria-describedby="e-phone"><p class="err" id="e-phone"></p></div>
+<div class="rin" data-by="instagram" hidden><label class="vh" for="q-ig">Your Instagram handle</label><input type="text" id="q-ig" name="instagram" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="@yourbusiness" aria-describedby="e-ig"><p class="err" id="e-ig"></p></div>
+</fieldset>
+<fieldset class="f full" id="q-kind"><legend class="lb">What do you run? <span class="opt">(optional)</span></legend>
+<div class="picks"><label><input type="radio" name="kind" value="Food truck or cart">Food truck</label><label><input type="radio" name="kind" value="Charter or tour">Charter or tour</label><label><input type="radio" name="kind" value="Contractor or home service">Contractor</label><label><input type="radio" name="kind" value="Other">Something else</label></div>
+<div class="what-o" id="what-o" hidden><label class="vh" for="q-what">What you do</label><input type="text" id="q-what" name="what_you_do" placeholder="For example, a bakery" maxlength="120"></div></fieldset>
 
-<details class="more" id="q-more"><summary class="more-s"><span>Add details <span class="opt">(optional)</span><small>Your current site, timeline, what you need, anything else</small></span><i aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></i></summary>
+<details class="more" id="q-more"><summary class="more-s"><span>Add details <span class="opt">(optional)</span><small>Your current site, timing, anything else</small></span><i aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></i></summary>
 <div class="more-in">
-<div class="f"><label class="lb" for="q-site">Site or Instagram <span class="opt">(optional)</span></label><input type="text" id="q-site" name="current_site" autocomplete="url" placeholder="yoursite.com or @handle"></div>
-<div class="f"><label class="lb" for="q-when">Timeline <span class="opt">(optional)</span></label><select id="q-when" name="timeline" aria-describedby="e-when"><option value="">Choose one</option><option>As soon as possible</option><option>Within a month</option><option>In the next few months</option><option>No set date yet</option></select><p class="err" id="e-when"></p></div>
-
-<fieldset class="f" id="q-needs" aria-describedby="e-needs"><legend class="lb">What you need <span class="opt">(optional)</span></legend>
-<div class="tiles"><label class="tile"><input type="checkbox" name="needs" value="New website"><span class="tile-t">New website</span><svg class="tick" aria-hidden="true"><use href="#i-check"/></svg></label><label class="tile"><input type="checkbox" name="needs" value="Redesign"><span class="tile-t">Redesign</span><svg class="tick" aria-hidden="true"><use href="#i-check"/></svg></label><label class="tile"><input type="checkbox" name="needs" value="Booking or ordering"><span class="tile-t">Booking or ordering</span><svg class="tick" aria-hidden="true"><use href="#i-check"/></svg></label><label class="tile"><input type="checkbox" name="needs" value="Menus and schedules"><span class="tile-t">Menus and schedules</span><svg class="tick" aria-hidden="true"><use href="#i-check"/></svg></label><label class="tile"><input type="checkbox" name="needs" value="Google and local search"><span class="tile-t">Google and local search</span><svg class="tick" aria-hidden="true"><use href="#i-check"/></svg></label><label class="tile"><input type="checkbox" name="needs" value="Not sure yet"><span class="tile-t">Not sure yet</span><svg class="tick" aria-hidden="true"><use href="#i-check"/></svg></label></div><p class="err" id="e-needs"></p></fieldset>
-
+<div class="f"><label class="lb" for="q-site">Your site or Instagram <span class="opt">(optional)</span></label><input type="text" id="q-site" name="current_site" autocomplete="url" autocapitalize="none" placeholder="yoursite.com or @handle"></div>
+<div class="f"><label class="lb" for="q-when">Timing <span class="opt">(optional)</span></label><select id="q-when" name="timeline"><option value="">Choose one</option><option>As soon as possible</option><option>Within a month</option><option>In the next few months</option><option>No set date yet</option></select></div>
 <div class="f full"><label class="lb" for="q-msg">Message <span class="opt">(optional)</span></label><textarea id="q-msg" name="message" rows="4" placeholder="Anything else worth knowing"></textarea></div>
 </div></details>
 <div class="hp" aria-hidden="true"><label for="q-bot">Leave this box unchecked</label><input type="checkbox" id="q-bot" name="botcheck" tabindex="-1" autocomplete="off"></div>
 <div class="send"><button class="pill dark go" type="submit" id="q-send"><span id="q-send-t">Send quote request</span><i><svg viewBox="0 0 14 14" fill="none" stroke="#2a1d15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></i></button><small id="q-how">Opens your own email app with the request filled in. Press send there.</small></div>
 <div class="note" id="q-note" role="status" aria-live="polite" tabindex="-1" hidden></div>
 </form>
-<div class="alt" id="alt-row"><span>Or email</span><a class="mail lk" href="mailto:alex@siteseenstudio.com">alex@siteseenstudio.com</a><button class="pill line sm copy" type="button" id="copy" data-email="alex@siteseenstudio.com"><span class="c0">Copy email</span><span class="c1" aria-hidden="true"><svg class="ck" aria-hidden="true"><use href="#i-check"/></svg>Copied</span></button><span class="vh" role="status" id="copystat"></span></div>
+<div class="alt talk" id="alt-row"><b>Rather just message?</b><p>Got a message from Alex? Reply there. It goes to the same person.</p><div class="rowx"><a class="pill line igm" href="https://ig.me/m/siteseenstudio" rel="noopener"><svg class="igg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.4" y="2.4" width="15.2" height="15.2" rx="4.6"/><circle cx="10" cy="10" r="3.6"/><path d="M14.5 5.5h.01" stroke-width="2.2"/></svg><span>Message on Instagram</span></a><a class="mail lk" href="mailto:alex@siteseenstudio.com">alex@siteseenstudio.com</a></div></div>
 </div>
 </div></section>
 
@@ -1280,64 +1351,72 @@ var FOLLOWUP_URL = "https://script.google.com/macros/s/AKfycbx6dJ8zUZIk3_mG-dyZq
     });
   });
 
-  /* copy email */
-  var b=document.getElementById('copy'),s=document.getElementById('copystat'),t;
-  function done(){b.classList.add('done');s.textContent='Email address copied';clearTimeout(t);t=setTimeout(function(){b.classList.remove('done');s.textContent=''},2200)}
-  function old(v){var a=document.createElement('textarea');a.value=v;a.setAttribute('readonly','');a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');done()}catch(e){}document.body.removeChild(a)}
-  if(b)b.addEventListener('click',function(){var v=b.getAttribute('data-email');
-    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(v).then(done,function(){old(v)})}else{old(v)}});
+  /* on a computer the Instagram buttons open the profile: ig.me message links only work in the phone app */
+  if(!matchMedia('(pointer:coarse)').matches)[].forEach.call(document.querySelectorAll('a.igm'),function(a){a.href='https://www.instagram.com/siteseenstudio/'});
 
   /* quote form */
   var f=document.getElementById('qf');if(!f)return;
-  var note=document.getElementById('q-note'),send=document.getElementById('q-send'),sendT=document.getElementById('q-send-t'),tried=false;
+  function el(id){return document.getElementById(id)}
+  var note=el('q-note'),send=el('q-send'),sendT=el('q-send-t'),tried=false,trade=f.getAttribute('data-trade')||'';
   var LABEL=WEB3FORMS_KEY?'Send quote request':'Open email with my answers';
   sendT.textContent=LABEL;
-  if(WEB3FORMS_KEY){el('q-how').textContent='Free, and no obligation. Your answers come straight to our inbox.'}
-  function el(id){return document.getElementById(id)}
-  function val(id){return el(id).value.trim()}
-  function needs(){return [].slice.call(f.querySelectorAll('input[name=needs]:checked')).map(function(i){return i.value})}
-  function setErr(id,eid,msg){var e=el(eid);e.textContent=msg||'';if(id){el(id).setAttribute('aria-invalid',msg?'true':'false')}}
+  if(WEB3FORMS_KEY){el('q-how').textContent='Free, and you owe nothing for asking.'}
+  function val(id){var e=el(id);return e?e.value.trim():''}
+  function pick(n){var e=f.querySelector('input[name='+n+']:checked');return e?e.value:''}
+  function setErr(id,eid,msg){el(eid).textContent=msg||'';el(id).setAttribute('aria-invalid',msg?'true':'false')}
+  /* one reply box at a time, with the right phone keyboard for it */
+  function by(){return pick('reply_by')||'email'}
+  function swap(focus){var b=by();[].forEach.call(f.querySelectorAll('.rin'),function(r){var on=r.getAttribute('data-by')===b,i=r.querySelector('input');r.hidden=!on;i.setAttribute('aria-required',on?'true':'false')});
+    if(focus){var i=f.querySelector('.rin[data-by='+b+'] input');if(i)i.focus({preventScroll:true})}}
+  [].forEach.call(f.querySelectorAll('input[name=reply_by]'),function(r){r.addEventListener('change',function(){swap(false)})});
+  [].forEach.call(f.querySelectorAll('.seg label'),function(l){l.addEventListener('click',function(e){if(e.detail)setTimeout(function(){swap(true)},0)})});
+  if(el('what-o'))[].forEach.call(f.querySelectorAll('input[name=kind]'),function(r){r.addEventListener('change',function(){el('what-o').hidden=pick('kind')!=='Other'})});
+  swap(false);
+  function handle(v){v=v.replace(/^https?:\/\//i,'').replace(/^(www\.)?instagram\.com\//i,'').replace(/^@/,'').replace(/[\/?#].*$/,'').trim();return /^[A-Za-z0-9._]{2,30}$/.test(v)?'@'+v:''}
   function check(){
-    var bad=[];
+    var bad=[],b=by();
     function req(id,eid,msg){var ok=!!val(id);setErr(id,eid,ok?'':msg);if(!ok)bad.push(el(id))}
     req('q-biz','e-biz','Add the name of your business.');
     req('q-name','e-name','Add your name.');
-    var em=val('q-email');
-    if(!em){setErr('q-email','e-email','Add an email address for the reply.');bad.push(el('q-email'))}
-    else if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)){setErr('q-email','e-email','That email address looks incomplete. Check it and try again.');bad.push(el('q-email'))}
-    else setErr('q-email','e-email','');
+    if(b==='email'){var em=val('q-email'),m=!em?'Add your email, or pick Text or Instagram above.':/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)?'':'That email looks incomplete. Check it and try again.';setErr('q-email','e-email',m);if(m)bad.push(el('q-email'))}
+    if(b==='text'){var ph=val('q-phone'),dg=ph.replace(/\D/g,''),m2=!ph?'Add your phone number, or pick another way above.':dg.length<10?'That number looks short. Include the area code.':'';setErr('q-phone','e-phone',m2);if(m2)bad.push(el('q-phone'))}
+    if(b==='instagram'){var ig=val('q-ig'),m3=!ig?'Add your Instagram handle, or pick another way above.':handle(ig)?'':'That does not look like a handle. Try it like this: @yourbusiness';setErr('q-ig','e-ig',m3);if(m3)bad.push(el('q-ig'))}
     return bad;
   }
   f.addEventListener('input',function(){if(tried)check()});
   f.addEventListener('change',function(){if(tried)check()});
-  function data(){return{business:val('q-biz'),name:val('q-name'),email:val('q-email'),phone:val('q-phone')||'Not given',what_you_do:val('q-what')||'Not given',current_site:val('q-site')||'None given',needs:needs().join(', ')||'Not given',timeline:val('q-when')||'Not given',message:val('q-msg')||'None'}}
+  function data(){var b=by(),k=pick('kind'),w=trade||(k==='Other'?(val('q-what')||'Something else'):k);
+    return{business:val('q-biz'),name:val('q-name'),reply_by:b,email:b==='email'?val('q-email'):'',phone:b==='text'?val('q-phone'):'Not given',instagram:b==='instagram'?handle(val('q-ig')):'Not given',what_you_do:w||'Not given',current_site:val('q-site')||'None given',timeline:val('q-when')||'Not given',message:val('q-msg')||'None'}}
   function show(html,cls){note.className='note'+(cls?' '+cls:'');note.innerHTML=html;note.hidden=false;note.focus({preventScroll:true});note.scrollIntoView({block:'nearest',behavior:still.matches?'auto':'smooth'})}
   function mailto(d){
-    var body='Business name: '+d.business+'\nYour name: '+d.name+'\nEmail: '+d.email+'\nPhone: '+d.phone+'\nWhat you do: '+d.what_you_do+'\nCurrent website or Instagram: '+d.current_site+'\nWhat you need: '+d.needs+'\nTimeline: '+d.timeline+'\nMessage: '+d.message+'\n';
+    var body='Business name: '+d.business+'\nYour name: '+d.name+'\nReply by: '+d.reply_by+'\nEmail: '+(d.email||'Not given')+'\nPhone: '+d.phone+'\nInstagram: '+d.instagram+'\nWhat you do: '+d.what_you_do+'\nCurrent website or Instagram: '+d.current_site+'\nTimeline: '+d.timeline+'\nMessage: '+d.message+'\n';
     return 'mailto:'+EMAIL+'?subject='+encodeURIComponent('Quote request: '+d.business)+'&body='+encodeURIComponent(body);
   }
   function openMail(url){var a=document.createElement('a');a.href=url;a.style.display='none';document.body.appendChild(a);a.click();document.body.removeChild(a)}
-  var fallback='Or use the address just below.';
+  var DONE={email:FOLLOWUP_URL?'Check your inbox in a minute for a note from us.':'A reply comes by email.',text:'Look for a text from Alex, usually within a day.',instagram:'Look for a message from Alex, usually within a day. It may land in your message requests.'};
+  var fallback='Or message us just below.';
   f.addEventListener('submit',function(ev){
     ev.preventDefault();tried=true;
     var bad=check();
     if(bad.length){note.hidden=true;bad[0].scrollIntoView({block:'center',behavior:'auto'});bad[0].focus({preventScroll:true});return}
     var d=data();
-    if(el('q-bot').checked){show('<b>Thanks.</b>A reply comes by email.');return}
+    if(el('q-bot').checked){show('<b>Thanks.</b>Your request is in.');return}
     if(!WEB3FORMS_KEY){
       openMail(mailto(d));
-      show('<b>Your email app should now be open.</b>The request is already written out and addressed. Press send there and it is on its way. Nothing opened? Use the address just below.');
+      show('<b>Your email app should now be open.</b>The request is already written out and addressed. Press send there and it is on its way. Nothing opened? Message us just below.');
       return;
     }
     send.disabled=true;sendT.textContent='Sending';
-    var payload={access_key:WEB3FORMS_KEY,subject:'Quote request: '+d.business,from_name:d.name+' ('+d.business+')',replyto:d.email,botcheck:false};
-    for(var k in d)payload[k]=d[k];
+    var payload={access_key:WEB3FORMS_KEY,subject:'Quote request: '+d.business+(d.reply_by==='email'?'':' (reply by '+d.reply_by+')'),from_name:d.name+' ('+d.business+')',botcheck:false};
+    if(d.email)payload.replyto=d.email;
+    for(var k in d)if(d[k])payload[k]=d[k];
     fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)})
       .then(function(r){return r.json().catch(function(){return{success:false}})})
       .then(function(j){
         if(j&&j.success){
-          if(FOLLOWUP_URL){try{fetch(FOLLOWUP_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d),keepalive:true})}catch(e){}}
-          f.reset();tried=false;show(FOLLOWUP_URL?'<b>Thanks. Your request is in.</b>Check your inbox in a minute for a note from us.':'<b>Thanks. Your request is in.</b>A reply comes by email.')}
+          /* the automatic reply and reminders are emails, so only email requests go to that script */
+          if(FOLLOWUP_URL&&d.email){try{fetch(FOLLOWUP_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d),keepalive:true})}catch(e){}}
+          f.reset();swap(false);if(el('what-o'))el('what-o').hidden=true;tried=false;show('<b>Thanks. Your request is in.</b>'+DONE[d.reply_by])}
         else throw new Error('fail');
       })
       .catch(function(){show('<b>That did not go through.</b>Your answers are still here, so try again in a moment. '+fallback,'bad')})
@@ -1437,11 +1516,14 @@ var FOLLOWUP_URL = "https://script.google.com/macros/s/AKfycbx6dJ8zUZIk3_mG-dyZq
   /* the numbers, seen through the lookout viewer: the photo zooms into the two lenses, the lenses open into the view */
   (function(){
     var why=d.getElementById('why');if(!why)return;
-    var wrap=why.querySelector('.wrap'),head=why.querySelector('.head'),stats=[].slice.call(why.querySelectorAll('.stat')),n=stats.length;
-    if(!wrap||!head||n<2||still||!window.CSS||!CSS.supports('overflow','clip')||!CSS.supports('position','sticky')||!(CSS.supports('mask','linear-gradient(#000,#000)')||CSS.supports('-webkit-mask','linear-gradient(#000,#000)')))return;
+    var wrap=why.querySelector('.wrap'),head=why.querySelector('.head'),stats=[].slice.call(why.querySelectorAll('.stat')),all=stats.length;
+    /* on a phone: one figure and one ordinary scroll, so nobody has to swipe through four */
+    var one=matchMedia('(max-width:760px),(pointer:coarse)').matches;if(one)stats=[stats[1]];
+    var n=stats.length;
+    if(!wrap||!head||all<2||still||!window.CSS||!CSS.supports('overflow','clip')||!CSS.supports('position','sticky')||!(CSS.supports('mask','linear-gradient(#000,#000)')||CSS.supports('-webkit-mask','linear-gradient(#000,#000)')))return;
     function el(t,c,h){var e=d.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e}
     /* the photo: 2400 x 3600, the two lens centres and the radius of a lens ring, as fractions of its width */
-    var PH={asp:1.5,ax:.378,bx:.586,y:.43,ring:.072},SRC=['assets/why/viewer-900.webp','assets/why/viewer-1600.webp','assets/why/viewer-2400.webp'],INTRO=1.3,SEP=.34,SEP0=(PH.bx-PH.ax)/(4*PH.ring);
+    var PH={asp:1.5,ax:.378,bx:.586,y:.43,ring:.072},SRC=['assets/why/viewer-900.webp','assets/why/viewer-1600.webp','assets/why/viewer-2400.webp'],INTRO=one?.42:1.3,SEP=.34,SEP0=(PH.bx-PH.ax)/(4*PH.ring);
     var pin=el('div','fx-pin'),stage=el('div','fx-stage'),view=el('div','fx-view'),caps=el('ol','fx-caps'),ct=el('span','fx-ct'),ph=el('img','fx-ph'),sf=el('img','fx-ph fx-soft'),sh=el('div','fx-sh'),h2=head.querySelector('h2'),ns=[];
     /* the lens: a shutter that can open on one example site, then the glass over it. SOFT is how much of the out-of-focus photo stays behind the lenses */
     var shut=el('div','fx-shut'),shot=el('img'),SHOT='assets/shots/fennick-desktop-hd-960.webp',SOFT=.52,ms=null,msLine=null,msBusy=false;
@@ -1455,12 +1537,12 @@ var FOLLOWUP_URL = "https://script.google.com/macros/s/AKfycbx6dJ8zUZIk3_mG-dyZq
       view.appendChild(it);ns.push({it:it,bl:it.firstChild,sh:it.lastChild});
       var srcH=src?'<span class="src">'+src.innerHTML+'</span>':'';
       /* the first figure is 50 ms: its caption gets the button, and its line is announced when it changes */
-      if(si===0)caps.appendChild(el('li','','<span class="fx-vh">'+v+(u?' '+u.textContent:'')+' </span><p class="st" aria-live="polite">'+(st?st.innerHTML:'')+'</p><span class="fx-row">'+srcH+'<button type="button" class="fx-ms">Show me 50 ms</button></span>'));
+      if(si===0&&!one)caps.appendChild(el('li','','<span class="fx-vh">'+v+(u?' '+u.textContent:'')+' </span><p class="st" aria-live="polite">'+(st?st.innerHTML:'')+'</p><span class="fx-row">'+srcH+'<button type="button" class="fx-ms">Show me 50 ms</button></span>'));
       else caps.appendChild(el('li','','<span class="fx-vh">'+v+(u?' '+u.textContent:'')+' </span><p class="st">'+(st?st.innerHTML:'')+'</p>'+srcH))});
     ms=caps.querySelector('.fx-ms');msLine=caps.querySelector('.st[aria-live]');
     stage.appendChild(view);stage.appendChild(caps);
-    wrap.insertBefore(pin,wrap.firstChild);head.appendChild(ct);pin.appendChild(ph);pin.appendChild(sf);pin.appendChild(sh);pin.appendChild(head);pin.appendChild(stage);
-    wrap.style.setProperty('--fxn',n);root.classList.add('fx');
+    wrap.insertBefore(pin,wrap.firstChild);if(!one)head.appendChild(ct);pin.appendChild(ph);pin.appendChild(sf);pin.appendChild(sh);pin.appendChild(head);pin.appendChild(stage);
+    wrap.style.setProperty('--fxn',n);root.classList.add('fx');if(one)root.classList.add('fx1');
     var cl=[].slice.call(caps.children),cur=-2,shown=-1,sepv='',S=1,q0=1,hs=1,mode=-1,key='';
     function ss(t){t=t<0?0:t>1?1:t;return t*t*(3-2*t)}
     function two(v){return(v<10?'0':'')+v}
@@ -1512,30 +1594,6 @@ var FOLLOWUP_URL = "https://script.google.com/macros/s/AKfycbx6dJ8zUZIk3_mG-dyZq
         var top=wrap.getBoundingClientRect().top+scrollY,tot=wrap.offsetHeight-VH;
         scrollTo({top:Math.round(top+tot*Math.min(1,(INTRO+.6)/(INTRO+n-.2))),left:0,behavior:'instant'});
       });
-    }
-    /* fx-swipe: on touch screens one swipe moves one step (start, each number, end) instead of a long free scroll */
-    if(matchMedia('(pointer:coarse)').matches){
-      var anim=0,busy=false,y0=0,ty=0,on=false,lastY=scrollY;
-      function jump(y){scrollTo({top:y,left:0,behavior:'instant'})}
-      function stops(){var top=wrap.getBoundingClientRect().top+scrollY,tot=wrap.offsetHeight-VH,L=INTRO+n-.2,a=[top];
-        for(var i=0;i<n;i++)a.push(top+tot*Math.min(1,(INTRO+i+.6)/L));a.push(top+tot);return a}
-      function near(a,y){var b=0;for(var i=1;i<a.length;i++)if(Math.abs(a[i]-y)<Math.abs(a[b]-y))b=i;return b}
-      function inside(){var r=wrap.getBoundingClientRect();return r.top<=2&&r.bottom>=VH-2}
-      function go(y){cancelAnimationFrame(anim);var from=scrollY,dist=y-from,dur=Math.min(720,Math.max(420,Math.abs(dist)*.9)),st=null;busy=true;
-        if(Math.abs(dist)<2){jump(y);busy=false;return}
-        (function step(t){if(st==null)st=t;var k=Math.min(1,(t-st)/dur),e=k<.5?4*k*k*k:1-Math.pow(-2*k+2,3)/2;jump(from+dist*e);
-          if(k<1)anim=requestAnimationFrame(step);else{busy=false;lastY=scrollY}})(performance.now())}
-      addEventListener('touchstart',function(e){on=inside();y0=ty=e.touches[0].clientY},{passive:true});
-      addEventListener('touchmove',function(e){ty=e.touches[0].clientY;if(on||busy)e.preventDefault()},{passive:false});
-      addEventListener('touchend',function(e){if(!on)return;on=false;var dy=y0-(e.changedTouches[0]?e.changedTouches[0].clientY:y0);
-        if(Math.abs(dy)<24)return;var a=stops(),m=a.length-1,i=near(a,scrollY),vh=VH;
-        if(dy>0)go(i>=m-1?a[m]+(i===m?vh*.7:2):a[i+1]);else go(i===0?a[0]-vh*.7:a[i-1])},{passive:true});
-      /* a fling from outside stops at the edge of the section, so the numbers are never skipped */
-      var rz=0;addEventListener('resize',function(){rz=Date.now();lastY=scrollY});
-      addEventListener('scroll',function(){if(busy||Date.now()-rz<600){lastY=scrollY;return}var y=scrollY,a=stops();
-        if(lastY<a[0]-1&&y>a[0]+4&&y<a[a.length-1]){jump(a[0]);on=true;y0=ty}
-        else if(lastY>a[a.length-1]+1&&y<a[a.length-1]-4&&y>a[0]){jump(a[a.length-1]);on=true;y0=ty}
-        lastY=scrollY},{passive:true});
     }
   })();
 })();

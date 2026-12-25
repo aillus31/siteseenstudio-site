@@ -985,6 +985,57 @@ html.fw .fword.in .ch{transform:none}
 @media (min-width:900px){.cta .wrap{align-items:start}.cta h2{margin-top:-.06em}}
 @media (min-width:900px){#how>.ph:first-child{padding-top:clamp(20px,2.4vw,40px)}}
 @media (min-width:900px){.ph-a .wrap{align-items:start}.ph-a .hvis{margin-top:-40px}}
+
+/* ---- easier to reach: reply by email, text or Instagram ---- */
+.igg{width:20px;height:20px;flex:none;display:block}
+.pill.igm{gap:10px}
+.reply{border:0;grid-column:1/-1;min-width:0}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;padding:4px;border-radius:16px;background:#e9dfcd}
+.seg label{position:relative;display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:12px;font-weight:600;font-size:16px;letter-spacing:-.005em;cursor:pointer;color:var(--soft);transition:background-color .2s var(--leave),color .2s var(--leave)}
+.seg input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.seg label:has(input:checked){background:#fffdf8;color:var(--deep);box-shadow:0 1px 2px rgba(42,29,21,.18),0 0 0 1px rgba(42,29,21,.08)}
+.seg label:has(input:focus-visible){outline:2px solid var(--deep);outline-offset:2px}
+.reply .rin{margin-top:10px}
+.reply .rin[hidden]{display:none}
+input[type=tel]{font:inherit;font-size:17px;color:var(--deep);background:#fffdf8;border:1.5px solid var(--line-strong);border-radius:14px;min-height:54px;padding:12px 16px;width:100%;box-shadow:0 0 0 3px rgba(169,205,234,0);transition:border-color .2s var(--leave),box-shadow .2s var(--leave);-webkit-appearance:none;appearance:none}
+.picks{display:flex;flex-wrap:wrap;gap:8px}
+.picks label{position:relative;display:inline-flex;align-items:center;min-height:46px;padding:0 16px;border-radius:999px;background:#fffdf8;box-shadow:inset 0 0 0 1.5px var(--line-strong);font-weight:600;font-size:15px;cursor:pointer;transition:background-color .2s var(--leave),box-shadow .2s var(--leave)}
+.picks input{position:absolute;opacity:0;width:1px;height:1px;margin:0}
+.picks label:has(input:checked){background:var(--blue-tint);box-shadow:inset 0 0 0 2px var(--deep)}
+.picks label:has(input:focus-visible){outline:2px solid var(--deep);outline-offset:2px}
+.what-o{margin-top:10px}
+.what-o[hidden]{display:none}
+.alt.talk{display:block}
+.alt.talk>b{display:block;color:var(--deep);font-weight:600;font-size:17px;line-height:1.35}
+.alt.talk>p{margin-top:4px;font-size:15px;line-height:1.45;color:var(--soft)}
+.alt.talk .rowx{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin-top:16px}
+@media (max-width:640px){.alt.talk .igm{width:100%}.seg label{font-size:15px}}
+/* ---- who you are talking to ---- */
+.hey{position:relative;z-index:2}
+.hey{background:var(--cream);padding:clamp(20px,2.6vw,44px) 0 0}
+.hey-in{display:flex;align-items:center;gap:18px 22px;padding:16px 18px 16px 16px;border-radius:24px;background:var(--paper);box-shadow:0 0 0 1px rgba(42,29,21,.07),0 26px 50px -36px rgba(42,29,21,.5)}
+.hey img{flex:none;width:76px;height:76px;border-radius:18px;object-fit:cover;object-position:50% 20%;background:var(--sand)}
+.hey p{font-size:17px;line-height:1.42;color:var(--soft);text-wrap:pretty}
+.hey p b{display:block;font-weight:600;color:var(--deep);letter-spacing:-.01em}
+.hey .igm{margin-left:auto;flex:none}
+@media (max-width:760px){
+  .hey{padding-top:14px}
+  .hey-in{flex-wrap:wrap;gap:14px;padding:14px;margin:0 -6px;border-radius:22px}
+  .hey img{width:64px;height:64px;border-radius:16px}
+  .hey p{flex:1 1 200px;min-width:0;font-size:15.5px;line-height:1.4}
+  .hey .igm{margin:0;width:100%;min-height:48px}
+}
+.mfor{display:flex;flex-wrap:wrap;gap:0 18px;margin-top:10px;font-size:16px;font-weight:600}
+.mfor a{display:inline-flex;align-items:center;min-height:44px;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px;text-decoration-color:var(--line-strong)}
+.sx-hero+.hey{padding-bottom:0}
+.sx-q{position:relative;background:var(--sand);border-radius:44px 44px 0 0;padding:calc(var(--sec)*.62) 0 calc(var(--sec)*.62 + 44px);margin-top:-44px}
+.sx-q .desk{margin-top:0}
+.sx-q .side p{margin-top:18px;font-size:19px;line-height:1.5;color:var(--soft);max-width:24em}
+.sx-q .side p.sx-own{font-size:16px}
+.sx-next{counter-reset:n;list-style:none;margin:34px 0 0;padding:0;max-width:26em;border-top:1.5px solid var(--deep)}
+.sx-next li{counter-increment:n;display:flex;gap:14px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);font-weight:600;font-size:16px}
+.sx-next li::before{content:counter(n);flex:none;width:28px;height:28px;border-radius:50%;background:var(--blue);color:var(--deep);display:grid;place-items:center;font-size:14px}
+@media (max-width:899px){.sx-next{display:none}.sx-q{border-radius:32px 32px 0 0;margin-top:-32px;padding-bottom:calc(var(--sec)*.62 + 32px)}.sx-q .side p{font-size:17px;margin-top:12px}.sx-q .split{gap:22px}}
 </style>
 <style id="vt">
 @view-transition{navigation:auto}
@@ -1053,30 +1104,53 @@ html.fw .fword.in .ch{transform:none}
 }
 @media (prefers-reduced-motion:reduce){.sx-stick,.sx-stick .sx-ph{transition:none}}
 </style>
-<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Service", "name": "Websites for charters and tours.", "description": "Websites for fishing charters, boat trips and tour guides: the trips, the prices and a clear way to book a date. Built phone first. From $800.", "provider": {"@type": "ProfessionalService", "name": "Site Seen Studio", "url": "https://siteseenstudio.com/", "email": "alex@siteseenstudio.com"}, "url": "https://siteseenstudio.com/websites-for-fishing-charters.html"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "I am listed on a booking marketplace. Why a website?", "acceptedAnswer": {"@type": "Answer", "text": "A listing puts you next to everyone else. Your own site shows only your boat or your walk, and gives repeat guests a direct way back."}}, {"@type": "Question", "name": "Can it use my booking software?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. The site links to it or shows it on the page. If you do not use any, a request form sends you the date, trip and headcount."}}, {"@type": "Question", "name": "How much is it?", "acceptedAnswer": {"@type": "Answer", "text": "Founding price: sites from $800. That is the rate for our first 5 clients, for a full site. Booking, ordering or extra features are quoted from there, with one fixed price agreed in writing before any work starts."}}, {"@type": "Question", "name": "How long does it take?", "acceptedAnswer": {"@type": "Answer", "text": "Most sites are ready within a week of getting your details. You get a private preview first, and nothing goes live until you approve it."}}]}]}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Service", "name": "Websites for charters and tours.", "description": "Websites for fishing charters, boat trips and tour guides: the trips, the prices and a clear way to book a date. Built phone first. From $800.", "provider": {"@type": "ProfessionalService", "name": "Site Seen Studio", "url": "https://siteseenstudio.com/", "email": "alex@siteseenstudio.com"}, "url": "https://siteseenstudio.com/websites-for-fishing-charters.html"}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "I am listed on a booking marketplace. Why a website?", "acceptedAnswer": {"@type": "Answer", "text": "A listing puts you next to everyone else, and the marketplace takes its cut. Your own site shows only your boat or your walk, and no marketplace takes a cut when a guest books there."}}, {"@type": "Question", "name": "Do I have to leave FareHarbor?", "acceptedAnswer": {"@type": "Answer", "text": "No. Linking the booking tool you already use is part of the $800. If you do not use one, a request form sends you the date, trip and headcount."}}, {"@type": "Question", "name": "What does $800 cover?", "acceptedAnswer": {"@type": "Answer", "text": "A full site: up to 5 pages, with a request form or a link to the booking tool you already use. That is the founding price, for our first 5 clients. Extras are priced before any work starts."}}, {"@type": "Question", "name": "When do I pay?", "acceptedAnswer": {"@type": "Answer", "text": "Half to start and half once you have seen it finished. The price and the dates are in writing first, and you owe nothing until you say go."}}, {"@type": "Question", "name": "What if you are not around in a year?", "acceptedAnswer": {"@type": "Answer", "text": "Your site keeps running. The domain and hosting are in your own name, and you get the logins and files at launch, so you or anyone you choose can take it from there."}}, {"@type": "Question", "name": "How long does it take?", "acceptedAnswer": {"@type": "Answer", "text": "Plan on about a week once we have your details. You get a private preview first, and nothing goes live until you approve it."}}]}]}</script>
 </head>
 <body class="sub">
 <header class="top" id="top"><div class="bar">
 <a class="logo" href="./" aria-label="Site Seen Studio, home"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="34" height="34" class="mark" aria-hidden="true"><rect width="512" height="512" fill="#4a3426"/><path d="M164.0,108.0 L108.0,108.0 L108.0,164.0" fill="none" stroke="#a9cdea" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/><path d="M348.0,108.0 L404.0,108.0 L404.0,164.0" fill="none" stroke="#a9cdea" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/><path d="M164.0,404.0 L108.0,404.0 L108.0,348.0" fill="none" stroke="#a9cdea" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/><path d="M348.0,404.0 L404.0,404.0 L404.0,348.0" fill="none" stroke="#a9cdea" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/><path d="M256.6 338.8Q240.4 338.8 227.9 334.8Q215.4 330.8 207.3 323.0Q199.1 315.2 195.7 303.8Q192.3 292.3 194.3 277.6L231.7 274.2Q231.4 284.7 234.1 292.5Q236.7 300.3 242.5 304.4Q248.4 308.6 257.5 308.6Q266.3 308.6 271.8 304.9Q277.4 301.2 277.4 293.4Q277.4 286.9 274.0 282.7Q270.7 278.5 263.8 275.3Q257.0 272.1 246.4 268.7Q235.4 265.2 225.8 261.4Q216.2 257.7 208.9 252.4Q201.7 247.1 197.7 239.5Q193.7 231.8 193.7 220.7Q193.7 205.8 201.1 195.2Q208.5 184.6 222.1 178.9Q235.6 173.1 254.1 173.1Q271.4 173.1 285.4 178.9Q299.4 184.7 307.0 197.4Q314.6 210.0 312.4 230.7L275.8 234.9Q276.8 225.6 274.2 218.6Q271.6 211.7 266.2 207.9Q260.7 204.1 252.7 204.1Q243.8 204.1 238.9 208.2Q233.9 212.3 233.9 218.7Q233.9 224.4 237.5 228.3Q241.1 232.2 247.9 234.9Q254.8 237.7 264.4 240.7Q273.4 243.5 282.9 247.3Q292.4 251.1 300.4 256.9Q308.5 262.6 313.4 271.3Q318.3 280.0 318.3 292.6Q318.3 306.3 311.4 316.7Q304.4 327.2 290.8 333.0Q277.1 338.8 256.6 338.8Z" fill="#efe6d6"/></svg><span>Site Seen Studio</span></a>
 <nav aria-label="Main"><a href="index.html"><span>Home</span></a><a href="work.html"><span>Work</span></a><a href="how-it-works.html"><span>How it works</span></a><a href="story.html"><span>Story</span></a><a href="services.html"><span>Services</span></a><a href="questions.html"><span>Questions</span></a></nav>
-<div class="bar-r"><a class="pill dark sm" href="quote.html">Get a quote</a><a class="nsm" href="#fnav">Menu</a><button class="mbtn" type="button" id="mbtn" aria-expanded="false" aria-controls="mnav" aria-label="Menu"><i></i><i></i></button></div>
+<div class="bar-r"><a class="pill dark sm" href="#quote">Get a quote</a><a class="nsm" href="#fnav">Menu</a><button class="mbtn" type="button" id="mbtn" aria-expanded="false" aria-controls="mnav" aria-label="Menu"><i></i><i></i></button></div>
 </div>
 <div class="mnav" id="mnav" hidden>
 <nav aria-label="Menu"><a href="index.html">Home</a><a href="work.html">Work</a><a href="how-it-works.html">How it works</a><a href="story.html">Story</a><a href="services.html">Services</a><a href="questions.html">Questions</a></nav>
-<a class="pill dark go" href="quote.html">Get a quote <i><svg viewBox="0 0 14 14" fill="none" stroke="#2a1d15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></i></a>
+<p class="mfor"><a href="websites-for-food-trucks.html">Food trucks</a><a href="websites-for-fishing-charters.html">Charters</a><a href="websites-for-contractors.html">Contractors</a></p>
+<a class="pill dark go" href="#quote">Get a quote <i><svg viewBox="0 0 14 14" fill="none" stroke="#2a1d15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></i></a>
 <a class="mmail" href="mailto:alex@siteseenstudio.com">alex@siteseenstudio.com</a>
 </div>
 </header>
 <div class="mscrim" id="mscrim" hidden></div>
 <main id="main" tabindex="-1">
 <section class="sx-hero"><img src="assets/search/hero-charters-800.webp" srcset="assets/search/hero-charters-800.webp 800w, assets/search/hero-charters-1600.webp 1600w" sizes="100vw" alt="An angler standing on a small boat on calm blue water" fetchpriority="high" style="object-position:50% 62%">
-<div class="wrap"><h1>Websites for charters and tours.</h1><p class="sx-l">Someone planning a day out picks from what they can see. We build a site that shows the trip, the price and how to book a date.</p><div class="sx-acts"><a class="pill cream go" href="quote.html">Get a quote <i><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></i></a><a class="pill line" href="work/saltline-charters.html">See an example</a></div><p class="sx-fp">Founding price: sites from $800. Free quote, usually within a day.</p></div></section>
+<div class="wrap"><h1>Websites for charters and tours.</h1><p class="sx-l">Someone planning a day out picks from what they can see. We build a site that shows the trip, the price and how to book a date.</p><div class="sx-acts"><a class="pill cream go" href="#quote">Get a quote <i><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></i></a><a class="pill line" href="work/saltline-charters.html">See an example</a></div><p class="sx-fp">Founding price: sites from $800. Free quote, usually within a day.</p></div></section>
+<section class="hey" aria-label="Who you are talking to"><div class="wrap"><div class="hey-in"><img src="assets/story/alex-360.webp" width="640" height="800" alt="Alex Illus" loading="lazy" decoding="async"><p><b>Alex designs and builds every site.</b>Got a message from Alex? Reply there, or write to @siteseenstudio.</p><a class="pill line igm" href="https://ig.me/m/siteseenstudio" rel="noopener"><svg class="igg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.4" y="2.4" width="15.2" height="15.2" rx="4.6"/><circle cx="10" cy="10" r="3.6"/><path d="M14.5 5.5h.01" stroke-width="2.2"/></svg><span>Message on Instagram</span></a></div></div></section>
 <section class="sx-tour" aria-labelledby="tour-h"><div class="wrap"><h2 id="tour-h">What a guest looks for.</h2><div class="sx-grid"><div class="sx-steps"><div class="sx-step" data-room="#0a1f29"><h3>What is the trip like?</h3><p>The day laid out, so a first timer can picture it before they call.</p><div class="sx-card" style="--room:#0a1f29"><span class="sx-ph"><img src="assets/search/sl-day-390.webp" srcset="assets/search/sl-day-390.webp 390w, assets/search/sl-day-780.webp 780w" sizes="(min-width:900px) 22vw, 70vw" width="390" height="844" alt="An example charter site showing the route and timing of a trip" decoding="async" loading="lazy"></span></div></div><div class="sx-step" data-room="#123646"><h3>What does it cost?</h3><p>Each trip with its length, what is included and the price, side by side.</p><div class="sx-card" style="--room:#123646"><span class="sx-ph"><img src="assets/search/sl-trips-390.webp" srcset="assets/search/sl-trips-390.webp 390w, assets/search/sl-trips-780.webp 780w" sizes="(min-width:900px) 22vw, 70vw" width="390" height="844" alt="An example list of charter trips with prices" decoding="async" loading="lazy"></span></div></div><div class="sx-step" data-room="#1c2721"><h3>Where do we go, and can we book?</h3><p>For a tour, the route on a map and a date picker. Or we link the booking tool you already use.</p><div class="sx-card" style="--room:#1c2721"><span class="sx-ph"><img src="assets/search/sw-map-390.webp" srcset="assets/search/sw-map-390.webp 390w, assets/search/sw-map-780.webp 780w" sizes="(min-width:900px) 22vw, 70vw" width="390" height="844" alt="An example walking tour site showing the route on a map" decoding="async" loading="lazy"></span></div></div></div><div class="sx-stick" aria-hidden="true"><span class="sx-ph on"><img src="assets/search/sl-day-390.webp" srcset="assets/search/sl-day-390.webp 390w, assets/search/sl-day-780.webp 780w" sizes="(min-width:900px) 22vw, 70vw" width="390" height="844" alt="" decoding="async" loading="lazy"></span><span class="sx-ph"><img src="assets/search/sl-trips-390.webp" srcset="assets/search/sl-trips-390.webp 390w, assets/search/sl-trips-780.webp 780w" sizes="(min-width:900px) 22vw, 70vw" width="390" height="844" alt="" decoding="async" loading="lazy"></span><span class="sx-ph"><img src="assets/search/sw-map-390.webp" srcset="assets/search/sw-map-390.webp 390w, assets/search/sw-map-780.webp 780w" sizes="(min-width:900px) 22vw, 70vw" width="390" height="844" alt="" decoding="async" loading="lazy"></span></div></div><div class="sx-ex"><a class="visit" href="work/saltline-charters.html"><span>Visit the fishing charter example</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a><a class="visit" href="work/scrollwork-walks.html"><span>Visit the walking tour example</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a></div></div></section>
 <section class="sx-list" aria-labelledby="list-h"><div class="wrap"><h2 id="list-h">Made for the water and the street.</h2><ul><li><b>A date request, or your booking tool</b><span>FareHarbor, Calendly, Square and others connect by link or on the page. A simple request form does the job too.</span></li><li><b>One tap to call</b><span>Guests who would sooner talk to the captain can.</span></li><li><b>The answers guests ask twice</b><span>Where to meet, what to bring, weather and deposits, written once.</span></li></ul></div></section>
-<section class="sx-faq" aria-labelledby="faq-h"><div class="wrap"><h2 id="faq-h">Straight answers.</h2><div><details><summary>I am listed on a booking marketplace. Why a website?</summary><p>A listing puts you next to everyone else. Your own site shows only your boat or your walk, and gives repeat guests a direct way back.</p></details><details><summary>Can it use my booking software?</summary><p>Yes. The site links to it or shows it on the page. If you do not use any, a request form sends you the date, trip and headcount.</p></details><details><summary>How much is it?</summary><p>Founding price: sites from $800. That is the rate for our first 5 clients, for a full site. Booking, ordering or extra features are quoted from there, with one fixed price agreed in writing before any work starts.</p></details><details><summary>How long does it take?</summary><p>Most sites are ready within a week of getting your details. You get a private preview first, and nothing goes live until you approve it.</p></details></div></div></section>
-<section class="cta" aria-labelledby="cta-h"><div class="wrap">
-<h2 id="cta-h">Get a quote.</h2>
-<div><p>Tell us what you run and where you leave from. A few lines is enough.</p><div class="acts"><a class="pill dark go" href="quote.html">Get a quote <i><svg viewBox="0 0 14 14" fill="none" stroke="#2a1d15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></i></a><a class="pill line" href="work.html">See the work</a></div><p class="cta-fp"><span class="fp">Founding price: sites from $800</span></p><p class="cta-n">Free quote, usually within a day.</p></div>
+<section class="sx-faq" aria-labelledby="faq-h"><div class="wrap"><h2 id="faq-h">Straight answers.</h2><div><details><summary>I am listed on a booking marketplace. Why a website?</summary><p>A listing puts you next to everyone else, and the marketplace takes its cut. Your own site shows only your boat or your walk, and no marketplace takes a cut when a guest books there.</p></details><details><summary>Do I have to leave FareHarbor?</summary><p>No. Linking the booking tool you already use is part of the $800. If you do not use one, a request form sends you the date, trip and headcount.</p></details><details><summary>What does $800 cover?</summary><p>A full site: up to 5 pages, with a request form or a link to the booking tool you already use. That is the founding price, for our first 5 clients. Extras are priced before any work starts.</p></details><details><summary>When do I pay?</summary><p>Half to start and half once you have seen it finished. The price and the dates are in writing first, and you owe nothing until you say go.</p></details><details><summary>What if you are not around in a year?</summary><p>Your site keeps running. The domain and hosting are in your own name, and you get the logins and files at launch, so you or anyone you choose can take it from there.</p></details><details><summary>How long does it take?</summary><p>Plan on about a week once we have your details. You get a private preview first, and nothing goes live until you approve it.</p></details></div></div></section>
+<section class="sx-q quote" id="quote" aria-labelledby="quote-h"><div class="wrap split">
+<div class="side"><h2 id="quote-h">Get a quote.</h2><p>Tell us what you run and where you leave from. A reply usually comes within a day.</p><p class="sx-own"><span class="fp">Founding price: sites from $800</span></p>
+<ol class="sx-next"><li>A reply, usually within a day</li><li>One price and a date, in writing</li><li>You owe nothing until you say go</li></ol></div>
+<div class="desk"><form id="qf" novalidate action="mailto:alex@siteseenstudio.com" method="post" enctype="text/plain" data-trade="Charter or tour">
+<div class="f"><label class="lb" for="q-biz">Business name</label><input type="text" id="q-biz" name="business" autocomplete="organization" required aria-describedby="e-biz"><p class="err" id="e-biz"></p></div>
+<div class="f"><label class="lb" for="q-name">Your name</label><input type="text" id="q-name" name="name" autocomplete="name" required aria-describedby="e-name"><p class="err" id="e-name"></p></div>
+<fieldset class="reply" id="q-reply"><legend class="lb">How should we reply?</legend>
+<div class="seg"><label><input type="radio" name="reply_by" value="email" checked>Email</label><label><input type="radio" name="reply_by" value="text">Text</label><label><input type="radio" name="reply_by" value="instagram">Instagram</label></div>
+<div class="rin" data-by="email"><label class="vh" for="q-email">Your email</label><input type="email" id="q-email" name="email" autocomplete="email" inputmode="email" placeholder="you@email.com" aria-describedby="e-email"><p class="err" id="e-email"></p></div>
+<div class="rin" data-by="text" hidden><label class="vh" for="q-phone">Your phone number</label><input type="tel" id="q-phone" name="phone" autocomplete="tel" inputmode="tel" placeholder="Your phone number" aria-describedby="e-phone"><p class="err" id="e-phone"></p></div>
+<div class="rin" data-by="instagram" hidden><label class="vh" for="q-ig">Your Instagram handle</label><input type="text" id="q-ig" name="instagram" autocomplete="off" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="@yourbusiness" aria-describedby="e-ig"><p class="err" id="e-ig"></p></div>
+</fieldset>
+
+<details class="more" id="q-more"><summary class="more-s"><span>Add details <span class="opt">(optional)</span><small>Your current site, timing, anything else</small></span><i aria-hidden="true"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M7 2v10M2 7h10"/></svg></i></summary>
+<div class="more-in">
+<div class="f"><label class="lb" for="q-site">Your site or Instagram <span class="opt">(optional)</span></label><input type="text" id="q-site" name="current_site" autocomplete="url" autocapitalize="none" placeholder="yoursite.com or @handle"></div>
+<div class="f"><label class="lb" for="q-when">Timing <span class="opt">(optional)</span></label><select id="q-when" name="timeline"><option value="">Choose one</option><option>As soon as possible</option><option>Within a month</option><option>In the next few months</option><option>No set date yet</option></select></div>
+<div class="f full"><label class="lb" for="q-msg">Message <span class="opt">(optional)</span></label><textarea id="q-msg" name="message" rows="4" placeholder="Your trips, where you leave from, the booking tool you use"></textarea></div>
+</div></details>
+<div class="hp" aria-hidden="true"><label for="q-bot">Leave this box unchecked</label><input type="checkbox" id="q-bot" name="botcheck" tabindex="-1" autocomplete="off"></div>
+<div class="send"><button class="pill dark go" type="submit" id="q-send"><span id="q-send-t">Send quote request</span><i><svg viewBox="0 0 14 14" fill="none" stroke="#2a1d15" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></i></button><small id="q-how">Opens your own email app with the request filled in. Press send there.</small></div>
+<div class="note" id="q-note" role="status" aria-live="polite" tabindex="-1" hidden></div>
+</form>
+<div class="alt talk" id="alt-row"><b>Rather just message?</b><p>Got a message from Alex? Reply there. It goes to the same person.</p><div class="rowx"><a class="pill line igm" href="https://ig.me/m/siteseenstudio" rel="noopener"><svg class="igg" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2.4" y="2.4" width="15.2" height="15.2" rx="4.6"/><circle cx="10" cy="10" r="3.6"/><path d="M14.5 5.5h.01" stroke-width="2.2"/></svg><span>Message on Instagram</span></a><a class="mail lk" href="mailto:alex@siteseenstudio.com">alex@siteseenstudio.com</a></div></div></div>
 </div></section>
 </main>
 <footer class="dark"><div class="wrap">
@@ -1149,6 +1223,86 @@ html.fw .fword.in .ch{transform:none}
   (wide.addEventListener?wide.addEventListener.bind(wide,'change'):wide.addListener.bind(wide))(function(e){if(e.matches&&open)hide(false,true)});
 })();
 /*END MENU*/
+</script>
+<script>
+(function(){
+var EMAIL='alex@siteseenstudio.com';
+var WEB3FORMS_KEY = "e842d193-0e8c-4f1a-9d2d-fc0c11f3e5be";
+var FOLLOWUP_URL = "https://script.google.com/macros/s/AKfycbx6dJ8zUZIk3_mG-dyZq2xgz9UiocTIqwrPryQ8MgDkXoQ3vKddtwiX7KZs8pypIEO1YQ/exec";
+var still=matchMedia('(prefers-reduced-motion: reduce)');
+
+  /* on a computer the Instagram buttons open the profile: ig.me message links only work in the phone app */
+  if(!matchMedia('(pointer:coarse)').matches)[].forEach.call(document.querySelectorAll('a.igm'),function(a){a.href='https://www.instagram.com/siteseenstudio/'});
+
+  /* quote form */
+  var f=document.getElementById('qf');if(!f)return;
+  function el(id){return document.getElementById(id)}
+  var note=el('q-note'),send=el('q-send'),sendT=el('q-send-t'),tried=false,trade=f.getAttribute('data-trade')||'';
+  var LABEL=WEB3FORMS_KEY?'Send quote request':'Open email with my answers';
+  sendT.textContent=LABEL;
+  if(WEB3FORMS_KEY){el('q-how').textContent='Free, and you owe nothing for asking.'}
+  function val(id){var e=el(id);return e?e.value.trim():''}
+  function pick(n){var e=f.querySelector('input[name='+n+']:checked');return e?e.value:''}
+  function setErr(id,eid,msg){el(eid).textContent=msg||'';el(id).setAttribute('aria-invalid',msg?'true':'false')}
+  /* one reply box at a time, with the right phone keyboard for it */
+  function by(){return pick('reply_by')||'email'}
+  function swap(focus){var b=by();[].forEach.call(f.querySelectorAll('.rin'),function(r){var on=r.getAttribute('data-by')===b,i=r.querySelector('input');r.hidden=!on;i.setAttribute('aria-required',on?'true':'false')});
+    if(focus){var i=f.querySelector('.rin[data-by='+b+'] input');if(i)i.focus({preventScroll:true})}}
+  [].forEach.call(f.querySelectorAll('input[name=reply_by]'),function(r){r.addEventListener('change',function(){swap(false)})});
+  [].forEach.call(f.querySelectorAll('.seg label'),function(l){l.addEventListener('click',function(e){if(e.detail)setTimeout(function(){swap(true)},0)})});
+  if(el('what-o'))[].forEach.call(f.querySelectorAll('input[name=kind]'),function(r){r.addEventListener('change',function(){el('what-o').hidden=pick('kind')!=='Other'})});
+  swap(false);
+  function handle(v){v=v.replace(/^https?:\/\//i,'').replace(/^(www\.)?instagram\.com\//i,'').replace(/^@/,'').replace(/[\/?#].*$/,'').trim();return /^[A-Za-z0-9._]{2,30}$/.test(v)?'@'+v:''}
+  function check(){
+    var bad=[],b=by();
+    function req(id,eid,msg){var ok=!!val(id);setErr(id,eid,ok?'':msg);if(!ok)bad.push(el(id))}
+    req('q-biz','e-biz','Add the name of your business.');
+    req('q-name','e-name','Add your name.');
+    if(b==='email'){var em=val('q-email'),m=!em?'Add your email, or pick Text or Instagram above.':/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(em)?'':'That email looks incomplete. Check it and try again.';setErr('q-email','e-email',m);if(m)bad.push(el('q-email'))}
+    if(b==='text'){var ph=val('q-phone'),dg=ph.replace(/\D/g,''),m2=!ph?'Add your phone number, or pick another way above.':dg.length<10?'That number looks short. Include the area code.':'';setErr('q-phone','e-phone',m2);if(m2)bad.push(el('q-phone'))}
+    if(b==='instagram'){var ig=val('q-ig'),m3=!ig?'Add your Instagram handle, or pick another way above.':handle(ig)?'':'That does not look like a handle. Try it like this: @yourbusiness';setErr('q-ig','e-ig',m3);if(m3)bad.push(el('q-ig'))}
+    return bad;
+  }
+  f.addEventListener('input',function(){if(tried)check()});
+  f.addEventListener('change',function(){if(tried)check()});
+  function data(){var b=by(),k=pick('kind'),w=trade||(k==='Other'?(val('q-what')||'Something else'):k);
+    return{business:val('q-biz'),name:val('q-name'),reply_by:b,email:b==='email'?val('q-email'):'',phone:b==='text'?val('q-phone'):'Not given',instagram:b==='instagram'?handle(val('q-ig')):'Not given',what_you_do:w||'Not given',current_site:val('q-site')||'None given',timeline:val('q-when')||'Not given',message:val('q-msg')||'None'}}
+  function show(html,cls){note.className='note'+(cls?' '+cls:'');note.innerHTML=html;note.hidden=false;note.focus({preventScroll:true});note.scrollIntoView({block:'nearest',behavior:still.matches?'auto':'smooth'})}
+  function mailto(d){
+    var body='Business name: '+d.business+'\nYour name: '+d.name+'\nReply by: '+d.reply_by+'\nEmail: '+(d.email||'Not given')+'\nPhone: '+d.phone+'\nInstagram: '+d.instagram+'\nWhat you do: '+d.what_you_do+'\nCurrent website or Instagram: '+d.current_site+'\nTimeline: '+d.timeline+'\nMessage: '+d.message+'\n';
+    return 'mailto:'+EMAIL+'?subject='+encodeURIComponent('Quote request: '+d.business)+'&body='+encodeURIComponent(body);
+  }
+  function openMail(url){var a=document.createElement('a');a.href=url;a.style.display='none';document.body.appendChild(a);a.click();document.body.removeChild(a)}
+  var DONE={email:FOLLOWUP_URL?'Check your inbox in a minute for a note from us.':'A reply comes by email.',text:'Look for a text from Alex, usually within a day.',instagram:'Look for a message from Alex, usually within a day. It may land in your message requests.'};
+  var fallback='Or message us just below.';
+  f.addEventListener('submit',function(ev){
+    ev.preventDefault();tried=true;
+    var bad=check();
+    if(bad.length){note.hidden=true;bad[0].scrollIntoView({block:'center',behavior:'auto'});bad[0].focus({preventScroll:true});return}
+    var d=data();
+    if(el('q-bot').checked){show('<b>Thanks.</b>Your request is in.');return}
+    if(!WEB3FORMS_KEY){
+      openMail(mailto(d));
+      show('<b>Your email app should now be open.</b>The request is already written out and addressed. Press send there and it is on its way. Nothing opened? Message us just below.');
+      return;
+    }
+    send.disabled=true;sendT.textContent='Sending';
+    var payload={access_key:WEB3FORMS_KEY,subject:'Quote request: '+d.business+(d.reply_by==='email'?'':' (reply by '+d.reply_by+')'),from_name:d.name+' ('+d.business+')',botcheck:false};
+    if(d.email)payload.replyto=d.email;
+    for(var k in d)if(d[k])payload[k]=d[k];
+    fetch('https://api.web3forms.com/submit',{method:'POST',headers:{'Content-Type':'application/json','Accept':'application/json'},body:JSON.stringify(payload)})
+      .then(function(r){return r.json().catch(function(){return{success:false}})})
+      .then(function(j){
+        if(j&&j.success){
+          /* the automatic reply and reminders are emails, so only email requests go to that script */
+          if(FOLLOWUP_URL&&d.email){try{fetch(FOLLOWUP_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(d),keepalive:true})}catch(e){}}
+          f.reset();swap(false);if(el('what-o'))el('what-o').hidden=true;tried=false;show('<b>Thanks. Your request is in.</b>'+DONE[d.reply_by])}
+        else throw new Error('fail');
+      })
+      .catch(function(){show('<b>That did not go through.</b>Your answers are still here, so try again in a moment. '+fallback,'bad')})
+      .then(function(){send.disabled=false;sendT.textContent=LABEL});
+  });
+})();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "06e93a301a7948e6877346062781d6a1"}'></script><!-- End Cloudflare Web Analytics -->
 <script>

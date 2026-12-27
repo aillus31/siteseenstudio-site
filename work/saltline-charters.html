@@ -681,7 +681,7 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
   <div class="wrap">
     <span>Example site<span class="sx"> by Site Seen Studio</span></span>
     <span class="co" aria-hidden="true">32&deg;47&prime;N &nbsp;79&deg;52&prime;W</span>
-    <a class="ssb-top" href="../work.html#saltline"><b class="bk-l">Back to Site Seen Studio</b><b class="bk-s">Back to studio</b></a>
+    <a class="ssb-top" href="../index.html#work"><b class="bk-l">Back to Site Seen Studio</b><b class="bk-s">Back to studio</b></a>
   </div>
 </div>
 
@@ -1070,7 +1070,7 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
     <p>If Saltline were real, Ray would text you back tonight to confirm.</p>
     <div class="demo-act">
       <button class="btn dark" type="button" id="demo-close">Back to the site</button>
-      <a class="btn ghost" href="../work.html#saltline">More example sites</a>
+      <a class="btn ghost" href="../index.html#work">More example sites</a>
     </div>
   </div>
 </dialog>
@@ -1355,12 +1355,12 @@ month(M);
 })();
 })();
 </script>
-<a class="ss-back" data-id="saltline" href="../work.html#saltline"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M16 9H3M8 4L3 9l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ssb-l">Back to Site Seen Studio</span><span class="ssb-s">Back to studio</span></a>
+<a class="ss-back" data-id="saltline" href="../index.html#work"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M16 9H3M8 4L3 9l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ssb-l">Back to Site Seen Studio</span><span class="ssb-s">Back to studio</span></a>
 <script>
 /* ssb: the studio back button. It stays clear of bars pinned to the bottom, steps aside while the chip in the top strip is on screen or while it would rest on a button, and the footer leaves room for it, also when a pinned bar lifts it higher (L). */
 (function(){var b=document.querySelector('.ss-back');if(!b)return;var q=0,t=0,L=0,over=false,tl=document.querySelector('a.ssb-top');
 /* back goes to the Work page entry when that is where the visitor came from */
-try{var rf=new URL(document.referrer),id=b.getAttribute('data-id');if(id&&rf.origin===location.origin&&rf.pathname.split('/').pop()==='work.html'){[].forEach.call(document.querySelectorAll('a[href="../work.html#saltline"]'),function(x){x.setAttribute('href','../work.html#'+id)})}}catch(e){}
+try{var rf=new URL(document.referrer),id=b.getAttribute('data-id');if(id&&rf.origin===location.origin&&rf.pathname.split('/').pop()==='work.html'){[].forEach.call(document.querySelectorAll('a[href="../index.html#work"]'),function(x){x.setAttribute('href','../work.html#'+id)})}}catch(e){}
 var CTL='a,button,input,select,textarea,label,summary,[role=button]';
 function topOn(){if(!tl)return false;var r=tl.getBoundingClientRect();return r.width>0&&r.bottom>4&&r.top<VH}
 function paint(){b.classList.toggle('ssb-off',over||topOn())}

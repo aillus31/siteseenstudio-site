@@ -544,7 +544,7 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
 <div class="bar">
   <div class="bar-in">
     <span>Example site<span class="sx4"> by Site Seen Studio</span></span>
-    <a class="ssb-top" href="../work.html#keel"><span class="l">Back to Site Seen Studio</span><span class="s">Back to studio</span></a>
+    <a class="ssb-top" href="../index.html#work"><span class="l">Back to Site Seen Studio</span><span class="s">Back to studio</span></a>
   </div>
 </div>
 
@@ -885,7 +885,7 @@ a.ssb-top:focus-visible{outline:2px solid #a9cdea;outline-offset:3px}
     <p>At the real studio this would hold your spot and send a reminder the evening before. Thanks for trying it out.</p>
     <div class="demo-act">
       <button class="pill ink" type="button" data-close-demo>Back to the timetable</button>
-      <a class="ql" href="../work.html#keel">See more example sites</a>
+      <a class="ql" href="../index.html#work">See more example sites</a>
     </div>
   </div>
 </dialog>
@@ -1165,12 +1165,12 @@ if(!mq.matches){var f0=days[day].slots.filter(function(s){return !s.past&&s.left
 tick();
 })();
 </script>
-<a class="ss-back" data-id="keel" href="../work.html#keel"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M16 9H3M8 4L3 9l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ssb-l">Back to Site Seen Studio</span><span class="ssb-s">Back to studio</span></a>
+<a class="ss-back" data-id="keel" href="../index.html#work"><svg viewBox="0 0 18 18" aria-hidden="true"><path d="M16 9H3M8 4L3 9l5 5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="ssb-l">Back to Site Seen Studio</span><span class="ssb-s">Back to studio</span></a>
 <script>
 /* ssb: the studio back button. It stays clear of bars pinned to the bottom, steps aside while the chip in the top strip is on screen or while it would rest on a button, and the footer leaves room for it, also when a pinned bar lifts it higher (L). */
 (function(){var b=document.querySelector('.ss-back');if(!b)return;var q=0,t=0,L=0,over=false,tl=document.querySelector('a.ssb-top');
 /* back goes to the Work page entry when that is where the visitor came from */
-try{var rf=new URL(document.referrer),id=b.getAttribute('data-id');if(id&&rf.origin===location.origin&&rf.pathname.split('/').pop()==='work.html'){[].forEach.call(document.querySelectorAll('a[href="../work.html#keel"]'),function(x){x.setAttribute('href','../work.html#'+id)})}}catch(e){}
+try{var rf=new URL(document.referrer),id=b.getAttribute('data-id');if(id&&rf.origin===location.origin&&rf.pathname.split('/').pop()==='work.html'){[].forEach.call(document.querySelectorAll('a[href="../index.html#work"]'),function(x){x.setAttribute('href','../work.html#'+id)})}}catch(e){}
 var CTL='a,button,input,select,textarea,label,summary,[role=button]';
 function topOn(){if(!tl)return false;var r=tl.getBoundingClientRect();return r.width>0&&r.bottom>4&&r.top<VH}
 function paint(){b.classList.toggle('ssb-off',over||topOn())}

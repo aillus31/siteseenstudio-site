@@ -85,7 +85,7 @@ var hdr=$('.hdr'),bar=$('.mbar'),menu=$('#menu'),tick=false;
 var parts=$$('#main>section,#main>dl,.foot');
 function scrolled(){tick=false;if(hdr){hdr.classList.toggle('solid',scrollY>8);
     /* the bar takes the color of what is under it: light sections, or the deep green ones */
-    var y=hdr.offsetHeight*.7,on=parts.filter(function(s){var r=s.getBoundingClientRect();return r.top<=y&&r.bottom>y})[0];hdr.classList.toggle('dark',!!on&&on.matches('.shop,.crew,.story,.facts,.meet,.foot'))}
+    var y=hdr.offsetHeight*.7,on=parts.filter(function(s){var r=s.getBoundingClientRect();return r.top<=y&&r.bottom>y})[0];hdr.classList.toggle('dark',!!on&&on.matches('.shop,.teeth,.crew,.story,.facts,.meet,.foot'))}
   if(bar){var h=$$('[data-hide-bar]').some(function(s){var r=s.getBoundingClientRect();return r.top<innerHeight-120&&r.bottom>60});bar.classList.toggle('off',h)}}
 addEventListener('scroll',function(){if(!tick){tick=true;requestAnimationFrame(scrolled)}},{passive:true});addEventListener('resize',scrolled);scrolled();
 var mb=$('.mbtn');if(mb&&menu){mb.addEventListener('click',function(){menu.showModal();root.classList.add('lock')});menu.addEventListener('close',function(){root.classList.remove('lock')});menu.addEventListener('click',function(e){if(e.target.closest('a,.menu__x'))menu.close()})}

@@ -66,3 +66,8 @@ h1 em,h2 em{color:#41592f}.qa h2 em,.det h2 em{color:#41592f}.more h2 em{color:v
 .dayc p{position:absolute;z-index:2;left:16px;right:16px;bottom:9px;margin:0;color:var(--cream)}.dayc b{position:absolute;left:0;bottom:44px;color:var(--deep);font-size:22px;line-height:1}.dayc span{display:block;font-size:14px;line-height:1.35;font-weight:600}
 @media(prefers-reduced-motion:reduce){.dayc.go i{animation:none;transform:translateY(16px)}}
 .dayc{min-height:118px}.dayc svg{height:112px}.dayc span{font-size:13.5px}.dayc p{bottom:10px}.dayc b{bottom:41px}
+
+/* the menu has eight lines now: a touch smaller so each fits on one, and the laptop bar tightens before it wraps */
+.menu nav a{font-size:clamp(25px,8vw,38px)}
+@media(min-width:900px){.hnav a,.hbtn{white-space:nowrap}}
+@media(min-width:900px) and (max-width:1180px){.hdr{gap:22px}.brand{font-size:23px}.hnav{gap:20px}.hnav a{font-size:15.5px}.hbtn{padding:0 18px}}

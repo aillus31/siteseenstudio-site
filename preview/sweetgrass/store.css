@@ -33,3 +33,14 @@
 .p-store .rack{padding-bottom:0}@media(min-width:900px){.p-store .rack{padding-bottom:88px}}
 @media(prefers-reduced-motion:reduce){.pd{will-change:auto}}
 .p-store{--bar:0px}
+
+/* the strip on the home page: three real pieces, each opens itself on the jewelry page */
+.teeth{position:relative;background:linear-gradient(180deg,var(--deep),var(--ink));color:var(--cream);padding:54px var(--pad) 30px;text-align:center;overflow:hidden}
+.teeth h2{font-size:clamp(35px,9.6vw,46px)}.teeth h2 em{color:var(--sun)}
+.teeth__r{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:26px auto 0;max-width:520px}
+.teeth a{color:inherit;text-decoration:none}.teeth__r a{display:block}.teeth__r span{display:block;margin-top:14px;font:400 17px/1.15 "Young Serif",Georgia,serif;text-wrap:balance}
+.teeth .pd{padding-top:44px}.teeth .pd__c{height:46px}.teeth .pd__c path{stroke-width:3;stroke-dasharray:.01 5}.teeth .pd__r{width:14px;height:14px;margin-left:-7px;top:-4px;border-width:2px}
+.teeth .pd__f{border-radius:7px 7px 50% 50%/7px 7px 46.58% 46.58%;box-shadow:0 0 0 2px var(--gold),0 18px 30px -14px rgba(0,14,12,.7)}
+.teeth .btn{margin-top:26px;color:var(--deep)}.teeth :focus-visible{outline-color:var(--sun)}
+@media(min-width:900px){.teeth{padding:110px var(--pad) 70px}.teeth h2{font-size:clamp(56px,5.4vw,96px)}.teeth__r{max-width:1080px;gap:clamp(44px,5vw,84px);margin-top:60px}.teeth__r span{font-size:28px;margin-top:24px}
+ .teeth .pd{padding-top:104px}.teeth .pd__c{height:106px}.teeth .pd__c path{stroke-width:5;stroke-dasharray:.01 7.6}.teeth .pd__r{width:20px;height:20px;margin-left:-10px;top:-6px;border-width:3px}.teeth .btn{margin-top:50px}}

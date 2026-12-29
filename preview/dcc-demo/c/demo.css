@@ -264,12 +264,14 @@
 }
 @keyframes dpdeck{from{opacity:0;transform:translateY(-14px)}}
 @media (prefers-reduced-motion:reduce){.site .dp-list button,.site .dp-list button *{transition:none}.site .dp-side.open .dp-list li{animation:none}}
-.site .dp-list{background:#fff8ee;border-radius:6px;padding:8px;box-shadow:0 16px 34px -22px rgba(40,24,10,.55)}
-.site .dp-list button,.site .dp-list button:hover,.site .dp-list button[aria-current=true]{min-height:62px;padding:6px 12px 6px 6px;border-radius:4px;font:500 16px/1.3 var(--dc-ui);transition:background .3s,color .3s}
-.dp-list i{width:50px;height:50px;border-radius:3px;overflow:hidden;transition:width .45s cubic-bezier(.2,.9,.25,1),background-size .45s}
-.site .dp-list button[aria-current=true]{background:#63251f;color:#fff;font-weight:600}
-@media (hover:hover){.site .dp-list button:not([aria-current=true]):hover{background:#f7dab5}.dp-list button:not([aria-current=true]) i{transition:transform .4s cubic-bezier(.2,1.3,.4,1)}.dp-list button:not([aria-current=true]):hover i{transform:scale(1.12) rotate(-2deg)}}
-@media (max-width:1024px){.site .dp-pick,.site .dp-pick:hover{background:#fff8ee;border:0;color:#282828;padding:6px 18px 6px 6px;min-height:62px;box-shadow:0 1px 0 rgba(99,37,31,.25)}.dp-pick i{width:50px;height:50px;border-radius:3px}}
+.dp-list i,.dp-pick i{display:none}
+.site .dp-list li{margin:0 0 6px}
+.site .dp-list button,.site .dp-list button:hover,.site .dp-list button[aria-current=true]{position:relative;overflow:hidden;z-index:0;min-height:48px;padding:11px 16px;border-radius:4px;background:#eebf84;font:500 16px/1.3 var(--dc-ui);transition:color .25s}
+.dp-list button::before{content:"";position:absolute;inset:0;z-index:-1;background:#63251f;transform:scaleX(0);transform-origin:0 50%;transition:transform .4s cubic-bezier(.2,.8,.2,1)}
+.site .dp-list button[aria-current=true]{color:#fff;font-weight:600}
+.dp-list button[aria-current=true]::before{transform:none}
+@media (hover:hover){.dp-list button:not([aria-current=true]):hover::before{transform:scaleX(.022)}}
+@media (max-width:1024px){.site .dp-list{padding:8px}.site .dp-list li:last-child{margin:0}.site .dp-pick,.site .dp-pick:hover{background:#63251f;border-color:#63251f;color:#fff}}
 
 
 .dm-note{margin:20px 0 0!important;font:500 16px/1.5 var(--dc-body);color:#333}

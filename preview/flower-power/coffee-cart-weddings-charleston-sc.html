@@ -8,7 +8,7 @@
 <style>@font-face{font-family:Rosarivo;src:url(fonts/rosarivo-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:block}
 
 @font-face{font-family:"Nunito Sans";src:url(fonts/nunito-sans-latin-wght-normal.woff2) format("woff2");font-weight:200 1000;font-display:block}
-:root{--blush:#f0cdbd;--sage:#dbe2d2;--white:#fffdfb;--green:#1f4a3a;--ink:#20352c;--soft:#53655b;--rose:#b5344f;--line:rgba(31,74,58,.22);--pad:22px;--bar:60px;--ease:cubic-bezier(.22,1,.36,1)}
+:root{--blush:#f8eee8;--sage:#f3efe7;--white:#fffdfb;--green:#1f4a3a;--ink:#20352c;--soft:#53655b;--rose:#1f4a3a;--line:rgba(31,74,58,.22);--pad:22px;--bar:60px;--ease:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box;margin:0;padding:0}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:var(--bar)}
 body{font:400 17.5px/1.55 "Nunito Sans",system-ui,sans-serif;color:var(--ink);background:var(--white);-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -27,9 +27,9 @@ h2{font-size:clamp(38px,10vw,66px);color:var(--green)}
 .bar .pri{display:none!important;min-height:44px;padding:0 18px;margin-right:6px;color:#fff}.past .bar .pri{display:inline-flex!important}.past .bar .ph{display:none}
 /* the wavy edge of their pink mirror menu */
 .wave{position:relative}.wave::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:20px;background:var(--next) var(--wx,0) 0/96px 20px repeat-x;pointer-events:none}
-.to-blush{--next:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 20' preserveAspectRatio='none'%3E%3Cpath d='M0 20V10C12 10 12 1 24 1S36 10 48 10 60 19 72 19 84 10 96 10V20Z' fill='%23f0cdbd'/%3E%3C/svg%3E")}
+.to-blush{--next:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 20' preserveAspectRatio='none'%3E%3Cpath d='M0 20V10C12 10 12 1 24 1S36 10 48 10 60 19 72 19 84 10 96 10V20Z' fill='%23f8eee8'/%3E%3C/svg%3E")}
 .to-white{--next:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 20' preserveAspectRatio='none'%3E%3Cpath d='M0 20V10C12 10 12 1 24 1S36 10 48 10 60 19 72 19 84 10 96 10V20Z' fill='%23fffdfb'/%3E%3C/svg%3E")}
-.to-sage{--next:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 20' preserveAspectRatio='none'%3E%3Cpath d='M0 20V10C12 10 12 1 24 1S36 10 48 10 60 19 72 19 84 10 96 10V20Z' fill='%23dbe2d2'/%3E%3C/svg%3E")}
+.to-sage{--next:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 96 20' preserveAspectRatio='none'%3E%3Cpath d='M0 20V10C12 10 12 1 24 1S36 10 48 10 60 19 72 19 84 10 96 10V20Z' fill='%23f3efe7'/%3E%3C/svg%3E")}
 /* first screen */
 .hero{background:var(--blush);display:grid;grid-template-rows:minmax(0,1fr) auto;height:calc(100svh - var(--bar));min-height:560px;max-height:900px}
 .hero figure{position:relative;min-height:0;overflow:hidden}.hero figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:100% 62%}
@@ -58,7 +58,7 @@ form .btn{width:100%;margin-top:6px}.sent{outline:none;margin-top:30px}.sent h3{
 :root{--pad:44px;--bar:76px}body{font-size:19px}.logo{font-size:29px}.bar .wide{display:block}.bar .ph{display:none}.bar nav{gap:12px}.bar nav a{font-size:17.5px}.bar .pri,.past .bar .pri{display:inline-flex!important;margin:0 0 0 8px}
 .hero{grid-template-rows:none;grid-template-columns:1fr minmax(0,56vw);max-height:960px;min-height:560px}.hero figure{order:2}.hero figure img{object-position:50% 58%}.hero .say{align-self:center;padding:40px 60px 40px max(var(--pad),calc(50vw - 620px))}.say h1{font-size:clamp(54px,5.2vw,84px)}.say p{font-size:21px;margin-top:22px;max-width:30ch}.two{margin-top:34px;flex-wrap:wrap}.two .btn{flex:none;padding:0 28px;min-height:60px;border-radius:30px}
 /* on a laptop the wave runs down the side of the photo, like the mirror's frame */
-.hero .wave::after,.oh .wave::after{left:-1px;right:auto;top:0;bottom:0;width:20px;height:auto;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 96' preserveAspectRatio='none'%3E%3Cpath d='M0 0H10C10 12 19 12 19 24S10 36 10 48 1 60 1 72 10 84 10 96H0Z' fill='%23f0cdbd'/%3E%3C/svg%3E") 0 var(--wx,0)/20px 96px repeat-y}
+.hero .wave::after,.oh .wave::after{left:-1px;right:auto;top:0;bottom:0;width:20px;height:auto;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 96' preserveAspectRatio='none'%3E%3Cpath d='M0 0H10C10 12 19 12 19 24S10 36 10 48 1 60 1 72 10 84 10 96H0Z' fill='%23f8eee8'/%3E%3C/svg%3E") 0 var(--wx,0)/20px 96px repeat-y}
 .menu{padding:130px 0}.menu .in{display:grid;grid-template-columns:1fr 1.05fr;gap:0 90px}.menu h2{grid-column:2;grid-row:1}.sigs{display:contents}.sigs img{grid-column:1;grid-row:1/9;width:100%;margin:0;aspect-ratio:auto;height:100%;max-height:900px;object-position:72% 100%}.sig{grid-column:2;padding-top:34px}.sig b{font-size:44px}.lists{grid-column:2;margin-top:48px}.lists h3{font-size:28px}
 .ev{display:grid;grid-template-columns:1.1fr 1fr;align-items:stretch}.ev .pic img{height:100%;aspect-ratio:auto;min-height:680px;max-height:860px}.ev .t{align-self:center;padding:90px max(var(--pad),calc(50vw - 620px)) 90px 90px}.ev p{font-size:21px;margin-top:22px}.ev .btn{margin-top:36px}.ev .wave::after{display:none}
 .been{padding:130px 0}.row{display:grid;grid-template-columns:1.25fr 1fr;gap:22px;overflow:visible;padding:44px max(var(--pad),calc(50vw - 620px)) 0}.row img{max-width:none;width:100%;object-position:50% 92%;height:clamp(560px,50vw,720px);aspect-ratio:auto}.been ul{display:grid;grid-template-columns:1fr 1fr;gap:0 60px;margin-top:44px}.been li{padding:18px 0}
@@ -69,6 +69,9 @@ form .btn{width:100%;margin-top:6px}.sent{outline:none;margin-top:30px}.sent h3{
 @media (max-height:700px) and (max-width:899px){.say{padding:14px var(--pad) 18px}.say h1{font-size:36px}.say p{margin-top:8px;font-size:16.5px;line-height:1.38}.two{margin-top:14px}}
 @media (max-width:345px){.two .btn{font-size:16px;padding:0 9px}}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}}
+/* the booking button is always in the corner */
+.bar .pri{display:inline-flex!important}.bar .ph{display:none}
+@media(max-width:350px){.bar{padding-left:14px}.logo{font-size:20px}.bar .pri{padding:0 10px;margin-right:0;font-size:14.5px}}
 </style></head>
 <body>
 <a class="skip" href="#get">Skip to what you get</a>
@@ -161,7 +164,7 @@ form .btn{width:100%;margin-top:6px}.sent{outline:none;margin-top:30px}.sent h3{
 </script>
 <script>
 (()=>{const $=i=>document.getElementById(i),f=$('bk'),s=$('sent'),dt=$('dt'),n=new Date();dt.min=new Date(n-n.getTimezoneOffset()*6e4).toISOString().slice(0,10);
-f.addEventListener('kit:ok',e=>{const d=e.detail,day=new Date(d.date+'T12:00').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});$('bub').textContent=`Hi, this is ${d.name.trim()}. We’d love to have the cart at ${d.event} on ${day} for about ${+d.count} people.\n\nPlace: ${d.place.trim()}\nPhone: ${d.phone.trim()}`;f.hidden=true;s.hidden=false;s.focus({preventScroll:true});s.scrollIntoView({block:'center'})});
+f.addEventListener('kit:ok',e=>{const d=e.detail,day=new Date(d.date+'T12:00').toLocaleDateString('en-US',{weekday:'long',month:'long',day:'numeric',year:'numeric'});$('bub').textContent=`Hi, this is ${d.name.trim()}. We’d love to have the cart at ${d.event} on ${day} for about ${d.count.trim()} people.\n\nPlace: ${d.place.trim()}\nPhone: ${d.phone.trim()}`;f.hidden=true;s.hidden=false;s.focus({preventScroll:true});s.scrollIntoView({block:'center'})});
 $('again').addEventListener('click',()=>{f.hidden=false;s.hidden=true;$('ask').scrollIntoView()});
 // the wavy edge slides a little as you scroll
 const calm=matchMedia('(prefers-reduced-motion:reduce)'),r=document.documentElement;let t=0;const go=()=>{t=0;document.body.classList.toggle('past',scrollY>innerHeight*.8);if(!calm.matches)r.style.setProperty('--wx',(scrollY*.18).toFixed(1)+'px')};addEventListener('scroll',()=>{if(!t)t=requestAnimationFrame(go)},{passive:true});go()})();

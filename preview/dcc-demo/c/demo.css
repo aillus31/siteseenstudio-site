@@ -276,3 +276,20 @@
 
 .dm-note{margin:20px 0 0!important;font:500 16px/1.5 var(--dc-body);color:#333}
 .dc-hero h1{text-wrap:balance}
+
+/* phone: the client reviews. One real white frame, the same gap between every card, and nothing covers "Happy Clients" (Alex, Dec 29) */
+@media (max-width:767px){
+  .site .kb-row-layout-id1566_e7b9b6-f0 > .kt-row-column-wrap{padding-bottom:92px!important}
+  .site .kadence-column1566_f7dff5-c2.kadence-column1566_f7dff5-c2{margin-bottom:0}
+  .site .kb-row-layout-id1566_867784-a5.kb-row-layout-id1566_867784-a5{margin-top:0!important}
+  .site .kb-row-layout-id1566_867784-a5 > .kt-row-column-wrap{padding-bottom:50px!important}
+  .site .kt-row-column-wrap > .kadence-column1566_c7973b-44.kadence-column1566_c7973b-44{margin-top:-84px!important}
+  .site :is(.kadence-column1566_c7973b-44,.kadence-column1566_5d43dc-42,.kadence-column1566_d60c27-14) > .kt-inside-inner-col{
+    display:flex;flex-direction:column;height:auto;min-height:min(132vw,570px);max-width:440px;margin:0 auto;padding:230px 12px 12px;justify-content:flex-end!important;border:8px solid #fff;border-radius:3px;
+    background-size:cover;background-position:50% 0;background-origin:padding-box;background-clip:padding-box;box-shadow:0 14px 26px -16px rgba(0,0,0,.4)}
+  .site :is(.kadence-column1566_465c15-ee,.kadence-column1566_30a3f0-4e,.kadence-column1566_2beb11-2f) > .kt-inside-inner-col{padding:24px!important}
+  .site .kadence-column1566_c7973b-44 > .kt-inside-inner-col{background-image:url(../i/120.webp),url(../i/121.webp);background-size:auto 60%,cover;background-position:50% 0,50% 100%;background-repeat:no-repeat}
+  .site .kadence-column1566_5d43dc-42 > .kt-inside-inner-col{background-image:url(../i/122.webp)}
+  .site .kadence-column1566_d60c27-14 > .kt-inside-inner-col{background-image:url(../i/123.webp)}
+  .site .kadence-column1566_e5f6ee-95 p.has-text-color{padding-left:0!important;padding-right:0!important}
+}

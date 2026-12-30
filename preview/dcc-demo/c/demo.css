@@ -77,11 +77,7 @@
   #main-header .site-header-main-section-right{gap:10px}}
 @media (min-width:1440px){#main-header .header-navigation .menu > li > a{padding-left:12px!important;padding-right:12px!important}}
 @media (max-width:1024px){
-  .dc-bar{grid-template-columns:1fr 1fr!important}
-  .dc-bar a{min-height:64px!important;font-size:16px!important}
-  .dc-bar a + a{background:var(--dc-tan);color:#282828!important}
 }
-@media (max-width:380px){.dc-bar a{font-size:14px!important;gap:6px!important;padding:8px 6px!important}}
 
 /* 4. the swirls from the home page */
 .dm-swirl{position:relative;isolation:isolate;background:#f7dab5}
@@ -344,8 +340,7 @@
   :is(.dc-btn,.kb-button,.wp-block-button__link,.de button,.dp-pick,.dm-ig):active{transform:scale(.96);transition-duration:.08s!important}
   :is(.dp-list button,.dp-ph,#mobile-menu li > a,#mobile-menu .drawer-nav-drop-wrap):active{transform:scale(.98);transition-duration:.08s!important}
   .menu-toggle-open:active,.drawer-toggle:active{transform:scale(.86);transition-duration:.08s!important}
-  .dc-bar a{transition:filter .3s ease}
-  .dc-bar a:active{filter:brightness(.82);transition-duration:.06s}
+  .dc-bar a{transition:background-color .3s ease}
   .de-chips span,.de-checks label{transition:background-color .22s ease,color .22s ease,border-color .22s ease}
   /* the menu slides, and the page behind it dims at the same speed */
   #mobile-drawer .drawer-inner{opacity:1!important;transition:transform .42s cubic-bezier(.3,.8,.2,1)!important}
@@ -362,3 +357,28 @@
   .site .dp-side.open .dp-list{visibility:visible;opacity:1;transform:none;pointer-events:auto;transition:opacity .2s ease,transform .34s cubic-bezier(.22,.8,.2,1),visibility 0s}
 }
 @media (prefers-reduced-motion:reduce){.site .dp-list,.site .dp-side.open .dp-list,.dc-bar{transition:none!important}}
+
+/* Call and Free Estimate on a phone: a floating pill (Alex's pick, Dec 29) */
+@media (max-width:1024px){
+  .dc-bar{left:50%;right:auto;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;align-items:center;height:50px;padding:0;overflow:hidden;
+    border-radius:25px;background:rgba(255,248,236,.96);box-shadow:0 10px 26px -8px rgba(40,24,12,.5),0 0 0 1px rgba(99,37,31,.16)}
+  .dc-bar a{position:relative;min-height:50px;padding:0 22px;gap:8px;font-size:15px;line-height:1}
+  .dc-bar a:first-child,.dc-bar a + a{background:none;color:#63251f}
+  .dc-bar a:active{background:#f3dcb8;transition-duration:.06s}
+  .dc-bar a + a::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:1px;background:rgba(99,37,31,.25)}
+  .dc-bar a:focus-visible{outline-offset:-5px;border-radius:25px}
+  .dc-bar.is-away,.dc-bar.is-scroll{transform:translate(-50%,calc(100% + 40px + env(safe-area-inset-bottom)))}
+  .site-bottom-footer-wrap{padding-bottom:calc(82px + env(safe-area-inset-bottom))}
+}
+
+/* laptop menu: Products & Services rolls down and back up instead of popping. The theme switches it with display, which can't be eased */
+@media (min-width:1025px){
+  #main-header .header-navigation ul li > ul.sub-menu{display:block;visibility:hidden;opacity:0;pointer-events:none;transform:translateY(-8px);clip-path:inset(0 -24px 100% -24px);
+    transition:clip-path .34s cubic-bezier(.4,0,.2,1),opacity .28s ease,transform .34s cubic-bezier(.4,0,.2,1),visibility 0s .34s}
+  #main-header .header-navigation ul li:hover > ul.sub-menu,#main-header .header-navigation ul li.menu-item--toggled-on > ul.sub-menu,#main-header .header-navigation ul li:focus-within > ul.sub-menu{
+    visibility:visible;opacity:1;pointer-events:auto;transform:none;clip-path:inset(0 -24px -24px -24px);
+    transition:clip-path .44s cubic-bezier(.4,0,.2,1),opacity .22s ease,transform .44s cubic-bezier(.4,0,.2,1),visibility 0s}
+  #main-header .header-navigation .dropdown-nav-toggle svg{transition:transform .34s cubic-bezier(.4,0,.2,1)}
+  #main-header .header-navigation li:hover > a .dropdown-nav-toggle svg{transform:rotate(180deg)}
+}
+@media (min-width:1025px) and (prefers-reduced-motion:reduce){#main-header .header-navigation ul li > ul.sub-menu,#main-header .header-navigation .dropdown-nav-toggle svg{transition:none!important}}

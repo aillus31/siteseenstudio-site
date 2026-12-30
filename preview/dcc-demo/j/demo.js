@@ -38,7 +38,7 @@ w.dccImg=function(s,cb){ if(!s||s.charAt(0)!=='@') return cb(s); var q=s.slice(1
     var full=box.scrollHeight; if(open&&!run) now=0;
     var c=getComputedStyle(box),on={paddingTop:c.paddingTop,paddingBottom:c.paddingBottom,marginTop:c.marginTop,marginBottom:c.marginBottom},off={paddingTop:0,paddingBottom:0,marginTop:0,marginBottom:0};
     box.style.overflow='hidden'; box.style.boxSizing='border-box';
-    run=box._run=box.animate([Object.assign({height:now+'px',opacity:open?.2:1},open?off:on),Object.assign({height:(open?full:0)+'px',opacity:open?1:0},open?on:off)],{duration:340,easing:EASE,fill:'forwards'});
+    run=box._run=box.animate([Object.assign({height:now+'px',opacity:open?.2:1},open?off:on),Object.assign({height:(open?full:0)+'px',opacity:open?1:0},open?on:off)],{duration:Math.round(Math.min(560,Math.max(320,240+full*.6))),easing:'cubic-bezier(.4,0,.2,1)',fill:'forwards'});
     run.onfinish=function(){ box._run=null; if(done) done(); if(open||done){ this.cancel(); box.style.overflow=box.style.boxSizing='' } else box._held=this };
   }
   function smooth(){
@@ -50,7 +50,7 @@ w.dccImg=function(s,cb){ if(!s||s.charAt(0)!=='@') return cb(s); var q=s.slice(1
     w.addEventListener('pageshow',function(e){ var m=$('#mobile-drawer.active .drawer-toggle'); if(e.persisted&&m) m.click() });
     if(calm||!d.body.animate) return;
     $$('#mobile-menu .drawer-sub-toggle').forEach(function(b){
-      b.dataset.toggleDuration=360; var li=b.closest('li'),ul=$('.sub-menu',li),was;
+      b.dataset.toggleDuration=600; var li=b.closest('li'),ul=$('.sub-menu',li),was;
       /* read it before the theme's own click handler runs, move it right after */
       li.addEventListener('click',function(e){ if(b.contains(e.target)) was=b.getAttribute('aria-expanded')==='true' },true);
       li.addEventListener('click',function(e){ if(b.contains(e.target)) fold(ul,!was) });
@@ -66,6 +66,17 @@ w.dccImg=function(s,cb){ if(!s||s.charAt(0)!=='@') return cb(s); var q=s.slice(1
   }
 
   /* ---- 2. home page photos ---- */
+  /* the Call and Free Estimate pill slips away on the way down, and is back when you scroll up or stop */
+  function pill(){
+    var b=$('.dc-bar'); if(!b||calm) return;
+    var last=w.scrollY,t;
+    function put(x){ b.classList.toggle('is-scroll',x) }
+    w.addEventListener('scroll',function(){
+      var y=w.scrollY,dy=y-last,end=d.documentElement.scrollHeight-w.innerHeight;
+      if(Math.abs(dy)>4){ last=y; put(dy>0&&y>60&&y<end-20&&!b.contains(d.activeElement)); }
+      clearTimeout(t); t=setTimeout(function(){put(false)},650);
+    },{passive:true});
+  }
   function six(){
     var g=$('.dc-home6'); if(!g||calm||!matchMedia('(min-width:768px)').matches||!w.IntersectionObserver) return;
     g.classList.add('dm-six'); var im=$$('img',g); im.forEach(function(i){i.loading='eager'});
@@ -146,5 +157,5 @@ w.dccImg=function(s,cb){ if(!s||s.charAt(0)!=='@') return cb(s); var q=s.slice(1
     w.addEventListener('scroll',tick,{passive:true}); w.addEventListener('resize',function(){ var k=innerWidth<700?1:3; if(n&&k!==n&&(!tiles||box.classList.contains('is-open'))) open(at) });
     if(!tiles) open(0);
   }
-  d.addEventListener('DOMContentLoaded',function(){ six(); est(); port(); smooth(); });
+  d.addEventListener('DOMContentLoaded',function(){ six(); est(); port(); smooth(); pill(); });
 })();

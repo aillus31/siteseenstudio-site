@@ -329,3 +329,36 @@
 #mobile-drawer #mobile-menu .sub-menu li.current-menu-item > a{background:#63251f;color:#fff}
 #mobile-drawer .drawer-header{position:sticky;flex:0 0 auto;top:0;z-index:5;background:#f7dab5}
 #mobile-drawer .drawer-content{flex:1 0 auto}
+
+
+
+/* smooth taps (Alex, Dec 29): quick and quiet, off for anyone who asked their device for less motion */
+::view-transition-old(root){animation:dm-out .2s ease both}
+::view-transition-new(root){animation:dm-in .34s cubic-bezier(.22,.8,.2,1) both}
+@keyframes dm-out{to{opacity:0}}
+@keyframes dm-in{from{opacity:0}}
+@media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+@media (prefers-reduced-motion:no-preference){
+  .dc-btn,.kb-button,.wp-block-button__link,.de button,.dp-list button,.dp-pick,.dp-ph,.dm-ig,.menu-toggle-open,.drawer-toggle,#mobile-drawer #mobile-menu a,#mobile-menu .drawer-nav-drop-wrap{
+    transition:transform .32s cubic-bezier(.22,.8,.2,1),background-color .25s ease,color .25s ease,border-color .25s ease,box-shadow .25s ease!important}
+  :is(.dc-btn,.kb-button,.wp-block-button__link,.de button,.dp-pick,.dm-ig):active{transform:scale(.96);transition-duration:.08s!important}
+  :is(.dp-list button,.dp-ph,#mobile-menu li > a,#mobile-menu .drawer-nav-drop-wrap):active{transform:scale(.98);transition-duration:.08s!important}
+  .menu-toggle-open:active,.drawer-toggle:active{transform:scale(.86);transition-duration:.08s!important}
+  .dc-bar a{transition:filter .3s ease}
+  .dc-bar a:active{filter:brightness(.82);transition-duration:.06s}
+  .de-chips span,.de-checks label{transition:background-color .22s ease,color .22s ease,border-color .22s ease}
+  /* the menu slides, and the page behind it dims at the same speed */
+  #mobile-drawer .drawer-inner{opacity:1!important;transition:transform .42s cubic-bezier(.3,.8,.2,1)!important}
+  #mobile-drawer .drawer-overlay{transition:opacity .38s ease!important}
+  #mobile-drawer.popup-drawer:not(.active){transition:opacity .42s linear,left 0s .42s,right 0s .42s}
+  #mobile-menu .drawer-sub-toggle svg{transition:transform .34s cubic-bezier(.22,.8,.2,1)}
+  .de details.is-shutting summary::after{transform:translateY(-3px) rotate(45deg)}
+  /* the call and estimate bar */
+  .dc-bar{transition:transform .5s cubic-bezier(.3,.8,.2,1)!important}
+}
+/* portfolio: the category list on a phone eases down instead of popping */
+@media (max-width:1024px){
+  .site .dp-list{display:block;visibility:hidden;opacity:0;transform:translateY(-12px);pointer-events:none;transition:opacity .24s ease,transform .34s cubic-bezier(.22,.8,.2,1),visibility 0s .3s}
+  .site .dp-side.open .dp-list{visibility:visible;opacity:1;transform:none;pointer-events:auto;transition:opacity .2s ease,transform .34s cubic-bezier(.22,.8,.2,1),visibility 0s}
+}
+@media (prefers-reduced-motion:reduce){.site .dp-list,.site .dp-side.open .dp-list,.dc-bar{transition:none!important}}

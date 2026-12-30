@@ -294,10 +294,11 @@
   .site .kadence-column1566_e5f6ee-95 p.has-text-color{padding-left:0!important;padding-right:0!important}
 }
 
-/* phone and tablet header: the logo fills the bar, level with the menu button */
+/* phone and tablet header: a shorter bar, the logo centered in it, level with the menu button */
 @media (max-width:1024px){
+  #mobile-header .site-header-row-container-inner,#mobile-header .site-header-inner-wrap,#mobile-header .site-main-header-inner-wrap{min-height:76px!important;height:auto!important}
   #mobile-header .site-branding,#mobile-header .site-branding a.brand{margin:0!important;padding:0!important;max-height:none!important;display:flex;align-items:center}
-  #mobile-header .site-branding a.brand img.custom-logo{width:min(264px,calc(100vw - 100px))!important;max-width:none!important;height:auto!important;max-height:none!important;margin:0!important;display:block}
+  #mobile-header .site-branding a.brand img.custom-logo{width:150px!important;max-width:none!important;height:auto!important;max-height:none!important;margin:0!important;display:block}
 }
 /* phone: "Transform Your Space." stays on one line */
 @media (max-width:767px){

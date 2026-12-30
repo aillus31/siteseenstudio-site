@@ -293,3 +293,38 @@
   .site .kadence-column1566_d60c27-14 > .kt-inside-inner-col{background-image:url(../i/123.webp)}
   .site .kadence-column1566_e5f6ee-95 p.has-text-color{padding-left:0!important;padding-right:0!important}
 }
+
+/* phone and tablet header: the logo fills the bar, level with the menu button */
+@media (max-width:1024px){
+  #mobile-header .site-branding,#mobile-header .site-branding a.brand{margin:0!important;padding:0!important;max-height:none!important;display:flex;align-items:center}
+  #mobile-header .site-branding a.brand img.custom-logo{width:min(264px,calc(100vw - 100px))!important;max-width:none!important;height:auto!important;max-height:none!important;margin:0!important;display:block}
+}
+/* phone: "Transform Your Space." stays on one line */
+@media (max-width:767px){
+  .site h1.wp-block-kadence-advancedheading.kt-adv-heading1566_e4a338-a3,.site .kt-adv-heading1566_e4a338-a3.kt-adv-heading1566_e4a338-a3{font-size:min(44px,8vw)!important}
+
+}
+@media (max-width:1024px){.site .kt-adv-heading1566_e4a338-a3 strong{white-space:nowrap}}
+
+/* phone menu: beige panel, tan buttons, maroon on the page you're on (like the portfolio list) */
+#mobile-drawer .drawer-inner{background:#f7dab5!important}
+#mobile-drawer .drawer-header{padding:14px 24px 6px;min-height:0}
+#mobile-drawer .drawer-header .drawer-toggle{color:#282828;padding:14px;margin-right:-14px}
+#mobile-drawer .drawer-header .drawer-toggle:focus-visible{outline:3px solid #63251f;outline-offset:-4px}
+#mobile-drawer .drawer-content{padding:0 24px 32px}
+#mobile-drawer #mobile-menu li{margin:0 0 8px;border:0}
+#mobile-drawer #mobile-menu li > a,#mobile-drawer #mobile-menu .drawer-nav-drop-wrap{border:0;border-radius:3px;background:#eebf84}
+#mobile-drawer #mobile-menu li a{color:#282828;font:600 17px/1.35 var(--dc-ui);padding:15px 18px;min-height:54px;box-sizing:border-box;display:flex;align-items:center;transition:background-color .2s,color .2s}
+#mobile-drawer #mobile-menu .drawer-nav-drop-wrap a{flex:1;background:none}
+#mobile-drawer #mobile-menu .drawer-sub-toggle{color:#282828;border:0;border-left:1px solid rgba(99,37,31,.28);width:56px;padding:0;background:none;box-shadow:none;border-radius:0 3px 3px 0;display:flex;align-items:center;justify-content:center}
+#mobile-drawer #mobile-menu li.current-menu-item > a,#mobile-drawer #mobile-menu li.current-menu-item > .drawer-nav-drop-wrap{background:#63251f}
+#mobile-drawer #mobile-menu li.current-menu-item > a,#mobile-drawer #mobile-menu li.current-menu-item > .drawer-nav-drop-wrap a,#mobile-drawer #mobile-menu li.current-menu-item > .drawer-nav-drop-wrap .drawer-sub-toggle{color:#fff}
+#mobile-drawer #mobile-menu li.current-menu-item > .drawer-nav-drop-wrap .drawer-sub-toggle{border-left-color:rgba(255,255,255,.35)}
+#mobile-drawer #mobile-menu a:active{background:#63251f;color:#fff}
+#mobile-drawer #mobile-menu a:focus-visible,#mobile-drawer #mobile-menu .drawer-sub-toggle:focus-visible{outline:3px solid #282828;outline-offset:-3px}
+#mobile-drawer #mobile-menu .sub-menu{margin:4px 0 12px;padding:0 0 0 14px;border-left:3px solid #63251f}
+#mobile-drawer #mobile-menu .sub-menu li{margin:0 0 4px}
+#mobile-drawer #mobile-menu .sub-menu li > a{font-size:15px;font-weight:500;min-height:46px;padding:10px 14px;background:#fff6e8}
+#mobile-drawer #mobile-menu .sub-menu li.current-menu-item > a{background:#63251f;color:#fff}
+#mobile-drawer .drawer-header{position:sticky;flex:0 0 auto;top:0;z-index:5;background:#f7dab5}
+#mobile-drawer .drawer-content{flex:1 0 auto}

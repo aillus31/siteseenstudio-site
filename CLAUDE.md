@@ -17,6 +17,7 @@
 - Ask before deleting files, renaming pages or changing URLs.
 
 ## File map
+- `prices.html`: only forwards siteseenstudio.com/prices to services.html#prices.
 - Root `*.html`: the studio pages (index, work, services, how-it-works, questions, quote, story, three `websites-for-*` trade pages, privacy, terms, 404). Each page carries its own CSS and JS inline; there are no shared .css/.js files.
 - `guides/*.html`: guides for owners, with `assets/guides/` pictures. Nine of them (with tools or calculators) are made by a script kept outside the repo, so change the script, not the page.
 - `checkup.html`: the free website checkup. A script kept outside the repo puts it together from quote.html's header, form and footer, so build it again when those change. Its reader runs in the studio's Google account (address in `CHECKUP.reader`); that code and its key stay out of this public repo. `checkup/`: the sample it shows, with mistakes left in on purpose.
@@ -40,7 +41,7 @@
 - For: small local business owners, anywhere (based in Charleston, SC; never Charleston-only, and never "student" in brand copy).
 - Main action: Get a quote (form, reply usually within a day).
 - Services: new website, redesign, booking and ordering, menus/prices/schedules, Google and local search, care after launch (care plans: month to month, start the day they sign up; fixes free for 30 days after launch).
-- Pricing: the only prices on the site are "Founding price: sites from $800" and the care plans on Services (#plans): Care $49/mo, Growth $99/mo, Growth + Follow-up $149/mo (setup free, 3-month minimum). The home page also says what $800 covers: up to 5 pages, one request form or booking link, two rounds of changes, half to start ($400) and half once the owner has seen it finished, and about $12 a year for a .com. No other studio prices, and never hours or an hourly rate. Guides may quote what other companies charge, with a source and date.
+- Pricing: the only prices on the site are "Founding price: sites from $800" and the care plans on Services (#plans): Care $49/mo, Growth $99/mo, Growth + Follow-up $149/mo (setup free, 3-month minimum). What $800 covers is explained in one place, Services (#prices, also siteseenstudio.com/prices): up to 5 pages, two rounds of changes, $400 to start and $400 once the owner has seen it finished, and about $12 a year for a .com. The home page only has a short line that links there (#includes; owners have this link, so keep it working). No other studio prices, and never hours or an hourly rate. Guides may quote what other companies charge, with a source and date.
 
 ## Pages and sections
 - Home: "What's your business called?" (the name is painted on a truck, a skiff or a yard sign), Work (four example sites), What $800 gets you, Questions, Quote.

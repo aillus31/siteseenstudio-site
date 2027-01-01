@@ -1247,6 +1247,55 @@ input[type=tel]{font:inherit;font-size:17px;color:var(--deep);background:#fffdf8
 .pz .pz-p .pz-fit{font-size:16px;color:var(--soft)}
 .pz .pz-fine{font-size:16px;line-height:1.6;color:var(--soft);max-width:44em;margin-bottom:22px}
 .pz .pz-xtra p{text-wrap:wrap}
+/* what we make: five plain lines, then the prices */
+.mk{padding-bottom:0}
+.phead.mk h1{font-size:clamp(68px,11.4vw,176px)}
+.mk-l{list-style:none;margin-top:clamp(36px,4.4vw,64px);border-top:1px solid var(--deep)}
+.mk-l>li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:16px clamp(32px,5vw,72px);align-items:center;padding:clamp(16px,1.5vw,22px) 0;border-bottom:1px solid var(--line);scroll-margin-top:96px}
+.mk-l h2{font-size:clamp(34px,3.7vw,54px);line-height:1.05;color:var(--brown)}
+.mk-l>li>div>p{margin-top:8px;font-size:clamp(18px,1.5vw,21px);line-height:1.4;color:var(--deep);text-wrap:pretty}
+.x{height:152px;border-radius:20px;background:var(--paper);box-shadow:0 0 0 1px rgba(42,29,21,.09),0 18px 34px -26px rgba(42,29,21,.5);overflow:hidden;font-size:15px;line-height:1.3;color:var(--deep)}
+.x>div,.x>div>div{height:100%}
+.x p,.x ul{margin:0;padding:0;list-style:none}.x i,.x em{font-style:normal}.x b{font-weight:600}
+.x .hd{font-family:var(--display);text-transform:uppercase;line-height:1.05;color:var(--brown)}
+.x .bt{display:inline-flex;align-items:center;height:34px;padding:0 15px;border-radius:99px;background:var(--deep);color:var(--cream);font-size:14px;font-weight:600;white-space:nowrap}
+.x-new{padding:14px 20px 18px;display:flex;flex-direction:column;align-items:flex-start}
+.x-new .x-bar{display:flex;gap:16px;width:100%;padding-bottom:10px;border-bottom:1px solid var(--line);font-size:13px;color:var(--soft)}.x-new .x-bar b{margin-right:auto;color:var(--deep)}
+.x-new .hd{font-size:30px;margin:auto 0}
+.x-re{position:relative}
+.x-re .old{position:absolute;inset:0;background:#e9e7df;color:#333;font:11px/1.35 "Times New Roman",Times,serif}
+.x-re .old u{color:#1a3fb0}
+.x-re .tt{padding:6px 10px;background:linear-gradient(#5b7fb5,#2f4f86);color:#ffef9e;font:bold 12px/1.2 "Times New Roman",Times,serif;white-space:nowrap}
+.x-re .ro{padding:13px 10px 0;font-size:14px;white-space:nowrap}.x-re .ro b{font-weight:bold}
+.x-re .im{position:absolute;right:14px;top:42px;width:44%;height:92px;padding:6px;border:1px solid #999;background:#fff;color:#888}
+.x-re .nu{position:absolute;inset:0 0 0 44%;padding:15px 18px 16px;background:var(--deep);color:var(--cream);display:flex;flex-direction:column;justify-content:space-between}
+.x-re .nu .hd{font-size:28px;line-height:1;color:var(--cream)}
+.x-re .mi{display:flex;justify-content:space-between;padding:4px 0;font-size:15px;line-height:1.25}.x-re .mi+.mi{border-top:1px solid var(--night-line)}.x-re .mi b{font-weight:500}.x-re .mi span{font-weight:600}
+.x-re .nu .bt{justify-content:center;height:32px;background:var(--blue);color:var(--deep)}
+.x-re .ln{position:absolute;top:0;bottom:0;left:44%;width:3px;margin-left:-1.5px;background:var(--cream)}
+.x-bk{padding:16px 18px;display:flex;flex-direction:column;justify-content:space-between}
+.x-bk ul{display:grid;grid-template-columns:repeat(7,1fr);gap:4px}.x-bk li{padding:8px 0 9px;border-radius:12px;text-align:center}.x-bk li i{display:block;font-size:12px;color:var(--soft)}.x-bk li b{font-size:18px}
+.x-bk .on{background:var(--blue)}.x-bk .on i{color:var(--deep)}
+.x-bk p{display:flex;justify-content:space-between;align-items:center;font-size:16px}
+.x-mn{padding:14px 22px;display:flex;flex-direction:column;justify-content:space-between}
+.x-mn p{display:flex;align-items:baseline;gap:10px;font-size:17px}.x-mn i{flex:1;border-bottom:2px dotted rgba(42,29,21,.28);transform:translateY(-3px)}.x-mn span{font-weight:600;font-variant-numeric:tabular-nums}
+.x-fu{display:grid;grid-template-rows:1fr 1fr}
+.x-fu p{display:grid;grid-template-columns:26px minmax(0,1fr) auto;column-gap:13px;align-content:center;align-items:center;padding:0 20px}
+.x-fu p+p{border-top:1px solid var(--line)}
+.x-fu .dot{grid-row:span 2;width:12px;height:12px;margin:auto;border-radius:50%;background:var(--brown)}
+.x-fu .ok .dot{width:26px;height:26px;padding:6px;background:var(--blue)}.x-fu .ok svg{display:block;width:14px;height:14px}
+.x-fu b{font-size:16px}.x-fu em{grid-column:2/4;grid-row:2;color:var(--soft)}.x-fu i{font-size:13px;color:var(--soft)}
+@media (prefers-reduced-motion:no-preference){
+.go .x-new .hd,.go .x-new .bt,.go .x-mn p,.go .x-fu .ok>*{opacity:0;transform:translateY(8px);transition:opacity .7s,transform .9s cubic-bezier(.2,.7,.2,1)}
+.go .on .x-new .hd,.go .on .x-new .bt,.go .on .x-mn p,.go .on .x-fu .ok>*{opacity:1;transform:none}
+.go .on .x-new .bt{transition-delay:.22s}.go .on .x-mn p:nth-child(2){transition-delay:.09s}.go .on .x-mn p:nth-child(3){transition-delay:.18s}.go .on .x-mn p:nth-child(4){transition-delay:.27s}
+.go .on .x-fu .ok>*{transition-delay:.55s}
+.go .x-re .nu{clip-path:inset(0 0 0 100%);transition:clip-path 1.3s cubic-bezier(.6,0,.15,1) .5s}.go .on .x-re .nu{clip-path:inset(0)}
+.go .x-re .ln{left:100%;transition:left 1.3s cubic-bezier(.6,0,.15,1) .5s}.go .on .x-re .ln{left:44%}
+.go .x-bk .on{background:transparent;transition:background .6s .35s}.go .on .x-bk .on{background:var(--blue)}
+}
+#search,#care{scroll-margin-top:130px}
+@media (max-width:760px){.mk-l>li{grid-template-columns:1fr;padding:20px 0 22px}.mk-l>li:last-child{border-bottom:0}.x{height:144px}.x-re .nu{padding:14px 14px 15px}.x-re .nu .hd{font-size:25px}.x-re .ro{font-size:12px;padding:13px 8px 0}.x-re .tt{padding:6px 8px}.x-new .hd{font-size:26px}}
 </style>
 <style id="vt">
 @view-transition{navigation:auto}
@@ -1279,30 +1328,16 @@ input[type=tel]{font:inherit;font-size:17px;color:var(--deep);background:#fffdf8
 </header>
 <div class="mscrim" id="mscrim" hidden></div>
 <main id="main" tabindex="-1">
-<div class="phead"><div class="wrap">
-<h1>Services.</h1>
-<div class="prow"><p class="lede">Six things we make. Take one, or several.</p></div>
+<div class="phead mk"><div class="wrap">
+<h1>What we make.</h1>
+<ul class="mk-l">
+<li id="new"><div><h2>New website</h2><p>For a business with no site yet, or only Instagram.</p></div><div class="x" role="img" aria-label="Example: A small front page with a name, a headline and a button."><div aria-hidden="true"><div class="x-new"><p class="x-bar"><b>Your business</b><i>Work</i><i>Prices</i><i>Contact</i></p><p class="hd">Your name, front and center.</p><span class="bt">Book now</span></div></div></div></li>
+<li id="redesign"><div><h2>Redesign</h2><p>For a site that&rsquo;s slow, dated or hard to use.</p></div><div class="x" role="img" aria-label="Example: The same cafe page before and after. Before: call for hours, download the menu, email to order. After: open until 3, prices on the page, and an Order ahead button."><div aria-hidden="true"><div class="x-re"><div class="old"><p class="tt">Corner Cafe Home Page</p><p class="ro"><b>HOURS:</b> Please call</p><p class="ro"><b>MENU:</b> <u>Download PDF</u></p><p class="ro"><b>ORDERS:</b> <u>Email us</u></p><p class="im">image not found</p></div><div class="nu"><p class="hd">Corner Cafe</p><div><p class="mi"><b>Open today</b><span>until 3</span></p><p class="mi"><b>Egg sandwich</b><span>$7</span></p></div><span class="bt">Order ahead</span></div><span class="ln"></span></div></div></div></li>
+<li id="booking"><div><h2>Booking and ordering</h2><p>Customers book, order or ask without calling.</p></div><div class="x" role="img" aria-label="Example: A week of dates with Saturday picked and a button to request it."><div aria-hidden="true"><div class="x-bk"><ul><li><i>Mon</i><b>8</b></li><li><i>Tue</i><b>9</b></li><li><i>Wed</i><b>10</b></li><li><i>Thu</i><b>11</b></li><li><i>Fri</i><b>12</b></li><li class=on><i>Sat</i><b>13</b></li><li><i>Sun</i><b>14</b></li></ul><p><b>Saturday at 10:00</b><span class="bt">Request it</span></p></div></div></div></li>
+<li id="menus"><div><h2>Menus and schedules</h2><p>Prices and hours, easy to read and easy to find.</p></div><div class="x" role="img" aria-label="Example: A short menu with prices lined up on the right."><div aria-hidden="true"><div class="x-mn"><p><b>Shrimp basket</b><i></i><span>$14</span></p><p><b>Fish tacos</b><i></i><span>$12</span></p><p><b>Hush puppies</b><i></i><span>$5</span></p><p><b>Sweet tea</b><i></i><span>$3</span></p></div></div></div></li>
+<li id="follow-up"><div><h2>Lead follow-up</h2><p>New customers hear back right away, even when you&rsquo;re busy.</p></div><div class="x" role="img" aria-label="Example: A new request comes in and gets an answer right away."><div aria-hidden="true"><div class="x-fu"><p><span class="dot"></span><b>New request</b><em>Catering for 40, Saturday</em><i>2:14 PM</i></p><p class="ok"><span class="dot"><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 7.4l3 3 6-6.6"/></svg></span><b>Answered</b><em>Thanks, we&rsquo;ll call you today.</em><i>2:14 PM</i></p></div></div></div></li>
+</ul>
 </div></div>
-<section class="sx" id="new" aria-labelledby="new-h"><div class="wrap">
-<div class="sx-t"><p class="sx-k" aria-hidden="true">01</p><h2 id="new-h">New website</h2><p class="sx-big">For a business with no site yet, or only a Facebook or Instagram page.</p><a class="visit" href="work.html"><span>See the example sites</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a></div>
-<div class="sx-v"><div class="sx-lap"><span><img src="assets/shots/morning-tide-coffee-desktop-hd-960.webp" srcset="assets/shots/morning-tide-coffee-desktop-hd-960.webp 960w, assets/shots/morning-tide-coffee-desktop-hd-1920.webp 1920w" sizes="(min-width:900px) 600px, 84vw" width="1440" height="900" alt="Morning Tide Coffee, an example site, on a laptop." decoding="async"></span></div><div class="sx-pho"><span><img src="assets/shots/morning-tide-coffee-phone-hd-390.webp" srcset="assets/shots/morning-tide-coffee-phone-hd-390.webp 390w, assets/shots/morning-tide-coffee-phone-hd-780.webp 780w" sizes="170px" width="390" height="844" alt="The same site on a phone." decoding="async"></span></div></div>
-</div></section>
-<section class="sx sx-b" id="redesign" aria-labelledby="redesign-h"><div class="wrap">
-<div class="sx-t"><p class="sx-k" aria-hidden="true">02</p><h2 id="redesign-h">Redesign</h2><p class="sx-big">For a site that is slow, dated or hard to use on a phone. Everything worth keeping comes along.</p></div>
-<div class="sx-v"><div class="sx-ba"><figure><span><img src="assets/svc/redesign-before-960.webp" srcset="assets/svc/redesign-before-960.webp 960w, assets/svc/redesign-before-1920.webp 1920w" sizes="(min-width:900px) 360px, 44vw" width="1440" height="1100" alt="Before: a dated barbershop page with small text and a row of blue links." loading="lazy" decoding="async"></span><figcaption>Before, example</figcaption></figure><figure><span><img src="assets/shots/cobble-barber-co-desktop-hd-960.webp" srcset="assets/shots/cobble-barber-co-desktop-hd-960.webp 960w, assets/shots/cobble-barber-co-desktop-hd-1920.webp 1920w" sizes="(min-width:900px) 360px, 44vw" width="1440" height="1100" alt="After: the same shop, an example redesign, with a clear headline and a booking button." loading="lazy" decoding="async"></span><figcaption>After, example</figcaption></figure></div></div>
-</div></section>
-<section class="sx sx-c" id="booking" aria-labelledby="booking-h"><div class="wrap">
-<div class="sx-t"><p class="sx-k" aria-hidden="true">03</p><h2 id="booking-h">Booking and ordering</h2><p class="sx-big">Let customers book a time, order ahead, or ask for a date or an estimate without calling.</p><div class="sx-apps"><p>Connects to</p><ul><li>OpenTable</li><li>Resy</li><li>Square</li><li>Toast</li><li>Mindbody</li><li>FareHarbor</li><li>Booksy</li><li>Vagaro</li><li>Fresha</li><li>Calendly</li></ul><p class="o">And others. No app yet? A simple request form does the job.</p></div></div>
-<div class="sx-v"><div class="sx-one"><img src="assets/svc/book-tall-390.webp" srcset="assets/svc/book-tall-390.webp 390w, assets/svc/book-tall-780.webp 780w" sizes="310px" width="390" height="844" alt="A booking page on a phone: pick a day and a time, then add a name and number." loading="lazy" decoding="async"></div></div>
-</div></section>
-<section class="sx sx-d" id="menus" aria-labelledby="menus-h"><div class="wrap">
-<div class="sx-t"><p class="sx-k" aria-hidden="true">04</p><h2 id="menus-h">Menus, prices and schedules</h2><p class="sx-big">Menus, price lists, class times and hours, laid out to read at a glance.</p></div>
-<div class="sx-v"><div class="sx-sheet"><picture><source media="(max-width:760px)" srcset="assets/shots/keel-feature-390.webp 390w, assets/shots/keel-feature-780.webp 780w" sizes="92vw"><img src="assets/svc/schedule-sheet-800.webp" srcset="assets/svc/schedule-sheet-800.webp 800w, assets/svc/schedule-sheet-1600.webp 1600w" sizes="(min-width:900px) 56vw, 92vw" width="1440" height="900" alt="A class timetable: filters for class, level and time, the week across the top and the classes below." loading="lazy" decoding="async"></picture></div></div>
-</div></section>
-<section class="sx-two dark" aria-label="Search and care"><div class="wrap">
-<article id="search" aria-labelledby="search-h"><p class="sx-k" aria-hidden="true">05</p><h2 id="search-h">Google and local search</h2><p class="sx-big">Set up so people nearby can find you and get to your door.</p><ul class="sx-l"><li>A title and description written for every page</li><li>Business details set out so Google can read them</li><li>Hours, address and one-tap directions on the page</li><li>A sitemap, so new pages are found</li></ul><p class="sx-p">Search placement is up to the search engine and is never promised.</p></article>
-<article id="care" aria-labelledby="care-h"><p class="sx-k" aria-hidden="true">06</p><h2 id="care-h">Care after launch</h2><p class="sx-big">Hours, menus and prices change. Updates after launch keep the site current.</p><ul class="sx-l"><li>New hours, a menu or price change, a new photo</li><li>Ask by email, in a line or two</li><li>An optional monthly plan, never required</li></ul><a class="visit" href="#plans"><span>See the monthly plans</span><svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></a></article>
-</div></section>
 <section class="pz" id="prices" aria-label="Prices"><div class="wrap">
 <span id="pricing" class="pz-a"></span>
 <article class="pz-site" id="price-800" aria-labelledby="pz-800">
@@ -1317,7 +1352,7 @@ input[type=tel]{font:inherit;font-size:17px;color:var(--deep);background:#fffdf8
 <li><b>The words written for you</b></li>
 <li><b>A way to book you</b></li>
 <li><b>Your photos, plus licensed ones</b></li>
-<li><b>Set up for Google</b></li>
+<li id="search"><b>Set up for Google</b></li>
 <li><b>Two rounds of changes</b></li>
 <li><b>30 days of free fixes</b></li>
 <li><b>Everything in your name</b></li>
@@ -1336,7 +1371,7 @@ input[type=tel]{font:inherit;font-size:17px;color:var(--deep);background:#fffdf8
 <div class="pz-go"><a class="pill dark go" href="quote.html">Get a quote<i><svg viewBox="0 0 14 14" fill="none" stroke="#2a1d15" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 7h10M8 3l4 4-4 4"/></svg></i></a><p><span class="fp">Founding price: sites from $800</span><span class="fn">For our first 5 clients.</span></p></div>
 </article>
 
-<div class="pz-mh" id="plans"><h3>After launch, pick one. Or none.</h3><p class="pz-lede">The difference is who does the work.</p></div>
+<span id="care" class="pz-a"></span><div class="pz-mh" id="plans"><h3>After launch, pick one. Or none.</h3><p class="pz-lede">The difference is who does the work.</p></div>
 
 <article class="pz-0" id="price-0" aria-labelledby="pz-0"><p class="pz-pr"><b>$0</b><span>a month</span></p><div><h4 id="pz-0">No plan</h4><p>The site stays up and stays yours. Hosting is usually free.</p></div></article>
 
@@ -1381,12 +1416,10 @@ input[type=tel]{font:inherit;font-size:17px;color:var(--deep);background:#fffdf8
 </div></section>
 
 <section class="includes" id="includes" aria-labelledby="inc-h"><div class="wrap">
-<div class="head"><h2 id="inc-h">Every site includes.</h2><p class="lede">Eight things, standard.</p></div>
+<div class="head"><h2 id="inc-h">Every site includes.</h2><p class="lede">Six things, standard.</p></div>
 <ol class="specs" id="specs-s">
 <li><span class="tk"><svg class="ck" aria-hidden="true"><use href="#i-check"/></svg></span><div><b>Made for phones first</b><span class="d">Most customers will see the site on a phone, so it is designed there first, then for larger screens.</span></div></li>
 <li><span class="tk"><svg class="ck" aria-hidden="true"><use href="#i-check"/></svg></span><div><b>Quick to load</b><span class="d">Small images, clean code and no heavy page builder, so pages open fast on a cell signal.</span></div></li>
-<li><span class="tk"><svg class="ck" aria-hidden="true"><use href="#i-check"/></svg></span><div><b>Your domain, your name</b><span class="d">The domain and hosting are set up in your name. Logins and files are handed over at launch.</span></div></li>
-<li><span class="tk"><svg class="ck" aria-hidden="true"><use href="#i-check"/></svg></span><div><b>Ready for search</b><span class="d">Page titles, descriptions, a sitemap and business details that Google can read.</span></div></li>
 <li><span class="tk"><svg class="ck" aria-hidden="true"><use href="#i-check"/></svg></span><div><b>Looks right when shared</b><span class="d">A preview image and title show up when the link is texted or posted.</span></div></li>
 <li><span class="tk"><svg class="ck" aria-hidden="true"><use href="#i-check"/></svg></span><div><b>Easy for everyone to use</b><span class="d">Readable text, clear contrast and buttons big enough to tap, checked on real screen sizes.</span></div></li>
 <li><span class="tk"><svg class="ck" aria-hidden="true"><use href="#i-check"/></svg></span><div><b>One tap to reach you</b><span class="d">Call, directions and email are never more than a tap away.</span></div></li>
@@ -1431,6 +1464,10 @@ input[type=tel]{font:inherit;font-size:17px;color:var(--deep);background:#fffdf8
   var ob=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting||e.boundingClientRect.top<0){var k=e.target.closest('.pz-pages');[].forEach.call(k?k.children:[e.target],function(t){ob.unobserve(t);t.classList.add('in')})}})},{threshold:.12});
   els.forEach(function(e){var i=[].indexOf.call(e.parentNode.children,e);e.classList.add('rs');e.style.setProperty('--d',Math.min(i,5)*70+'ms');ob.observe(e)});
 })();
+/* little examples: play once when seen */
+(function(){var r=document.querySelector('.mk-l');if(!r||!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+r.classList.add('go');var o=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('on');o.unobserve(e.target)}})},{threshold:.5});
+[].forEach.call(r.querySelectorAll('.x'),function(x){o.observe(x)})})();
 /*MENU*/
 (function(){
   var top=document.getElementById('top'),btn=document.getElementById('mbtn'),nav=document.getElementById('mnav'),scrim=document.getElementById('mscrim');

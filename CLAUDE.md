@@ -40,7 +40,7 @@
 ## Site goals
 - For: small local business owners, anywhere (based in Charleston, SC; never Charleston-only, and never "student" in brand copy).
 - Main action: Get a quote (form, reply usually within a day).
-- Services: new website, redesign, booking and ordering, menus/prices/schedules, Google and local search, care after launch (care plans: month to month, start the day they sign up; fixes free for 30 days after launch).
+- Services: the top of the page ("What we make.") lists five, each with one small drawn example (no phones, no photos): new website, redesign, booking and ordering, menus and schedules, lead follow-up. Google setup and care after launch are explained in the prices below it (care plans: month to month, start the day they sign up; fixes free for 30 days after launch).
 - Pricing: the only prices on the site are "Founding price: sites from $800" and the care plans on Services (#plans): Care $49/mo, Growth $99/mo, Growth + Follow-up $149/mo (setup free, 3-month minimum). What $800 covers is explained in one place, Services (#prices, also siteseenstudio.com/prices): up to 5 pages, two rounds of changes, $400 to start and $400 once the owner has seen it finished, and about $12 a year for a .com. The home page only has a short line that links there (#includes; owners have this link, so keep it working). No other studio prices, and never hours or an hourly rate. Guides may quote what other companies charge, with a source and date.
 
 ## Pages and sections

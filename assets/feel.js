@@ -101,3 +101,38 @@
   }
   if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',ready);else ready();
 })();
+
+/* Meta pixel, so Site Seen Studio can show its ads to people who opened the studio's own pages. This file is not on the
+   example sites or the owners' previews, so the pixel isn't either. It counts page visits only: no clicks, no form answers.
+   It stays off on the privacy page, on the checkup (people type web addresses there), for browsers that ask not to be tracked,
+   in European time zones (the law there needs a yes first) and for anyone who turned it off on the privacy page.
+   Anything changed here has to match "Cookies and analytics" in privacy.html. */
+(function(){
+  var ID='META_PIXEL_ID',d=document,n=navigator,KEY='ss-no-pixel',off=false,zone='';
+  function has(){try{return localStorage.getItem(KEY)==='1'}catch(e){return false}}
+  function ready(f){if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',f);else f()}
+  ready(function(){
+    var b=d.getElementById('pixel-off');if(!b)return;
+    var say=d.getElementById('pixel-say');
+    function paint(){off=has();b.textContent=off?'Turn the Meta pixel back on':'Turn off the Meta pixel';say.textContent=off?'The Meta pixel is off in this browser.':''}
+    b.hidden=false;paint();
+    b.addEventListener('click',function(){
+      try{if(has())localStorage.removeItem(KEY);else{localStorage.setItem(KEY,'1');
+        ['','; domain=.siteseenstudio.com'].forEach(function(x){['_fbp','_fbc'].forEach(function(c){d.cookie=c+'=; path=/; max-age=0'+x})})}paint()}
+      catch(e){say.textContent='This browser blocks saved settings, so the choice could not be kept.'}
+    });
+  });
+  try{zone=Intl.DateTimeFormat().resolvedOptions().timeZone||''}catch(e){}
+  if(!/^\d+$/.test(ID)||!/^(www\.)?siteseenstudio\.com$/.test(location.hostname)||/\/(privacy|checkup)(\.html)?$/.test(location.pathname))return;
+  if(has()||n.globalPrivacyControl||n.doNotTrack==='1'||/^(Europe\/|Atlantic\/(Azores|Canary|Faroe|Madeira|Reykjavik)|Asia\/(Nicosia|Famagusta)|Africa\/Ceuta)/.test(zone))return;
+  ready(function(){[].forEach.call(d.querySelectorAll('footer a[href$="privacy.html"]'),function(a){var t=a.querySelector('.t')||a;t.textContent='Privacy and ad choices';a.href=a.getAttribute('href')+'#ads'})});
+  function go(){
+    if(window.fbq)return;
+    var q=window.fbq=function(){q.callMethod?q.callMethod.apply(q,arguments):q.queue.push(arguments)};
+    if(!window._fbq)window._fbq=q;q.push=q;q.loaded=true;q.version='2.0';q.queue=[];
+    q.disablePushState=true; /* the menu adds history steps, which aren't visits */
+    var s=d.createElement('script');s.async=true;s.src='https://connect.facebook.net/en_US/fbevents.js';d.head.appendChild(s);
+    q('set','autoConfig',false,ID);q('init',ID);q('track','PageView');
+  }
+  if(d.readyState==='complete')go();else addEventListener('load',go);
+})();

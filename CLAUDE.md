@@ -61,7 +61,7 @@
 
 ## Tech and hosting
 - Hand-coded HTML/CSS/JS, no framework. GitHub Pages from aillus31/siteseenstudio-site (main, root), HTTPS on. Domain at Porkbun (keep the Google mail DNS records, and the Zoho ones until Alex closes Zoho).
-- Quote form: Web3Forms. When the owner picks Email, a copy also goes to the follow-up script (`FOLLOWUP_URL`), which sends the automatic reply. Text and Instagram requests get no automatic reply. The same form is on Home, Quote and the trade pages: change it in all of them. Analytics: Cloudflare Web Analytics.
+- Quote form: Web3Forms. When the owner picks Email, a copy also goes to the follow-up script (`FOLLOWUP_URL`), which sends the automatic reply. Text and Instagram requests get no automatic reply. The same form is on Home, Quote and the trade pages: change it in all of them. Analytics: Cloudflare Web Analytics. Meta pixel: last block of `assets/feel.js`, so it runs on the studio pages only, never on `work/` or `preview/`; what it does must match privacy.html.
 
 ## Rules
 - The repo is PUBLIC: never commit passwords, API keys, tokens or client info. The Web3Forms access key and the Cloudflare analytics token are public by design; nothing else secret goes in.

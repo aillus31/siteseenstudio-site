@@ -48,6 +48,8 @@ if(!still&&!calm){
 const ln=(w,h,d)=>"url(\"data:image/svg+xml,"+encodeURIComponent("<svg xmlns='http://www.w3.org/2000/svg' width='"+w+"' height='"+h+"'><path d='"+d+"' fill='none' stroke='#fff' stroke-width='1.6'/></svg>")+"\")";
 let hb='';for(let y=-2;y<5;y++)for(let x=-2;x<5;x++){const m=(((x-y)%4)+4)%4;if(m===0)hb+='M'+x*18+' '+y*18+'h36v18h-36z';if(m===3)hb+='M'+x*18+' '+y*18+'h18v36h-18z'}
 const PT={brick:ln(72,72,hb),paver:ln(132,99,'M0 0H132M0 33H132M0 66H132M20 0V33M68 0V33M100 0V33M44 33V66M76 33V66M124 33V66M10 66V99M58 66V99M90 66V99'),score:ln(104,104,'M0 0H104M0 0V104'),flag:ln(150,150,'M0 38L38 48L48 0M38 48L88 34L112 0M88 34L124 76L150 38M124 76L76 92L32 100L0 104M38 48L32 100M76 92L58 128L48 150M58 128L110 122L124 76M110 122L112 150M110 122L150 104')};
+// fetch the four photos right after the opening, so a tap never waits for one
+const early=()=>$$('.row img').forEach(i=>i.loading='eager');still||calm?early():setTimeout(early,1900);
 const btn=$$('.row button');btn.forEach(b=>{$('.pt',b).style.backgroundImage=PT[b.dataset.p];b.setAttribute('aria-pressed',b.classList.contains('on'));b.addEventListener('click',()=>{btn.forEach(x=>{x.classList.toggle('on',x===b);x.setAttribute('aria-pressed',x===b)})})});
 // the same backyard: the finished one comes up from the ground as you scroll
 const yd=$('.yard'),pl=$('.yard img+img');let top=0,sp=1,was=-1;

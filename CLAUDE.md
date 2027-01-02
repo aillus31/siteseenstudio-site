@@ -28,7 +28,7 @@
 - `assets/` root: favicons, app icons, og.jpg (share image).
 - Root config: CNAME (domain), .nojekyll, robots.txt, sitemap.xml, llms.txt, site.webmanifest.
 - `preview/<business>/`: preview sites for real businesses, all noindex. Adding, changing or removing one needs Alex's OK, because the owner may have the link.
-- Not in the repo: the quote form's auto-reply and follow-up script. It runs in Alex's Google account, and its code is kept in the private project files, because this repo is public.
+- Not in the repo: the quote form's auto-reply and follow-up script. It runs in the alex@siteseenstudio.com Google account, and its code is kept in the private project files, because this repo is public.
 - Not in the repo: the logo source files (`brand/logo/`).
 
 ## Brand
@@ -60,7 +60,7 @@
 - Rejected, don't re-propose: home before/after, hiding the Back to studio button.
 
 ## Tech and hosting
-- Hand-coded HTML/CSS/JS, no framework. GitHub Pages from aillus31/siteseenstudio-site (main, root), HTTPS on. Domain at Porkbun (keep Zoho mail DNS records).
+- Hand-coded HTML/CSS/JS, no framework. GitHub Pages from aillus31/siteseenstudio-site (main, root), HTTPS on. Domain at Porkbun (keep the Google mail DNS records, and the Zoho ones until Alex closes Zoho).
 - Quote form: Web3Forms. When the owner picks Email, a copy also goes to the follow-up script (`FOLLOWUP_URL`), which sends the automatic reply. Text and Instagram requests get no automatic reply. The same form is on Home, Quote and the trade pages: change it in all of them. Analytics: Cloudflare Web Analytics.
 
 ## Rules

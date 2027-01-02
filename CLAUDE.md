@@ -18,7 +18,7 @@
 
 ## File map
 - `prices.html`: only forwards siteseenstudio.com/prices to services.html#prices.
-- Root `*.html`: the studio pages (index, work, services, how-it-works, questions, quote, story, three `websites-for-*` trade pages, privacy, terms, 404). Each page carries its own CSS and JS inline; there are no shared .css/.js files.
+- Root `*.html`: the studio pages (index, work, services, how-it-works, questions, quote, story, three `websites-for-*` trade pages, privacy, terms, 404). Each page carries its own CSS and JS inline; the only shared files are `assets/feel.css` and `assets/feel.js` (button press, menu line, page changes), which every page except prices.html loads from its head. A new or rebuilt page needs the same lines.
 - `guides/*.html`: guides for owners, with `assets/guides/` pictures. Nine of them (with tools or calculators) are made by a script kept outside the repo, so change the script, not the page.
 - `checkup.html`: the free website checkup. A script kept outside the repo puts it together from quote.html's header, form and footer, so build it again when those change. Its reader runs in the studio's Google account (address in `CHECKUP.reader`); that code and its key stay out of this public repo. `checkup/`: the sample it shows, with mistakes left in on purpose.
 - `assets/home/`: pictures, clips and fonts for "Your name on it", the home page from Dec 25 to 26, 2026 (last in commit 8f81767). No page uses it now.

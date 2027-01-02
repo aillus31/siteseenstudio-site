@@ -1,0 +1,90 @@
+/* The feel of the site: how buttons, menus, links, cards, the form and page changes move.
+   One file for every studio page. Colors, type, words and layout stay in each page.
+   The numbers come from the studio's own dashboard: one curve that starts at once and lands softly,
+   a deep quick press (.18s), a highlight that glides (.38s), content that arrives in small steps (.36s, 28ms apart).
+   Load it after the page's own styles. Works without feel.js; feel.js adds the parts CSS can't do. */
+:root{--feel:cubic-bezier(.22,1,.36,1);--leave:var(--feel);--arrive:var(--feel)}
+
+@media (prefers-reduced-motion:no-preference){
+
+/* ---- press: `scale` is its own property, so a press never cancels a hover lift ---- */
+.pill,.mbtn,.nsm,.chip,.picks label,.seg label,.fx-ms,.ck-go,.btn{transition:scale .18s var(--feel),transform .36s var(--feel),background-color .24s var(--feel),border-color .24s var(--feel),box-shadow .24s var(--feel),color .24s var(--feel)}
+.visit,.logo,.bar nav a,.alt .mail{transition:scale .18s var(--feel),opacity .18s var(--feel)}
+.frame,.door,.sheet,.w,.g,.ft,.fz,.tile{transition:scale .22s var(--feel),transform .45s var(--feel),background-color .24s var(--feel),box-shadow .24s var(--feel)}
+.svr a,.qs summary,.more>summary,.gd-list a,.mnav nav a{transition:scale .18s var(--feel)}
+.pill:active,.mbtn:active,.nsm:active,.chip:active,.picks label:active,.fx-ms:active,.ck-go:active,.btn:active,.fl-tap:is(.pill,.mbtn,.nsm,.chip,.picks label,.fx-ms,.ck-go,.btn){scale:.95}
+.visit:active,.logo:active,.bar nav a:active,.seg label:active,.alt .mail:active,.fl-tap:is(.visit,.logo,.bar nav a,.seg label,.alt .mail){scale:.96;opacity:1}
+.frame:active,.door:active,.sheet:active,.w:active,.g:active,.ft:active,.fz:active,.tile:active,.fl-tap:is(.frame,.door,.sheet,.w,.g,.ft,.fz,.tile){scale:.98;opacity:1}
+.svr a:active,.qs summary:active,.more>summary:active,.gd-list a:active,.mnav nav a:active,.fl-tap:is(.svr a,.qs summary,.more>summary,.gd-list a,.mnav nav a){scale:.985;opacity:1}
+.w:active .w-im,.g:active .g-im,.svr a:active .svr-w{opacity:1}
+/* the pages' own press used transform: hand it over */
+.pill:active,.mbtn:active,.chip:active,.tile:active,.ck-go:active,.btn:active,.frame:active,.door:active,.ft:active{transform:none}
+
+/* ---- hover: everything leaves as softly as it arrived ---- */
+.pill i,.visit svg,.door .da svg,.w-go svg,.ft-t b svg,.gd-list a svg{transition:transform .36s var(--feel)}
+.w-sc,.w-ph,.g-sc,.fz-im,.g-plus{transition:transform .5s var(--feel)}
+@media (hover:hover) and (pointer:fine){
+  .pill:hover i{transform:translateX(3px)}
+  .frame:active{transform:translateY(-6px)}
+  .door:active,.ft:active{transform:translateY(-4px)}
+}
+
+/* ---- the line under the menu is one line that glides to where you point ---- */
+.fl-line{position:absolute;left:0;top:0;height:1.5px;width:0;background:currentColor;pointer-events:none;opacity:0}
+.fl-nav .bar nav{position:relative}
+.fl-nav .bar nav a span::after{content:none}
+.fl-line.go{transition:transform .38s var(--feel),width .38s var(--feel),opacity .2s var(--feel)}
+.fl-line.on{opacity:1}
+
+/* ---- the brand's corners snap onto the example you point at, then glide to the next one ---- */
+.fl-vf{position:absolute;z-index:3;pointer-events:none;opacity:0;transition:opacity .2s var(--feel)}
+.fl-vf.on{opacity:1}
+.fl-vf i{position:absolute;width:26px;height:26px;border:4px solid var(--blue,#a9cdea);border-radius:4px}
+.fl-vf i:nth-child(1){top:0;left:0;border-right:0;border-bottom:0}
+.fl-vf i:nth-child(2){top:0;right:0;border-left:0;border-bottom:0}
+.fl-vf i:nth-child(3){bottom:0;left:0;border-right:0;border-top:0}
+.fl-vf i:nth-child(4){bottom:0;right:0;border-left:0;border-top:0}
+.w,.g{position:relative}
+
+/* ---- phone menu: the links arrive one after another ---- */
+.mnav{transition:opacity .2s var(--feel),transform .24s var(--feel)}
+.top.open .mnav{transition:opacity .24s var(--feel),transform .38s var(--feel)}
+.top.open .mnav nav a,.top.open .mnav>:not(nav){animation:fl-in .36s var(--feel) backwards}
+.top.open .mnav nav a:nth-child(2){animation-delay:28ms}
+.top.open .mnav nav a:nth-child(3){animation-delay:56ms}
+.top.open .mnav nav a:nth-child(4){animation-delay:84ms}
+.top.open .mnav nav a:nth-child(5){animation-delay:112ms}
+.top.open .mnav nav a:nth-child(6){animation-delay:140ms}
+.top.open .mnav>:not(nav){animation-delay:168ms}
+@keyframes fl-in{from{opacity:0;translate:var(--dx,18px)}}
+
+/* ---- form: the white pill slides between Email, Text and Instagram, and the field follows it ---- */
+.seg{position:relative}
+.seg::before{content:"";position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 16px)/3);border-radius:12px;background:#fffdf8;box-shadow:0 1px 2px rgba(42,29,21,.18),0 0 0 1px rgba(42,29,21,.08);transition:transform .38s var(--feel)}
+.seg:has(label:nth-child(2) input:checked)::before{transform:translateX(calc(100% + 4px))}
+.seg:has(label:nth-child(3) input:checked)::before{transform:translateX(calc(200% + 8px))}
+.seg label:has(input:checked){background:transparent;box-shadow:none}
+.fl-go .rin:not([hidden]),.fl-go .what-o:not([hidden]){animation:fl-in .32s var(--feel)}
+
+/* ---- "Add details" opens and closes at one pace (feel.js moves the height) ---- */
+.more.fl-shut>summary i{transform:none}
+.more.fl-shut .more-in{opacity:0;transition:opacity .16s var(--feel)}
+
+/* ---- page changes: the old page steps aside, the new one arrives from the side you clicked toward ---- */
+/* the old page fades on top of the new one, so there is never an empty moment between them */
+::view-transition-image-pair(root){isolation:auto}
+::view-transition-old(root){z-index:1;mix-blend-mode:normal;animation:fl-out .2s ease-out both}
+::view-transition-new(root){mix-blend-mode:normal;animation:none}
+::view-transition-group(site-bar){animation-duration:.38s;animation-timing-function:var(--feel)}
+html:not(.fl-nav) .bar nav a[aria-current] span::after,.fl-line.on{view-transition-name:nav-now}
+::view-transition-group(nav-now){animation-duration:.38s;animation-timing-function:cubic-bezier(.22,1,.36,1)}
+::view-transition-old(nav-now){display:none}
+::view-transition-new(nav-now){animation:none;width:100%;height:100%}
+@keyframes fl-out{to{opacity:0;transform:translateX(calc(var(--dx,18px)*-1))}}
+.fl-came .sub main>:first-child .wrap>*,.fl-came .sub main>:nth-child(2) .wrap>*,.fl-came .sub main>.feat>*{animation:fl-in .36s var(--feel) backwards}
+.fl-came .sub main>:first-child .wrap>:nth-child(2){animation-delay:28ms}
+.fl-came .sub main>:first-child .wrap>:nth-child(3){animation-delay:56ms}
+.fl-came .sub main>:nth-child(2) .wrap>*,.fl-came .sub main>.feat>*{animation-delay:84ms}
+.fl-came .sub main>:nth-child(2) .wrap>:nth-child(2),.fl-came .sub main>.feat>:nth-child(2){animation-delay:112ms}
+.fl-came .sub main>:nth-child(2) .wrap>:nth-child(n+3),.fl-came .sub main>.feat>:nth-child(n+3){animation-delay:140ms}
+}

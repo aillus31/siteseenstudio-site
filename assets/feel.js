@@ -1,0 +1,103 @@
+/* The feel of the site, the parts CSS can't do. Pairs with feel.css. Every page works the same without it.
+   Load it in the head, not deferred: it has to be there when a new page first shows. */
+(function(){
+  var d=document,root=d.documentElement,EASE='cubic-bezier(.22,1,.36,1)';
+  var calm=matchMedia('(prefers-reduced-motion: reduce)'),fine=matchMedia('(hover:hover) and (pointer:fine)');
+
+  /* which way is the new page? Same order as the menu. */
+  var ORDER=['index','work','how-it-works','story','services','questions','websites-for-food-trucks','websites-for-fishing-charters','websites-for-contractors','guides','checkup','quote'];
+  function place(u){var p=new URL(u,location.href).pathname;if(/\/guides\//.test(p))return ORDER.indexOf('guides')+(/\/guides\/(index\.html)?$/.test(p)?0:.5);
+    var i=ORDER.indexOf(p.split('/').pop().replace(/\.html$/,'')||'index');return i<0?ORDER.length:i}
+  addEventListener('pagereveal',function(e){
+    var from=null;try{from=navigation.activation.from}catch(x){}
+    root.classList.remove('fl-came');
+    if(!e.viewTransition||calm.matches||!from||!from.url)return;
+    root.style.setProperty('--dx',place(location.href)<place(from.url)?'-18px':'18px');
+    if(d.body)root.offsetWidth; /* coming back to a page kept in memory: play it again */
+    root.classList.add('fl-came');
+    /* fl-came stays on: taking it off would let the page's own entrance play a second time */
+    var done=function(){setTimeout(function(){root.style.removeProperty('--dx')},500)};
+    e.viewTransition.finished.then(done,done);
+  });
+
+  /* fetch the next page as soon as someone points at its link, so it opens at once */
+  (function(){
+    var no=['/preview/*','/work/*'];
+    if(window.HTMLScriptElement&&HTMLScriptElement.supports&&HTMLScriptElement.supports('speculationrules')){
+      var s=d.createElement('script');s.type='speculationrules';
+      s.textContent=JSON.stringify({prefetch:[{where:{and:[{href_matches:'/*'}].concat(no.map(function(p){return{not:{href_matches:p}}}))},eagerness:'moderate'}]});
+      d.head.appendChild(s);return}
+    var got={};
+    function ask(e){var a=e.target.closest&&e.target.closest('a[href]');if(!a||a.origin!==location.origin||a.pathname===location.pathname||got[a.pathname]||/^\/(preview|work)\//.test(a.pathname)||(navigator.connection&&navigator.connection.saveData))return;
+      got[a.pathname]=1;var l=d.createElement('link');l.rel='prefetch';l.href=a.pathname;d.head.appendChild(l)}
+    d.addEventListener('pointerover',ask,{passive:true});d.addEventListener('touchstart',ask,{passive:true});
+  })();
+
+  /* a quick tap still shows the whole press */
+  var PRESS='.pill,.mbtn,.nsm,.chip,.picks label,.seg label,.fx-ms,.ck-go,.btn,.visit,.logo,.bar nav a,.alt .mail,.frame,.door,.sheet,.w,.g,.ft,.fz,.tile,.svr a,.qs summary,.more>summary,.gd-list a,.mnav nav a';
+  var held=null,t0=0;
+  d.addEventListener('touchstart',function(){},{passive:true}); /* iPhones only show a press when a page listens for touches */
+  d.addEventListener('pointerdown',function(e){root.classList.add('fl-go');held=e.button===0&&e.target.closest?e.target.closest(PRESS):null;t0=performance.now()},{passive:true});
+  d.addEventListener('keydown',function(){root.classList.add('fl-go')},{once:true});
+  d.addEventListener('pointercancel',function(){held=null},{passive:true});
+  d.addEventListener('pointerup',function(){var h=held,left=120-(performance.now()-t0);held=null;if(!h||left<=0||calm.matches)return;
+    h.classList.add('fl-tap');setTimeout(function(){h.classList.remove('fl-tap')},left)},{passive:true});
+
+  /* folds that have no motion of their own: the height glides, in and out at one pace */
+  d.addEventListener('click',function(e){
+    var s=e.target.closest&&e.target.closest('summary'),x=s&&s.parentElement;
+    if(!x||e.defaultPrevented||calm.matches||!x.matches('details.more')||!x.animate)return;
+    e.preventDefault();if(x.dataset.mv)return;x.dataset.mv='1';
+    var h=x.offsetHeight,opening=!x.open,h1;
+    if(opening){x.open=true;h1=x.offsetHeight}else{x.open=false;h1=x.offsetHeight;x.open=true;x.classList.add('fl-shut')}
+    x.style.overflow='hidden';
+    var a=x.animate([{height:h+'px'},{height:h1+'px'}],{duration:Math.min(420,240+Math.abs(h1-h)*.25),easing:EASE});
+    a.onfinish=a.oncancel=function(){if(!opening)x.open=false;x.classList.remove('fl-shut');x.style.overflow='';delete x.dataset.mv};
+  });
+
+  function ready(){
+    /* the menu line */
+    (function(){
+      var nav=d.querySelector('.bar nav');if(!nav||!nav.querySelector('a span'))return;
+      var line=d.createElement('i'),now=nav.querySelector('a[aria-current]');line.className='fl-line';line.setAttribute('aria-hidden','true');
+      function put(a,glide){
+        if(!a){line.classList.remove('on');return}
+        var n=nav.getBoundingClientRect(),r=a.querySelector('span').getBoundingClientRect();if(!r.width)return;
+        var was=line.classList.contains('on');
+        line.classList.toggle('go',!!glide&&was&&!calm.matches);
+        line.style.width=r.width+'px';line.style.transform='translate('+(r.left-n.left)+'px,'+(r.bottom-n.top+1.5)+'px)';line.classList.add('on');
+        if(glide&&!was&&!calm.matches)line.animate([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0 0 0)'}],{duration:340,easing:EASE});
+      }
+      nav.appendChild(line);root.classList.add('fl-nav');put(now);
+      var at=now;function to(a){if(a===at&&line.classList.contains('on'))return;at=a;put(a,true)}
+      nav.addEventListener('pointerover',function(e){if(!fine.matches)return;var a=e.target.closest('a');if(a)to(a)});
+      nav.addEventListener('pointerleave',function(){to(now)});
+      nav.addEventListener('focusin',function(e){if(e.target.matches(':focus-visible'))to(e.target.closest('a'))});
+      nav.addEventListener('focusout',function(){to(now)});
+      function again(){put(at)}addEventListener('resize',again);if(d.fonts&&d.fonts.ready)d.fonts.ready.then(again);
+    })();
+
+    /* the corners */
+    (function(){
+      if(!fine.matches||calm.matches)return;
+      var CARD='.frame,.w,.g',vf=null,on=null,last=null,off=0;
+      function show(c){
+        clearTimeout(off);if(c===on)return;
+        if(!vf){vf=d.createElement('span');vf.className='fl-vf';vf.setAttribute('aria-hidden','true');vf.innerHTML='<i></i><i></i><i></i><i></i>'}
+        var im=c.querySelector('.w-im,.g-im')||c,from=on&&vf.isConnected?vf.getBoundingClientRect():null,g=12;
+        on=c;c.appendChild(vf);
+        var cr=c.getBoundingClientRect(),r=im.getBoundingClientRect();
+        vf.style.left=(r.left-cr.left-g)+'px';vf.style.top=(r.top-cr.top-g)+'px';vf.style.width=(r.width+2*g)+'px';vf.style.height=(r.height+2*g)+'px';
+        vf.offsetWidth;vf.classList.add('on');
+        var n=vf.getBoundingClientRect();
+        if(from&&from.width)vf.animate([{transform:'translate('+(from.left-n.left)+'px,'+(from.top-n.top)+'px)',width:from.width+'px',height:from.height+'px'},{transform:'none',width:n.width+'px',height:n.height+'px'}],{duration:420,easing:EASE});
+        else vf.animate([{transform:'scale(1.06)'},{transform:'scale(.99)',offset:.6},{transform:'none'}],{duration:380,easing:'ease-out'});
+      }
+      function hide(){clearTimeout(off);off=setTimeout(function(){if(vf)vf.classList.remove('on');on=null},140)}
+      d.addEventListener('pointerover',function(e){var c=e.target.closest&&e.target.closest(CARD);if(c)show(c);else if(on)hide()},{passive:true});
+      root.addEventListener('pointerleave',hide);
+      d.addEventListener('focusin',function(e){var c=e.target.closest(CARD);if(c&&e.target.matches(':focus-visible'))show(c);else if(on&&!c)hide()});
+    })();
+  }
+  if(d.readyState==='loading')d.addEventListener('DOMContentLoaded',ready);else ready();
+})();
